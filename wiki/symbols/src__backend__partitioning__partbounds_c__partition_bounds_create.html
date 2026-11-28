@@ -1,0 +1,99 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__partitioning__partbounds_c__partition_bounds_create.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/partitioning/partbounds.c.html#L298" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partbounds_c__partition_bounds_create.html&quot;}, '*');">partition_bounds_create</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/partitioning/partbounds.c:298</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__partitioning.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__partitioning.html&quot;, &quot;source&quot;: &quot;source/src/backend/partitioning/partbounds.c.html&quot;}, '*');"><code>module:src/backend/partitioning</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>PartitionBoundInfo partition_bounds_create(PartitionBoundSpec **boundspecs, int nparts, PartitionKey key, int **mapping)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>PartitionBoundSpec **boundspecs</code>, <code>int nparts</code>, <code>PartitionKey key</code>, <code>int **mapping</code></li>
+<li>戻り値: <a class="wiki-source-link" href="../../source/src/include/partitioning/partdefs.h.html#L16" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__partitioning__partdefs_h__PartitionBoundInfo.html&quot;}, '*');"><code>PartitionBoundInfo</code></a></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 19)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/partitioning/partdesc.c.html#L133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partdesc_c__RelationBuildPartitionDesc.html&quot;}, '*');"><code>RelationBuildPartitionDesc</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/partitioning/partbounds.c.html#L346" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partbounds_c__create_hash_bounds.html&quot;}, '*');"><code>create_hash_bounds</code></a>, <a class="wiki-source-link" href="../../source/src/backend/partitioning/partbounds.c.html#L459" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partbounds_c__create_list_bounds.html&quot;}, '*');"><code>create_list_bounds</code></a>, <a class="wiki-source-link" href="../../source/src/backend/partitioning/partbounds.c.html#L673" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partbounds_c__create_range_bounds.html&quot;}, '*');"><code>create_range_bounds</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/partitioning/partdesc.c.html#L133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partdesc_c__RelationBuildPartitionDesc.html&quot;}, '*');"><code>RelationBuildPartitionDesc</code></a> at <code>src/backend/partitioning/partdesc.c:311:15</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__partitioning__partbounds_c__partition_bounds_create.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partbounds_c__partition_bounds_create.html&quot;, &quot;source&quot;: &quot;source/src/backend/partitioning/partbounds.c.html#L298&quot;}, '*');"><code>symbol:src/backend/partitioning/partbounds.c#partition_bounds_create</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/partitioning/partbounds.c:304:2</code> (unresolved), <code>palloc_array</code> at <code>src/backend/partitioning/partbounds.c:322:13</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/partitioning/partbounds.c.html#L346" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partbounds_c__create_hash_bounds.html&quot;}, '*');"><code>create_hash_bounds</code></a> at <code>src/backend/partitioning/partbounds.c:329:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__partitioning__partbounds_c__create_hash_bounds.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partbounds_c__create_hash_bounds.html&quot;, &quot;source&quot;: &quot;source/src/backend/partitioning/partbounds.c.html#L346&quot;}, '*');"><code>symbol:src/backend/partitioning/partbounds.c#create_hash_bounds</code></a>), <a class="wiki-source-link" href="../../source/src/backend/partitioning/partbounds.c.html#L459" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partbounds_c__create_list_bounds.html&quot;}, '*');"><code>create_list_bounds</code></a> at <code>src/backend/partitioning/partbounds.c:332:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__partitioning__partbounds_c__create_list_bounds.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partbounds_c__create_list_bounds.html&quot;, &quot;source&quot;: &quot;source/src/backend/partitioning/partbounds.c.html#L459&quot;}, '*');"><code>symbol:src/backend/partitioning/partbounds.c#create_list_bounds</code></a>), <a class="wiki-source-link" href="../../source/src/backend/partitioning/partbounds.c.html#L673" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partbounds_c__create_range_bounds.html&quot;}, '*');"><code>create_range_bounds</code></a> at <code>src/backend/partitioning/partbounds.c:335:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__partitioning__partbounds_c__create_range_bounds.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partbounds_c__create_range_bounds.html&quot;, &quot;source&quot;: &quot;source/src/backend/partitioning/partbounds.c.html#L673&quot;}, '*');"><code>symbol:src/backend/partitioning/partbounds.c#create_range_bounds</code></a>), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/partitioning/partbounds.c:338:2</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__index.html&quot;}, '*');"><code>index</code></a>, <a class="wiki-source-link" href="../../source/src/include/partitioning/partdefs.h.html#L16" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__partitioning__partdefs_h__PartitionBoundInfo.html&quot;}, '*');"><code>PartitionBoundInfo</code></a>, <code>PartitionBoundSpec</code>, <a class="wiki-source-link" href="../../source/src/include/partitioning/partdefs.h.html#L18" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__partitioning__partdefs_h__PartitionKey.html&quot;}, '*');"><code>PartitionKey</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>PartitionBoundInfo
+partition_bounds_create(PartitionBoundSpec **boundspecs, int nparts,
+						PartitionKey key, int **mapping)
+{
+	int			i;
+
+	Assert(nparts &gt; 0);
+
+	/*
+	 * For each partitioning method, we first convert the partition bounds
+	 * from their parser node representation to the internal representation,
+	 * along with any additional preprocessing (such as de-duplicating range
+	 * bounds).  Resulting bound datums are then added to the &#x27;datums&#x27; array
+	 * in PartitionBoundInfo.  For each datum added, an integer indicating the
+	 * canonical partition index is added to the &#x27;indexes&#x27; array.
+	 *
+	 * For each bound, we remember its partition&#x27;s position (0-based) in the
+	 * original list to later map it to the canonical index.
+	 */
+
+	/*
+	 * Initialize mapping array with invalid values, this is filled within
+	 * each sub-routine below depending on the bound type.
+	 */
+	*mapping = palloc_array(int, nparts);
+	for (i = 0; i &lt; nparts; i++)
+		(*mapping)[i] = -1;
+
+	switch (key-&gt;strategy)
+	{
+		case PARTITION_STRATEGY_HASH:
+			return create_hash_bounds(boundspecs, nparts, key, mapping);
+
+		case PARTITION_STRATEGY_LIST:
+			return create_list_bounds(boundspecs, nparts, key, mapping);
+
+		case PARTITION_STRATEGY_RANGE:
+			return create_range_bounds(boundspecs, nparts, key, mapping);
+	}
+
+	Assert(false);
+	return NULL;				/* keep compiler quiet */
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

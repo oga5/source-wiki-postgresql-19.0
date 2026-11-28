@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__executor__execReplication_c__build_replindex_scan_key.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/executor/execReplication.c.html#L60" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execReplication_c__build_replindex_scan_key.html&quot;}, '*');">build_replindex_scan_key</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/executor/execReplication.c:60</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__executor.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__executor.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/execAmi.c.html&quot;}, '*');"><code>module:src/backend/executor</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static int build_replindex_scan_key(ScanKey skey, Relation rel, Relation idxrel, TupleTableSlot *searchslot)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>ScanKey skey</code>, <code>Relation rel</code>, <code>Relation idxrel</code>, <code>TupleTableSlot *searchslot</code></li>
+<li>戻り値: <code>int</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 21)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/executor/execReplication.c.html#L711" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execReplication_c__RelationFindDeletedTupleInfoByIndex.html&quot;}, '*');"><code>RelationFindDeletedTupleInfoByIndex</code></a>, <a class="wiki-source-link" href="../../source/src/backend/executor/execReplication.c.html#L191" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execReplication_c__RelationFindReplTupleByIndex.html&quot;}, '*');"><code>RelationFindReplTupleByIndex</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/utils/cache/lsyscache.c.html#L1439" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__get_opclass_family.html&quot;}, '*');"><code>get_opclass_family</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/cache/lsyscache.c.html#L1461" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__get_opclass_input_type.html&quot;}, '*');"><code>get_opclass_input_type</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/cache/lsyscache.c.html#L1582" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__get_opcode.html&quot;}, '*');"><code>get_opcode</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/cache/lsyscache.c.html#L167" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__get_opfamily_member.html&quot;}, '*');"><code>get_opfamily_member</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/index/amapi.c.html#L160" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__index__amapi_c__IndexAmTranslateCompareType.html&quot;}, '*');"><code>IndexAmTranslateCompareType</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/common/scankey.c.html#L75" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__scankey_c__ScanKeyInit.html&quot;}, '*');"><code>ScanKeyInit</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/cache/syscache.c.html#L625" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__SysCacheGetAttrNotNull.html&quot;}, '*');"><code>SysCacheGetAttrNotNull</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/executor/execReplication.c.html#L191" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execReplication_c__RelationFindReplTupleByIndex.html&quot;}, '*');"><code>RelationFindReplTupleByIndex</code></a> at <code>src/backend/executor/execReplication.c:213:16</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__executor__execReplication_c__build_replindex_scan_key.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execReplication_c__build_replindex_scan_key.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/execReplication.c.html#L60&quot;}, '*');"><code>symbol:src/backend/executor/execReplication.c#build_replindex_scan_key</code></a>), <a class="wiki-source-link" href="../../source/src/backend/executor/execReplication.c.html#L711" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execReplication_c__RelationFindDeletedTupleInfoByIndex.html&quot;}, '*');"><code>RelationFindDeletedTupleInfoByIndex</code></a> at <code>src/backend/executor/execReplication.c:740:16</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__executor__execReplication_c__build_replindex_scan_key.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execReplication_c__build_replindex_scan_key.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/execReplication.c.html#L60&quot;}, '*');"><code>symbol:src/backend/executor/execReplication.c#build_replindex_scan_key</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/backend/utils/cache/syscache.c.html#L625" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__SysCacheGetAttrNotNull.html&quot;}, '*');"><code>SysCacheGetAttrNotNull</code></a> at <code>src/backend/executor/execReplication.c:70:18</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__cache__syscache_c__SysCacheGetAttrNotNull.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__SysCacheGetAttrNotNull.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/cache/syscache.c.html#L625&quot;}, '*');"><code>symbol:src/backend/utils/cache/syscache.c#SysCacheGetAttrNotNull</code></a>), <a class="wiki-source-link" href="../../source/src/include/postgres.h.html#L331" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__postgres_h__DatumGetPointer.html&quot;}, '*');"><code>DatumGetPointer</code></a> at <code>src/backend/executor/execReplication.c:72:26</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/rel.h.html#L535" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/rel.h.html&quot;}, '*');"><code>IndexRelationGetNumberOfKeyAttributes</code></a> at <code>src/backend/executor/execReplication.c:75:40</code> (macro), <a class="wiki-source-link" href="../../source/src/include/access/attnum.h.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/attnum.h.html&quot;}, '*');"><code>AttributeNumberIsValid</code></a> at <code>src/backend/executor/execReplication.c:85:8</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/utils/cache/lsyscache.c.html#L1461" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__get_opclass_input_type.html&quot;}, '*');"><code>get_opclass_input_type</code></a> at <code>src/backend/executor/execReplication.c:98:12</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__cache__lsyscache_c__get_opclass_input_type.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__get_opclass_input_type.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/cache/lsyscache.c.html#L1461&quot;}, '*');"><code>symbol:src/backend/utils/cache/lsyscache.c#get_opclass_input_type</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/cache/lsyscache.c.html#L1439" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__get_opclass_family.html&quot;}, '*');"><code>get_opclass_family</code></a> at <code>src/backend/executor/execReplication.c:99:14</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__cache__lsyscache_c__get_opclass_family.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__get_opclass_family.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/cache/lsyscache.c.html#L1439&quot;}, '*');"><code>symbol:src/backend/utils/cache/lsyscache.c#get_opclass_family</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/index/amapi.c.html#L160" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__index__amapi_c__IndexAmTranslateCompareType.html&quot;}, '*');"><code>IndexAmTranslateCompareType</code></a> at <code>src/backend/executor/execReplication.c:100:17</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__index__amapi_c__IndexAmTranslateCompareType.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__index__amapi_c__IndexAmTranslateCompareType.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/index/amapi.c.html#L160&quot;}, '*');"><code>symbol:src/backend/access/index/amapi.c#IndexAmTranslateCompareType</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/cache/lsyscache.c.html#L167" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__get_opfamily_member.html&quot;}, '*');"><code>get_opfamily_member</code></a> at <code>src/backend/executor/execReplication.c:101:14</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__cache__lsyscache_c__get_opfamily_member.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__get_opfamily_member.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/cache/lsyscache.c.html#L167&quot;}, '*');"><code>symbol:src/backend/utils/cache/lsyscache.c#get_opfamily_member</code></a>), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L864" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>OidIsValid</code></a> at <code>src/backend/executor/execReplication.c:105:8</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>elog</code></a> at <code>src/backend/executor/execReplication.c:106:4</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/utils/cache/lsyscache.c.html#L1582" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__get_opcode.html&quot;}, '*');"><code>get_opcode</code></a> at <code>src/backend/executor/execReplication.c:109:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__cache__lsyscache_c__get_opcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__get_opcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/cache/lsyscache.c.html#L1582&quot;}, '*');"><code>symbol:src/backend/utils/cache/lsyscache.c#get_opcode</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/common/scankey.c.html#L75" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__scankey_c__ScanKeyInit.html&quot;}, '*');"><code>ScanKeyInit</code></a> at <code>src/backend/executor/execReplication.c:112:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__common__scankey_c__ScanKeyInit.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__scankey_c__ScanKeyInit.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/common/scankey.c.html#L75&quot;}, '*');"><code>symbol:src/backend/access/common/scankey.c#ScanKeyInit</code></a>), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/executor/execReplication.c:128:2</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>Datum</code>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__index.html&quot;}, '*');"><code>index</code></a>, <a class="wiki-source-link" href="../../source/src/include/c.h.html#L809" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__c_h__int2vector.html&quot;}, '*');"><code>int2vector</code></a>, <code>Oid</code>, <a class="wiki-source-link" href="../../source/src/include/c.h.html#L820" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__c_h__oidvector.html&quot;}, '*');"><code>oidvector</code></a>, <a class="wiki-source-link" href="../../source/src/include/c.h.html#L740" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>RegProcedure</code></a>, <code>Relation</code>, <code>ScanKey</code>, <a class="wiki-source-link" href="../../source/src/include/access/stratnum.h.html#L22" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__stratnum_h__StrategyNumber.html&quot;}, '*');"><code>StrategyNumber</code></a>, <code>TupleTableSlot</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>static int
+build_replindex_scan_key(ScanKey skey, Relation rel, Relation idxrel,
+						 TupleTableSlot *searchslot)
+{
+	int			index_attoff;
+	int			skey_attoff = 0;
+	Datum		indclassDatum;
+	oidvector  *opclass;
+	int2vector *indkey = &amp;idxrel-&gt;rd_index-&gt;indkey;
+
+	indclassDatum = SysCacheGetAttrNotNull(INDEXRELID, idxrel-&gt;rd_indextuple,
+										   Anum_pg_index_indclass);
+	opclass = (oidvector *) DatumGetPointer(indclassDatum);
+
+	/* Build scankey for every non-expression attribute in the index. */
+	for (index_attoff = 0; index_attoff &lt; IndexRelationGetNumberOfKeyAttributes(idxrel);
+		 index_attoff++)
+	{
+		Oid			operator;
+		Oid			optype;
+		Oid			opfamily;
+		RegProcedure regop;
+		int			table_attno = indkey-&gt;values[index_attoff];
+		StrategyNumber eq_strategy;
+
+		if (!AttributeNumberIsValid(table_attno))
+		{
+			/*
+			 * XXX: Currently, we don&#x27;t support expressions in the scan key,
+			 * see code below.
+			 */
+			continue;
+		}
+
+		/*
+		 * Load the operator info.  We need this to get the equality operator
+		 * function for the scan key.
+		 */
+		optype = get_opclass_input_type(opclass-&gt;values[index_attoff]);
+		opfamily = get_opclass_family(opclass-&gt;values[index_attoff]);
+		eq_strategy = IndexAmTranslateCompareType(COMPARE_EQ, idxrel-&gt;rd_rel-&gt;relam, opfamily, false);
+		operator = get_opfamily_member(opfamily, optype,
+									   optype,
+									   eq_strategy);
+
+		if (!OidIsValid(operator))
+			elog(ERROR, &quot;missing operator %d(%u,%u) in opfamily %u&quot;,
+				 eq_strategy, optype, optype, opfamily);
+
+		regop = get_opcode(operator);
+
+		/* Initialize the scankey. */
+		ScanKeyInit(&amp;skey[skey_attoff],
+					index_attoff + 1,
+					eq_strategy,
+					regop,
+					searchslot-&gt;tts_values[table_attno - 1]);
+
+		skey[skey_attoff].sk_collation = idxrel-&gt;rd_indcollation[index_attoff];
+</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

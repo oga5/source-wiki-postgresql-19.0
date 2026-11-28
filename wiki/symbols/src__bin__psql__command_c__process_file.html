@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__bin__psql__command_c__process_file.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1>process_file</h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/bin/psql/command.c:4931</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__bin__psql.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__bin__psql.html&quot;, &quot;source&quot;: &quot;source/src/bin/psql/command.c.html&quot;}, '*');"><code>module:src/bin/psql</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>int process_file(char *filename, bool use_relative_path)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>char *filename</code>, <code>bool use_relative_path</code></li>
+<li>戻り値: <code>int</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 21)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/bin/psql/command.c.html#L2067" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__command_c__exec_command_include.html&quot;}, '*');"><code>exec_command_include</code></a>, <code>main</code>, <a class="wiki-source-link" href="../../source/src/bin/psql/startup.c.html#L816" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__startup_c__process_psqlrc_file.html&quot;}, '*');"><code>process_psqlrc_file</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/port/path.c.html#L343" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__path_c__canonicalize_path_enc.html&quot;}, '*');"><code>canonicalize_path_enc</code></a>, <a class="wiki-source-link" href="../../source/src/port/path.c.html#L1084" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__path_c__get_parent_directory.html&quot;}, '*');"><code>get_parent_directory</code></a>, <a class="wiki-source-link" href="../../source/src/port/path.c.html#L93" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__path_c__has_drive_prefix.html&quot;}, '*');"><code>has_drive_prefix</code></a>, <a class="wiki-source-link" href="../../source/src/port/path.c.html#L285" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__path_c__join_path_components.html&quot;}, '*');"><code>join_path_components</code></a>, <a class="wiki-source-link" href="../../source/src/bin/psql/mainloop.c.html#L32" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__mainloop_c__MainLoop.html&quot;}, '*');"><code>MainLoop</code></a>, <a class="wiki-source-link" href="../../source/src/common/logging.c.html#L167" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__logging_c__pg_logging_config.html&quot;}, '*');"><code>pg_logging_config</code></a>, <a class="wiki-source-link" href="../../source/src/port/strlcpy.c.html#L44" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__strlcpy_c__strlcpy.html&quot;}, '*');"><code>strlcpy</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/bin/psql/command.c.html#L2067" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__command_c__exec_command_include.html&quot;}, '*');"><code>exec_command_include</code></a> at <code>src/bin/psql/command.c:2089:15</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__psql__command_c__process_file.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__command_c__process_file.html&quot;, &quot;source&quot;: &quot;source/src/bin/psql/command.c.html#L4931&quot;}, '*');"><code>symbol:src/bin/psql/command.c#process_file</code></a>), <code>main</code> at <code>src/bin/psql/startup.c:424:21</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__psql__command_c__process_file.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__command_c__process_file.html&quot;, &quot;source&quot;: &quot;source/src/bin/psql/command.c.html#L4931&quot;}, '*');"><code>symbol:src/bin/psql/command.c#process_file</code></a>), <a class="wiki-source-link" href="../../source/src/bin/psql/startup.c.html#L816" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__startup_c__process_psqlrc_file.html&quot;}, '*');"><code>process_psqlrc_file</code></a> at <code>src/bin/psql/startup.c:831:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__psql__command_c__process_file.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__command_c__process_file.html&quot;, &quot;source&quot;: &quot;source/src/bin/psql/command.c.html#L4931&quot;}, '*');"><code>symbol:src/bin/psql/command.c#process_file</code></a>), <a class="wiki-source-link" href="../../source/src/bin/psql/startup.c.html#L816" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__startup_c__process_psqlrc_file.html&quot;}, '*');"><code>process_psqlrc_file</code></a> at <code>src/bin/psql/startup.c:833:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__psql__command_c__process_file.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__command_c__process_file.html&quot;, &quot;source&quot;: &quot;source/src/bin/psql/command.c.html#L4931&quot;}, '*');"><code>symbol:src/bin/psql/command.c#process_file</code></a>), <a class="wiki-source-link" href="../../source/src/bin/psql/startup.c.html#L816" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__startup_c__process_psqlrc_file.html&quot;}, '*');"><code>process_psqlrc_file</code></a> at <code>src/bin/psql/startup.c:835:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__psql__command_c__process_file.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__command_c__process_file.html&quot;, &quot;source&quot;: &quot;source/src/bin/psql/command.c.html#L4931&quot;}, '*');"><code>symbol:src/bin/psql/command.c#process_file</code></a>)</li>
+<li>呼び出しサイト: <code>strcmp</code> at <code>src/bin/psql/command.c:4944:11</code> (unresolved), <a class="wiki-source-link" href="../../source/src/port/path.c.html#L343" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__path_c__canonicalize_path_enc.html&quot;}, '*');"><code>canonicalize_path_enc</code></a> at <code>src/bin/psql/command.c:4946:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__port__path_c__canonicalize_path_enc.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__path_c__canonicalize_path_enc.html&quot;, &quot;source&quot;: &quot;source/src/port/path.c.html#L343&quot;}, '*');"><code>symbol:src/port/path.c#canonicalize_path_enc</code></a>), <a class="wiki-source-link" href="../../source/src/include/port.h.html#L105" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/port.h.html&quot;}, '*');"><code>is_absolute_path</code></a> at <code>src/bin/psql/command.c:4955:5</code> (unresolved), <a class="wiki-source-link" href="../../source/src/port/path.c.html#L93" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__path_c__has_drive_prefix.html&quot;}, '*');"><code>has_drive_prefix</code></a> at <code>src/bin/psql/command.c:4955:36</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__port__path_c__has_drive_prefix.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__path_c__has_drive_prefix.html&quot;, &quot;source&quot;: &quot;source/src/port/path.c.html#L93&quot;}, '*');"><code>symbol:src/port/path.c#has_drive_prefix</code></a>), <a class="wiki-source-link" href="../../source/src/port/strlcpy.c.html#L44" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__strlcpy_c__strlcpy.html&quot;}, '*');"><code>strlcpy</code></a> at <code>src/bin/psql/command.c:4957:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__port__strlcpy_c__strlcpy.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__strlcpy_c__strlcpy.html&quot;, &quot;source&quot;: &quot;source/src/port/strlcpy.c.html#L44&quot;}, '*');"><code>symbol:src/port/strlcpy.c#strlcpy</code></a>), <a class="wiki-source-link" href="../../source/src/port/path.c.html#L1084" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__path_c__get_parent_directory.html&quot;}, '*');"><code>get_parent_directory</code></a> at <code>src/bin/psql/command.c:4958:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__port__path_c__get_parent_directory.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__path_c__get_parent_directory.html&quot;, &quot;source&quot;: &quot;source/src/port/path.c.html#L1084&quot;}, '*');"><code>symbol:src/port/path.c#get_parent_directory</code></a>), <a class="wiki-source-link" href="../../source/src/port/path.c.html#L285" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__path_c__join_path_components.html&quot;}, '*');"><code>join_path_components</code></a> at <code>src/bin/psql/command.c:4959:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__port__path_c__join_path_components.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__path_c__join_path_components.html&quot;, &quot;source&quot;: &quot;source/src/port/path.c.html#L285&quot;}, '*');"><code>symbol:src/port/path.c#join_path_components</code></a>), <a class="wiki-source-link" href="../../source/src/port/path.c.html#L343" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__path_c__canonicalize_path_enc.html&quot;}, '*');"><code>canonicalize_path_enc</code></a> at <code>src/bin/psql/command.c:4960:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__port__path_c__canonicalize_path_enc.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__path_c__canonicalize_path_enc.html&quot;, &quot;source&quot;: &quot;source/src/port/path.c.html#L343&quot;}, '*');"><code>symbol:src/port/path.c#canonicalize_path_enc</code></a>), <a class="wiki-source-link" href="../../source/src/include/port.h.html#L367" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/port.h.html&quot;}, '*');"><code>fopen</code></a> at <code>src/bin/psql/command.c:4965:8</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/common/logging.h.html#L108" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/common/logging.h.html&quot;}, '*');"><code>pg_log_error</code></a> at <code>src/bin/psql/command.c:4969:4</code> (macro), <a class="wiki-source-link" href="../../source/src/common/logging.c.html#L167" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__logging_c__pg_logging_config.html&quot;}, '*');"><code>pg_logging_config</code></a> at <code>src/bin/psql/command.c:4982:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__common__logging_c__pg_logging_config.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__logging_c__pg_logging_config.html&quot;, &quot;source&quot;: &quot;source/src/common/logging.c.html#L167&quot;}, '*');"><code>symbol:src/common/logging.c#pg_logging_config</code></a>), <a class="wiki-source-link" href="../../source/src/bin/psql/mainloop.c.html#L32" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__mainloop_c__MainLoop.html&quot;}, '*');"><code>MainLoop</code></a> at <code>src/bin/psql/command.c:4984:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__psql__mainloop_c__MainLoop.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__mainloop_c__MainLoop.html&quot;, &quot;source&quot;: &quot;source/src/bin/psql/mainloop.c.html#L32&quot;}, '*');"><code>symbol:src/bin/psql/mainloop.c#MainLoop</code></a>), <code>fclose</code> at <code>src/bin/psql/command.c:4987:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/common/logging.c.html#L167" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__logging_c__pg_logging_config.html&quot;}, '*');"><code>pg_logging_config</code></a> at <code>src/bin/psql/command.c:4991:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__common__logging_c__pg_logging_config.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__logging_c__pg_logging_config.html&quot;, &quot;source&quot;: &quot;source/src/common/logging.c.html#L167&quot;}, '*');"><code>symbol:src/common/logging.c#pg_logging_config</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p>なし</p>
+<h2>ソース抜粋</h2>
+<pre><code>int
+process_file(char *filename, bool use_relative_path)
+{
+	FILE	   *fd;
+	int			result;
+	char	   *oldfilename;
+	char		relpath[MAXPGPATH];
+
+	if (!filename)
+	{
+		fd = stdin;
+		filename = NULL;
+	}
+	else if (strcmp(filename, &quot;-&quot;) != 0)
+	{
+		canonicalize_path_enc(filename, pset.encoding);
+
+		/*
+		 * If we were asked to resolve the pathname relative to the location
+		 * of the currently executing script, and there is one, and this is a
+		 * relative pathname, then prepend all but the last pathname component
+		 * of the current script to this pathname.
+		 */
+		if (use_relative_path &amp;&amp; pset.inputfile &amp;&amp;
+			!is_absolute_path(filename) &amp;&amp; !has_drive_prefix(filename))
+		{
+			strlcpy(relpath, pset.inputfile, sizeof(relpath));
+			get_parent_directory(relpath);
+			join_path_components(relpath, relpath, filename);
+			canonicalize_path_enc(relpath, pset.encoding);
+
+			filename = relpath;
+		}
+
+		fd = fopen(filename, PG_BINARY_R);
+
+		if (!fd)
+		{
+			pg_log_error(&quot;%s: %m&quot;, filename);
+			return EXIT_FAILURE;
+		}
+	}
+	else
+	{
+		fd = stdin;
+		filename = &quot;&lt;stdin&gt;&quot;;	/* for future error messages */
+	}
+
+	oldfilename = pset.inputfile;
+	pset.inputfile = filename;
+
+	pg_logging_config(pset.inputfile ? 0 : PG_LOG_FLAG_TERSE);
+
+	result = MainLoop(fd);
+
+	if (fd != stdin)
+		fclose(fd);
+
+	pset.inputfile = oldfilename;
+</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

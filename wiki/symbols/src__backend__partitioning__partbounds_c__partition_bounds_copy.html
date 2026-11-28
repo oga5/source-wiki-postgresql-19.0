@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__partitioning__partbounds_c__partition_bounds_copy.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/partitioning/partbounds.c.html#L993" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partbounds_c__partition_bounds_copy.html&quot;}, '*');">partition_bounds_copy</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/partitioning/partbounds.c:993</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__partitioning.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__partitioning.html&quot;, &quot;source&quot;: &quot;source/src/backend/partitioning/partbounds.c.html&quot;}, '*');"><code>module:src/backend/partitioning</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>PartitionBoundInfo partition_bounds_copy(PartitionBoundInfo src, PartitionKey key)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>PartitionBoundInfo src</code>, <code>PartitionKey key</code></li>
+<li>戻り値: <a class="wiki-source-link" href="../../source/src/include/partitioning/partdefs.h.html#L16" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__partitioning__partdefs_h__PartitionBoundInfo.html&quot;}, '*');"><code>PartitionBoundInfo</code></a></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 29)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/partitioning/partdesc.c.html#L133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partdesc_c__RelationBuildPartitionDesc.html&quot;}, '*');"><code>RelationBuildPartitionDesc</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/nodes/bitmapset.c.html#L121" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_copy.html&quot;}, '*');"><code>bms_copy</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/datum.c.html#L131" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datum_c__datumCopy.html&quot;}, '*');"><code>datumCopy</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/partitioning/partdesc.c.html#L133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partdesc_c__RelationBuildPartitionDesc.html&quot;}, '*');"><code>RelationBuildPartitionDesc</code></a> at <code>src/backend/partitioning/partdesc.c:332:25</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__partitioning__partbounds_c__partition_bounds_copy.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partbounds_c__partition_bounds_copy.html&quot;, &quot;source&quot;: &quot;source/src/backend/partitioning/partbounds.c.html#L993&quot;}, '*');"><code>symbol:src/backend/partitioning/partbounds.c#partition_bounds_copy</code></a>)</li>
+<li>呼び出しサイト: <code>palloc_object</code> at <code>src/backend/partitioning/partbounds.c:1003:30</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/partitioning/partbounds.c:1011:2</code> (unresolved), <code>palloc_array</code> at <code>src/backend/partitioning/partbounds.c:1013:17</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/partitioning/partbounds.c:1020:3</code> (unresolved), <code>palloc</code> at <code>src/backend/partitioning/partbounds.c:1022:45</code> (unresolved, confidence=low), <code>palloc</code> at <code>src/backend/partitioning/partbounds.c:1030:44</code> (unresolved, confidence=low), <code>memcpy</code> at <code>src/backend/partitioning/partbounds.c:1036:4</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/nodes/bitmapset.c.html#L121" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_copy.html&quot;}, '*');"><code>bms_copy</code></a> at <code>src/backend/partitioning/partbounds.c:1044:28</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__bitmapset_c__bms_copy.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_copy.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/bitmapset.c.html#L121&quot;}, '*');"><code>symbol:src/backend/nodes/bitmapset.c#bms_copy</code></a>), <code>palloc</code> at <code>src/backend/partitioning/partbounds.c:1054:27</code> (unresolved, confidence=low), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/datum.c.html#L131" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datum_c__datumCopy.html&quot;}, '*');"><code>datumCopy</code></a> at <code>src/backend/partitioning/partbounds.c:1080:27</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__datum_c__datumCopy.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datum_c__datumCopy.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/datum.c.html#L131&quot;}, '*');"><code>symbol:src/backend/utils/adt/datum.c#datumCopy</code></a>), <code>palloc_array</code> at <code>src/backend/partitioning/partbounds.c:1087:18</code> (unresolved), <code>memcpy</code> at <code>src/backend/partitioning/partbounds.c:1088:2</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>Datum</code>, <code>int32</code>, <code>List</code>, <a class="wiki-source-link" href="../../source/src/include/partitioning/partdefs.h.html#L16" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__partitioning__partdefs_h__PartitionBoundInfo.html&quot;}, '*');"><code>PartitionBoundInfo</code></a>, <a class="wiki-source-link" href="../../source/src/include/partitioning/partbounds.h.html#L79" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__partitioning__partbounds_h__PartitionBoundInfoData.html&quot;}, '*');"><code>PartitionBoundInfoData</code></a>, <a class="wiki-source-link" href="../../source/src/include/partitioning/partdefs.h.html#L18" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__partitioning__partdefs_h__PartitionKey.html&quot;}, '*');"><code>PartitionKey</code></a>, <a class="wiki-source-link" href="../../source/src/include/nodes/parsenodes.h.html#L952" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/parsenodes.h.html&quot;}, '*');"><code>PartitionRangeDatumKind</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>PartitionBoundInfo
+partition_bounds_copy(PartitionBoundInfo src,
+					  PartitionKey key)
+{
+	PartitionBoundInfo dest;
+	int			i;
+	int			ndatums;
+	int			nindexes;
+	int			partnatts;
+
+	dest = (PartitionBoundInfo) palloc_object(PartitionBoundInfoData);
+
+	dest-&gt;strategy = src-&gt;strategy;
+	ndatums = dest-&gt;ndatums = src-&gt;ndatums;
+	nindexes = dest-&gt;nindexes = src-&gt;nindexes;
+	partnatts = key-&gt;partnatts;
+
+	/* List partitioned tables have only a single partition key. */
+	Assert(key-&gt;strategy != PARTITION_STRATEGY_LIST || partnatts == 1);
+
+	dest-&gt;datums = palloc_array(Datum *, ndatums);
+
+	if (src-&gt;kind != NULL &amp;&amp; ndatums &gt; 0)
+	{
+		PartitionRangeDatumKind *boundKinds;
+
+		/* only RANGE partition should have a non-NULL kind */
+		Assert(key-&gt;strategy == PARTITION_STRATEGY_RANGE);
+
+		dest-&gt;kind = (PartitionRangeDatumKind **) palloc(ndatums *
+														 sizeof(PartitionRangeDatumKind *));
+
+		/*
+		 * In the loop below, to save from allocating a series of small arrays
+		 * for storing the PartitionRangeDatumKind, we allocate a single chunk
+		 * here and use a smaller portion of it for each datum.
+		 */
+		boundKinds = (PartitionRangeDatumKind *) palloc(ndatums * partnatts *
+														sizeof(PartitionRangeDatumKind));
+
+		for (i = 0; i &lt; ndatums; i++)
+		{
+			dest-&gt;kind[i] = &amp;boundKinds[i * partnatts];
+			memcpy(dest-&gt;kind[i], src-&gt;kind[i],
+				   sizeof(PartitionRangeDatumKind) * partnatts);
+		}
+	}
+	else
+		dest-&gt;kind = NULL;
+
+	/* copy interleaved partitions for LIST partitioned tables */
+	dest-&gt;interleaved_parts = bms_copy(src-&gt;interleaved_parts);
+
+	/*
+	 * For hash partitioning, datums array will have two elements - modulus
+	 * and remainder.
+	 */
+	if (ndatums &gt; 0)
+	{
+		bool		hash_part = (key-&gt;strategy == PARTITION_STRATEGY_HASH);</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

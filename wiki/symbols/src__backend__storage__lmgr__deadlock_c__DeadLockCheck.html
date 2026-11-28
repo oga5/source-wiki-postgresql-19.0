@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__storage__lmgr__deadlock_c__DeadLockCheck.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/deadlock.c.html#L219" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__deadlock_c__DeadLockCheck.html&quot;}, '*');">DeadLockCheck</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/storage/lmgr/deadlock.c:219</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__storage__lmgr.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__storage__lmgr.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/condition_variable.c.html&quot;}, '*');"><code>module:src/backend/storage/lmgr</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>DeadLockState DeadLockCheck(PGPROC *proc)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>PGPROC *proc</code></li>
+<li>戻り値: <a class="wiki-source-link" href="../../source/src/include/storage/lock.h.html#L339" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/storage/lock.h.html&quot;}, '*');"><code>DeadLockState</code></a></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 33)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/proc.c.html#L1859" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__proc_c__CheckDeadLock.html&quot;}, '*');"><code>CheckDeadLock</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/deadlock.c.html#L311" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__deadlock_c__DeadLockCheckRecurse.html&quot;}, '*');"><code>DeadLockCheckRecurse</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/deadlock.c.html#L445" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__deadlock_c__FindLockCycle.html&quot;}, '*');"><code>FindLockCycle</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/lock.c.html#L523" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lock_c__GetLocksMethodTable.html&quot;}, '*');"><code>GetLocksMethodTable</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/deadlock.c.html#L1052" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__deadlock_c__PrintLockQueue.html&quot;}, '*');"><code>PrintLockQueue</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/proc.c.html#L1812" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__proc_c__ProcLockWakeup.html&quot;}, '*');"><code>ProcLockWakeup</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/proc.c.html#L1859" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__proc_c__CheckDeadLock.html&quot;}, '*');"><code>CheckDeadLock</code></a> at <code>src/backend/storage/lmgr/proc.c:1900:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__lmgr__deadlock_c__DeadLockCheck.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__deadlock_c__DeadLockCheck.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/deadlock.c.html#L219&quot;}, '*');"><code>symbol:src/backend/storage/lmgr/deadlock.c#DeadLockCheck</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/deadlock.c.html#L311" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__deadlock_c__DeadLockCheckRecurse.html&quot;}, '*');"><code>DeadLockCheckRecurse</code></a> at <code>src/backend/storage/lmgr/deadlock.c:231:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__lmgr__deadlock_c__DeadLockCheckRecurse.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__deadlock_c__DeadLockCheckRecurse.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/deadlock.c.html#L311&quot;}, '*');"><code>symbol:src/backend/storage/lmgr/deadlock.c#DeadLockCheckRecurse</code></a>), <code>TRACE_POSTGRESQL_DEADLOCK_FOUND</code> at <code>src/backend/storage/lmgr/deadlock.c:239:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/deadlock.c.html#L445" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__deadlock_c__FindLockCycle.html&quot;}, '*');"><code>FindLockCycle</code></a> at <code>src/backend/storage/lmgr/deadlock.c:242:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__lmgr__deadlock_c__FindLockCycle.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__deadlock_c__FindLockCycle.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/deadlock.c.html#L445&quot;}, '*');"><code>symbol:src/backend/storage/lmgr/deadlock.c#FindLockCycle</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>elog</code></a> at <code>src/backend/storage/lmgr/deadlock.c:243:4</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/storage/lmgr/deadlock.c:256:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/lib/ilist.h.html#L931" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__lib__ilist_h__dclist_count.html&quot;}, '*');"><code>dclist_count</code></a> at <code>src/backend/storage/lmgr/deadlock.c:256:20</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/deadlock.c.html#L1052" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__deadlock_c__PrintLockQueue.html&quot;}, '*');"><code>PrintLockQueue</code></a> at <code>src/backend/storage/lmgr/deadlock.c:259:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__lmgr__deadlock_c__PrintLockQueue.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__deadlock_c__PrintLockQueue.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/deadlock.c.html#L1052&quot;}, '*');"><code>symbol:src/backend/storage/lmgr/deadlock.c#PrintLockQueue</code></a>), <a class="wiki-source-link" href="../../source/src/include/lib/ilist.h.html#L670" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__lib__ilist_h__dclist_init.html&quot;}, '*');"><code>dclist_init</code></a> at <code>src/backend/storage/lmgr/deadlock.c:263:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/lib/ilist.h.html#L708" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__lib__ilist_h__dclist_push_tail.html&quot;}, '*');"><code>dclist_push_tail</code></a> at <code>src/backend/storage/lmgr/deadlock.c:265:4</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/deadlock.c.html#L1052" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__deadlock_c__PrintLockQueue.html&quot;}, '*');"><code>PrintLockQueue</code></a> at <code>src/backend/storage/lmgr/deadlock.c:268:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__lmgr__deadlock_c__PrintLockQueue.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__deadlock_c__PrintLockQueue.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/deadlock.c.html#L1052&quot;}, '*');"><code>symbol:src/backend/storage/lmgr/deadlock.c#PrintLockQueue</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/proc.c.html#L1812" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__proc_c__ProcLockWakeup.html&quot;}, '*');"><code>ProcLockWakeup</code></a> at <code>src/backend/storage/lmgr/deadlock.c:272:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__lmgr__proc_c__ProcLockWakeup.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__proc_c__ProcLockWakeup.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/proc.c.html#L1812&quot;}, '*');"><code>symbol:src/backend/storage/lmgr/proc.c#ProcLockWakeup</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/lock.c.html#L523" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lock_c__GetLocksMethodTable.html&quot;}, '*');"><code>GetLocksMethodTable</code></a> at <code>src/backend/storage/lmgr/deadlock.c:272:18</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__lmgr__lock_c__GetLocksMethodTable.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lock_c__GetLocksMethodTable.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/lock.c.html#L523&quot;}, '*');"><code>symbol:src/backend/storage/lmgr/lock.c#GetLocksMethodTable</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/include/lib/ilist.h.html#L212" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__lib__ilist_h__dclist_head.html&quot;}, '*');"><code>dclist_head</code></a>, <a class="wiki-source-link" href="../../source/src/include/storage/lock.h.html#L339" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/storage/lock.h.html&quot;}, '*');"><code>DeadLockState</code></a>, <a class="wiki-source-link" href="../../source/src/include/storage/lock.h.html#L139" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__lock_h__LOCK.html&quot;}, '*');"><code>LOCK</code></a>, <code>PGPROC</code>, <code>state</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>DeadLockState
+DeadLockCheck(PGPROC *proc)
+{
+	/* Initialize to &quot;no constraints&quot; */
+	nCurConstraints = 0;
+	nPossibleConstraints = 0;
+	nWaitOrders = 0;
+
+	/* Initialize to not blocked by an autovacuum worker */
+	blocking_autovacuum_proc = NULL;
+
+	/* Search for deadlocks and possible fixes */
+	if (DeadLockCheckRecurse(proc))
+	{
+		/*
+		 * Call FindLockCycle one more time, to record the correct
+		 * deadlockDetails[] for the basic state with no rearrangements.
+		 */
+		int			nSoftEdges;
+
+		TRACE_POSTGRESQL_DEADLOCK_FOUND();
+
+		nWaitOrders = 0;
+		if (!FindLockCycle(proc, possibleConstraints, &amp;nSoftEdges))
+			elog(FATAL, &quot;deadlock seems to have disappeared&quot;);
+
+		return DS_HARD_DEADLOCK;	/* cannot find a non-deadlocked state */
+	}
+
+	/* Apply any needed rearrangements of wait queues */
+	for (int i = 0; i &lt; nWaitOrders; i++)
+	{
+		LOCK	   *lock = waitOrders[i].lock;
+		PGPROC	  **procs = waitOrders[i].procs;
+		int			nProcs = waitOrders[i].nProcs;
+		dclist_head *waitQueue = &amp;lock-&gt;waitProcs;
+
+		Assert(nProcs == dclist_count(waitQueue));
+
+#ifdef DEBUG_DEADLOCK
+		PrintLockQueue(lock, &quot;DeadLockCheck:&quot;);
+#endif
+
+		/* Reset the queue and re-add procs in the desired order */
+		dclist_init(waitQueue);
+		for (int j = 0; j &lt; nProcs; j++)
+			dclist_push_tail(waitQueue, &amp;procs[j]-&gt;waitLink);
+
+#ifdef DEBUG_DEADLOCK
+		PrintLockQueue(lock, &quot;rearranged to:&quot;);
+#endif
+
+		/* See if any waiters for the lock can be woken up now */
+		ProcLockWakeup(GetLocksMethodTable(lock), lock);
+	}
+
+	/* Return code tells caller if we had to escape a deadlock or not */
+	if (nWaitOrders &gt; 0)
+		return DS_SOFT_DEADLOCK;
+	else if (blocking_autovacuum_proc != NULL)</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

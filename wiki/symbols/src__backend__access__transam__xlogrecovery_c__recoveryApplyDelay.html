@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__access__transam__xlogrecovery_c__recoveryApplyDelay.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/access/transam/xlogrecovery.c.html#L2973" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogrecovery_c__recoveryApplyDelay.html&quot;}, '*');">recoveryApplyDelay</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/access/transam/xlogrecovery.c:2973</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__access__transam.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__access__transam.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/clog.c.html&quot;}, '*');"><code>module:src/backend/access/transam</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static bool recoveryApplyDelay(XLogReaderState *record)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>XLogReaderState *record</code></li>
+<li>戻り値: <code>bool</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 27)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/access/transam/xlogrecovery.c.html#L1620" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogrecovery_c__PerformWalRecovery.html&quot;}, '*');"><code>PerformWalRecovery</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/access/transam/xlogrecovery.c.html#L4458" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogrecovery_c__CheckForStandbyTrigger.html&quot;}, '*');"><code>CheckForStandbyTrigger</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/timestamp.c.html#L1648" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__timestamp_c__GetCurrentTimestamp.html&quot;}, '*');"><code>GetCurrentTimestamp</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/transam/xlogrecovery.c.html#L2412" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogrecovery_c__getRecordTimestamp.html&quot;}, '*');"><code>getRecordTimestamp</code></a>, <a class="wiki-source-link" href="../../source/src/backend/postmaster/startup.c.html#L153" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__startup_c__ProcessStartupProcInterrupts.html&quot;}, '*');"><code>ProcessStartupProcInterrupts</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/latch.c.html#L373" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__latch_c__ResetLatch.html&quot;}, '*');"><code>ResetLatch</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/timestamp.c.html#L1764" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__timestamp_c__TimestampDifferenceMilliseconds.html&quot;}, '*');"><code>TimestampDifferenceMilliseconds</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/latch.c.html#L171" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__latch_c__WaitLatch.html&quot;}, '*');"><code>WaitLatch</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/access/transam/xlogrecovery.c.html#L1620" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogrecovery_c__PerformWalRecovery.html&quot;}, '*');"><code>PerformWalRecovery</code></a> at <code>src/backend/access/transam/xlogrecovery.c:1775:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__transam__xlogrecovery_c__recoveryApplyDelay.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogrecovery_c__recoveryApplyDelay.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/xlogrecovery.c.html#L2973&quot;}, '*');"><code>symbol:src/backend/access/transam/xlogrecovery.c#recoveryApplyDelay</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/access/xlogreader.h.html#L411" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/xlogreader.h.html&quot;}, '*');"><code>XLogRecGetRmid</code></a> at <code>src/backend/access/transam/xlogrecovery.c:3001:6</code> (macro), <a class="wiki-source-link" href="../../source/src/include/access/xlogreader.h.html#L410" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/xlogreader.h.html&quot;}, '*');"><code>XLogRecGetInfo</code></a> at <code>src/backend/access/transam/xlogrecovery.c:3004:14</code> (macro), <a class="wiki-source-link" href="../../source/src/backend/access/transam/xlogrecovery.c.html#L2412" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogrecovery_c__getRecordTimestamp.html&quot;}, '*');"><code>getRecordTimestamp</code></a> at <code>src/backend/access/transam/xlogrecovery.c:3010:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__transam__xlogrecovery_c__getRecordTimestamp.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogrecovery_c__getRecordTimestamp.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/xlogrecovery.c.html#L2412&quot;}, '*');"><code>symbol:src/backend/access/transam/xlogrecovery.c#getRecordTimestamp</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/timestamp.h.html#L85" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/timestamp.h.html&quot;}, '*');"><code>TimestampTzPlusMilliseconds</code></a> at <code>src/backend/access/transam/xlogrecovery.c:3013:15</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/timestamp.c.html#L1764" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__timestamp_c__TimestampDifferenceMilliseconds.html&quot;}, '*');"><code>TimestampDifferenceMilliseconds</code></a> at <code>src/backend/access/transam/xlogrecovery.c:3019:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__timestamp_c__TimestampDifferenceMilliseconds.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__timestamp_c__TimestampDifferenceMilliseconds.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/timestamp.c.html#L1764&quot;}, '*');"><code>symbol:src/backend/utils/adt/timestamp.c#TimestampDifferenceMilliseconds</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/timestamp.c.html#L1648" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__timestamp_c__GetCurrentTimestamp.html&quot;}, '*');"><code>GetCurrentTimestamp</code></a> at <code>src/backend/access/transam/xlogrecovery.c:3019:42</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__timestamp_c__GetCurrentTimestamp.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__timestamp_c__GetCurrentTimestamp.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/timestamp.c.html#L1648&quot;}, '*');"><code>symbol:src/backend/utils/adt/timestamp.c#GetCurrentTimestamp</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/latch.c.html#L373" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__latch_c__ResetLatch.html&quot;}, '*');"><code>ResetLatch</code></a> at <code>src/backend/access/transam/xlogrecovery.c:3025:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__ipc__latch_c__ResetLatch.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__latch_c__ResetLatch.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/latch.c.html#L373&quot;}, '*');"><code>symbol:src/backend/storage/ipc/latch.c#ResetLatch</code></a>), <a class="wiki-source-link" href="../../source/src/backend/postmaster/startup.c.html#L153" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__startup_c__ProcessStartupProcInterrupts.html&quot;}, '*');"><code>ProcessStartupProcInterrupts</code></a> at <code>src/backend/access/transam/xlogrecovery.c:3028:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__postmaster__startup_c__ProcessStartupProcInterrupts.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__startup_c__ProcessStartupProcInterrupts.html&quot;, &quot;source&quot;: &quot;source/src/backend/postmaster/startup.c.html#L153&quot;}, '*');"><code>symbol:src/backend/postmaster/startup.c#ProcessStartupProcInterrupts</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/transam/xlogrecovery.c.html#L4458" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogrecovery_c__CheckForStandbyTrigger.html&quot;}, '*');"><code>CheckForStandbyTrigger</code></a> at <code>src/backend/access/transam/xlogrecovery.c:3030:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__transam__xlogrecovery_c__CheckForStandbyTrigger.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogrecovery_c__CheckForStandbyTrigger.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/xlogrecovery.c.html#L4458&quot;}, '*');"><code>symbol:src/backend/access/transam/xlogrecovery.c#CheckForStandbyTrigger</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/timestamp.h.html#L85" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/timestamp.h.html&quot;}, '*');"><code>TimestampTzPlusMilliseconds</code></a> at <code>src/backend/access/transam/xlogrecovery.c:3037:16</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/timestamp.c.html#L1764" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__timestamp_c__TimestampDifferenceMilliseconds.html&quot;}, '*');"><code>TimestampDifferenceMilliseconds</code></a> at <code>src/backend/access/transam/xlogrecovery.c:3042:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__timestamp_c__TimestampDifferenceMilliseconds.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__timestamp_c__TimestampDifferenceMilliseconds.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/timestamp.c.html#L1764&quot;}, '*');"><code>symbol:src/backend/utils/adt/timestamp.c#TimestampDifferenceMilliseconds</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/timestamp.c.html#L1648" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__timestamp_c__GetCurrentTimestamp.html&quot;}, '*');"><code>GetCurrentTimestamp</code></a> at <code>src/backend/access/transam/xlogrecovery.c:3042:43</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__timestamp_c__GetCurrentTimestamp.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__timestamp_c__GetCurrentTimestamp.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/timestamp.c.html#L1648&quot;}, '*');"><code>symbol:src/backend/utils/adt/timestamp.c#GetCurrentTimestamp</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>elog</code></a> at <code>src/backend/access/transam/xlogrecovery.c:3048:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/latch.c.html#L171" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__latch_c__WaitLatch.html&quot;}, '*');"><code>WaitLatch</code></a> at <code>src/backend/access/transam/xlogrecovery.c:3050:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__ipc__latch_c__WaitLatch.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__latch_c__WaitLatch.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/latch.c.html#L171&quot;}, '*');"><code>symbol:src/backend/storage/ipc/latch.c#WaitLatch</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/interfaces/ecpg/include/pgtypes_timestamp.h.html#L10" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__include__pgtypes_timestamp_h__timestamp.html&quot;}, '*');"><code>timestamp</code></a>, <code>TimestampTz</code>, <code>uint8</code>, <a class="wiki-source-link" href="../../source/src/include/access/xlogreader.h.html#L59" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogreader_h__XLogReaderState.html&quot;}, '*');"><code>XLogReaderState</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static bool
+recoveryApplyDelay(XLogReaderState *record)
+{
+	uint8		xact_info;
+	TimestampTz xtime;
+	TimestampTz delayUntil;
+	long		msecs;
+
+	/* nothing to do if no delay configured */
+	if (recovery_min_apply_delay &lt;= 0)
+		return false;
+
+	/* no delay is applied on a database not yet consistent */
+	if (!reachedConsistency)
+		return false;
+
+	/* nothing to do if crash recovery is requested */
+	if (!ArchiveRecoveryRequested)
+		return false;
+
+	/*
+	 * Is it a COMMIT record?
+	 *
+	 * We deliberately choose not to delay aborts since they have no effect on
+	 * MVCC. We already allow replay of records that don&#x27;t have a timestamp,
+	 * so there is already opportunity for issues caused by early conflicts on
+	 * standbys.
+	 */
+	if (XLogRecGetRmid(record) != RM_XACT_ID)
+		return false;
+
+	xact_info = XLogRecGetInfo(record) &amp; XLOG_XACT_OPMASK;
+
+	if (xact_info != XLOG_XACT_COMMIT &amp;&amp;
+		xact_info != XLOG_XACT_COMMIT_PREPARED)
+		return false;
+
+	if (!getRecordTimestamp(record, &amp;xtime))
+		return false;
+
+	delayUntil = TimestampTzPlusMilliseconds(xtime, recovery_min_apply_delay);
+
+	/*
+	 * Exit without arming the latch if it&#x27;s already past time to apply this
+	 * record
+	 */
+	msecs = TimestampDifferenceMilliseconds(GetCurrentTimestamp(), delayUntil);
+	if (msecs &lt;= 0)
+		return false;
+
+	while (true)
+	{
+		ResetLatch(&amp;XLogRecoveryCtl-&gt;recoveryWakeupLatch);
+
+		/* This might change recovery_min_apply_delay. */
+		ProcessStartupProcInterrupts();
+
+		if (CheckForStandbyTrigger())
+			break;
+</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

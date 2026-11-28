@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__access__transam__multixact_c__RecordNewMultiXact.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/access/transam/multixact.c.html#L827" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__multixact_c__RecordNewMultiXact.html&quot;}, '*');">RecordNewMultiXact</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/access/transam/multixact.c:827</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__access__transam.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__access__transam.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/clog.c.html&quot;}, '*');"><code>module:src/backend/access/transam</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static void RecordNewMultiXact(MultiXactId multi, MultiXactOffset offset, int nmembers, MultiXactMember *members)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>MultiXactId multi</code>, <code>MultiXactOffset offset</code>, <code>int nmembers</code>, <code>MultiXactMember *members</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 36)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/access/transam/multixact.c.html#L2901" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__multixact_c__multixact_redo.html&quot;}, '*');"><code>multixact_redo</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/transam/multixact.c.html#L714" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__multixact_c__MultiXactIdCreateFromMembers.html&quot;}, '*');"><code>MultiXactIdCreateFromMembers</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/lwlock.c.html#L1149" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockAcquire.html&quot;}, '*');"><code>LWLockAcquire</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/lwlock.c.html#L1766" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockRelease.html&quot;}, '*');"><code>LWLockRelease</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/transam/multixact.c.html#L102" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__multixact_c__NextMultiXactId.html&quot;}, '*');"><code>NextMultiXactId</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/transam/slru.c.html#L549" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__SimpleLruReadPage.html&quot;}, '*');"><code>SimpleLruReadPage</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/access/transam/multixact.c.html#L714" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__multixact_c__MultiXactIdCreateFromMembers.html&quot;}, '*');"><code>MultiXactIdCreateFromMembers</code></a> at <code>src/backend/access/transam/multixact.c:805:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__transam__multixact_c__RecordNewMultiXact.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__multixact_c__RecordNewMultiXact.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/multixact.c.html#L827&quot;}, '*');"><code>symbol:src/backend/access/transam/multixact.c#RecordNewMultiXact</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/transam/multixact.c.html#L2901" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__multixact_c__multixact_redo.html&quot;}, '*');"><code>multixact_redo</code></a> at <code>src/backend/access/transam/multixact.c:2931:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__transam__multixact_c__RecordNewMultiXact.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__multixact_c__RecordNewMultiXact.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/multixact.c.html#L827&quot;}, '*');"><code>symbol:src/backend/access/transam/multixact.c#RecordNewMultiXact</code></a>)</li>
+<li>呼び出しサイト: <code>MultiXactIdToOffsetPage</code> at <code>src/backend/access/transam/multixact.c:845:11</code> (unresolved), <code>MultiXactIdToOffsetEntry</code> at <code>src/backend/access/transam/multixact.c:846:12</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/access/transam/multixact.c.html#L102" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__multixact_c__NextMultiXactId.html&quot;}, '*');"><code>NextMultiXactId</code></a> at <code>src/backend/access/transam/multixact.c:849:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__transam__multixact_c__NextMultiXactId.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__multixact_c__NextMultiXactId.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/multixact.c.html#L102&quot;}, '*');"><code>symbol:src/backend/access/transam/multixact.c#NextMultiXactId</code></a>), <code>MultiXactIdToOffsetPage</code> at <code>src/backend/access/transam/multixact.c:850:16</code> (unresolved), <code>MultiXactIdToOffsetEntry</code> at <code>src/backend/access/transam/multixact.c:851:17</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/slru.h.html#L206" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__slru_h__SimpleLruGetBankLock.html&quot;}, '*');"><code>SimpleLruGetBankLock</code></a> at <code>src/backend/access/transam/multixact.c:862:9</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/lwlock.c.html#L1149" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockAcquire.html&quot;}, '*');"><code>LWLockAcquire</code></a> at <code>src/backend/access/transam/multixact.c:863:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__lmgr__lwlock_c__LWLockAcquire.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockAcquire.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/lwlock.c.html#L1149&quot;}, '*');"><code>symbol:src/backend/storage/lmgr/lwlock.c#LWLockAcquire</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/transam/slru.c.html#L549" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__SimpleLruReadPage.html&quot;}, '*');"><code>SimpleLruReadPage</code></a> at <code>src/backend/access/transam/multixact.c:865:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__transam__slru_c__SimpleLruReadPage.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__SimpleLruReadPage.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/slru.c.html#L549&quot;}, '*');"><code>symbol:src/backend/access/transam/slru.c#SimpleLruReadPage</code></a>), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/access/transam/multixact.c:872:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/access/transam/multixact.c:887:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/lwlock.c.html#L1766" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockRelease.html&quot;}, '*');"><code>LWLockRelease</code></a> at <code>src/backend/access/transam/multixact.c:890:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__lmgr__lwlock_c__LWLockRelease.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockRelease.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/lwlock.c.html#L1766&quot;}, '*');"><code>symbol:src/backend/storage/lmgr/lwlock.c#LWLockRelease</code></a>), <a class="wiki-source-link" href="../../source/src/include/access/slru.h.html#L206" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__slru_h__SimpleLruGetBankLock.html&quot;}, '*');"><code>SimpleLruGetBankLock</code></a> at <code>src/backend/access/transam/multixact.c:891:10</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/lwlock.c.html#L1149" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockAcquire.html&quot;}, '*');"><code>LWLockAcquire</code></a> at <code>src/backend/access/transam/multixact.c:892:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__lmgr__lwlock_c__LWLockAcquire.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockAcquire.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/lwlock.c.html#L1149&quot;}, '*');"><code>symbol:src/backend/storage/lmgr/lwlock.c#LWLockAcquire</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/transam/slru.c.html#L549" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__SimpleLruReadPage.html&quot;}, '*');"><code>SimpleLruReadPage</code></a> at <code>src/backend/access/transam/multixact.c:894:12</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__transam__slru_c__SimpleLruReadPage.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__SimpleLruReadPage.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/slru.c.html#L549&quot;}, '*');"><code>symbol:src/backend/access/transam/slru.c#SimpleLruReadPage</code></a>), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/access/transam/multixact.c:906:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/lwlock.c.html#L1766" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockRelease.html&quot;}, '*');"><code>LWLockRelease</code></a> at <code>src/backend/access/transam/multixact.c:912:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__lmgr__lwlock_c__LWLockRelease.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockRelease.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/lwlock.c.html#L1766&quot;}, '*');"><code>symbol:src/backend/storage/lmgr/lwlock.c#LWLockRelease</code></a>), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/access/transam/multixact.c:925:3</code> (unresolved), <code>MXOffsetToMemberPage</code> at <code>src/backend/access/transam/multixact.c:927:12</code> (unresolved), <code>MXOffsetToMemberOffset</code> at <code>src/backend/access/transam/multixact.c:928:15</code> (unresolved), <code>MXOffsetToFlagsOffset</code> at <code>src/backend/access/transam/multixact.c:929:14</code> (unresolved), <code>MXOffsetToFlagsBitShift</code> at <code>src/backend/access/transam/multixact.c:930:12</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/slru.h.html#L206" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__slru_h__SimpleLruGetBankLock.html&quot;}, '*');"><code>SimpleLruGetBankLock</code></a> at <code>src/backend/access/transam/multixact.c:941:11</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/lwlock.c.html#L1766" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockRelease.html&quot;}, '*');"><code>LWLockRelease</code></a> at <code>src/backend/access/transam/multixact.c:945:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__lmgr__lwlock_c__LWLockRelease.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockRelease.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/lwlock.c.html#L1766&quot;}, '*');"><code>symbol:src/backend/storage/lmgr/lwlock.c#LWLockRelease</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/lwlock.c.html#L1149" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockAcquire.html&quot;}, '*');"><code>LWLockAcquire</code></a> at <code>src/backend/access/transam/multixact.c:947:5</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__lmgr__lwlock_c__LWLockAcquire.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockAcquire.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/lwlock.c.html#L1149&quot;}, '*');"><code>symbol:src/backend/storage/lmgr/lwlock.c#LWLockAcquire</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/transam/slru.c.html#L549" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__SimpleLruReadPage.html&quot;}, '*');"><code>SimpleLruReadPage</code></a> at <code>src/backend/access/transam/multixact.c:950:13</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__transam__slru_c__SimpleLruReadPage.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__slru_c__SimpleLruReadPage.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/slru.c.html#L549&quot;}, '*');"><code>symbol:src/backend/access/transam/slru.c#SimpleLruReadPage</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/lwlock.c.html#L1766" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockRelease.html&quot;}, '*');"><code>LWLockRelease</code></a> at <code>src/backend/access/transam/multixact.c:972:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__lmgr__lwlock_c__LWLockRelease.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockRelease.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/lwlock.c.html#L1766&quot;}, '*');"><code>symbol:src/backend/storage/lmgr/lwlock.c#LWLockRelease</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>int64</code>, <a class="wiki-source-link" href="../../source/src/include/storage/lwlock.h.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__lwlock_h__LWLock.html&quot;}, '*');"><code>LWLock</code></a>, <a class="wiki-source-link" href="../../source/src/include/c.h.html#L752" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>MultiXactId</code></a>, <a class="wiki-source-link" href="../../source/src/include/access/multixact.h.html#L83" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__multixact_h__MultiXactMember.html&quot;}, '*');"><code>MultiXactMember</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/transam/multixact.c.html#L333" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__multixact_c__MultiXactMemberSlruReadContext.html&quot;}, '*');"><code>MultiXactMemberSlruReadContext</code></a>, <code>MultiXactOffset</code>, <code>TransactionId</code>, <code>uint32</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>static void
+RecordNewMultiXact(MultiXactId multi, MultiXactOffset offset,
+				   int nmembers, MultiXactMember *members)
+{
+	int64		pageno;
+	int64		prev_pageno;
+	int			entryno;
+	int			slotno;
+	MultiXactOffset *offptr;
+	MultiXactId next;
+	int64		next_pageno;
+	int			next_entryno;
+	MultiXactOffset *next_offptr;
+	MultiXactOffset next_offset;
+	LWLock	   *lock;
+	LWLock	   *prevlock = NULL;
+
+	/* position of this multixid in the offsets SLRU area  */
+	pageno = MultiXactIdToOffsetPage(multi);
+	entryno = MultiXactIdToOffsetEntry(multi);
+
+	/* position of the next multixid */
+	next = NextMultiXactId(multi);
+	next_pageno = MultiXactIdToOffsetPage(next);
+	next_entryno = MultiXactIdToOffsetEntry(next);
+
+	/*
+	 * Set the starting offset of this multixid&#x27;s members.
+	 *
+	 * In the common case, it was already set by the previous
+	 * RecordNewMultiXact call, as this was the next multixid of the previous
+	 * multixid.  But if multiple backends are generating multixids
+	 * concurrently, we might race ahead and get called before the previous
+	 * multixid.
+	 */
+	lock = SimpleLruGetBankLock(MultiXactOffsetCtl, pageno);
+	LWLockAcquire(lock, LW_EXCLUSIVE);
+
+	slotno = SimpleLruReadPage(MultiXactOffsetCtl, pageno, true, &amp;multi);
+	offptr = (MultiXactOffset *) MultiXactOffsetCtl-&gt;shared-&gt;page_buffer[slotno];
+	offptr += entryno;
+
+	if (*offptr != offset)
+	{
+		/* should already be set to the correct value, or not at all */
+		Assert(*offptr == 0);
+		*offptr = offset;
+		MultiXactOffsetCtl-&gt;shared-&gt;page_dirty[slotno] = true;
+	}
+
+	/*
+	 * Set the next multixid&#x27;s offset to the end of this multixid&#x27;s members.
+	 */
+	if (next_pageno == pageno)
+	{
+		next_offptr = offptr + 1;
+	}
+	else
+	{
+		/* must be the first entry on the page */</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

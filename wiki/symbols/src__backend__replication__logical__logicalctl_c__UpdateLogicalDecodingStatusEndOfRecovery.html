@@ -1,0 +1,115 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__replication__logical__logicalctl_c__UpdateLogicalDecodingStatusEndOfRecovery.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/replication/logical/logicalctl.c.html#L671" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__logicalctl_c__UpdateLogicalDecodingStatusEndOfRecovery.html&quot;}, '*');">UpdateLogicalDecodingStatusEndOfRecovery</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/replication/logical/logicalctl.c:671</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__replication__logical.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__replication__logical.html&quot;, &quot;source&quot;: &quot;source/src/backend/replication/logical/applyparallelworker.c.html&quot;}, '*');"><code>module:src/backend/replication/logical</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>void UpdateLogicalDecodingStatusEndOfRecovery(void)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 17)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/access/transam/xlog.c.html#L5539" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlog_c__StartupXLOG.html&quot;}, '*');"><code>StartupXLOG</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/replication/slot.c.html#L1628" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__CheckLogicalSlotExists.html&quot;}, '*');"><code>CheckLogicalSlotExists</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/procsignal.c.html#L366" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__procsignal_c__EmitProcSignalBarrier.html&quot;}, '*');"><code>EmitProcSignalBarrier</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/lwlock.c.html#L1149" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockAcquire.html&quot;}, '*');"><code>LWLockAcquire</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/lwlock.c.html#L1766" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockRelease.html&quot;}, '*');"><code>LWLockRelease</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/transam/xlog.c.html#L6482" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlog_c__RecoveryInProgress.html&quot;}, '*');"><code>RecoveryInProgress</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/procsignal.c.html#L434" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__procsignal_c__WaitForProcSignalBarrier.html&quot;}, '*');"><code>WaitForProcSignalBarrier</code></a>, <a class="wiki-source-link" href="../../source/src/backend/replication/logical/logicalctl.c.html#L304" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__logicalctl_c__write_logical_decoding_status_update_record.html&quot;}, '*');"><code>write_logical_decoding_status_update_record</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/access/transam/xlog.c.html#L5539" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlog_c__StartupXLOG.html&quot;}, '*');"><code>StartupXLOG</code></a> at <code>src/backend/access/transam/xlog.c:6279:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__replication__logical__logicalctl_c__UpdateLogicalDecodingStatusEndOfRecovery.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__logicalctl_c__UpdateLogicalDecodingStatusEndOfRecovery.html&quot;, &quot;source&quot;: &quot;source/src/backend/replication/logical/logicalctl.c.html#L671&quot;}, '*');"><code>symbol:src/backend/replication/logical/logicalctl.c#UpdateLogicalDecodingStatusEndOfRecovery</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/replication/logical/logicalctl.c:676:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/access/transam/xlog.c.html#L6482" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlog_c__RecoveryInProgress.html&quot;}, '*');"><code>RecoveryInProgress</code></a> at <code>src/backend/replication/logical/logicalctl.c:676:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__transam__xlog_c__RecoveryInProgress.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlog_c__RecoveryInProgress.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/xlog.c.html#L6482&quot;}, '*');"><code>symbol:src/backend/access/transam/xlog.c#RecoveryInProgress</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/lwlock.c.html#L1149" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockAcquire.html&quot;}, '*');"><code>LWLockAcquire</code></a> at <code>src/backend/replication/logical/logicalctl.c:678:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__lmgr__lwlock_c__LWLockAcquire.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockAcquire.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/lwlock.c.html#L1149&quot;}, '*');"><code>symbol:src/backend/storage/lmgr/lwlock.c#LWLockAcquire</code></a>), <a class="wiki-source-link" href="../../source/src/backend/replication/slot.c.html#L1628" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__CheckLogicalSlotExists.html&quot;}, '*');"><code>CheckLogicalSlotExists</code></a> at <code>src/backend/replication/logical/logicalctl.c:689:40</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__replication__slot_c__CheckLogicalSlotExists.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__CheckLogicalSlotExists.html&quot;, &quot;source&quot;: &quot;source/src/backend/replication/slot.c.html#L1628&quot;}, '*');"><code>symbol:src/backend/replication/slot.c#CheckLogicalSlotExists</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>elog</code></a> at <code>src/backend/replication/logical/logicalctl.c:729:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/lwlock.c.html#L1766" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockRelease.html&quot;}, '*');"><code>LWLockRelease</code></a> at <code>src/backend/replication/logical/logicalctl.c:741:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__lmgr__lwlock_c__LWLockRelease.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockRelease.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/lwlock.c.html#L1766&quot;}, '*');"><code>symbol:src/backend/storage/lmgr/lwlock.c#LWLockRelease</code></a>), <a class="wiki-source-link" href="../../source/src/backend/replication/logical/logicalctl.c.html#L304" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__logicalctl_c__write_logical_decoding_status_update_record.html&quot;}, '*');"><code>write_logical_decoding_status_update_record</code></a> at <code>src/backend/replication/logical/logicalctl.c:743:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__replication__logical__logicalctl_c__write_logical_decoding_status_update_record.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__logicalctl_c__write_logical_decoding_status_update_record.html&quot;, &quot;source&quot;: &quot;source/src/backend/replication/logical/logicalctl.c.html#L304&quot;}, '*');"><code>symbol:src/backend/replication/logical/logicalctl.c#write_logical_decoding_status_update_record</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/lwlock.c.html#L1766" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockRelease.html&quot;}, '*');"><code>LWLockRelease</code></a> at <code>src/backend/replication/logical/logicalctl.c:746:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__lmgr__lwlock_c__LWLockRelease.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockRelease.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/lwlock.c.html#L1766&quot;}, '*');"><code>symbol:src/backend/storage/lmgr/lwlock.c#LWLockRelease</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/procsignal.c.html#L366" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__procsignal_c__EmitProcSignalBarrier.html&quot;}, '*');"><code>EmitProcSignalBarrier</code></a> at <code>src/backend/replication/logical/logicalctl.c:764:16</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__ipc__procsignal_c__EmitProcSignalBarrier.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__procsignal_c__EmitProcSignalBarrier.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/procsignal.c.html#L366&quot;}, '*');"><code>symbol:src/backend/storage/ipc/procsignal.c#EmitProcSignalBarrier</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/procsignal.c.html#L434" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__procsignal_c__WaitForProcSignalBarrier.html&quot;}, '*');"><code>WaitForProcSignalBarrier</code></a> at <code>src/backend/replication/logical/logicalctl.c:766:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__ipc__procsignal_c__WaitForProcSignalBarrier.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__procsignal_c__WaitForProcSignalBarrier.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/procsignal.c.html#L434&quot;}, '*');"><code>symbol:src/backend/storage/ipc/procsignal.c#WaitForProcSignalBarrier</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/injection_point.h.html#L32" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/injection_point.h.html&quot;}, '*');"><code>INJECTION_POINT</code></a> at <code>src/backend/replication/logical/logicalctl.c:769:2</code> (macro)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/interfaces/ecpg/test/expected/preproc-init.c.html#L82" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__test__expected__preproc-init_c__e.html&quot;}, '*');"><code>e</code></a>, <code>state</code>, <code>uint64</code>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__when.html&quot;}, '*');"><code>when</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>void
+UpdateLogicalDecodingStatusEndOfRecovery(void)
+{
+	bool		new_status = false;
+
+	Assert(RecoveryInProgress());
+
+	LWLockAcquire(LogicalDecodingControlLock, LW_EXCLUSIVE);
+
+	/*
+	 * With &#x27;minimal&#x27; WAL level, no logical replication slot can exist (see
+	 * RestoreSlotFromDisk()), so the new status is always false. However,
+	 * logical decoding could have been enabled during recovery by replaying
+	 * an XLOG_LOGICAL_DECODING_STATUS_CHANGE record from WAL generated with a
+	 * higher wal_level, e.g. if the server crashed right after the last
+	 * logical slot was dropped and then restarted with wal_level=&#x27;minimal&#x27;.
+	 * The code below disables logical decoding in that case.
+	 */
+	if (wal_level == WAL_LEVEL_LOGICAL || CheckLogicalSlotExists())
+		new_status = true;
+
+	/*
+	 * When recovery ends, we need to either enable or disable logical
+	 * decoding based on the wal_level setting and the presence of logical
+	 * slots. We need to note that concurrent slot creation and deletion could
+	 * happen but WAL writes are still not permitted until recovery fully
+	 * completes. Here&#x27;s how we handle concurrent toggling of logical
+	 * decoding:
+	 *
+	 * For &#x27;enable&#x27; case, if there&#x27;s a concurrent disable request before
+	 * recovery fully completes, the checkpointer will handle it after
+	 * recovery is done. This means there might be a brief period after
+	 * recovery where logical decoding remains enabled even with no logical
+	 * replication slots present. This temporary state is not new - it can
+	 * already occur due to the checkpointer&#x27;s asynchronous deactivation
+	 * process.
+	 *
+	 * For &#x27;disable&#x27; case, a backend concurrently creating a logical slot on a
+	 * standby could have passed its CheckLogicalDecodingRequirements() check
+	 * when creating its slot only after our slot check above. Such a backend
+	 * rechecks the status after creating the slot in
+	 * EnsureLogicalDecodingEnabled() and raises an error if logical decoding
+	 * has been disabled meanwhile, so it cannot end up with a logical slot
+	 * while logical decoding remains disabled. (If recovery has already ended
+	 * by the time of the recheck, the backend instead enables logical
+	 * decoding by itself, which is fine after promotion.)
+	 */
+	if (new_status != LogicalDecodingCtl-&gt;logical_decoding_enabled)
+	{
+		/*
+		 * Update both the logical decoding status and logical WAL logging
+		 * status. Unlike toggling these status during non-recovery, we don&#x27;t
+		 * need to worry about the operation order as WAL writes are still not
+		 * permitted.
+		 */
+		LogicalDecodingCtl-&gt;xlog_logical_info = new_status;
+		LogicalDecodingCtl-&gt;logical_decoding_enabled = new_status;
+
+		elog(DEBUG1,
+			 &quot;update logical decoding status to %d at the end of recovery&quot;,</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

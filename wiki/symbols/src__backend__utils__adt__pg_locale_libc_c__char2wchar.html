@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__utils__adt__pg_locale_libc_c__char2wchar.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/utils/adt/pg_locale_libc.c.html#L1305" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__char2wchar.html&quot;}, '*');">char2wchar</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/utils/adt/pg_locale_libc.c:1305</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__utils__adt.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__utils__adt.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/acl.c.html&quot;}, '*');"><code>module:src/backend/utils/adt</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static size_t char2wchar(wchar_t *to, size_t tolen, const char *from, size_t fromlen, locale_t loc)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>wchar_t *to</code>, <code>size_t tolen</code>, <code>const char *from</code>, <code>size_t fromlen</code>, <code>locale_t loc</code></li>
+<li>戻り値: <code>size_t</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 22)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/utils/adt/pg_locale_libc.c.html#L540" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__strlower_libc_mb.html&quot;}, '*');"><code>strlower_libc_mb</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/pg_locale_libc.c.html#L638" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__strtitle_libc_mb.html&quot;}, '*');"><code>strtitle_libc_mb</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/pg_locale_libc.c.html#L726" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__strupper_libc_mb.html&quot;}, '*');"><code>strupper_libc_mb</code></a></li>
+<li>呼び出し先: <code>errcode</code>, <a class="wiki-source-link" href="../../source/src/backend/utils/error/elog.c.html#L1515" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errhint.html&quot;}, '*');"><code>errhint</code></a>, <code>errmsg</code>, <a class="wiki-source-link" href="../../source/src/backend/utils/mb/mbutils.c.html#L1388" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mb__mbutils_c__GetDatabaseEncoding.html&quot;}, '*');"><code>GetDatabaseEncoding</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/pg_locale_libc.c.html#L1207" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__mbstowcs_l.html&quot;}, '*');"><code>mbstowcs_l</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/mb/mbutils.c.html#L1682" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mb__mbutils_c__pg_verifymbstr.html&quot;}, '*');"><code>pg_verifymbstr</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/utils/adt/pg_locale_libc.c.html#L540" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__strlower_libc_mb.html&quot;}, '*');"><code>strlower_libc_mb</code></a> at <code>src/backend/utils/adt/pg_locale_libc.c:560:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__pg_locale_libc_c__char2wchar.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__char2wchar.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/pg_locale_libc.c.html#L1305&quot;}, '*');"><code>symbol:src/backend/utils/adt/pg_locale_libc.c#char2wchar</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/pg_locale_libc.c.html#L638" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__strtitle_libc_mb.html&quot;}, '*');"><code>strtitle_libc_mb</code></a> at <code>src/backend/utils/adt/pg_locale_libc.c:659:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__pg_locale_libc_c__char2wchar.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__char2wchar.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/pg_locale_libc.c.html#L1305&quot;}, '*');"><code>symbol:src/backend/utils/adt/pg_locale_libc.c#char2wchar</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/pg_locale_libc.c.html#L726" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__strupper_libc_mb.html&quot;}, '*');"><code>strupper_libc_mb</code></a> at <code>src/backend/utils/adt/pg_locale_libc.c:746:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__pg_locale_libc_c__char2wchar.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__char2wchar.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/pg_locale_libc.c.html#L1305&quot;}, '*');"><code>symbol:src/backend/utils/adt/pg_locale_libc.c#char2wchar</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/backend/utils/mb/mbutils.c.html#L1388" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mb__mbutils_c__GetDatabaseEncoding.html&quot;}, '*');"><code>GetDatabaseEncoding</code></a> at <code>src/backend/utils/adt/pg_locale_libc.c:1316:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__mb__mbutils_c__GetDatabaseEncoding.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mb__mbutils_c__GetDatabaseEncoding.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/mb/mbutils.c.html#L1388&quot;}, '*');"><code>symbol:src/backend/utils/mb/mbutils.c#GetDatabaseEncoding</code></a>), <code>MultiByteToWideChar</code> at <code>src/backend/utils/adt/pg_locale_libc.c:1323:13</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/utils/adt/pg_locale_libc.c:1331:4</code> (unresolved), <code>pnstrdup</code> at <code>src/backend/utils/adt/pg_locale_libc.c:1340:18</code> (unresolved, confidence=low), <code>mbstowcs</code> at <code>src/backend/utils/adt/pg_locale_libc.c:1345:13</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/pg_locale_libc.c.html#L1207" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__mbstowcs_l.html&quot;}, '*');"><code>mbstowcs_l</code></a> at <code>src/backend/utils/adt/pg_locale_libc.c:1350:13</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__pg_locale_libc_c__mbstowcs_l.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__pg_locale_libc_c__mbstowcs_l.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/pg_locale_libc.c.html#L1207&quot;}, '*');"><code>symbol:src/backend/utils/adt/pg_locale_libc.c#mbstowcs_l</code></a>), <code>pfree</code> at <code>src/backend/utils/adt/pg_locale_libc.c:1353:3</code> (unresolved, confidence=low), <a class="wiki-source-link" href="../../source/src/backend/utils/mb/mbutils.c.html#L1682" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mb__mbutils_c__pg_verifymbstr.html&quot;}, '*');"><code>pg_verifymbstr</code></a> at <code>src/backend/utils/adt/pg_locale_libc.c:1366:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__mb__mbutils_c__pg_verifymbstr.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mb__mbutils_c__pg_verifymbstr.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/mb/mbutils.c.html#L1682&quot;}, '*');"><code>symbol:src/backend/utils/mb/mbutils.c#pg_verifymbstr</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/utils/adt/pg_locale_libc.c:1368:3</code> (unresolved), <code>errcode</code> at <code>src/backend/utils/adt/pg_locale_libc.c:1369:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/backend/utils/adt/pg_locale_libc.c:1370:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/error/elog.c.html#L1515" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errhint.html&quot;}, '*');"><code>errhint</code></a> at <code>src/backend/utils/adt/pg_locale_libc.c:1371:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errhint.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errhint.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1515&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errhint</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/include/nodes/plannodes.h.html#L396" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__Append.html&quot;}, '*');"><code>Append</code></a>, <code>string</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>static size_t
+char2wchar(wchar_t *to, size_t tolen, const char *from, size_t fromlen,
+		   locale_t loc)
+{
+	size_t		result;
+
+	if (tolen == 0)
+		return 0;
+
+#ifdef WIN32
+	/* See WIN32 &quot;Unicode&quot; comment above */
+	if (GetDatabaseEncoding() == PG_UTF8)
+	{
+		/* Win32 API does not work for zero-length input */
+		if (fromlen == 0)
+			result = 0;
+		else
+		{
+			result = MultiByteToWideChar(CP_UTF8, 0, from, fromlen, to, tolen - 1);
+			/* A zero return is failure */
+			if (result == 0)
+				result = -1;
+		}
+
+		if (result != -1)
+		{
+			Assert(result &lt; tolen);
+			/* Append trailing null wchar (MultiByteToWideChar() does not) */
+			to[result] = 0;
+		}
+	}
+	else
+#endif							/* WIN32 */
+	{
+		/* mbstowcs requires ending &#x27;\0&#x27; */
+		char	   *str = pnstrdup(from, fromlen);
+
+		if (loc == (locale_t) 0)
+		{
+			/* Use mbstowcs directly for the default locale */
+			result = mbstowcs(to, str, tolen);
+		}
+		else
+		{
+			/* Use mbstowcs_l for nondefault locales */
+			result = mbstowcs_l(to, str, tolen, loc);
+		}
+
+		pfree(str);
+	}
+
+	if (result == -1)
+	{
+		/*
+		 * Invalid multibyte character encountered.  We try to give a useful
+		 * error message by letting pg_verifymbstr check the string.  But it&#x27;s
+		 * possible that the string is OK to us, and not OK to mbstowcs ---
+		 * this suggests that the LC_CTYPE locale is different from the
+		 * database encoding.  Give a generic error message if pg_verifymbstr
+		 * can&#x27;t find anything wrong.</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

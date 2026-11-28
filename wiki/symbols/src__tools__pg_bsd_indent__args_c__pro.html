@@ -1,0 +1,110 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__tools__pg_bsd_indent__args_c__pro.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/tools/pg_bsd_indent/args.c.html#L86" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__tools__pg_bsd_indent__args_c__pro.html&quot;}, '*');">pro</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>struct</code></li>
+<li>定義箇所: <code>src/tools/pg_bsd_indent/args.c:86</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__tools__pg_bsd_indent.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__tools__pg_bsd_indent.html&quot;, &quot;source&quot;: &quot;source/src/tools/pg_bsd_indent/args.c.html&quot;}, '*');"><code>module:src/tools/pg_bsd_indent</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>struct pro</code></li>
+</ul>
+<h2>入力と出力</h2>
+<p>まだ解析していません。</p>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: なし</li>
+<li>呼び出し先: なし</li>
+<li>呼び出し元サイト: なし</li>
+<li>呼び出しサイト: なし</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>c</code>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/test/expected/preproc-init.c.html#L82" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__test__expected__preproc-init_c__e.html&quot;}, '*');"><code>e</code></a>, <code>variable</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>struct pro {
+    const char *p_name;		/* name, e.g. -bl, -cli */
+    int         p_type;		/* type (int, bool, special) */
+    int         p_default;	/* the default value (if int) */
+    int         p_special;	/* depends on type */
+    int        *p_obj;		/* the associated variable */
+}           pro[] = {
+
+    {&quot;T&quot;, PRO_SPECIAL, 0, KEY, 0},
+    {&quot;U&quot;, PRO_SPECIAL, 0, KEY_FILE, 0},
+    {&quot;-version&quot;, PRO_SPECIAL, 0, VERSION, 0},
+    {&quot;P&quot;, PRO_SPECIAL, 0, IGN, 0},
+    {&quot;bacc&quot;, PRO_BOOL, false, ON, &amp;blanklines_around_conditional_compilation},
+    {&quot;badp&quot;, PRO_BOOL, false, ON, &amp;blanklines_after_declarations_at_proctop},
+    {&quot;bad&quot;, PRO_BOOL, false, ON, &amp;blanklines_after_declarations},
+    {&quot;bap&quot;, PRO_BOOL, false, ON, &amp;blanklines_after_procs},
+    {&quot;bbb&quot;, PRO_BOOL, false, ON, &amp;blanklines_before_blockcomments},
+    {&quot;bc&quot;, PRO_BOOL, true, OFF, &amp;ps.leave_comma},
+    {&quot;bl&quot;, PRO_BOOL, true, OFF, &amp;btype_2},
+    {&quot;br&quot;, PRO_BOOL, true, ON, &amp;btype_2},
+    {&quot;bs&quot;, PRO_BOOL, false, ON, &amp;Bill_Shannon},
+    {&quot;cdb&quot;, PRO_BOOL, true, ON, &amp;comment_delimiter_on_blankline},
+    {&quot;cd&quot;, PRO_INT, 0, 0, &amp;ps.decl_com_ind},
+    {&quot;ce&quot;, PRO_BOOL, true, ON, &amp;cuddle_else},
+    {&quot;ci&quot;, PRO_INT, 0, 0, &amp;continuation_indent},
+    {&quot;cli&quot;, PRO_SPECIAL, 0, CLI, 0},
+    {&quot;cp&quot;, PRO_INT, 0, 0, &amp;else_endif_com_ind},
+    {&quot;c&quot;, PRO_INT, 33, 0, &amp;ps.com_ind},
+    {&quot;di&quot;, PRO_INT, 16, 0, &amp;ps.decl_indent},
+    {&quot;dj&quot;, PRO_BOOL, false, ON, &amp;ps.ljust_decl},
+    {&quot;d&quot;, PRO_INT, 0, 0, &amp;ps.unindent_displace},
+    {&quot;eei&quot;, PRO_BOOL, false, ON, &amp;extra_expression_indent},
+    {&quot;ei&quot;, PRO_BOOL, true, ON, &amp;ps.else_if},
+    {&quot;fbs&quot;, PRO_BOOL, true, ON, &amp;function_brace_split},
+    {&quot;fc1&quot;, PRO_BOOL, true, ON, &amp;format_col1_comments},
+    {&quot;fcb&quot;, PRO_BOOL, true, ON, &amp;format_block_comments},
+    {&quot;ip&quot;, PRO_BOOL, true, ON, &amp;ps.indent_parameters},
+    {&quot;i&quot;, PRO_INT, 8, 0, &amp;ps.ind_size},
+    {&quot;lc&quot;, PRO_INT, 0, 0, &amp;block_comment_max_col},
+    {&quot;ldi&quot;, PRO_INT, -1, 0, &amp;ps.local_decl_indent},
+    {&quot;lpl&quot;, PRO_BOOL, false, ON, &amp;lineup_to_parens_always},
+    {&quot;lp&quot;, PRO_BOOL, true, ON, &amp;lineup_to_parens},
+    {&quot;l&quot;, PRO_INT, 78, 0, &amp;max_col},
+    {&quot;nbacc&quot;, PRO_BOOL, false, OFF, &amp;blanklines_around_conditional_compilation},
+    {&quot;nbadp&quot;, PRO_BOOL, false, OFF, &amp;blanklines_after_declarations_at_proctop},
+    {&quot;nbad&quot;, PRO_BOOL, false, OFF, &amp;blanklines_after_declarations},
+    {&quot;nbap&quot;, PRO_BOOL, false, OFF, &amp;blanklines_after_procs},
+    {&quot;nbbb&quot;, PRO_BOOL, false, OFF, &amp;blanklines_before_blockcomments},
+    {&quot;nbc&quot;, PRO_BOOL, true, ON, &amp;ps.leave_comma},
+    {&quot;nbs&quot;, PRO_BOOL, false, OFF, &amp;Bill_Shannon},
+    {&quot;ncdb&quot;, PRO_BOOL, true, OFF, &amp;comment_delimiter_on_blankline},
+    {&quot;nce&quot;, PRO_BOOL, true, OFF, &amp;cuddle_else},
+    {&quot;ndj&quot;, PRO_BOOL, false, OFF, &amp;ps.ljust_decl},
+    {&quot;neei&quot;, PRO_BOOL, false, OFF, &amp;extra_expression_indent},
+    {&quot;nei&quot;, PRO_BOOL, true, OFF, &amp;ps.else_if},
+    {&quot;nfbs&quot;, PRO_BOOL, true, OFF, &amp;function_brace_split},
+    {&quot;nfc1&quot;, PRO_BOOL, true, OFF, &amp;format_col1_comments},
+    {&quot;nfcb&quot;, PRO_BOOL, true, OFF, &amp;format_block_comments},
+    {&quot;nip&quot;, PRO_BOOL, true, OFF, &amp;ps.indent_parameters},
+    {&quot;nlpl&quot;, PRO_BOOL, false, OFF, &amp;lineup_to_parens_always},</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

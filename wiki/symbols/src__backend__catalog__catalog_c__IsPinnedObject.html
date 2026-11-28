@@ -1,0 +1,109 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__catalog__catalog_c__IsPinnedObject.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/catalog/catalog.c.html#L410" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__catalog_c__IsPinnedObject.html&quot;}, '*');">IsPinnedObject</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/catalog/catalog.c:410</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__catalog.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__catalog.html&quot;, &quot;source&quot;: &quot;source/src/backend/catalog/aclchk.c.html&quot;}, '*');"><code>module:src/backend/catalog</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>bool IsPinnedObject(Oid classId, Oid objectId)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>Oid classId</code>, <code>Oid objectId</code></li>
+<li>戻り値: <code>bool</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>medium</code> (score 9)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/catalog/dependency.c.html#L1762" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__check_usage_on_types.html&quot;}, '*');"><code>check_usage_on_types</code></a>, <a class="wiki-source-link" href="../../source/src/backend/catalog/pg_shdepend.c.html#L677" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__checkSharedDependencies.html&quot;}, '*');"><code>checkSharedDependencies</code></a>, <a class="wiki-source-link" href="../../source/src/backend/catalog/pg_depend.c.html#L751" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_depend_c__dependencyLockAndCheckObject.html&quot;}, '*');"><code>dependencyLockAndCheckObject</code></a>, <a class="wiki-source-link" href="../../source/src/backend/commands/tablespace.c.html#L403" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablespace_c__DropTableSpace.html&quot;}, '*');"><code>DropTableSpace</code></a>, <a class="wiki-source-link" href="../../source/src/backend/catalog/dependency.c.html#L432" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__findDependentObjects.html&quot;}, '*');"><code>findDependentObjects</code></a>, <a class="wiki-source-link" href="../../source/src/backend/catalog/pg_depend.c.html#L728" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_depend_c__isObjectPinned.html&quot;}, '*');"><code>isObjectPinned</code></a>, <a class="wiki-source-link" href="../../source/src/backend/catalog/pg_shdepend.c.html#L126" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__recordSharedDependencyOn.html&quot;}, '*');"><code>recordSharedDependencyOn</code></a>, <a class="wiki-source-link" href="../../source/src/backend/catalog/pg_shdepend.c.html#L207" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__shdepChangeDep.html&quot;}, '*');"><code>shdepChangeDep</code></a>, <a class="wiki-source-link" href="../../source/src/backend/catalog/pg_shdepend.c.html#L1342" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__shdepDropOwned.html&quot;}, '*');"><code>shdepDropOwned</code></a>, <a class="wiki-source-link" href="../../source/src/backend/catalog/pg_shdepend.c.html#L1566" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__shdepReassignOwned.html&quot;}, '*');"><code>shdepReassignOwned</code></a>, <a class="wiki-source-link" href="../../source/src/backend/commands/opclasscmds.c.html#L1717" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__opclasscmds_c__typeDepNeeded.html&quot;}, '*');"><code>typeDepNeeded</code></a>, <a class="wiki-source-link" href="../../source/src/backend/catalog/pg_shdepend.c.html#L526" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__updateAclDependenciesWorker.html&quot;}, '*');"><code>updateAclDependenciesWorker</code></a></li>
+<li>呼び出し先: なし</li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/catalog/dependency.c.html#L432" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__findDependentObjects.html&quot;}, '*');"><code>findDependentObjects</code></a> at <code>src/backend/catalog/dependency.c:495:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__catalog__catalog_c__IsPinnedObject.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__catalog_c__IsPinnedObject.html&quot;, &quot;source&quot;: &quot;source/src/backend/catalog/catalog.c.html#L410&quot;}, '*');"><code>symbol:src/backend/catalog/catalog.c#IsPinnedObject</code></a>), <a class="wiki-source-link" href="../../source/src/backend/catalog/dependency.c.html#L1762" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__check_usage_on_types.html&quot;}, '*');"><code>check_usage_on_types</code></a> at <code>src/backend/catalog/dependency.c:1774:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__catalog__catalog_c__IsPinnedObject.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__catalog_c__IsPinnedObject.html&quot;, &quot;source&quot;: &quot;source/src/backend/catalog/catalog.c.html#L410&quot;}, '*');"><code>symbol:src/backend/catalog/catalog.c#IsPinnedObject</code></a>), <a class="wiki-source-link" href="../../source/src/backend/catalog/pg_depend.c.html#L728" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_depend_c__isObjectPinned.html&quot;}, '*');"><code>isObjectPinned</code></a> at <code>src/backend/catalog/pg_depend.c:731:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__catalog__catalog_c__IsPinnedObject.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__catalog_c__IsPinnedObject.html&quot;, &quot;source&quot;: &quot;source/src/backend/catalog/catalog.c.html#L410&quot;}, '*');"><code>symbol:src/backend/catalog/catalog.c#IsPinnedObject</code></a>), <a class="wiki-source-link" href="../../source/src/backend/catalog/pg_depend.c.html#L751" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_depend_c__dependencyLockAndCheckObject.html&quot;}, '*');"><code>dependencyLockAndCheckObject</code></a> at <code>src/backend/catalog/pg_depend.c:758:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__catalog__catalog_c__IsPinnedObject.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__catalog_c__IsPinnedObject.html&quot;, &quot;source&quot;: &quot;source/src/backend/catalog/catalog.c.html#L410&quot;}, '*');"><code>symbol:src/backend/catalog/catalog.c#IsPinnedObject</code></a>), <a class="wiki-source-link" href="../../source/src/backend/catalog/pg_shdepend.c.html#L126" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__recordSharedDependencyOn.html&quot;}, '*');"><code>recordSharedDependencyOn</code></a> at <code>src/backend/catalog/pg_shdepend.c:149:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__catalog__catalog_c__IsPinnedObject.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__catalog_c__IsPinnedObject.html&quot;, &quot;source&quot;: &quot;source/src/backend/catalog/catalog.c.html#L410&quot;}, '*');"><code>symbol:src/backend/catalog/catalog.c#IsPinnedObject</code></a>), <a class="wiki-source-link" href="../../source/src/backend/catalog/pg_shdepend.c.html#L207" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__shdepChangeDep.html&quot;}, '*');"><code>shdepChangeDep</code></a> at <code>src/backend/catalog/pg_shdepend.c:263:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__catalog__catalog_c__IsPinnedObject.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__catalog_c__IsPinnedObject.html&quot;, &quot;source&quot;: &quot;source/src/backend/catalog/catalog.c.html#L410&quot;}, '*');"><code>symbol:src/backend/catalog/catalog.c#IsPinnedObject</code></a>), <a class="wiki-source-link" href="../../source/src/backend/catalog/pg_shdepend.c.html#L526" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__updateAclDependenciesWorker.html&quot;}, '*');"><code>updateAclDependenciesWorker</code></a> at <code>src/backend/catalog/pg_shdepend.c:563:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__catalog__catalog_c__IsPinnedObject.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__catalog_c__IsPinnedObject.html&quot;, &quot;source&quot;: &quot;source/src/backend/catalog/catalog.c.html#L410&quot;}, '*');"><code>symbol:src/backend/catalog/catalog.c#IsPinnedObject</code></a>), <a class="wiki-source-link" href="../../source/src/backend/catalog/pg_shdepend.c.html#L526" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__updateAclDependenciesWorker.html&quot;}, '*');"><code>updateAclDependenciesWorker</code></a> at <code>src/backend/catalog/pg_shdepend.c:581:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__catalog__catalog_c__IsPinnedObject.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__catalog_c__IsPinnedObject.html&quot;, &quot;source&quot;: &quot;source/src/backend/catalog/catalog.c.html#L410&quot;}, '*');"><code>symbol:src/backend/catalog/catalog.c#IsPinnedObject</code></a>), <a class="wiki-source-link" href="../../source/src/backend/catalog/pg_shdepend.c.html#L677" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__checkSharedDependencies.html&quot;}, '*');"><code>checkSharedDependencies</code></a> at <code>src/backend/catalog/pg_shdepend.c:698:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__catalog__catalog_c__IsPinnedObject.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__catalog_c__IsPinnedObject.html&quot;, &quot;source&quot;: &quot;source/src/backend/catalog/catalog.c.html#L410&quot;}, '*');"><code>symbol:src/backend/catalog/catalog.c#IsPinnedObject</code></a>), <a class="wiki-source-link" href="../../source/src/backend/catalog/pg_shdepend.c.html#L1342" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__shdepDropOwned.html&quot;}, '*');"><code>shdepDropOwned</code></a> at <code>src/backend/catalog/pg_shdepend.c:1370:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__catalog__catalog_c__IsPinnedObject.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__catalog_c__IsPinnedObject.html&quot;, &quot;source&quot;: &quot;source/src/backend/catalog/catalog.c.html#L410&quot;}, '*');"><code>symbol:src/backend/catalog/catalog.c#IsPinnedObject</code></a>), <a class="wiki-source-link" href="../../source/src/backend/catalog/pg_shdepend.c.html#L1566" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_shdepend_c__shdepReassignOwned.html&quot;}, '*');"><code>shdepReassignOwned</code></a> at <code>src/backend/catalog/pg_shdepend.c:1587:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__catalog__catalog_c__IsPinnedObject.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__catalog_c__IsPinnedObject.html&quot;, &quot;source&quot;: &quot;source/src/backend/catalog/catalog.c.html#L410&quot;}, '*');"><code>symbol:src/backend/catalog/catalog.c#IsPinnedObject</code></a>), <a class="wiki-source-link" href="../../source/src/backend/commands/opclasscmds.c.html#L1717" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__opclasscmds_c__typeDepNeeded.html&quot;}, '*');"><code>typeDepNeeded</code></a> at <code>src/backend/commands/opclasscmds.c:1728:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__catalog__catalog_c__IsPinnedObject.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__catalog_c__IsPinnedObject.html&quot;, &quot;source&quot;: &quot;source/src/backend/catalog/catalog.c.html#L410&quot;}, '*');"><code>symbol:src/backend/catalog/catalog.c#IsPinnedObject</code></a>), <a class="wiki-source-link" href="../../source/src/backend/commands/tablespace.c.html#L403" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablespace_c__DropTableSpace.html&quot;}, '*');"><code>DropTableSpace</code></a> at <code>src/backend/commands/tablespace.c:457:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__catalog__catalog_c__IsPinnedObject.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__catalog_c__IsPinnedObject.html&quot;, &quot;source&quot;: &quot;source/src/backend/catalog/catalog.c.html#L410&quot;}, '*');"><code>symbol:src/backend/catalog/catalog.c#IsPinnedObject</code></a>)</li>
+<li>呼び出しサイト: なし</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/contrib/pgcrypto/px-crypt.c.html#L126" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__px-crypt_c__generator.html&quot;}, '*');"><code>generator</code></a>, <code>Oid</code>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__when.html&quot;}, '*');"><code>when</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>bool
+IsPinnedObject(Oid classId, Oid objectId)
+{
+	/*
+	 * Objects with OIDs above FirstUnpinnedObjectId are never pinned.  Since
+	 * the OID generator skips this range when wrapping around, this check
+	 * guarantees that user-defined objects are never considered pinned.
+	 */
+	if (objectId &gt;= FirstUnpinnedObjectId)
+		return false;
+
+	/*
+	 * Large objects are never pinned.  We need this special case because
+	 * their OIDs can be user-assigned.
+	 */
+	if (classId == LargeObjectRelationId)
+		return false;
+
+	/*
+	 * There are a few objects defined in the catalog .dat files that, as a
+	 * matter of policy, we prefer not to treat as pinned.  We used to handle
+	 * that by excluding them from pg_depend, but it&#x27;s just as easy to
+	 * hard-wire their OIDs here.  (If the user does indeed drop and recreate
+	 * them, they&#x27;ll have new but certainly-unpinned OIDs, so no problem.)
+	 *
+	 * Checking both classId and objectId is overkill, since OIDs below
+	 * FirstGenbkiObjectId should be globally unique, but do it anyway for
+	 * robustness.
+	 */
+
+	/* the public namespace is not pinned */
+	if (classId == NamespaceRelationId &amp;&amp;
+		objectId == PG_PUBLIC_NAMESPACE)
+		return false;
+
+	/*
+	 * Databases are never pinned.  It might seem that it&#x27;d be prudent to pin
+	 * at least template0; but we do this intentionally so that template0 and
+	 * template1 can be rebuilt from each other, thus letting them serve as
+	 * mutual backups (as long as you&#x27;ve not modified template1, anyway).
+	 */
+	if (classId == DatabaseRelationId)
+		return false;
+
+	/*
+	 * All other initdb-created objects are pinned.  This is overkill (the
+	 * system doesn&#x27;t really depend on having every last weird datatype, for
+	 * instance) but generating only the minimum required set of dependencies
+	 * seems hard, and enforcing an accurate list would be much more expensive
+	 * than the simple range test used here.
+	 */
+	return true;
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

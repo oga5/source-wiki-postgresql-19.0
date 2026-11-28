@@ -1,0 +1,112 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__utils__activity__pgstat_shmem_c__pgstat_release_entry_ref.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/utils/activity/pgstat_shmem.c.html#L619" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_shmem_c__pgstat_release_entry_ref.html&quot;}, '*');">pgstat_release_entry_ref</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/utils/activity/pgstat_shmem.c:619</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__utils__activity.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__utils__activity.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/activity/backend_progress.c.html&quot;}, '*');"><code>module:src/backend/utils/activity</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static void pgstat_release_entry_ref(PgStat_HashKey key, PgStat_EntryRef *entry_ref, bool discard_pending)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>PgStat_HashKey key</code>, <code>PgStat_EntryRef *entry_ref</code>, <code>bool discard_pending</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 22)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/utils/activity/pgstat_shmem.c.html#L1001" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_shmem_c__pgstat_drop_entry.html&quot;}, '*');"><code>pgstat_drop_entry</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/activity/pgstat_shmem.c.html#L1061" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_shmem_c__pgstat_drop_matching_entries.html&quot;}, '*');"><code>pgstat_drop_matching_entries</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/activity/pgstat_shmem.c.html#L760" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_shmem_c__pgstat_gc_entry_refs.html&quot;}, '*');"><code>pgstat_gc_entry_refs</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/activity/pgstat_shmem.c.html#L473" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_shmem_c__pgstat_get_entry_ref.html&quot;}, '*');"><code>pgstat_get_entry_ref</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/activity/pgstat_shmem.c.html#L810" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_shmem_c__pgstat_release_matching_entry_refs.html&quot;}, '*');"><code>pgstat_release_matching_entry_refs</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/lib/dshash.c.html#L393" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__dshash_find.html&quot;}, '*');"><code>dshash_find</code></a>, <a class="wiki-source-link" href="../../source/src/backend/lib/dshash.c.html#L578" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__dshash_release_lock.html&quot;}, '*');"><code>dshash_release_lock</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/activity/pgstat.c.html#L1360" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_c__pgstat_delete_pending_entry.html&quot;}, '*');"><code>pgstat_delete_pending_entry</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/activity/pgstat_shmem.c.html#L874" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_shmem_c__pgstat_free_entry.html&quot;}, '*');"><code>pgstat_free_entry</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/utils/activity/pgstat_shmem.c.html#L473" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_shmem_c__pgstat_get_entry_ref.html&quot;}, '*');"><code>pgstat_get_entry_ref</code></a> at <code>src/backend/utils/activity/pgstat_shmem.c:547:5</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__activity__pgstat_shmem_c__pgstat_release_entry_ref.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_shmem_c__pgstat_release_entry_ref.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/activity/pgstat_shmem.c.html#L619&quot;}, '*');"><code>symbol:src/backend/utils/activity/pgstat_shmem.c#pgstat_release_entry_ref</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/activity/pgstat_shmem.c.html#L473" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_shmem_c__pgstat_get_entry_ref.html&quot;}, '*');"><code>pgstat_get_entry_ref</code></a> at <code>src/backend/utils/activity/pgstat_shmem.c:572:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__activity__pgstat_shmem_c__pgstat_release_entry_ref.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_shmem_c__pgstat_release_entry_ref.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/activity/pgstat_shmem.c.html#L619&quot;}, '*');"><code>symbol:src/backend/utils/activity/pgstat_shmem.c#pgstat_release_entry_ref</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/activity/pgstat_shmem.c.html#L473" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_shmem_c__pgstat_get_entry_ref.html&quot;}, '*');"><code>pgstat_get_entry_ref</code></a> at <code>src/backend/utils/activity/pgstat_shmem.c:605:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__activity__pgstat_shmem_c__pgstat_release_entry_ref.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_shmem_c__pgstat_release_entry_ref.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/activity/pgstat_shmem.c.html#L619&quot;}, '*');"><code>symbol:src/backend/utils/activity/pgstat_shmem.c#pgstat_release_entry_ref</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/activity/pgstat_shmem.c.html#L760" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_shmem_c__pgstat_gc_entry_refs.html&quot;}, '*');"><code>pgstat_gc_entry_refs</code></a> at <code>src/backend/utils/activity/pgstat_shmem.c:787:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__activity__pgstat_shmem_c__pgstat_release_entry_ref.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_shmem_c__pgstat_release_entry_ref.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/activity/pgstat_shmem.c.html#L619&quot;}, '*');"><code>symbol:src/backend/utils/activity/pgstat_shmem.c#pgstat_release_entry_ref</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/activity/pgstat_shmem.c.html#L760" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_shmem_c__pgstat_gc_entry_refs.html&quot;}, '*');"><code>pgstat_gc_entry_refs</code></a> at <code>src/backend/utils/activity/pgstat_shmem.c:804:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__activity__pgstat_shmem_c__pgstat_release_entry_ref.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_shmem_c__pgstat_release_entry_ref.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/activity/pgstat_shmem.c.html#L619&quot;}, '*');"><code>symbol:src/backend/utils/activity/pgstat_shmem.c#pgstat_release_entry_ref</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/activity/pgstat_shmem.c.html#L810" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_shmem_c__pgstat_release_matching_entry_refs.html&quot;}, '*');"><code>pgstat_release_matching_entry_refs</code></a> at <code>src/backend/utils/activity/pgstat_shmem.c:830:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__activity__pgstat_shmem_c__pgstat_release_entry_ref.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_shmem_c__pgstat_release_entry_ref.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/activity/pgstat_shmem.c.html#L619&quot;}, '*');"><code>symbol:src/backend/utils/activity/pgstat_shmem.c#pgstat_release_entry_ref</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/activity/pgstat_shmem.c.html#L1001" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_shmem_c__pgstat_drop_entry.html&quot;}, '*');"><code>pgstat_drop_entry</code></a> at <code>src/backend/utils/activity/pgstat_shmem.c:1020:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__activity__pgstat_shmem_c__pgstat_release_entry_ref.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_shmem_c__pgstat_release_entry_ref.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/activity/pgstat_shmem.c.html#L619&quot;}, '*');"><code>symbol:src/backend/utils/activity/pgstat_shmem.c#pgstat_release_entry_ref</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/activity/pgstat_shmem.c.html#L1061" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_shmem_c__pgstat_drop_matching_entries.html&quot;}, '*');"><code>pgstat_drop_matching_entries</code></a> at <code>src/backend/utils/activity/pgstat_shmem.c:1086:5</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__activity__pgstat_shmem_c__pgstat_release_entry_ref.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_shmem_c__pgstat_release_entry_ref.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/activity/pgstat_shmem.c.html#L619&quot;}, '*');"><code>symbol:src/backend/utils/activity/pgstat_shmem.c#pgstat_release_entry_ref</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/backend/utils/activity/pgstat.c.html#L1360" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_c__pgstat_delete_pending_entry.html&quot;}, '*');"><code>pgstat_delete_pending_entry</code></a> at <code>src/backend/utils/activity/pgstat_shmem.c:626:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__activity__pgstat_c__pgstat_delete_pending_entry.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_c__pgstat_delete_pending_entry.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/activity/pgstat.c.html#L1360&quot;}, '*');"><code>symbol:src/backend/utils/activity/pgstat.c#pgstat_delete_pending_entry</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>elog</code></a> at <code>src/backend/utils/activity/pgstat_shmem.c:628:4</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/utils/activity/pgstat_shmem.c:633:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/utils/activity/pgstat_shmem.c:634:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/port/atomics.h.html#L380" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__port__atomics_h__pg_atomic_fetch_sub_u32.html&quot;}, '*');"><code>pg_atomic_fetch_sub_u32</code></a> at <code>src/backend/utils/activity/pgstat_shmem.c:641:7</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/lib/dshash.c.html#L393" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__dshash_find.html&quot;}, '*');"><code>dshash_find</code></a> at <code>src/backend/utils/activity/pgstat_shmem.c:650:12</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__lib__dshash_c__dshash_find.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__dshash_find.html&quot;, &quot;source&quot;: &quot;source/src/backend/lib/dshash.c.html#L393&quot;}, '*');"><code>symbol:src/backend/lib/dshash.c#dshash_find</code></a>), <a class="wiki-source-link" href="../../source/src/include/port/atomics.h.html#L236" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__port__atomics_h__pg_atomic_read_u32.html&quot;}, '*');"><code>pg_atomic_read_u32</code></a> at <code>src/backend/utils/activity/pgstat_shmem.c:655:6</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/utils/activity/pgstat_shmem.c.html#L874" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_shmem_c__pgstat_free_entry.html&quot;}, '*');"><code>pgstat_free_entry</code></a> at <code>src/backend/utils/activity/pgstat_shmem.c:658:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__activity__pgstat_shmem_c__pgstat_free_entry.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__pgstat_shmem_c__pgstat_free_entry.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/activity/pgstat_shmem.c.html#L874&quot;}, '*');"><code>symbol:src/backend/utils/activity/pgstat_shmem.c#pgstat_free_entry</code></a>), <a class="wiki-source-link" href="../../source/src/backend/lib/dshash.c.html#L578" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__dshash_release_lock.html&quot;}, '*');"><code>dshash_release_lock</code></a> at <code>src/backend/utils/activity/pgstat_shmem.c:663:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__lib__dshash_c__dshash_release_lock.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__dshash_c__dshash_release_lock.html&quot;, &quot;source&quot;: &quot;source/src/backend/lib/dshash.c.html#L578&quot;}, '*');"><code>symbol:src/backend/lib/dshash.c#dshash_release_lock</code></a>), <code>pgstat_entry_ref_hash_delete</code> at <code>src/backend/utils/activity/pgstat_shmem.c:669:7</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>elog</code></a> at <code>src/backend/utils/activity/pgstat_shmem.c:670:3</code> (unresolved), <code>pfree</code> at <code>src/backend/utils/activity/pgstat_shmem.c:673:3</code> (unresolved, confidence=low)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/include/utils/pgstat_internal.h.html#L164" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__pgstat_internal_h__PgStat_EntryRef.html&quot;}, '*');"><code>PgStat_EntryRef</code></a>, <a class="wiki-source-link" href="../../source/src/include/utils/pgstat_internal.h.html#L58" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__pgstat_internal_h__PgStat_HashKey.html&quot;}, '*');"><code>PgStat_HashKey</code></a>, <a class="wiki-source-link" href="../../source/src/include/utils/pgstat_internal.h.html#L94" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__pgstat_internal_h__PgStatShared_HashEntry.html&quot;}, '*');"><code>PgStatShared_HashEntry</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static void
+pgstat_release_entry_ref(PgStat_HashKey key, PgStat_EntryRef *entry_ref,
+						 bool discard_pending)
+{
+	if (entry_ref &amp;&amp; entry_ref-&gt;pending)
+	{
+		if (discard_pending)
+			pgstat_delete_pending_entry(entry_ref);
+		else
+			elog(ERROR, &quot;releasing ref with pending data&quot;);
+	}
+
+	if (entry_ref &amp;&amp; entry_ref-&gt;shared_stats)
+	{
+		Assert(entry_ref-&gt;shared_stats-&gt;magic == 0xdeadbeef);
+		Assert(entry_ref-&gt;pending == NULL);
+
+		/*
+		 * This can&#x27;t race with another backend looking up the stats entry and
+		 * increasing the refcount because it is not &quot;legal&quot; to create
+		 * additional references to dropped entries.
+		 */
+		if (pg_atomic_fetch_sub_u32(&amp;entry_ref-&gt;shared_entry-&gt;refcount, 1) == 1)
+		{
+			PgStatShared_HashEntry *shent;
+
+			/*
+			 * We&#x27;re the last referrer.  Before we get the lock, the entry may
+			 * have been reinitialized, or freed and created again, so look it
+			 * up by key.  If it is gone, it got already dropped and freed.
+			 */
+			shent = dshash_find(pgStatLocal.shared_hash, &amp;key, true);
+
+			if (shent)
+			{
+				if (shent-&gt;dropped &amp;&amp;
+					pg_atomic_read_u32(&amp;shent-&gt;refcount) == 0)
+				{
+					/* Entry dropped and unreferenced, so free it. */
+					pgstat_free_entry(shent, NULL);
+				}
+				else
+				{
+					/* Entry reinitialized or created again, still in use. */
+					dshash_release_lock(pgStatLocal.shared_hash, shent);
+				}
+			}
+		}
+	}
+
+	if (!pgstat_entry_ref_hash_delete(pgStatEntryRefHash, key))
+		elog(ERROR, &quot;entry ref vanished before deletion&quot;);
+
+	if (entry_ref)
+		pfree(entry_ref);
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

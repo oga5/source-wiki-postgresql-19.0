@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__executor__execTuples_c__MakeTupleTableSlot.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/executor/execTuples.c.html#L1404" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execTuples_c__MakeTupleTableSlot.html&quot;}, '*');">MakeTupleTableSlot</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/executor/execTuples.c:1404</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__executor.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__executor.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/execAmi.c.html&quot;}, '*');"><code>module:src/backend/executor</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>TupleTableSlot * MakeTupleTableSlot(TupleDesc tupleDesc, const TupleTableSlotOps *tts_ops, uint16 flags)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>TupleDesc tupleDesc</code>, <code>const TupleTableSlotOps *tts_ops</code>, <code>uint16 flags</code></li>
+<li>戻り値: <code>TupleTableSlot *</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 20)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/executor/execTuples.c.html#L1483" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execTuples_c__ExecAllocTableSlot.html&quot;}, '*');"><code>ExecAllocTableSlot</code></a>, <a class="wiki-source-link" href="../../source/src/backend/executor/execMain.c.html#L2010" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execMain_c__ExecConstraints.html&quot;}, '*');"><code>ExecConstraints</code></a>, <a class="wiki-source-link" href="../../source/src/backend/executor/execMain.c.html#L1939" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execMain_c__ExecPartitionCheckEmitError.html&quot;}, '*');"><code>ExecPartitionCheckEmitError</code></a>, <a class="wiki-source-link" href="../../source/src/backend/executor/execMain.c.html#L2258" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execMain_c__ExecWithCheckOptions.html&quot;}, '*');"><code>ExecWithCheckOptions</code></a>, <a class="wiki-source-link" href="../../source/src/backend/executor/execTuples.c.html#L1550" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execTuples_c__MakeSingleTupleTableSlot.html&quot;}, '*');"><code>MakeSingleTupleTableSlot</code></a>, <a class="wiki-source-link" href="../../source/src/backend/replication/pgoutput/pgoutput.c.html#L1483" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__pgoutput_change.html&quot;}, '*');"><code>pgoutput_change</code></a>, <a class="wiki-source-link" href="../../source/src/backend/executor/execMain.c.html#L2189" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execMain_c__ReportNotNullViolationError.html&quot;}, '*');"><code>ReportNotNullViolationError</code></a></li>
+<li>呼び出し先: なし</li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/executor/execMain.c.html#L1939" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execMain_c__ExecPartitionCheckEmitError.html&quot;}, '*');"><code>ExecPartitionCheckEmitError</code></a> at <code>src/backend/executor/execMain.c:1974:12</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__executor__execTuples_c__MakeTupleTableSlot.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execTuples_c__MakeTupleTableSlot.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/execTuples.c.html#L1404&quot;}, '*');"><code>symbol:src/backend/executor/execTuples.c#MakeTupleTableSlot</code></a>), <a class="wiki-source-link" href="../../source/src/backend/executor/execMain.c.html#L2010" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execMain_c__ExecConstraints.html&quot;}, '*');"><code>ExecConstraints</code></a> at <code>src/backend/executor/execMain.c:2090:14</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__executor__execTuples_c__MakeTupleTableSlot.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execTuples_c__MakeTupleTableSlot.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/execTuples.c.html#L1404&quot;}, '*');"><code>symbol:src/backend/executor/execTuples.c#MakeTupleTableSlot</code></a>), <a class="wiki-source-link" href="../../source/src/backend/executor/execMain.c.html#L2189" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execMain_c__ReportNotNullViolationError.html&quot;}, '*');"><code>ReportNotNullViolationError</code></a> at <code>src/backend/executor/execMain.c:2226:12</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__executor__execTuples_c__MakeTupleTableSlot.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execTuples_c__MakeTupleTableSlot.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/execTuples.c.html#L1404&quot;}, '*');"><code>symbol:src/backend/executor/execTuples.c#MakeTupleTableSlot</code></a>), <a class="wiki-source-link" href="../../source/src/backend/executor/execMain.c.html#L2258" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execMain_c__ExecWithCheckOptions.html&quot;}, '*');"><code>ExecWithCheckOptions</code></a> at <code>src/backend/executor/execMain.c:2334:16</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__executor__execTuples_c__MakeTupleTableSlot.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execTuples_c__MakeTupleTableSlot.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/execTuples.c.html#L1404&quot;}, '*');"><code>symbol:src/backend/executor/execTuples.c#MakeTupleTableSlot</code></a>), <a class="wiki-source-link" href="../../source/src/backend/executor/execTuples.c.html#L1483" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execTuples_c__ExecAllocTableSlot.html&quot;}, '*');"><code>ExecAllocTableSlot</code></a> at <code>src/backend/executor/execTuples.c:1487:25</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__executor__execTuples_c__MakeTupleTableSlot.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execTuples_c__MakeTupleTableSlot.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/execTuples.c.html#L1404&quot;}, '*');"><code>symbol:src/backend/executor/execTuples.c#MakeTupleTableSlot</code></a>), <a class="wiki-source-link" href="../../source/src/backend/executor/execTuples.c.html#L1550" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execTuples_c__MakeSingleTupleTableSlot.html&quot;}, '*');"><code>MakeSingleTupleTableSlot</code></a> at <code>src/backend/executor/execTuples.c:1554:25</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__executor__execTuples_c__MakeTupleTableSlot.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execTuples_c__MakeTupleTableSlot.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/execTuples.c.html#L1404&quot;}, '*');"><code>symbol:src/backend/executor/execTuples.c#MakeTupleTableSlot</code></a>), <a class="wiki-source-link" href="../../source/src/backend/replication/pgoutput/pgoutput.c.html#L1483" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__pgoutput_change.html&quot;}, '*');"><code>pgoutput_change</code></a> at <code>src/backend/replication/pgoutput/pgoutput.c:1561:27</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__executor__execTuples_c__MakeTupleTableSlot.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execTuples_c__MakeTupleTableSlot.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/execTuples.c.html#L1404&quot;}, '*');"><code>symbol:src/backend/executor/execTuples.c#MakeTupleTableSlot</code></a>), <a class="wiki-source-link" href="../../source/src/backend/replication/pgoutput/pgoutput.c.html#L1483" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__pgoutput__pgoutput_c__pgoutput_change.html&quot;}, '*');"><code>pgoutput_change</code></a> at <code>src/backend/replication/pgoutput/pgoutput.c:1576:27</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__executor__execTuples_c__MakeTupleTableSlot.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execTuples_c__MakeTupleTableSlot.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/execTuples.c.html#L1404&quot;}, '*');"><code>symbol:src/backend/executor/execTuples.c#MakeTupleTableSlot</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/c.h.html#L902" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>MAXALIGN</code></a> at <code>src/backend/executor/execTuples.c:1426:13</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L902" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>MAXALIGN</code></a> at <code>src/backend/executor/execTuples.c:1427:4</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L895" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>TYPEALIGN</code></a> at <code>src/backend/executor/execTuples.c:1428:4</code> (unresolved), <code>palloc0</code> at <code>src/backend/executor/execTuples.c:1432:9</code> (unresolved, confidence=low), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L902" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>MAXALIGN</code></a> at <code>src/backend/executor/execTuples.c:1447:7</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L902" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>MAXALIGN</code></a> at <code>src/backend/executor/execTuples.c:1451:7</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L902" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>MAXALIGN</code></a> at <code>src/backend/executor/execTuples.c:1452:7</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/tupdesc.h.html#L243" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/tupdesc.h.html&quot;}, '*');"><code>PinTupleDesc</code></a> at <code>src/backend/executor/execTuples.c:1454:3</code> (unresolved), <code>slot-&gt;tts_ops-&gt;init</code> at <code>src/backend/executor/execTuples.c:1472:2</code> (indirect)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>Datum</code>, <code>descriptor</code>, <code>Size</code>, <code>TupleDesc</code>, <code>TupleTableSlot</code>, <code>TupleTableSlotOps</code>, <code>uint16</code>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__when.html&quot;}, '*');"><code>when</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>TupleTableSlot *
+MakeTupleTableSlot(TupleDesc tupleDesc,
+				   const TupleTableSlotOps *tts_ops, uint16 flags)
+{
+	Size		basesz,
+				allocsz;
+	TupleTableSlot *slot;
+
+	basesz = tts_ops-&gt;base_slot_size;
+
+	/* Ensure callers don&#x27;t have any way to set transient flags permanently */
+	flags &amp;= ~TTS_FLAGS_TRANSIENT;
+
+	/*
+	 * When a fixed descriptor is specified, we can reduce overhead by
+	 * allocating the entire slot in one go.
+	 *
+	 * We round the size of tts_isnull up to the next highest multiple of 8.
+	 * This is needed as populate_isnull_array() operates on 8 elements at a
+	 * time when converting a tuple&#x27;s NULL bitmap into a boolean array.
+	 */
+	if (tupleDesc)
+		allocsz = MAXALIGN(basesz) +
+			MAXALIGN(tupleDesc-&gt;natts * sizeof(Datum)) +
+			TYPEALIGN(8, tupleDesc-&gt;natts * sizeof(bool));
+	else
+		allocsz = basesz;
+
+	slot = palloc0(allocsz);
+	/* const for optimization purposes, OK to modify at allocation time */
+	*((const TupleTableSlotOps **) &amp;slot-&gt;tts_ops) = tts_ops;
+	slot-&gt;type = T_TupleTableSlot;
+	slot-&gt;tts_flags = TTS_FLAG_EMPTY | flags;
+	if (tupleDesc != NULL)
+		slot-&gt;tts_flags |= TTS_FLAG_FIXED;
+	slot-&gt;tts_tupleDescriptor = tupleDesc;
+	slot-&gt;tts_mcxt = CurrentMemoryContext;
+	slot-&gt;tts_nvalid = 0;
+
+	if (tupleDesc != NULL)
+	{
+		slot-&gt;tts_values = (Datum *)
+			(((char *) slot)
+			 + MAXALIGN(basesz));
+
+		slot-&gt;tts_isnull = (bool *)
+			(((char *) slot)
+			 + MAXALIGN(basesz)
+			 + MAXALIGN(tupleDesc-&gt;natts * sizeof(Datum)));
+
+		PinTupleDesc(tupleDesc);
+
+		/*
+		 * Precalculate the maximum guaranteed attribute that has to exist in
+		 * every tuple which gets deformed into this slot.  When the
+		 * TTS_FLAG_OBEYS_NOT_NULL_CONSTRAINTS flag is enabled, we simply take
+		 * the pre-calculated value from the tupleDesc, otherwise the
+		 * optimization is disabled, and we set the value to 0.
+		 */
+		if ((flags &amp; TTS_FLAG_OBEYS_NOT_NULL_CONSTRAINTS) != 0)</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

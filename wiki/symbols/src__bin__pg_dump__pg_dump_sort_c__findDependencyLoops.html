@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__bin__pg_dump__pg_dump_sort_c__findDependencyLoops.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_dump_sort.c.html#L757" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_dump_sort_c__findDependencyLoops.html&quot;}, '*');">findDependencyLoops</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/bin/pg_dump/pg_dump_sort.c:757</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__bin__pg_dump.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__bin__pg_dump.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_dump/common.c.html&quot;}, '*');"><code>module:src/bin/pg_dump</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static void findDependencyLoops(DumpableObject **objs, int nObjs, int totObjs)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>DumpableObject **objs</code>, <code>int nObjs</code>, <code>int totObjs</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 22)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_dump_sort.c.html#L557" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_dump_sort_c__sortDumpableObjects.html&quot;}, '*');"><code>sortDumpableObjects</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_dump_sort.c.html#L853" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_dump_sort_c__findLoop.html&quot;}, '*');"><code>findLoop</code></a>, <a class="wiki-source-link" href="../../source/src/bin/pg_dump/common.c.html#L755" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__common_c__getMaxDumpId.html&quot;}, '*');"><code>getMaxDumpId</code></a>, <code>pg_fatal</code>, <a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_dump_sort.c.html#L1171" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_dump_sort_c__repairDependencyLoop.html&quot;}, '*');"><code>repairDependencyLoop</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_dump_sort.c.html#L557" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_dump_sort_c__sortDumpableObjects.html&quot;}, '*');"><code>sortDumpableObjects</code></a> at <code>src/bin/pg_dump/pg_dump_sort.c:575:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_dump__pg_dump_sort_c__findDependencyLoops.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_dump_sort_c__findDependencyLoops.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_dump/pg_dump_sort.c.html#L757&quot;}, '*');"><code>symbol:src/bin/pg_dump/pg_dump_sort.c#findDependencyLoops</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/common/fe_memutils.h.html#L68" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/common/fe_memutils.h.html&quot;}, '*');"><code>pg_malloc0_array</code></a> at <code>src/bin/pg_dump/pg_dump_sort.c:788:14</code> (unresolved), <a class="wiki-source-link" href="../../source/src/bin/pg_dump/common.c.html#L755" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__common_c__getMaxDumpId.html&quot;}, '*');"><code>getMaxDumpId</code></a> at <code>src/bin/pg_dump/pg_dump_sort.c:788:38</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_dump__common_c__getMaxDumpId.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__common_c__getMaxDumpId.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_dump/common.c.html#L755&quot;}, '*');"><code>symbol:src/bin/pg_dump/common.c#getMaxDumpId</code></a>), <a class="wiki-source-link" href="../../source/src/include/common/fe_memutils.h.html#L68" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/common/fe_memutils.h.html&quot;}, '*');"><code>pg_malloc0_array</code></a> at <code>src/bin/pg_dump/pg_dump_sort.c:789:17</code> (unresolved), <a class="wiki-source-link" href="../../source/src/bin/pg_dump/common.c.html#L755" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__common_c__getMaxDumpId.html&quot;}, '*');"><code>getMaxDumpId</code></a> at <code>src/bin/pg_dump/pg_dump_sort.c:789:43</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_dump__common_c__getMaxDumpId.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__common_c__getMaxDumpId.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_dump/common.c.html#L755&quot;}, '*');"><code>symbol:src/bin/pg_dump/common.c#getMaxDumpId</code></a>), <a class="wiki-source-link" href="../../source/src/include/common/fe_memutils.h.html#L67" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/common/fe_memutils.h.html&quot;}, '*');"><code>pg_malloc_array</code></a> at <code>src/bin/pg_dump/pg_dump_sort.c:790:14</code> (unresolved), <a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_dump_sort.c.html#L853" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_dump_sort_c__findLoop.html&quot;}, '*');"><code>findLoop</code></a> at <code>src/bin/pg_dump/pg_dump_sort.c:799:13</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_dump__pg_dump_sort_c__findLoop.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_dump_sort_c__findLoop.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_dump/pg_dump_sort.c.html#L853&quot;}, '*');"><code>symbol:src/bin/pg_dump/pg_dump_sort.c#findLoop</code></a>), <a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_dump_sort.c.html#L1171" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_dump_sort_c__repairDependencyLoop.html&quot;}, '*');"><code>repairDependencyLoop</code></a> at <code>src/bin/pg_dump/pg_dump_sort.c:809:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_dump__pg_dump_sort_c__repairDependencyLoop.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_dump_sort_c__repairDependencyLoop.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_dump/pg_dump_sort.c.html#L1171&quot;}, '*');"><code>symbol:src/bin/pg_dump/pg_dump_sort.c#repairDependencyLoop</code></a>), <code>pg_fatal</code> at <code>src/bin/pg_dump/pg_dump_sort.c:829:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_upgrade__util_c__pg_fatal.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_upgrade__util_c__pg_fatal.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_upgrade/util.c.html#L269&quot;}, '*');"><code>symbol:src/bin/pg_upgrade/util.c#pg_fatal</code></a>), <a class="wiki-source-link" href="../../source/src/include/snowball/snowball_runtime.h.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/snowball/snowball_runtime.h.html&quot;}, '*');"><code>free</code></a> at <code>src/bin/pg_dump/pg_dump_sort.c:831:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/snowball/snowball_runtime.h.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/snowball/snowball_runtime.h.html&quot;}, '*');"><code>free</code></a> at <code>src/bin/pg_dump/pg_dump_sort.c:832:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/snowball/snowball_runtime.h.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/snowball/snowball_runtime.h.html&quot;}, '*');"><code>free</code></a> at <code>src/bin/pg_dump/pg_dump_sort.c:833:2</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_dump.h.html#L147" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_dump_h__DumpableObject.html&quot;}, '*');"><code>DumpableObject</code></a>, <a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_backup.h.html#L285" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_h__DumpId.html&quot;}, '*');"><code>DumpId</code></a>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__when.html&quot;}, '*');"><code>when</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static void
+findDependencyLoops(DumpableObject **objs, int nObjs, int totObjs)
+{
+	/*
+	 * We use three data structures here:
+	 *
+	 * processed[] is a bool array indexed by dump ID, marking the objects
+	 * already processed during this invocation of findDependencyLoops().
+	 *
+	 * searchFailed[] is another array indexed by dump ID.  searchFailed[j] is
+	 * set to dump ID k if we have proven that there is no dependency path
+	 * leading from object j back to start point k.  This allows us to skip
+	 * useless searching when there are multiple dependency paths from k to j,
+	 * which is a common situation.  We could use a simple bool array for
+	 * this, but then we&#x27;d need to re-zero it for each start point, resulting
+	 * in O(N^2) zeroing work.  Using the start point&#x27;s dump ID as the &quot;true&quot;
+	 * value lets us skip clearing the array before we consider the next start
+	 * point.
+	 *
+	 * workspace[] is an array of DumpableObject pointers, in which we try to
+	 * build lists of objects constituting loops.  We make workspace[] large
+	 * enough to hold all the objects in TopoSort&#x27;s output, which is huge
+	 * overkill in most cases but could theoretically be necessary if there is
+	 * a single dependency chain linking all the objects.
+	 */
+	bool	   *processed;
+	DumpId	   *searchFailed;
+	DumpableObject **workspace;
+	bool		fixedloop;
+	int			i;
+
+	processed = pg_malloc0_array(bool, (getMaxDumpId() + 1));
+	searchFailed = pg_malloc0_array(DumpId, (getMaxDumpId() + 1));
+	workspace = pg_malloc_array(DumpableObject *, totObjs);
+	fixedloop = false;
+
+	for (i = 0; i &lt; nObjs; i++)
+	{
+		DumpableObject *obj = objs[i];
+		int			looplen;
+		int			j;
+
+		looplen = findLoop(obj,
+						   obj-&gt;dumpId,
+						   processed,
+						   searchFailed,
+						   workspace,
+						   0);
+
+		if (looplen &gt; 0)
+		{
+			/* Found a loop, repair it */
+			repairDependencyLoop(workspace, looplen);
+			fixedloop = true;
+			/* Mark loop members as processed */
+			for (j = 0; j &lt; looplen; j++)
+				processed[workspace[j]-&gt;dumpId] = true;
+		}
+		else
+		{</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

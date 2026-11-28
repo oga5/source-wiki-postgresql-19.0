@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__bin__pg_basebackup__walmethods_c__dir_write.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/bin/pg_basebackup/walmethods.c.html#L303" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__dir_write.html&quot;}, '*');">dir_write</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/bin/pg_basebackup/walmethods.c:303</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__bin__pg_basebackup.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__bin__pg_basebackup.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_basebackup/astreamer_inject.c.html&quot;}, '*');"><code>module:src/bin/pg_basebackup</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static ssize_t dir_write(Walfile *f, const void *buf, size_t count)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>Walfile *f</code>, <code>const void *buf</code>, <code>size_t count</code></li>
+<li>戻り値: <code>ssize_t</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 28)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: なし</li>
+<li>呼び出し先: なし</li>
+<li>呼び出し元サイト: なし</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/bin/pg_basebackup/walmethods.c:309:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/bin/pg_basebackup/walmethods.c.html#L98" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/bin/pg_basebackup/walmethods.c.html&quot;}, '*');"><code>clear_error</code></a> at <code>src/bin/pg_basebackup/walmethods.c:310:2</code> (macro), <code>gzwrite</code> at <code>src/bin/pg_basebackup/walmethods.c:316:17</code> (unresolved), <code>LZ4F_compressUpdate</code> at <code>src/bin/pg_basebackup/walmethods.c:343:17</code> (unresolved), <code>LZ4F_isError</code> at <code>src/bin/pg_basebackup/walmethods.c:348:8</code> (unresolved), <code>LZ4F_getErrorName</code> at <code>src/bin/pg_basebackup/walmethods.c:350:34</code> (unresolved), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/win32.h.html#L14" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/interfaces/libpq/win32.h.html&quot;}, '*');"><code>write</code></a> at <code>src/bin/pg_basebackup/walmethods.c:355:8</code> (unresolved), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/win32.h.html#L14" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/interfaces/libpq/win32.h.html&quot;}, '*');"><code>write</code></a> at <code>src/bin/pg_basebackup/walmethods.c:372:7</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/bin/pg_basebackup/walmethods.c.html#L82" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__DirectoryMethodFile.html&quot;}, '*');"><code>DirectoryMethodFile</code></a>, <a class="wiki-source-link" href="../../source/src/bin/pg_basebackup/walmethods.h.html#L17" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_h__Walfile.html&quot;}, '*');"><code>Walfile</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static ssize_t
+dir_write(Walfile *f, const void *buf, size_t count)
+{
+	ssize_t		r;
+	DirectoryMethodFile *df = (DirectoryMethodFile *) f;
+
+	Assert(f != NULL);
+	clear_error(f-&gt;wwmethod);
+
+#ifdef HAVE_LIBZ
+	if (f-&gt;wwmethod-&gt;compression_algorithm == PG_COMPRESSION_GZIP)
+	{
+		errno = 0;
+		r = (ssize_t) gzwrite(df-&gt;gzfp, buf, count);
+		if (r != count)
+		{
+			/* If write didn&#x27;t set errno, assume problem is no disk space */
+			f-&gt;wwmethod-&gt;lasterrno = errno ? errno : ENOSPC;
+		}
+	}
+	else
+#endif
+#ifdef USE_LZ4
+	if (f-&gt;wwmethod-&gt;compression_algorithm == PG_COMPRESSION_LZ4)
+	{
+		size_t		chunk;
+		size_t		remaining;
+		const void *inbuf = buf;
+
+		remaining = count;
+		while (remaining &gt; 0)
+		{
+			size_t		compressed;
+
+			if (remaining &gt; LZ4_IN_SIZE)
+				chunk = LZ4_IN_SIZE;
+			else
+				chunk = remaining;
+
+			remaining -= chunk;
+			compressed = LZ4F_compressUpdate(df-&gt;ctx,
+											 df-&gt;lz4buf, df-&gt;lz4bufsize,
+											 inbuf, chunk,
+											 NULL);
+
+			if (LZ4F_isError(compressed))
+			{
+				f-&gt;wwmethod-&gt;lasterrstring = LZ4F_getErrorName(compressed);
+				return -1;
+			}
+
+			errno = 0;
+			if (write(df-&gt;fd, df-&gt;lz4buf, compressed) != compressed)
+			{
+				/* If write didn&#x27;t set errno, assume problem is no disk space */
+				f-&gt;wwmethod-&gt;lasterrno = errno ? errno : ENOSPC;
+				return -1;
+			}
+
+			inbuf = ((const char *) inbuf) + chunk;</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

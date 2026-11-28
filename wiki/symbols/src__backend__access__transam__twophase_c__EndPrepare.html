@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__access__transam__twophase_c__EndPrepare.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/access/transam/twophase.c.html#L1151" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__EndPrepare.html&quot;}, '*');">EndPrepare</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/access/transam/twophase.c:1151</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__access__transam.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__access__transam.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/clog.c.html&quot;}, '*');"><code>module:src/backend/access/transam</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>void EndPrepare(GlobalTransaction gxact)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>GlobalTransaction gxact</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 23)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/access/transam/xact.c.html#L2574" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xact_c__PrepareTransaction.html&quot;}, '*');"><code>PrepareTransaction</code></a></li>
+<li>呼び出し先: <code>errcode</code>, <code>errmsg</code>, <a class="wiki-source-link" href="../../source/src/backend/access/transam/twophase.c.html#L538" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__MarkAsPrepared.html&quot;}, '*');"><code>MarkAsPrepared</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/transam/twophase.c.html#L1277" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__RegisterTwoPhaseRecord.html&quot;}, '*');"><code>RegisterTwoPhaseRecord</code></a>, <a class="wiki-source-link" href="../../source/src/backend/replication/logical/origin.c.html#L1334" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__replorigin_session_advance.html&quot;}, '*');"><code>replorigin_session_advance</code></a>, <a class="wiki-source-link" href="../../source/src/backend/replication/syncrep.c.html#L148" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__syncrep_c__SyncRepWaitForLSN.html&quot;}, '*');"><code>SyncRepWaitForLSN</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/transam/xloginsert.c.html#L152" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xloginsert_c__XLogBeginInsert.html&quot;}, '*');"><code>XLogBeginInsert</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/transam/xloginsert.c.html#L178" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xloginsert_c__XLogEnsureRecordSpace.html&quot;}, '*');"><code>XLogEnsureRecordSpace</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/transam/xlog.c.html#L2807" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlog_c__XLogFlush.html&quot;}, '*');"><code>XLogFlush</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/transam/xloginsert.c.html#L481" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xloginsert_c__XLogInsert.html&quot;}, '*');"><code>XLogInsert</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/transam/xloginsert.c.html#L371" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xloginsert_c__XLogRegisterData.html&quot;}, '*');"><code>XLogRegisterData</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/transam/xloginsert.c.html#L463" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xloginsert_c__XLogSetRecordFlags.html&quot;}, '*');"><code>XLogSetRecordFlags</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/access/transam/xact.c.html#L2574" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xact_c__PrepareTransaction.html&quot;}, '*');"><code>PrepareTransaction</code></a> at <code>src/backend/access/transam/xact.c:2743:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__transam__twophase_c__EndPrepare.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__EndPrepare.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/twophase.c.html#L1151&quot;}, '*');"><code>symbol:src/backend/access/transam/twophase.c#EndPrepare</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/backend/access/transam/twophase.c.html#L1277" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__RegisterTwoPhaseRecord.html&quot;}, '*');"><code>RegisterTwoPhaseRecord</code></a> at <code>src/backend/access/transam/twophase.c:1159:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__transam__twophase_c__RegisterTwoPhaseRecord.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__RegisterTwoPhaseRecord.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/twophase.c.html#L1277&quot;}, '*');"><code>symbol:src/backend/access/transam/twophase.c#RegisterTwoPhaseRecord</code></a>), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/access/transam/twophase.c:1164:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/access/transam/twophase.c:1182:3</code> (unresolved), <code>errcode</code> at <code>src/backend/access/transam/twophase.c:1183:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/backend/access/transam/twophase.c:1184:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/transam/xloginsert.c.html#L178" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xloginsert_c__XLogEnsureRecordSpace.html&quot;}, '*');"><code>XLogEnsureRecordSpace</code></a> at <code>src/backend/access/transam/twophase.c:1203:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__transam__xloginsert_c__XLogEnsureRecordSpace.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xloginsert_c__XLogEnsureRecordSpace.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/xloginsert.c.html#L178&quot;}, '*');"><code>symbol:src/backend/access/transam/xloginsert.c#XLogEnsureRecordSpace</code></a>), <a class="wiki-source-link" href="../../source/src/include/miscadmin.h.html#L152" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/miscadmin.h.html&quot;}, '*');"><code>START_CRIT_SECTION</code></a> at <code>src/backend/access/transam/twophase.c:1205:2</code> (macro), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/access/transam/twophase.c:1207:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/access/transam/xloginsert.c.html#L152" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xloginsert_c__XLogBeginInsert.html&quot;}, '*');"><code>XLogBeginInsert</code></a> at <code>src/backend/access/transam/twophase.c:1210:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__transam__xloginsert_c__XLogBeginInsert.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xloginsert_c__XLogBeginInsert.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/xloginsert.c.html#L152&quot;}, '*');"><code>symbol:src/backend/access/transam/xloginsert.c#XLogBeginInsert</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/transam/xloginsert.c.html#L371" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xloginsert_c__XLogRegisterData.html&quot;}, '*');"><code>XLogRegisterData</code></a> at <code>src/backend/access/transam/twophase.c:1212:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__transam__xloginsert_c__XLogRegisterData.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xloginsert_c__XLogRegisterData.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/xloginsert.c.html#L371&quot;}, '*');"><code>symbol:src/backend/access/transam/xloginsert.c#XLogRegisterData</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/transam/xloginsert.c.html#L463" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xloginsert_c__XLogSetRecordFlags.html&quot;}, '*');"><code>XLogSetRecordFlags</code></a> at <code>src/backend/access/transam/twophase.c:1214:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__transam__xloginsert_c__XLogSetRecordFlags.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xloginsert_c__XLogSetRecordFlags.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/xloginsert.c.html#L463&quot;}, '*');"><code>symbol:src/backend/access/transam/xloginsert.c#XLogSetRecordFlags</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/transam/xloginsert.c.html#L481" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xloginsert_c__XLogInsert.html&quot;}, '*');"><code>XLogInsert</code></a> at <code>src/backend/access/transam/twophase.c:1216:27</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__transam__xloginsert_c__XLogInsert.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xloginsert_c__XLogInsert.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/xloginsert.c.html#L481&quot;}, '*');"><code>symbol:src/backend/access/transam/xloginsert.c#XLogInsert</code></a>), <a class="wiki-source-link" href="../../source/src/backend/replication/logical/origin.c.html#L1334" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__replorigin_session_advance.html&quot;}, '*');"><code>replorigin_session_advance</code></a> at <code>src/backend/access/transam/twophase.c:1221:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__replication__logical__origin_c__replorigin_session_advance.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__origin_c__replorigin_session_advance.html&quot;, &quot;source&quot;: &quot;source/src/backend/replication/logical/origin.c.html#L1334&quot;}, '*');"><code>symbol:src/backend/replication/logical/origin.c#replorigin_session_advance</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/transam/xlog.c.html#L2807" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlog_c__XLogFlush.html&quot;}, '*');"><code>XLogFlush</code></a> at <code>src/backend/access/transam/twophase.c:1225:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__transam__xlog_c__XLogFlush.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlog_c__XLogFlush.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/xlog.c.html#L2807&quot;}, '*');"><code>symbol:src/backend/access/transam/xlog.c#XLogFlush</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/transam/twophase.c.html#L538" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__MarkAsPrepared.html&quot;}, '*');"><code>MarkAsPrepared</code></a> at <code>src/backend/access/transam/twophase.c:1244:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__transam__twophase_c__MarkAsPrepared.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__MarkAsPrepared.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/twophase.c.html#L538&quot;}, '*');"><code>symbol:src/backend/access/transam/twophase.c#MarkAsPrepared</code></a>), <a class="wiki-source-link" href="../../source/src/include/miscadmin.h.html#L154" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/miscadmin.h.html&quot;}, '*');"><code>END_CRIT_SECTION</code></a> at <code>src/backend/access/transam/twophase.c:1260:2</code> (macro), <a class="wiki-source-link" href="../../source/src/backend/replication/syncrep.c.html#L148" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__syncrep_c__SyncRepWaitForLSN.html&quot;}, '*');"><code>SyncRepWaitForLSN</code></a> at <code>src/backend/access/transam/twophase.c:1268:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__replication__syncrep_c__SyncRepWaitForLSN.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__syncrep_c__SyncRepWaitForLSN.html&quot;, &quot;source&quot;: &quot;source/src/backend/replication/syncrep.c.html#L148&quot;}, '*');"><code>symbol:src/backend/replication/syncrep.c#SyncRepWaitForLSN</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>c</code>, <a class="wiki-source-link" href="../../source/src/include/access/twophase.h.html#L31" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__twophase_h__GlobalTransaction.html&quot;}, '*');"><code>GlobalTransaction</code></a>, <a class="wiki-source-link" href="../../source/src/include/port/pg_crc32c.h.html#L38" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__port__pg_crc32c_h__pg_crc32c.html&quot;}, '*');"><code>pg_crc32c</code></a>, <code>state</code>, <a class="wiki-source-link" href="../../source/src/backend/access/transam/twophase.c.html#L1005" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__StateFileChunk.html&quot;}, '*');"><code>StateFileChunk</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/transam/twophase.c.html#L985" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__TwoPhaseFileHeader.html&quot;}, '*');"><code>TwoPhaseFileHeader</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>void
+EndPrepare(GlobalTransaction gxact)
+{
+	TwoPhaseFileHeader *hdr;
+	StateFileChunk *record;
+	bool		replorigin;
+
+	/* Add the end sentinel to the list of 2PC records */
+	RegisterTwoPhaseRecord(TWOPHASE_RM_END_ID, 0,
+						   NULL, 0);
+
+	/* Go back and fill in total_len in the file header record */
+	hdr = (TwoPhaseFileHeader *) records.head-&gt;data;
+	Assert(hdr-&gt;magic == TWOPHASE_MAGIC);
+	hdr-&gt;total_len = records.total_len + sizeof(pg_crc32c);
+
+	replorigin = (replorigin_xact_state.origin != InvalidReplOriginId &amp;&amp;
+				  replorigin_xact_state.origin != DoNotReplicateId);
+
+	if (replorigin)
+	{
+		hdr-&gt;origin_lsn = replorigin_xact_state.origin_lsn;
+		hdr-&gt;origin_timestamp = replorigin_xact_state.origin_timestamp;
+	}
+
+	/*
+	 * If the data size exceeds MaxAllocSize, we won&#x27;t be able to read it in
+	 * ReadTwoPhaseFile. Check for that now, rather than fail in the case
+	 * where we write data to file and then re-read at commit time.
+	 */
+	if (hdr-&gt;total_len &gt; MaxAllocSize)
+		ereport(ERROR,
+				(errcode(ERRCODE_PROGRAM_LIMIT_EXCEEDED),
+				 errmsg(&quot;two-phase state file maximum length exceeded&quot;)));
+
+	/*
+	 * Now writing 2PC state data to WAL. We let the WAL&#x27;s CRC protection
+	 * cover us, so no need to calculate a separate CRC.
+	 *
+	 * We have to set DELAY_CHKPT_START here, too; otherwise a checkpoint
+	 * starting immediately after the WAL record is inserted could complete
+	 * without fsync&#x27;ing our state file.  (This is essentially the same kind
+	 * of race condition as the COMMIT-to-clog-write case that
+	 * RecordTransactionCommit uses DELAY_CHKPT_IN_COMMIT for; see notes
+	 * there.) Note that DELAY_CHKPT_IN_COMMIT is used to find transactions in
+	 * the critical commit section. We need to know about such transactions
+	 * for conflict detection in logical replication. See
+	 * GetOldestActiveTransactionId(true, false) and its use.
+	 *
+	 * We save the PREPARE record&#x27;s location in the gxact for later use by
+	 * CheckPointTwoPhase.
+	 */
+	XLogEnsureRecordSpace(0, records.num_chunks);
+
+	START_CRIT_SECTION();
+
+	Assert((MyProc-&gt;delayChkptFlags &amp; DELAY_CHKPT_START) == 0);
+	MyProc-&gt;delayChkptFlags |= DELAY_CHKPT_START;
+
+	XLogBeginInsert();</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

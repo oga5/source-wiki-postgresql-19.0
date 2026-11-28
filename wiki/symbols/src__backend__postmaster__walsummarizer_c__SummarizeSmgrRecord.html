@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__postmaster__walsummarizer_c__SummarizeSmgrRecord.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/postmaster/walsummarizer.c.html#L1419" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__walsummarizer_c__SummarizeSmgrRecord.html&quot;}, '*');">SummarizeSmgrRecord</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/postmaster/walsummarizer.c:1419</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__postmaster.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__postmaster.html&quot;, &quot;source&quot;: &quot;source/src/backend/postmaster/autovacuum.c.html&quot;}, '*');"><code>module:src/backend/postmaster</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static void SummarizeSmgrRecord(XLogReaderState *xlogreader, BlockRefTable *brtab)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>XLogReaderState *xlogreader</code>, <code>BlockRefTable *brtab</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 17)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/postmaster/walsummarizer.c.html#L1001" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__walsummarizer_c__SummarizeWAL.html&quot;}, '*');"><code>SummarizeWAL</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/common/blkreftable.c.html#L296" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__blkreftable_c__BlockRefTableMarkBlockModified.html&quot;}, '*');"><code>BlockRefTableMarkBlockModified</code></a>, <a class="wiki-source-link" href="../../source/src/common/blkreftable.c.html#L261" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__blkreftable_c__BlockRefTableSetLimitBlock.html&quot;}, '*');"><code>BlockRefTableSetLimitBlock</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/heap/visibilitymap.c.html#L529" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__visibilitymap_c__visibilitymap_truncation_length.html&quot;}, '*');"><code>visibilitymap_truncation_length</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/postmaster/walsummarizer.c.html#L1001" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__walsummarizer_c__SummarizeWAL.html&quot;}, '*');"><code>SummarizeWAL</code></a> at <code>src/backend/postmaster/walsummarizer.c:1236:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__postmaster__walsummarizer_c__SummarizeSmgrRecord.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__walsummarizer_c__SummarizeSmgrRecord.html&quot;, &quot;source&quot;: &quot;source/src/backend/postmaster/walsummarizer.c.html#L1419&quot;}, '*');"><code>symbol:src/backend/postmaster/walsummarizer.c#SummarizeSmgrRecord</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/access/xlogreader.h.html#L410" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/xlogreader.h.html&quot;}, '*');"><code>XLogRecGetInfo</code></a> at <code>src/backend/postmaster/walsummarizer.c:1422:16</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/xlogreader.h.html#L415" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/xlogreader.h.html&quot;}, '*');"><code>XLogRecGetData</code></a> at <code>src/backend/postmaster/walsummarizer.c:1436:30</code> (unresolved), <a class="wiki-source-link" href="../../source/src/common/blkreftable.c.html#L261" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__blkreftable_c__BlockRefTableSetLimitBlock.html&quot;}, '*');"><code>BlockRefTableSetLimitBlock</code></a> at <code>src/backend/postmaster/walsummarizer.c:1439:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__common__blkreftable_c__BlockRefTableSetLimitBlock.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__blkreftable_c__BlockRefTableSetLimitBlock.html&quot;, &quot;source&quot;: &quot;source/src/common/blkreftable.c.html#L261&quot;}, '*');"><code>symbol:src/common/blkreftable.c#BlockRefTableSetLimitBlock</code></a>), <a class="wiki-source-link" href="../../source/src/include/access/xlogreader.h.html#L415" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/xlogreader.h.html&quot;}, '*');"><code>XLogRecGetData</code></a> at <code>src/backend/postmaster/walsummarizer.c:1446:32</code> (unresolved), <a class="wiki-source-link" href="../../source/src/common/blkreftable.c.html#L261" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__blkreftable_c__BlockRefTableSetLimitBlock.html&quot;}, '*');"><code>BlockRefTableSetLimitBlock</code></a> at <code>src/backend/postmaster/walsummarizer.c:1457:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__common__blkreftable_c__BlockRefTableSetLimitBlock.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__blkreftable_c__BlockRefTableSetLimitBlock.html&quot;, &quot;source&quot;: &quot;source/src/common/blkreftable.c.html#L261&quot;}, '*');"><code>symbol:src/common/blkreftable.c#BlockRefTableSetLimitBlock</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/heap/visibilitymap.c.html#L529" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__visibilitymap_c__visibilitymap_truncation_length.html&quot;}, '*');"><code>visibilitymap_truncation_length</code></a> at <code>src/backend/postmaster/walsummarizer.c:1461:26</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__heap__visibilitymap_c__visibilitymap_truncation_length.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__visibilitymap_c__visibilitymap_truncation_length.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/heap/visibilitymap.c.html#L529&quot;}, '*');"><code>symbol:src/backend/access/heap/visibilitymap.c#visibilitymap_truncation_length</code></a>), <a class="wiki-source-link" href="../../source/src/common/blkreftable.c.html#L261" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__blkreftable_c__BlockRefTableSetLimitBlock.html&quot;}, '*');"><code>BlockRefTableSetLimitBlock</code></a> at <code>src/backend/postmaster/walsummarizer.c:1463:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__common__blkreftable_c__BlockRefTableSetLimitBlock.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__blkreftable_c__BlockRefTableSetLimitBlock.html&quot;, &quot;source&quot;: &quot;source/src/common/blkreftable.c.html#L261&quot;}, '*');"><code>symbol:src/common/blkreftable.c#BlockRefTableSetLimitBlock</code></a>), <a class="wiki-source-link" href="../../source/src/common/blkreftable.c.html#L296" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__blkreftable_c__BlockRefTableMarkBlockModified.html&quot;}, '*');"><code>BlockRefTableMarkBlockModified</code></a> at <code>src/backend/postmaster/walsummarizer.c:1474:5</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__common__blkreftable_c__BlockRefTableMarkBlockModified.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__blkreftable_c__BlockRefTableMarkBlockModified.html&quot;, &quot;source&quot;: &quot;source/src/common/blkreftable.c.html#L296&quot;}, '*');"><code>symbol:src/common/blkreftable.c#BlockRefTableMarkBlockModified</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>BlockNumber</code>, <code>BlockRefTable</code>, <code>uint8</code>, <a class="wiki-source-link" href="../../source/src/include/catalog/storage_xlog.h.html#L33" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__catalog__storage_xlog_h__xl_smgr_create.html&quot;}, '*');"><code>xl_smgr_create</code></a>, <a class="wiki-source-link" href="../../source/src/include/catalog/storage_xlog.h.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__catalog__storage_xlog_h__xl_smgr_truncate.html&quot;}, '*');"><code>xl_smgr_truncate</code></a>, <a class="wiki-source-link" href="../../source/src/include/access/xlogreader.h.html#L59" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogreader_h__XLogReaderState.html&quot;}, '*');"><code>XLogReaderState</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static void
+SummarizeSmgrRecord(XLogReaderState *xlogreader, BlockRefTable *brtab)
+{
+	uint8		info = XLogRecGetInfo(xlogreader) &amp; ~XLR_INFO_MASK;
+
+	if (info == XLOG_SMGR_CREATE)
+	{
+		xl_smgr_create *xlrec;
+
+		/*
+		 * If a new relation fork is created on disk, there is no point
+		 * tracking anything about which blocks have been modified, because
+		 * the whole thing will be new. Hence, set the limit block for this
+		 * fork to 0.
+		 *
+		 * Ignore the FSM fork, which is not fully WAL-logged.
+		 */
+		xlrec = (xl_smgr_create *) XLogRecGetData(xlogreader);
+
+		if (xlrec-&gt;forkNum != FSM_FORKNUM)
+			BlockRefTableSetLimitBlock(brtab, &amp;xlrec-&gt;rlocator,
+									   xlrec-&gt;forkNum, 0);
+	}
+	else if (info == XLOG_SMGR_TRUNCATE)
+	{
+		xl_smgr_truncate *xlrec;
+
+		xlrec = (xl_smgr_truncate *) XLogRecGetData(xlogreader);
+
+		/*
+		 * If a relation fork is truncated on disk, there is no point in
+		 * tracking anything about block modifications beyond the truncation
+		 * point.
+		 *
+		 * We ignore SMGR_TRUNCATE_FSM here because the FSM isn&#x27;t fully
+		 * WAL-logged and thus we can&#x27;t track modified blocks for it anyway.
+		 */
+		if ((xlrec-&gt;flags &amp; SMGR_TRUNCATE_HEAP) != 0)
+			BlockRefTableSetLimitBlock(brtab, &amp;xlrec-&gt;rlocator,
+									   MAIN_FORKNUM, xlrec-&gt;blkno);
+		if ((xlrec-&gt;flags &amp; SMGR_TRUNCATE_VM) != 0)
+		{
+			BlockNumber vmlimit = visibilitymap_truncation_length(xlrec-&gt;blkno);
+
+			BlockRefTableSetLimitBlock(brtab, &amp;xlrec-&gt;rlocator,
+									   VISIBILITYMAP_FORKNUM, vmlimit);
+
+			/*
+			 * visibilitymap_prepare_truncate() may clear trailing bits in the
+			 * last remaining VM page without WAL-logging the page.  Mark it
+			 * as modified so that incremental backups include its current
+			 * contents. Do this even at a VM page boundary, where no bits
+			 * need clearing.
+			 */
+			if (vmlimit &gt; 0)
+				BlockRefTableMarkBlockModified(brtab, &amp;xlrec-&gt;rlocator,
+											   VISIBILITYMAP_FORKNUM,
+											   vmlimit - 1);
+		}
+	}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

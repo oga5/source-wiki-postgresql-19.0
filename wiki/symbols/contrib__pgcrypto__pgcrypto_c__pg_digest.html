@@ -1,0 +1,88 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/contrib__pgcrypto__pgcrypto_c__pg_digest.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/contrib/pgcrypto/pgcrypto.c.html#L88" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgcrypto_c__pg_digest.html&quot;}, '*');">pg_digest</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>contrib/pgcrypto/pgcrypto.c:88</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/contrib__pgcrypto.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/contrib__pgcrypto.html&quot;, &quot;source&quot;: &quot;source/contrib/pgcrypto/crypt-blowfish.c.html&quot;}, '*');"><code>module:contrib/pgcrypto</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>Datum pg_digest(PG_FUNCTION_ARGS)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>PG_FUNCTION_ARGS</code></li>
+<li>戻り値: <code>Datum</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>medium</code> (score 9)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: なし</li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/contrib/pgcrypto/pgcrypto.c.html#L495" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgcrypto_c__find_provider.html&quot;}, '*');"><code>find_provider</code></a></li>
+<li>呼び出し元サイト: なし</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/fmgr.h.html#L318" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/fmgr.h.html&quot;}, '*');"><code>PG_GETARG_TEXT_PP</code></a> at <code>contrib/pgcrypto/pgcrypto.c:98:9</code> (unresolved), <a class="wiki-source-link" href="../../source/contrib/pgcrypto/pgcrypto.c.html#L495" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgcrypto_c__find_provider.html&quot;}, '*');"><code>find_provider</code></a> at <code>contrib/pgcrypto/pgcrypto.c:101:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="contrib__pgcrypto__pgcrypto_c__find_provider.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgcrypto_c__find_provider.html&quot;, &quot;source&quot;: &quot;source/contrib/pgcrypto/pgcrypto.c.html#L495&quot;}, '*');"><code>symbol:contrib/pgcrypto/pgcrypto.c#find_provider</code></a>), <a class="wiki-source-link" href="../../source/contrib/pgcrypto/px.h.html#L202" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/contrib/pgcrypto/px.h.html&quot;}, '*');"><code>px_md_result_size</code></a> at <code>contrib/pgcrypto/pgcrypto.c:103:9</code> (unresolved), <code>palloc</code> at <code>contrib/pgcrypto/pgcrypto.c:105:17</code> (unresolved, confidence=low), <a class="wiki-source-link" href="../../source/src/include/varatt.h.html#L432" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__varatt_h__SET_VARSIZE.html&quot;}, '*');"><code>SET_VARSIZE</code></a> at <code>contrib/pgcrypto/pgcrypto.c:106:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/fmgr.h.html#L317" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/fmgr.h.html&quot;}, '*');"><code>PG_GETARG_BYTEA_PP</code></a> at <code>contrib/pgcrypto/pgcrypto.c:108:8</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/varatt.h.html#L472" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__varatt_h__VARSIZE_ANY_EXHDR.html&quot;}, '*');"><code>VARSIZE_ANY_EXHDR</code></a> at <code>contrib/pgcrypto/pgcrypto.c:109:8</code> (unresolved), <a class="wiki-source-link" href="../../source/contrib/pgcrypto/px.h.html#L205" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/contrib/pgcrypto/px.h.html&quot;}, '*');"><code>px_md_update</code></a> at <code>contrib/pgcrypto/pgcrypto.c:111:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/varatt.h.html#L486" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__varatt_h__VARDATA_ANY.html&quot;}, '*');"><code>VARDATA_ANY</code></a> at <code>contrib/pgcrypto/pgcrypto.c:111:29</code> (unresolved), <a class="wiki-source-link" href="../../source/contrib/pgcrypto/px.h.html#L206" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/contrib/pgcrypto/px.h.html&quot;}, '*');"><code>px_md_finish</code></a> at <code>contrib/pgcrypto/pgcrypto.c:112:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/varatt.h.html#L305" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__varatt_h__VARDATA.html&quot;}, '*');"><code>VARDATA</code></a> at <code>contrib/pgcrypto/pgcrypto.c:112:29</code> (unresolved), <a class="wiki-source-link" href="../../source/contrib/pgcrypto/px.h.html#L207" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/contrib/pgcrypto/px.h.html&quot;}, '*');"><code>px_md_free</code></a> at <code>contrib/pgcrypto/pgcrypto.c:113:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/fmgr.h.html#L260" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/fmgr.h.html&quot;}, '*');"><code>PG_FREE_IF_COPY</code></a> at <code>contrib/pgcrypto/pgcrypto.c:115:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/fmgr.h.html#L260" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/fmgr.h.html&quot;}, '*');"><code>PG_FREE_IF_COPY</code></a> at <code>contrib/pgcrypto/pgcrypto.c:116:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/fmgr.h.html#L381" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/fmgr.h.html&quot;}, '*');"><code>PG_RETURN_BYTEA_P</code></a> at <code>contrib/pgcrypto/pgcrypto.c:118:2</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/include/c.h.html#L794" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>bytea</code></a>, <code>Datum</code>, <a class="wiki-source-link" href="../../source/contrib/pgcrypto/pgcrypto.c.html#L58" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgcrypto_c__PFN.html&quot;}, '*');"><code>PFN</code></a>, <code>PG_FUNCTION_ARGS</code>, <a class="wiki-source-link" href="../../source/contrib/pgcrypto/px.h.html#L99" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__px_h__PX_MD.html&quot;}, '*');"><code>PX_MD</code></a>, <a class="wiki-source-link" href="../../source/src/include/c.h.html#L795" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>text</code></a>, <code>uint8</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>Datum
+pg_digest(PG_FUNCTION_ARGS)
+{
+	bytea	   *arg;
+	text	   *name;
+	unsigned	len,
+				hlen;
+	PX_MD	   *md;
+	bytea	   *res;
+
+	name = PG_GETARG_TEXT_PP(1);
+
+	/* will give error if fails */
+	md = find_provider(name, (PFN) px_find_digest, &quot;Digest&quot;, 0);
+
+	hlen = px_md_result_size(md);
+
+	res = (text *) palloc(hlen + VARHDRSZ);
+	SET_VARSIZE(res, hlen + VARHDRSZ);
+
+	arg = PG_GETARG_BYTEA_PP(0);
+	len = VARSIZE_ANY_EXHDR(arg);
+
+	px_md_update(md, (uint8 *) VARDATA_ANY(arg), len);
+	px_md_finish(md, (uint8 *) VARDATA(res));
+	px_md_free(md);
+
+	PG_FREE_IF_COPY(arg, 0);
+	PG_FREE_IF_COPY(name, 1);
+
+	PG_RETURN_BYTEA_P(res);
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

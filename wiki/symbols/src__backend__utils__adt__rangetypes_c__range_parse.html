@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__utils__adt__rangetypes_c__range_parse.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/utils/adt/rangetypes.c.html#L2578" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_c__range_parse.html&quot;}, '*');">range_parse</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/utils/adt/rangetypes.c:2578</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__utils__adt.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__utils__adt.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/acl.c.html&quot;}, '*');"><code>module:src/backend/utils/adt</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static bool range_parse(const char *string, char *flags, char **lbound_str, char **ubound_str, Node *escontext)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>const char *string</code>, <code>char *flags</code>, <code>char **lbound_str</code>, <code>char **ubound_str</code>, <code>Node *escontext</code></li>
+<li>戻り値: <code>bool</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 37)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/utils/adt/rangetypes.c.html#L95" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_c__range_in.html&quot;}, '*');"><code>range_in</code></a></li>
+<li>呼び出し先: <code>errcode</code>, <a class="wiki-source-link" href="../../source/src/backend/utils/error/elog.c.html#L1401" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errdetail.html&quot;}, '*');"><code>errdetail</code></a>, <code>errmsg</code>, <a class="wiki-source-link" href="../../source/src/port/pgstrcasecmp.c.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__pgstrcasecmp_c__pg_strncasecmp.html&quot;}, '*');"><code>pg_strncasecmp</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/rangetypes.c.html#L2694" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_c__range_parse_bound.html&quot;}, '*');"><code>range_parse_bound</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/utils/adt/rangetypes.c.html#L95" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_c__range_in.html&quot;}, '*');"><code>range_in</code></a> at <code>src/backend/utils/adt/rangetypes.c:115:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__rangetypes_c__range_parse.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_c__range_parse.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/rangetypes.c.html#L2578&quot;}, '*');"><code>symbol:src/backend/utils/adt/rangetypes.c#range_parse</code></a>)</li>
+<li>呼び出しサイト: <code>isspace</code> at <code>src/backend/utils/adt/rangetypes.c:2588:25</code> (unresolved), <a class="wiki-source-link" href="../../source/src/port/pgstrcasecmp.c.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__pgstrcasecmp_c__pg_strncasecmp.html&quot;}, '*');"><code>pg_strncasecmp</code></a> at <code>src/backend/utils/adt/rangetypes.c:2592:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__port__pgstrcasecmp_c__pg_strncasecmp.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__pgstrcasecmp_c__pg_strncasecmp.html&quot;, &quot;source&quot;: &quot;source/src/port/pgstrcasecmp.c.html#L64&quot;}, '*');"><code>symbol:src/port/pgstrcasecmp.c#pg_strncasecmp</code></a>), <code>strlen</code> at <code>src/backend/utils/adt/rangetypes.c:2593:9</code> (unresolved), <code>strlen</code> at <code>src/backend/utils/adt/rangetypes.c:2599:10</code> (unresolved), <code>isspace</code> at <code>src/backend/utils/adt/rangetypes.c:2602:26</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L294" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereturn</code></a> at <code>src/backend/utils/adt/rangetypes.c:2607:4</code> (unresolved), <code>errcode</code> at <code>src/backend/utils/adt/rangetypes.c:2608:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/backend/utils/adt/rangetypes.c:2609:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/error/elog.c.html#L1401" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errdetail.html&quot;}, '*');"><code>errdetail</code></a> at <code>src/backend/utils/adt/rangetypes.c:2611:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errdetail.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errdetail.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1401&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errdetail</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L294" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereturn</code></a> at <code>src/backend/utils/adt/rangetypes.c:2624:3</code> (unresolved), <code>errcode</code> at <code>src/backend/utils/adt/rangetypes.c:2625:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/backend/utils/adt/rangetypes.c:2626:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/error/elog.c.html#L1401" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errdetail.html&quot;}, '*');"><code>errdetail</code></a> at <code>src/backend/utils/adt/rangetypes.c:2628:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errdetail.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errdetail.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1401&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errdetail</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/rangetypes.c.html#L2694" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_c__range_parse_bound.html&quot;}, '*');"><code>range_parse_bound</code></a> at <code>src/backend/utils/adt/rangetypes.c:2630:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__rangetypes_c__range_parse_bound.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_c__range_parse_bound.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/rangetypes.c.html#L2694&quot;}, '*');"><code>symbol:src/backend/utils/adt/rangetypes.c#range_parse_bound</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L294" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereturn</code></a> at <code>src/backend/utils/adt/rangetypes.c:2639:3</code> (unresolved), <code>errcode</code> at <code>src/backend/utils/adt/rangetypes.c:2640:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/backend/utils/adt/rangetypes.c:2641:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/error/elog.c.html#L1401" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errdetail.html&quot;}, '*');"><code>errdetail</code></a> at <code>src/backend/utils/adt/rangetypes.c:2643:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errdetail.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errdetail.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1401&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errdetail</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/rangetypes.c.html#L2694" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_c__range_parse_bound.html&quot;}, '*');"><code>range_parse_bound</code></a> at <code>src/backend/utils/adt/rangetypes.c:2645:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__rangetypes_c__range_parse_bound.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_c__range_parse_bound.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/rangetypes.c.html#L2694&quot;}, '*');"><code>symbol:src/backend/utils/adt/rangetypes.c#range_parse_bound</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L294" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereturn</code></a> at <code>src/backend/utils/adt/rangetypes.c:2659:3</code> (unresolved), <code>errcode</code> at <code>src/backend/utils/adt/rangetypes.c:2660:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/backend/utils/adt/rangetypes.c:2661:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/error/elog.c.html#L1401" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errdetail.html&quot;}, '*');"><code>errdetail</code></a> at <code>src/backend/utils/adt/rangetypes.c:2663:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errdetail.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errdetail.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1401&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errdetail</code></a>), <code>isspace</code> at <code>src/backend/utils/adt/rangetypes.c:2666:25</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L294" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereturn</code></a> at <code>src/backend/utils/adt/rangetypes.c:2670:3</code> (unresolved), <code>errcode</code> at <code>src/backend/utils/adt/rangetypes.c:2671:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/backend/utils/adt/rangetypes.c:2672:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/error/elog.c.html#L1401" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errdetail.html&quot;}, '*');"><code>errdetail</code></a> at <code>src/backend/utils/adt/rangetypes.c:2674:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errdetail.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errdetail.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1401&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errdetail</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>Node</code>, <code>string</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>static bool
+range_parse(const char *string, char *flags, char **lbound_str,
+			char **ubound_str, Node *escontext)
+{
+	const char *ptr = string;
+	bool		infinite;
+
+	*flags = 0;
+
+	/* consume whitespace */
+	while (*ptr != &#x27;\0&#x27; &amp;&amp; isspace((unsigned char) *ptr))
+		ptr++;
+
+	/* check for empty range */
+	if (pg_strncasecmp(ptr, RANGE_EMPTY_LITERAL,
+					   strlen(RANGE_EMPTY_LITERAL)) == 0)
+	{
+		*flags = RANGE_EMPTY;
+		*lbound_str = NULL;
+		*ubound_str = NULL;
+
+		ptr += strlen(RANGE_EMPTY_LITERAL);
+
+		/* the rest should be whitespace */
+		while (*ptr != &#x27;\0&#x27; &amp;&amp; isspace((unsigned char) *ptr))
+			ptr++;
+
+		/* should have consumed everything */
+		if (*ptr != &#x27;\0&#x27;)
+			ereturn(escontext, false,
+					(errcode(ERRCODE_INVALID_TEXT_REPRESENTATION),
+					 errmsg(&quot;malformed range literal: \&quot;%s\&quot;&quot;,
+							string),
+					 errdetail(&quot;Junk after \&quot;empty\&quot; key word.&quot;)));
+
+		return true;
+	}
+
+	if (*ptr == &#x27;[&#x27;)
+	{
+		*flags |= RANGE_LB_INC;
+		ptr++;
+	}
+	else if (*ptr == &#x27;(&#x27;)
+		ptr++;
+	else
+		ereturn(escontext, false,
+				(errcode(ERRCODE_INVALID_TEXT_REPRESENTATION),
+				 errmsg(&quot;malformed range literal: \&quot;%s\&quot;&quot;,
+						string),
+				 errdetail(&quot;Missing left parenthesis or bracket.&quot;)));
+
+	ptr = range_parse_bound(string, ptr, lbound_str, &amp;infinite, escontext);
+	if (ptr == NULL)
+		return false;
+	if (infinite)
+		*flags |= RANGE_LB_INF;
+
+	if (*ptr == &#x27;,&#x27;)
+		ptr++;</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/contrib__postgres_fdw__connection_c__disconnect_cached_connections.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/contrib/postgres_fdw/connection.c.html#L2653" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__disconnect_cached_connections.html&quot;}, '*');">disconnect_cached_connections</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>contrib/postgres_fdw/connection.c:2653</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/contrib__postgres_fdw.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/contrib__postgres_fdw.html&quot;, &quot;source&quot;: &quot;source/contrib/postgres_fdw/connection.c.html&quot;}, '*');"><code>module:contrib/postgres_fdw</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static bool disconnect_cached_connections(Oid serverid)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>Oid serverid</code></li>
+<li>戻り値: <code>bool</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 24)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/connection.c.html#L2604" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__postgres_fdw_disconnect.html&quot;}, '*');"><code>postgres_fdw_disconnect</code></a>, <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/connection.c.html#L2625" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__postgres_fdw_disconnect_all.html&quot;}, '*');"><code>postgres_fdw_disconnect_all</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/connection.c.html#L716" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__disconnect_pg_server.html&quot;}, '*');"><code>disconnect_pg_server</code></a>, <code>errmsg</code>, <a class="wiki-source-link" href="../../source/src/backend/foreign/foreign.c.html#L125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__foreign__foreign_c__GetForeignServerExtended.html&quot;}, '*');"><code>GetForeignServerExtended</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/hash/dynahash.c.html#L1316" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__hash_seq_init.html&quot;}, '*');"><code>hash_seq_init</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/hash/dynahash.c.html#L1351" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__hash_seq_search.html&quot;}, '*');"><code>hash_seq_search</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/connection.c.html#L2604" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__postgres_fdw_disconnect.html&quot;}, '*');"><code>postgres_fdw_disconnect</code></a> at <code>contrib/postgres_fdw/connection.c:2613:17</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="contrib__postgres_fdw__connection_c__disconnect_cached_connections.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__disconnect_cached_connections.html&quot;, &quot;source&quot;: &quot;source/contrib/postgres_fdw/connection.c.html#L2653&quot;}, '*');"><code>symbol:contrib/postgres_fdw/connection.c#disconnect_cached_connections</code></a>), <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/connection.c.html#L2625" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__postgres_fdw_disconnect_all.html&quot;}, '*');"><code>postgres_fdw_disconnect_all</code></a> at <code>contrib/postgres_fdw/connection.c:2628:17</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="contrib__postgres_fdw__connection_c__disconnect_cached_connections.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__disconnect_cached_connections.html&quot;, &quot;source&quot;: &quot;source/contrib/postgres_fdw/connection.c.html#L2653&quot;}, '*');"><code>symbol:contrib/postgres_fdw/connection.c#disconnect_cached_connections</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/c.h.html#L864" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>OidIsValid</code></a> at <code>contrib/postgres_fdw/connection.c:2658:15</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/utils/hash/dynahash.c.html#L1316" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__hash_seq_init.html&quot;}, '*');"><code>hash_seq_init</code></a> at <code>contrib/postgres_fdw/connection.c:2668:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__hash__dynahash_c__hash_seq_init.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__hash_seq_init.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/hash/dynahash.c.html#L1316&quot;}, '*');"><code>symbol:src/backend/utils/hash/dynahash.c#hash_seq_init</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/hash/dynahash.c.html#L1351" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__hash_seq_search.html&quot;}, '*');"><code>hash_seq_search</code></a> at <code>contrib/postgres_fdw/connection.c:2669:37</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__hash__dynahash_c__hash_seq_search.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__hash_seq_search.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/hash/dynahash.c.html#L1351&quot;}, '*');"><code>symbol:src/backend/utils/hash/dynahash.c#hash_seq_search</code></a>), <a class="wiki-source-link" href="../../source/src/backend/foreign/foreign.c.html#L125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__foreign__foreign_c__GetForeignServerExtended.html&quot;}, '*');"><code>GetForeignServerExtended</code></a> at <code>contrib/postgres_fdw/connection.c:2685:14</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__foreign__foreign_c__GetForeignServerExtended.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__foreign__foreign_c__GetForeignServerExtended.html&quot;, &quot;source&quot;: &quot;source/src/backend/foreign/foreign.c.html#L125&quot;}, '*');"><code>symbol:src/backend/foreign/foreign.c#GetForeignServerExtended</code></a>), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>contrib/postgres_fdw/connection.c:2696:6</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>contrib/postgres_fdw/connection.c:2698:6</code> (unresolved), <code>errmsg</code> at <code>contrib/postgres_fdw/connection.c:2699:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>contrib/postgres_fdw/connection.c:2702:6</code> (unresolved), <code>errmsg</code> at <code>contrib/postgres_fdw/connection.c:2703:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>elog</code></a> at <code>contrib/postgres_fdw/connection.c:2708:5</code> (unresolved), <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/connection.c.html#L716" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__disconnect_pg_server.html&quot;}, '*');"><code>disconnect_pg_server</code></a> at <code>contrib/postgres_fdw/connection.c:2709:5</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="contrib__postgres_fdw__connection_c__disconnect_pg_server.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__disconnect_pg_server.html&quot;, &quot;source&quot;: &quot;source/contrib/postgres_fdw/connection.c.html#L716&quot;}, '*');"><code>symbol:contrib/postgres_fdw/connection.c#disconnect_pg_server</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/contrib/postgres_fdw/connection.c.html#L56" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__ConnCacheEntry.html&quot;}, '*');"><code>ConnCacheEntry</code></a>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/ecpglib/ecpglib_extern.h.html#L101" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__ecpglib__ecpglib_extern_h__connection.html&quot;}, '*');"><code>connection</code></a>, <a class="wiki-source-link" href="../../source/src/include/foreign/foreign.h.html#L35" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__foreign__foreign_h__ForeignServer.html&quot;}, '*');"><code>ForeignServer</code></a>, <a class="wiki-source-link" href="../../source/src/include/utils/hsearch.h.html#L115" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__hsearch_h__HASH_SEQ_STATUS.html&quot;}, '*');"><code>HASH_SEQ_STATUS</code></a>, <code>Oid</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>static bool
+disconnect_cached_connections(Oid serverid)
+{
+	HASH_SEQ_STATUS scan;
+	ConnCacheEntry *entry;
+	bool		all = !OidIsValid(serverid);
+	bool		result = false;
+
+	/*
+	 * Connection cache hashtable has not been initialized yet in this
+	 * session, so return false.
+	 */
+	if (!ConnectionHash)
+		return false;
+
+	hash_seq_init(&amp;scan, ConnectionHash);
+	while ((entry = (ConnCacheEntry *) hash_seq_search(&amp;scan)))
+	{
+		/* Ignore cache entry if no open connection right now. */
+		if (!entry-&gt;conn)
+			continue;
+
+		if (all || entry-&gt;serverid == serverid)
+		{
+			/*
+			 * Emit a warning because the connection to close is used in the
+			 * current transaction and cannot be disconnected right now.
+			 */
+			if (entry-&gt;xact_depth &gt; 0)
+			{
+				ForeignServer *server;
+
+				server = GetForeignServerExtended(entry-&gt;serverid,
+												  FSV_MISSING_OK);
+
+				if (!server)
+				{
+					/*
+					 * If the foreign server was dropped while its connection
+					 * was used in the current transaction, the connection
+					 * must have been marked as invalid by
+					 * pgfdw_inval_callback at the end of DROP SERVER command.
+					 */
+					Assert(entry-&gt;invalidated);
+
+					ereport(WARNING,
+							(errmsg(&quot;cannot close dropped server connection because it is still in use&quot;)));
+				}
+				else
+					ereport(WARNING,
+							(errmsg(&quot;cannot close connection for server \&quot;%s\&quot; because it is still in use&quot;,
+									server-&gt;servername)));
+			}
+			else
+			{
+				elog(DEBUG3, &quot;discarding connection %p&quot;, entry-&gt;conn);
+				disconnect_pg_server(entry);
+				result = true;
+			}
+		}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

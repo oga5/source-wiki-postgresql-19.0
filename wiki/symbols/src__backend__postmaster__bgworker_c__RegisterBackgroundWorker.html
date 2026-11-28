@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__postmaster__bgworker_c__RegisterBackgroundWorker.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/postmaster/bgworker.c.html#L952" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__bgworker_c__RegisterBackgroundWorker.html&quot;}, '*');">RegisterBackgroundWorker</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/postmaster/bgworker.c:952</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__postmaster.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__postmaster.html&quot;, &quot;source&quot;: &quot;source/src/backend/postmaster/autovacuum.c.html&quot;}, '*');"><code>module:src/backend/postmaster</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>void RegisterBackgroundWorker(BackgroundWorker *worker)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>BackgroundWorker *worker</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 26)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <code>_PG_init</code>, <a class="wiki-source-link" href="../../source/src/backend/replication/logical/launcher.c.html#L1011" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__ApplyLauncherRegister.html&quot;}, '*');"><code>ApplyLauncherRegister</code></a>, <a class="wiki-source-link" href="../../source/contrib/pg_prewarm/autoprewarm.c.html#L916" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_prewarm__autoprewarm_c__apw_start_leader_worker.html&quot;}, '*');"><code>apw_start_leader_worker</code></a>, <a class="wiki-source-link" href="../../source/contrib/pg_stash_advice/pg_stash_advice.c.html#L728" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_stash_advice__pg_stash_advice_c__pgsa_start_worker.html&quot;}, '*');"><code>pgsa_start_worker</code></a></li>
+<li>呼び出し先: <code>errcode</code>, <a class="wiki-source-link" href="../../source/src/backend/utils/error/elog.c.html#L1493" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errdetail_plural.html&quot;}, '*');"><code>errdetail_plural</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/error/elog.c.html#L1515" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errhint.html&quot;}, '*');"><code>errhint</code></a>, <code>errmsg</code>, <a class="wiki-source-link" href="../../source/src/backend/utils/error/elog.c.html#L1355" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg_internal.html&quot;}, '*');"><code>errmsg_internal</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/mmgr/mcxt.c.html#L1291" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__mcxt_c__MemoryContextAllocExtended.html&quot;}, '*');"><code>MemoryContextAllocExtended</code></a>, <a class="wiki-source-link" href="../../source/src/backend/postmaster/bgworker.c.html#L648" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__bgworker_c__SanityCheckBackgroundWorker.html&quot;}, '*');"><code>SanityCheckBackgroundWorker</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/contrib/pg_prewarm/autoprewarm.c.html#L916" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_prewarm__autoprewarm_c__apw_start_leader_worker.html&quot;}, '*');"><code>apw_start_leader_worker</code></a> at <code>contrib/pg_prewarm/autoprewarm.c:933:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__postmaster__bgworker_c__RegisterBackgroundWorker.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__bgworker_c__RegisterBackgroundWorker.html&quot;, &quot;source&quot;: &quot;source/src/backend/postmaster/bgworker.c.html#L952&quot;}, '*');"><code>symbol:src/backend/postmaster/bgworker.c#RegisterBackgroundWorker</code></a>), <a class="wiki-source-link" href="../../source/contrib/pg_stash_advice/pg_stash_advice.c.html#L728" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_stash_advice__pg_stash_advice_c__pgsa_start_worker.html&quot;}, '*');"><code>pgsa_start_worker</code></a> at <code>contrib/pg_stash_advice/pg_stash_advice.c:752:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__postmaster__bgworker_c__RegisterBackgroundWorker.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__bgworker_c__RegisterBackgroundWorker.html&quot;, &quot;source&quot;: &quot;source/src/backend/postmaster/bgworker.c.html#L952&quot;}, '*');"><code>symbol:src/backend/postmaster/bgworker.c#RegisterBackgroundWorker</code></a>), <a class="wiki-source-link" href="../../source/src/backend/replication/logical/launcher.c.html#L1011" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__ApplyLauncherRegister.html&quot;}, '*');"><code>ApplyLauncherRegister</code></a> at <code>src/backend/replication/logical/launcher.c:1040:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__postmaster__bgworker_c__RegisterBackgroundWorker.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__bgworker_c__RegisterBackgroundWorker.html&quot;, &quot;source&quot;: &quot;source/src/backend/postmaster/bgworker.c.html#L952&quot;}, '*');"><code>symbol:src/backend/postmaster/bgworker.c#RegisterBackgroundWorker</code></a>), <code>_PG_init</code> at <code>src/test/modules/worker_spi/worker_spi.c:385:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__postmaster__bgworker_c__RegisterBackgroundWorker.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__bgworker_c__RegisterBackgroundWorker.html&quot;, &quot;source&quot;: &quot;source/src/backend/postmaster/bgworker.c.html#L952&quot;}, '*');"><code>symbol:src/backend/postmaster/bgworker.c#RegisterBackgroundWorker</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/postmaster/bgworker.c:977:3</code> (unresolved), <code>errcode</code> at <code>src/backend/postmaster/bgworker.c:978:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/backend/postmaster/bgworker.c:979:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>elog</code></a> at <code>src/backend/postmaster/bgworker.c:989:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/postmaster/bgworker.c:992:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/utils/error/elog.c.html#L1355" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg_internal.html&quot;}, '*');"><code>errmsg_internal</code></a> at <code>src/backend/postmaster/bgworker.c:993:5</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg_internal.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg_internal.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1355&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg_internal</code></a>), <a class="wiki-source-link" href="../../source/src/backend/postmaster/bgworker.c.html#L648" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__bgworker_c__SanityCheckBackgroundWorker.html&quot;}, '*');"><code>SanityCheckBackgroundWorker</code></a> at <code>src/backend/postmaster/bgworker.c:995:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__postmaster__bgworker_c__SanityCheckBackgroundWorker.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__bgworker_c__SanityCheckBackgroundWorker.html&quot;, &quot;source&quot;: &quot;source/src/backend/postmaster/bgworker.c.html#L648&quot;}, '*');"><code>symbol:src/backend/postmaster/bgworker.c#SanityCheckBackgroundWorker</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/postmaster/bgworker.c:1000:3</code> (unresolved), <code>errcode</code> at <code>src/backend/postmaster/bgworker.c:1001:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/backend/postmaster/bgworker.c:1002:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/postmaster/bgworker.c:1015:3</code> (unresolved), <code>errcode</code> at <code>src/backend/postmaster/bgworker.c:1016:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/backend/postmaster/bgworker.c:1017:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/error/elog.c.html#L1493" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errdetail_plural.html&quot;}, '*');"><code>errdetail_plural</code></a> at <code>src/backend/postmaster/bgworker.c:1018:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errdetail_plural.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errdetail_plural.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1493&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errdetail_plural</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/error/elog.c.html#L1515" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errhint.html&quot;}, '*');"><code>errhint</code></a> at <code>src/backend/postmaster/bgworker.c:1022:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errhint.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errhint.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1515&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errhint</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/mmgr/mcxt.c.html#L1291" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__mcxt_c__MemoryContextAllocExtended.html&quot;}, '*');"><code>MemoryContextAllocExtended</code></a> at <code>src/backend/postmaster/bgworker.c:1029:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__mmgr__mcxt_c__MemoryContextAllocExtended.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__mcxt_c__MemoryContextAllocExtended.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/mmgr/mcxt.c.html#L1291&quot;}, '*');"><code>symbol:src/backend/utils/mmgr/mcxt.c#MemoryContextAllocExtended</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/postmaster/bgworker.c:1034:3</code> (unresolved), <code>errcode</code> at <code>src/backend/postmaster/bgworker.c:1035:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/backend/postmaster/bgworker.c:1036:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/include/lib/ilist.h.html#L346" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__lib__ilist_h__dlist_push_head.html&quot;}, '*');"><code>dlist_push_head</code></a> at <code>src/backend/postmaster/bgworker.c:1045:2</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/include/postmaster/bgworker.h.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__postmaster__bgworker_h__BackgroundWorker.html&quot;}, '*');"><code>BackgroundWorker</code></a>, <a class="wiki-source-link" href="../../source/src/include/postmaster/bgworker_internals.h.html#L32" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__postmaster__bgworker_internals_h__RegisteredBgWorker.html&quot;}, '*');"><code>RegisteredBgWorker</code></a>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__when.html&quot;}, '*');"><code>when</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>void
+RegisterBackgroundWorker(BackgroundWorker *worker)
+{
+	RegisteredBgWorker *rw;
+	static int	numworkers = 0;
+
+	/*
+	 * Static background workers can only be registered in the postmaster
+	 * process.
+	 */
+	if (IsUnderPostmaster || !IsPostmasterEnvironment)
+	{
+		/*
+		 * In EXEC_BACKEND or single-user mode, we process
+		 * shared_preload_libraries in backend processes too.  We cannot
+		 * register static background workers at that stage, but many
+		 * libraries&#x27; _PG_init() functions don&#x27;t distinguish whether they&#x27;re
+		 * being loaded in the postmaster or in a backend, they just check
+		 * process_shared_preload_libraries_in_progress.  It&#x27;s a bit sloppy,
+		 * but for historical reasons we tolerate it.  In EXEC_BACKEND mode,
+		 * the background workers should already have been registered when the
+		 * library was loaded in postmaster.
+		 */
+		if (process_shared_preload_libraries_in_progress)
+			return;
+		ereport(LOG,
+				(errcode(ERRCODE_FEATURE_NOT_SUPPORTED),
+				 errmsg(&quot;background worker \&quot;%s\&quot;: must be registered in \&quot;shared_preload_libraries\&quot;&quot;,
+						worker-&gt;bgw_name)));
+		return;
+	}
+
+	/*
+	 * Cannot register static background workers after calling
+	 * BackgroundWorkerShmemInit().
+	 */
+	if (BackgroundWorkerData != NULL)
+		elog(ERROR, &quot;cannot register background worker \&quot;%s\&quot; after shmem init&quot;,
+			 worker-&gt;bgw_name);
+
+	ereport(DEBUG1,
+			(errmsg_internal(&quot;registering background worker \&quot;%s\&quot;&quot;, worker-&gt;bgw_name)));
+
+	if (!SanityCheckBackgroundWorker(worker, LOG))
+		return;
+
+	if (worker-&gt;bgw_notify_pid != 0)
+	{
+		ereport(LOG,
+				(errcode(ERRCODE_FEATURE_NOT_SUPPORTED),
+				 errmsg(&quot;background worker \&quot;%s\&quot;: only dynamic background workers can request notification&quot;,
+						worker-&gt;bgw_name)));
+		return;
+	}
+
+	/*
+	 * Enforce maximum number of workers.  Note this is overly restrictive: we
+	 * could allow more non-shmem-connected workers, because these don&#x27;t count
+	 * towards the MAX_BACKENDS limit elsewhere.  For now, it doesn&#x27;t seem
+	 * important to relax this restriction.</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__port__sysv_shmem_c__GetHugePageSize.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1>GetHugePageSize</h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/port/sysv_shmem.c:479</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__port.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__port.html&quot;, &quot;source&quot;: &quot;source/src/backend/port/atomics.c.html&quot;}, '*');"><code>module:src/backend/port</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>void GetHugePageSize(Size *hugepagesize, int *mmap_flags)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>Size *hugepagesize</code>, <code>int *mmap_flags</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 23)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: なし</li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/storage/file/fd.c.html#L2630" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__fd_c__AllocateFile.html&quot;}, '*');"><code>AllocateFile</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/file/fd.c.html#L2829" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__fd_c__FreeFile.html&quot;}, '*');"><code>FreeFile</code></a></li>
+<li>呼び出し元サイト: なし</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/backend/storage/file/fd.c.html#L2630" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__fd_c__AllocateFile.html&quot;}, '*');"><code>AllocateFile</code></a> at <code>src/backend/port/sysv_shmem.c:497:17</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__file__fd_c__AllocateFile.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__fd_c__AllocateFile.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/file/fd.c.html#L2630&quot;}, '*');"><code>symbol:src/backend/storage/file/fd.c#AllocateFile</code></a>), <code>fgets</code> at <code>src/backend/port/sysv_shmem.c:504:11</code> (unresolved), <code>sscanf</code> at <code>src/backend/port/sysv_shmem.c:506:9</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/storage/file/fd.c.html#L2829" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__fd_c__FreeFile.html&quot;}, '*');"><code>FreeFile</code></a> at <code>src/backend/port/sysv_shmem.c:516:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__file__fd_c__FreeFile.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__fd_c__FreeFile.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/file/fd.c.html#L2829&quot;}, '*');"><code>symbol:src/backend/storage/file/fd.c#FreeFile</code></a>), <a class="wiki-source-link" href="../../source/src/include/port/pg_bitutils.h.html#L270" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__port__pg_bitutils_h__pg_ceil_log2_64.html&quot;}, '*');"><code>pg_ceil_log2_64</code></a> at <code>src/backend/port/sysv_shmem.c:553:17</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>c</code>, <code>Size</code>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__when.html&quot;}, '*');"><code>when</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>void
+GetHugePageSize(Size *hugepagesize, int *mmap_flags)
+{
+#ifdef MAP_HUGETLB
+
+	Size		default_hugepagesize = 0;
+	Size		hugepagesize_local = 0;
+	int			mmap_flags_local = 0;
+
+	/*
+	 * System-dependent code to find out the default huge page size.
+	 *
+	 * On Linux, read /proc/meminfo looking for a line like &quot;Hugepagesize:
+	 * nnnn kB&quot;.  Ignore any failures, falling back to the preset default.
+	 */
+#ifdef __linux__
+
+	{
+		FILE	   *fp = AllocateFile(&quot;/proc/meminfo&quot;, &quot;r&quot;);
+		char		buf[128];
+		unsigned int sz;
+		char		ch;
+
+		if (fp)
+		{
+			while (fgets(buf, sizeof(buf), fp))
+			{
+				if (sscanf(buf, &quot;Hugepagesize: %u %c&quot;, &amp;sz, &amp;ch) == 2)
+				{
+					if (ch == &#x27;k&#x27;)
+					{
+						default_hugepagesize = sz * (Size) 1024;
+						break;
+					}
+					/* We could accept other units besides kB, if needed */
+				}
+			}
+			FreeFile(fp);
+		}
+	}
+#endif							/* __linux__ */
+
+	if (huge_page_size != 0)
+	{
+		/* If huge page size is requested explicitly, use that. */
+		hugepagesize_local = (Size) huge_page_size * 1024;
+	}
+	else if (default_hugepagesize != 0)
+	{
+		/* Otherwise use the system default, if we have it. */
+		hugepagesize_local = default_hugepagesize;
+	}
+	else
+	{
+		/*
+		 * If we fail to find out the system&#x27;s default huge page size, or no
+		 * huge page size is requested explicitly, assume it is 2MB. This will
+		 * work fine when the actual size is less.  If it&#x27;s more, we might get
+		 * mmap() or munmap() failures due to unaligned requests; but at this
+		 * writing, there are no reports of any non-Linux systems being picky</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

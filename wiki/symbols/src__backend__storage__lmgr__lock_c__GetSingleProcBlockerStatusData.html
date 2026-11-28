@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__storage__lmgr__lock_c__GetSingleProcBlockerStatusData.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/lock.c.html#L4091" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lock_c__GetSingleProcBlockerStatusData.html&quot;}, '*');">GetSingleProcBlockerStatusData</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/storage/lmgr/lock.c:4091</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__storage__lmgr.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__storage__lmgr.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/condition_variable.c.html&quot;}, '*');"><code>module:src/backend/storage/lmgr</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static void GetSingleProcBlockerStatusData(PGPROC *blocked_proc, BlockedProcsData *data)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>PGPROC *blocked_proc</code>, <code>BlockedProcsData *data</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 26)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/lock.c.html#L4011" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lock_c__GetBlockerStatusData.html&quot;}, '*');"><code>GetBlockerStatusData</code></a></li>
+<li>呼び出し先: なし</li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/lock.c.html#L4011" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lock_c__GetBlockerStatusData.html&quot;}, '*');"><code>GetBlockerStatusData</code></a> at <code>src/backend/storage/lmgr/lock.c:4060:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__lmgr__lock_c__GetSingleProcBlockerStatusData.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lock_c__GetSingleProcBlockerStatusData.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/lock.c.html#L4091&quot;}, '*');"><code>symbol:src/backend/storage/lmgr/lock.c#GetSingleProcBlockerStatusData</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/lock.c.html#L4011" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lock_c__GetBlockerStatusData.html&quot;}, '*');"><code>GetBlockerStatusData</code></a> at <code>src/backend/storage/lmgr/lock.c:4072:5</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__lmgr__lock_c__GetSingleProcBlockerStatusData.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lock_c__GetSingleProcBlockerStatusData.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/lock.c.html#L4091&quot;}, '*');"><code>symbol:src/backend/storage/lmgr/lock.c#GetSingleProcBlockerStatusData</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/lib/ilist.h.html#L623" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/lib/ilist.h.html&quot;}, '*');"><code>dlist_foreach</code></a> at <code>src/backend/storage/lmgr/lock.c:4117:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/lib/ilist.h.html#L593" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/lib/ilist.h.html&quot;}, '*');"><code>dlist_container</code></a> at <code>src/backend/storage/lmgr/lock.c:4120:4</code> (unresolved), <code>repalloc</code> at <code>src/backend/storage/lmgr/lock.c:4129:5</code> (unresolved, confidence=low), <code>memcpy</code> at <code>src/backend/storage/lmgr/lock.c:4133:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/lib/ilist.h.html#L931" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__lib__ilist_h__dclist_count.html&quot;}, '*');"><code>dclist_count</code></a> at <code>src/backend/storage/lmgr/lock.c:4149:15</code> (unresolved), <code>Max</code> at <code>src/backend/storage/lmgr/lock.c:4153:19</code> (unresolved), <code>repalloc</code> at <code>src/backend/storage/lmgr/lock.c:4155:31</code> (unresolved, confidence=low), <a class="wiki-source-link" href="../../source/src/include/lib/ilist.h.html#L970" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/lib/ilist.h.html&quot;}, '*');"><code>dclist_foreach</code></a> at <code>src/backend/storage/lmgr/lock.c:4160:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/lib/ilist.h.html#L593" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/lib/ilist.h.html&quot;}, '*');"><code>dlist_container</code></a> at <code>src/backend/storage/lmgr/lock.c:4162:28</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/include/storage/lock.h.html#L302" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__lock_h__BlockedProcData.html&quot;}, '*');"><code>BlockedProcData</code></a>, <a class="wiki-source-link" href="../../source/src/include/storage/lock.h.html#L315" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__lock_h__BlockedProcsData.html&quot;}, '*');"><code>BlockedProcsData</code></a>, <a class="wiki-source-link" href="../../source/src/include/lib/ilist.h.html#L212" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__lib__ilist_h__dclist_head.html&quot;}, '*');"><code>dclist_head</code></a>, <a class="wiki-source-link" href="../../source/src/include/lib/ilist.h.html#L177" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__lib__ilist_h__dlist_iter.html&quot;}, '*');"><code>dlist_iter</code></a>, <a class="wiki-source-link" href="../../source/src/include/storage/lock.h.html#L139" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__lock_h__LOCK.html&quot;}, '*');"><code>LOCK</code></a>, <a class="wiki-source-link" href="../../source/src/include/storage/lock.h.html#L283" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__lock_h__LockInstanceData.html&quot;}, '*');"><code>LockInstanceData</code></a>, <a class="wiki-source-link" href="../../source/src/include/storage/locktag.h.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__locktag_h__LOCKTAG.html&quot;}, '*');"><code>LOCKTAG</code></a>, <code>PGPROC</code>, <a class="wiki-source-link" href="../../source/src/include/storage/lock.h.html#L200" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__lock_h__PROCLOCK.html&quot;}, '*');"><code>PROCLOCK</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static void
+GetSingleProcBlockerStatusData(PGPROC *blocked_proc, BlockedProcsData *data)
+{
+	LOCK	   *theLock = blocked_proc-&gt;waitLock;
+	BlockedProcData *bproc;
+	dlist_iter	proclock_iter;
+	dlist_iter	proc_iter;
+	dclist_head *waitQueue;
+	int			queue_size;
+
+	/* Nothing to do if this proc is not blocked */
+	if (theLock == NULL)
+		return;
+
+	/* Set up a procs[] element */
+	bproc = &amp;data-&gt;procs[data-&gt;nprocs++];
+	bproc-&gt;pid = blocked_proc-&gt;pid;
+	bproc-&gt;first_lock = data-&gt;nlocks;
+	bproc-&gt;first_waiter = data-&gt;npids;
+
+	/*
+	 * We may ignore the proc&#x27;s fast-path arrays, since nothing in those could
+	 * be related to a contended lock.
+	 */
+
+	/* Collect all PROCLOCKs associated with theLock */
+	dlist_foreach(proclock_iter, &amp;theLock-&gt;procLocks)
+	{
+		PROCLOCK   *proclock =
+			dlist_container(PROCLOCK, lockLink, proclock_iter.cur);
+		PGPROC	   *proc = proclock-&gt;tag.myProc;
+		LOCK	   *lock = proclock-&gt;tag.myLock;
+		LockInstanceData *instance;
+
+		if (data-&gt;nlocks &gt;= data-&gt;maxlocks)
+		{
+			data-&gt;maxlocks += MaxBackends;
+			data-&gt;locks = (LockInstanceData *)
+				repalloc(data-&gt;locks, sizeof(LockInstanceData) * data-&gt;maxlocks);
+		}
+
+		instance = &amp;data-&gt;locks[data-&gt;nlocks];
+		memcpy(&amp;instance-&gt;locktag, &amp;lock-&gt;tag, sizeof(LOCKTAG));
+		instance-&gt;holdMask = proclock-&gt;holdMask;
+		if (proc-&gt;waitLock == lock)
+			instance-&gt;waitLockMode = proc-&gt;waitLockMode;
+		else
+			instance-&gt;waitLockMode = NoLock;
+		instance-&gt;vxid.procNumber = proc-&gt;vxid.procNumber;
+		instance-&gt;vxid.localTransactionId = proc-&gt;vxid.lxid;
+		instance-&gt;pid = proc-&gt;pid;
+		instance-&gt;leaderPid = proclock-&gt;groupLeader-&gt;pid;
+		instance-&gt;fastpath = false;
+		data-&gt;nlocks++;
+	}
+
+	/* Enlarge waiter_pids[] if it&#x27;s too small to hold all wait queue PIDs */
+	waitQueue = &amp;(theLock-&gt;waitProcs);
+	queue_size = dclist_count(waitQueue);
+</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

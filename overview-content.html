@@ -1,0 +1,71 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>Project overview</title><script src="theme.js"></script><link rel="stylesheet" href="styles.css"></head><body>
+<main class="overview-page">
+  <header class="overview-hero">
+    <p class="overview-kicker">Project overview</p>
+    <h1>postgresql-19.0</h1>
+    <p>Static source statistics with LLM overview pending.</p>
+  </header>
+  <section class="overview-section overview-summary">
+    <h2>Overview</h2>
+    <p>LLM-generated project overview is not available yet. Run the source-wiki analysis cycle to generate one.</p>
+  </section>
+  <section class="overview-stats" aria-label="Source statistics">
+    <div><strong>2561</strong><span>Files</span></div>
+    <div><strong>1804601</strong><span>Lines</span></div>
+    <div><strong>46339</strong><span>Symbols</span></div>
+    <div><strong>27048</strong><span>Functions</span></div>
+    <div><strong>4759</strong><span>Types</span></div>
+    <div><strong>310</strong><span>Modules</span></div>
+  </section>
+  <section class="overview-section">
+    <h2>File Mix</h2>
+    <table class="overview-table"><thead><tr><th>Extension</th><th>Files</th></tr></thead><tbody><tr><td>.c</td><td>1539</td></tr><tr><td>.h</td><td>1011</td></tr><tr><td>.py</td><td>6</td></tr><tr><td>.cpp</td><td>5</td></tr></tbody></table>
+  </section>
+  <section class="overview-section">
+    <h2>Topics</h2>
+    <ol class="call-flow-list"><li><a href="source/src/bin/pg_dump/pg_dump.c.html#L421" target="source-view" onclick="if (parent !== window) { parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;source&quot;: &quot;source/src/bin/pg_dump/pg_dump.c.html#L421&quot;}, '*'); return false; }">main</a><span>Source representative · src/bin/pg_dump/pg_dump.c:421</span><code>main -> BuildArchiveDependencies -> CloseArchive -> ConnectDatabaseAhx -> CreateArchive -> InitDumpOptions -> NewRestoreOptions -> ...</code></li><li><a href="source/src/backend/postmaster/postmaster.c.html#L495" target="source-view" onclick="if (parent !== window) { parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;source&quot;: &quot;source/src/backend/postmaster/postmaster.c.html#L495&quot;}, '*'); return false; }">PostmasterMain</a><span>Source representative · src/backend/postmaster/postmaster.c:495</span><code>PostmasterMain -> AddToDataDirLockFile -> ApplyLauncherRegister -> ChangeToDataDir -> CheckDateTokenTables -> CreateDataDirLockFile -> CreateOptsFile -> ...</code></li><li><a href="source/src/backend/tcop/postgres.c.html#L4277" target="source-view" onclick="if (parent !== window) { parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;source&quot;: &quot;source/src/backend/tcop/postgres.c.html#L4277&quot;}, '*'); return false; }">PostgresMain</a><span>Source representative · src/backend/tcop/postgres.c:4277</span><code>PostgresMain -> AbortCurrentTransaction -> AbortTransaction -> BaseInit -> BeginReportingGUCOptions -> DropPreparedStatement -> EmitErrorReport -> ...</code></li><li><a href="source/src/backend/access/transam/parallel.c.html#L1311" target="source-view" onclick="if (parent !== window) { parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/parallel.c.html#L1311&quot;}, '*'); return false; }">ParallelWorkerMain</a><span>Source representative · src/backend/access/transam/parallel.c:1311</span><code>ParallelWorkerMain -> AttachSerializableXact -> AttachSession -> BackgroundWorkerInitializeConnectionByOid -> BackgroundWorkerUnblockSignals -> BecomeLockGroupMember -> CommitTransactionCommand -> ...</code></li><li><a href="wiki/src/backend/executor/nodeHash.c.html" target="wiki-view">File: src/backend/executor/nodeHash.c</a><span>制御フローとデータフロー</span><p>1. <strong>初期化</strong>:</p>
+<ul>
+<li>計画時に計算された行数や幅をもとに、プランナと共通の <code>ExecChooseHashTableSize</code> でバケット数とバッチ数を算出する。</li>
+<li><code>ExecHashTableCreate</code> が呼ばれ、クエリ用メモリコンテキスト下に <code>hashCxt</code> と、その子としてタプル格納用の <code>batchCxt</code>, <code>spillCxt</code> を作成する。</li>
+<p>2. <strong>構築 (Build)</strong>:</p>
+<li><code>MultiExecHash</code> から <code>MultiExecPrivateHash</code>（または並列版）が起動される。</li>
+<li>子ノードからタプルをフェッチし、ハッシュ式を評価してハッシュ値を得る。</li>
+<li>スキュー最適化が有効な場合はスキューバケットへ挿入。それ以外は <code>ExecHashTableInsert</code> を呼び出し、現在のバッチ（<code>curbatch</code>）に一致すればメモリ上のチェイン構造にプッシュし、一致しなければ一時ファイルへ保存する。</li>
+<li>メモリ使用量が制限（<code>spaceAllowed</code>）を超えると、<code>ExecHashIncreaseNumBatches</code> が自動的にバッチ数を倍増させ、既存のインメモリタプルを再分配（リパーティション）する。</li>
+<p>3. <strong>走査 (Probe / Scan)</strong>:</p>
+<li>結合実行時に <code>nodeHashjoin.c</code> から <code>ExecScanHashBucket</code> が呼ばれ、ハッシュ値の合致するエントリを辿りながら結合条件（<code>hashclauses</code>）を評価する。</li>
+<li>外部結合のアンマッチ行出力時には <code>ExecScanHashTableForUnmatched</code> が使われ、マッチフラグが立っていない内側タプルを順次返す。</li>
+<p>4. <strong>終了</strong>: <code>ExecEndHash</code> を経て、関連するメモリコンテキストの削除や一時ファイルのクローズが行われる。</p>
+</ul></li><li><a href="wiki/src/backend/executor/nodeHashjoin.c.html" target="wiki-view">File: src/backend/executor/nodeHashjoin.c</a><span>制御フローとデータフロー</span><p>1. <strong>初期化フェーズ (<code>ExecInitHashJoin</code>)</strong>:</p>
+<ul>
+<li>結合種別（INNER, LEFT, RIGHT, FULL, ANTI, SEMI 等）を解析し、必要に応じてヌル拡張用のスロット（<code>hj_NullInnerTupleSlot</code> / <code>hj_NullOuterTupleSlot</code>）を割り当てる。</li>
+<li>結合キーに対するハッシュ関数（<code>ExecBuildHash32Expr</code>）を構築する。</li>
+<p>2. <strong>実行フェーズ (<code>ExecHashJoinImpl</code> の状態マシン)</strong>:</p>
+<li><code>HJ_BUILD_HASHTABLE</code>: インナー側プランを実行してハッシュテーブルを構築する（並列時はバリアで同期）。</li>
+<li><code>HJ_NEED_NEW_OUTER</code>: アウター側からタプルを取得し、ハッシュ値を計算する。現在のバッチに属さない場合は <code>ExecHashJoinSaveTuple</code> で一時ファイルへスピルする。</li>
+<li><code>HJ_SCAN_BUCKET</code>: ハッシュバケット（またはスキューバケット）をスキャンし、結合条件（<code>joinqual</code>）および非ハッシュ条件（<code>otherqual</code>）を評価してマッチしたタプルを射影・返却する。</li>
+<li><code>HJ_FILL_OUTER_TUPLE</code>, <code>HJ_FILL_INNER_TUPLES</code>, <code>HJ_FILL_OUTER/INNER_NULL_TUPLES</code>: 外部結合におけるマッチしなかったタプルやヌルキー付きタプルを補完・出力する。</li>
+<li><code>HJ_NEED_NEW_BATCH</code>: 現在のバッチが終了した場合、次バッチへ切り替えてインナー側をリロードする。</li>
+</ul></li><li><a href="wiki/src/backend/utils/adt/jsonfuncs.c.html" target="wiki-view">File: src/backend/utils/adt/jsonfuncs.c</a><span>制御フローとデータフロー</span><ul>
+<li><strong>パースとイベント駆動型走査</strong>: テキストベースのJSON関数（<code>json_get_*</code>, <code>json_each</code>, <code>json_strip_nulls</code> など）は、<code>makeJsonLexContext</code> でレキサーを初期化し、<code>pg_parse_json</code> に <code>JsonSemAction</code>（セマンティックアクションのコールバック群）を渡してドキュメントをストリーミング走査します。</li>
+<li><strong>JSONBの反復処理</strong>: JSONB関数（<code>jsonb_object_keys</code>, <code>jsonb_each</code>, <code>jsonb_set</code> など）は、<code>JsonbIteratorInit</code> と <code>JsonbIteratorNext</code> を用いてバイナリツリーを直接イテレートし、<code>WJB_KEY</code>, <code>WJB_VALUE</code>, <code>WJB_ELEM</code> などのトークンを処理します。</li>
+<li><strong>レコードポップレートの流れ</strong>: <code>json_populate_record</code> は、対象のコンポジット型から <code>TupleDesc</code> を取得し、JSONオブジェクトをハッシュ（<code>get_json_object_as_hash</code>）またはJSONBコンテナとして保持します。各列の属性名に対応する値を <code>populate_record_field</code> 経由で取得し、スカラー、配列、サブコンポジット、またはドメインの型I/O関数を安全に呼び出して（<code>InputFunctionCallSafe</code>）、最終的に <code>heap_form_tuple</code> でヒープタプルを構築します。</li>
+<li><strong>エラーハンドリング</strong>: <code>escontext</code>（<code>ErrorSaveContext</code>）が渡された場合、パースエラーや型変換エラーは <code>errsave</code> を通じてソフトエラーとして捕捉され、ハードクラッシュ（<code>ereport(ERROR)</code>）の代わりに処理が中断されます。</li>
+</ul></li></ol>
+  </section>
+</main><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

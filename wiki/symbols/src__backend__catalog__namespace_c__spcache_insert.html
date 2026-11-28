@@ -1,0 +1,99 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__catalog__namespace_c__spcache_insert.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/catalog/namespace.c.html#L374" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__namespace_c__spcache_insert.html&quot;}, '*');">spcache_insert</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/catalog/namespace.c:374</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__catalog.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__catalog.html&quot;, &quot;source&quot;: &quot;source/src/backend/catalog/aclchk.c.html&quot;}, '*');"><code>module:src/backend/catalog</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static SearchPathCacheEntry * spcache_insert(const char *searchPath, Oid roleid)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>const char *searchPath</code>, <code>Oid roleid</code></li>
+<li>戻り値: <code>SearchPathCacheEntry *</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 14)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/catalog/namespace.c.html#L4328" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__namespace_c__cachedNamespacePath.html&quot;}, '*');"><code>cachedNamespacePath</code></a>, <a class="wiki-source-link" href="../../source/src/backend/catalog/namespace.c.html#L4749" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__namespace_c__check_search_path.html&quot;}, '*');"><code>check_search_path</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/utils/mmgr/mcxt.c.html#L1903" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__mcxt_c__MemoryContextStrdup.html&quot;}, '*');"><code>MemoryContextStrdup</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/catalog/namespace.c.html#L4328" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__namespace_c__cachedNamespacePath.html&quot;}, '*');"><code>cachedNamespacePath</code></a> at <code>src/backend/catalog/namespace.c:4336:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__catalog__namespace_c__spcache_insert.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__namespace_c__spcache_insert.html&quot;, &quot;source&quot;: &quot;source/src/backend/catalog/namespace.c.html#L374&quot;}, '*');"><code>symbol:src/backend/catalog/namespace.c#spcache_insert</code></a>), <a class="wiki-source-link" href="../../source/src/backend/catalog/namespace.c.html#L4749" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__namespace_c__check_search_path.html&quot;}, '*');"><code>check_search_path</code></a> at <code>src/backend/catalog/namespace.c:4799:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__catalog__namespace_c__spcache_insert.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__namespace_c__spcache_insert.html&quot;, &quot;source&quot;: &quot;source/src/backend/catalog/namespace.c.html#L374&quot;}, '*');"><code>symbol:src/backend/catalog/namespace.c#spcache_insert</code></a>)</li>
+<li>呼び出しサイト: <code>strcmp</code> at <code>src/backend/catalog/namespace.c:379:3</code> (unresolved), <code>nsphash_lookup</code> at <code>src/backend/catalog/namespace.c:395:11</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/utils/mmgr/mcxt.c.html#L1903" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__mcxt_c__MemoryContextStrdup.html&quot;}, '*');"><code>MemoryContextStrdup</code></a> at <code>src/backend/catalog/namespace.c:401:26</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__mmgr__mcxt_c__MemoryContextStrdup.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__mcxt_c__MemoryContextStrdup.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/mmgr/mcxt.c.html#L1903&quot;}, '*');"><code>symbol:src/backend/utils/mmgr/mcxt.c#MemoryContextStrdup</code></a>), <code>nsphash_insert</code> at <code>src/backend/catalog/namespace.c:402:12</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/catalog/namespace.c:403:4</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/timezone/zic.c.html#L310" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__zic_c__lookup.html&quot;}, '*');"><code>lookup</code></a>, <code>Oid</code>, <a class="wiki-source-link" href="../../source/src/backend/catalog/namespace.c.html#L173" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__namespace_c__SearchPathCacheEntry.html&quot;}, '*');"><code>SearchPathCacheEntry</code></a>, <a class="wiki-source-link" href="../../source/src/backend/catalog/namespace.c.html#L167" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__namespace_c__SearchPathCacheKey.html&quot;}, '*');"><code>SearchPathCacheKey</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static SearchPathCacheEntry *
+spcache_insert(const char *searchPath, Oid roleid)
+{
+	if (LastSearchPathCacheEntry &amp;&amp;
+		LastSearchPathCacheEntry-&gt;key.roleid == roleid &amp;&amp;
+		strcmp(LastSearchPathCacheEntry-&gt;key.searchPath, searchPath) == 0)
+	{
+		return LastSearchPathCacheEntry;
+	}
+	else
+	{
+		SearchPathCacheEntry *entry;
+		SearchPathCacheKey cachekey = {
+			.searchPath = searchPath,
+			.roleid = roleid
+		};
+
+		/*
+		 * searchPath is not saved in SearchPathCacheContext. First perform a
+		 * lookup, and copy searchPath only if we need to create a new entry.
+		 */
+		entry = nsphash_lookup(SearchPathCache, cachekey);
+
+		if (!entry)
+		{
+			bool		found;
+
+			cachekey.searchPath = MemoryContextStrdup(SearchPathCacheContext, searchPath);
+			entry = nsphash_insert(SearchPathCache, cachekey, &amp;found);
+			Assert(!found);
+
+			entry-&gt;oidlist = NIL;
+			entry-&gt;finalPath = NIL;
+			entry-&gt;firstNS = InvalidOid;
+			entry-&gt;temp_missing = false;
+			entry-&gt;forceRecompute = false;
+			/* do not touch entry-&gt;status, used by simplehash */
+		}
+
+		LastSearchPathCacheEntry = entry;
+		return entry;
+	}
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

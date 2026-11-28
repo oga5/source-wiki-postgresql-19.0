@@ -1,0 +1,113 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__storage__ipc__signalfuncs_c__pg_wait_until_termination.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/storage/ipc/signalfuncs.c.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__signalfuncs_c__pg_wait_until_termination.html&quot;}, '*');">pg_wait_until_termination</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/storage/ipc/signalfuncs.c:166</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__storage__ipc.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__storage__ipc.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/barrier.c.html&quot;}, '*');"><code>module:src/backend/storage/ipc</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static bool pg_wait_until_termination(int pid, int64 timeout)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>int pid</code>, <code>int64 timeout</code></li>
+<li>戻り値: <code>bool</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 23)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/signalfuncs.c.html#L234" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__signalfuncs_c__pg_terminate_backend.html&quot;}, '*');"><code>pg_terminate_backend</code></a></li>
+<li>呼び出し先: <code>errcode</code>, <code>errmsg</code>, <a class="wiki-source-link" href="../../source/src/backend/utils/error/elog.c.html#L1378" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg_plural.html&quot;}, '*');"><code>errmsg_plural</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/latch.c.html#L373" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__latch_c__ResetLatch.html&quot;}, '*');"><code>ResetLatch</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/latch.c.html#L171" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__latch_c__WaitLatch.html&quot;}, '*');"><code>WaitLatch</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/signalfuncs.c.html#L234" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__signalfuncs_c__pg_terminate_backend.html&quot;}, '*');"><code>pg_terminate_backend</code></a> at <code>src/backend/storage/ipc/signalfuncs.c:274:18</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__ipc__signalfuncs_c__pg_wait_until_termination.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__signalfuncs_c__pg_wait_until_termination.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/signalfuncs.c.html#L166&quot;}, '*');"><code>symbol:src/backend/storage/ipc/signalfuncs.c#pg_wait_until_termination</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/port/win32_port.h.html#L490" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/port/win32_port.h.html&quot;}, '*');"><code>kill</code></a> at <code>src/backend/storage/ipc/signalfuncs.c:191:7</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/storage/ipc/signalfuncs.c:196:5</code> (unresolved), <code>errcode</code> at <code>src/backend/storage/ipc/signalfuncs.c:197:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/backend/storage/ipc/signalfuncs.c:198:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/include/miscadmin.h.html#L125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/miscadmin.h.html&quot;}, '*');"><code>CHECK_FOR_INTERRUPTS</code></a> at <code>src/backend/storage/ipc/signalfuncs.c:203:3</code> (macro), <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/latch.c.html#L171" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__latch_c__WaitLatch.html&quot;}, '*');"><code>WaitLatch</code></a> at <code>src/backend/storage/ipc/signalfuncs.c:205:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__ipc__latch_c__WaitLatch.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__latch_c__WaitLatch.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/latch.c.html#L171&quot;}, '*');"><code>symbol:src/backend/storage/ipc/latch.c#WaitLatch</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/latch.c.html#L373" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__latch_c__ResetLatch.html&quot;}, '*');"><code>ResetLatch</code></a> at <code>src/backend/storage/ipc/signalfuncs.c:210:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__ipc__latch_c__ResetLatch.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__latch_c__ResetLatch.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/latch.c.html#L373&quot;}, '*');"><code>symbol:src/backend/storage/ipc/latch.c#ResetLatch</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/storage/ipc/signalfuncs.c:215:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/utils/error/elog.c.html#L1378" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg_plural.html&quot;}, '*');"><code>errmsg_plural</code></a> at <code>src/backend/storage/ipc/signalfuncs.c:216:5</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg_plural.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg_plural.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1378&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg_plural</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>int64</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>static bool
+pg_wait_until_termination(int pid, int64 timeout)
+{
+	/*
+	 * Wait in steps of waittime milliseconds until this function exits or
+	 * timeout.
+	 */
+	int64		waittime = 100;
+
+	/*
+	 * Initially remaining time is the entire timeout specified by the user.
+	 */
+	int64		remainingtime = timeout;
+
+	/*
+	 * Check existence of the backend. If the backend still exists, then wait
+	 * for waittime milliseconds, again check for the existence. Repeat this
+	 * until timeout or an error occurs or a pending interrupt such as query
+	 * cancel gets processed.
+	 */
+	do
+	{
+		if (remainingtime &lt; waittime)
+			waittime = remainingtime;
+
+		if (kill(pid, 0) == -1)
+		{
+			if (errno == ESRCH)
+				return true;
+			else
+				ereport(ERROR,
+						(errcode(ERRCODE_INTERNAL_ERROR),
+						 errmsg(&quot;could not check the existence of the backend with PID %d: %m&quot;,
+								pid)));
+		}
+
+		/* Process interrupts, if any, before waiting */
+		CHECK_FOR_INTERRUPTS();
+
+		(void) WaitLatch(MyLatch,
+						 WL_LATCH_SET | WL_TIMEOUT | WL_EXIT_ON_PM_DEATH,
+						 waittime,
+						 WAIT_EVENT_BACKEND_TERMINATION);
+
+		ResetLatch(MyLatch);
+
+		remainingtime -= waittime;
+	} while (remainingtime &gt; 0);
+
+	ereport(WARNING,
+			(errmsg_plural(&quot;backend with PID %d did not terminate within %&quot; PRId64 &quot; millisecond&quot;,
+						   &quot;backend with PID %d did not terminate within %&quot; PRId64 &quot; milliseconds&quot;,
+						   timeout,
+						   pid, timeout)));
+
+	return false;
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

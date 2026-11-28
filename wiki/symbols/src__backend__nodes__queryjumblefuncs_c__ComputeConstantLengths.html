@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__nodes__queryjumblefuncs_c__ComputeConstantLengths.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/nodes/queryjumblefuncs.c.html#L821" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__queryjumblefuncs_c__ComputeConstantLengths.html&quot;}, '*');">ComputeConstantLengths</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/nodes/queryjumblefuncs.c:821</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__nodes.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__nodes.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/bitmapset.c.html&quot;}, '*');"><code>module:src/backend/nodes</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>LocationLen * ComputeConstantLengths(const JumbleState *jstate, const char *query, int query_loc)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>const JumbleState *jstate</code>, <code>const char *query</code>, <code>int query_loc</code></li>
+<li>戻り値: <code>LocationLen *</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 29)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/contrib/pg_stat_statements/pg_stat_statements.c.html#L2811" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_stat_statements__pg_stat_statements_c__generate_normalized_query.html&quot;}, '*');"><code>generate_normalized_query</code></a></li>
+<li>呼び出し先: なし</li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/contrib/pg_stat_statements/pg_stat_statements.c.html#L2811" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_stat_statements__pg_stat_statements_c__generate_normalized_query.html&quot;}, '*');"><code>generate_normalized_query</code></a> at <code>contrib/pg_stat_statements/pg_stat_statements.c:2836:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__queryjumblefuncs_c__ComputeConstantLengths.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__queryjumblefuncs_c__ComputeConstantLengths.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/queryjumblefuncs.c.html#L821&quot;}, '*');"><code>symbol:src/backend/nodes/queryjumblefuncs.c#ComputeConstantLengths</code></a>)</li>
+<li>呼び出しサイト: <code>palloc_array</code> at <code>src/backend/nodes/queryjumblefuncs.c:835:9</code> (unresolved), <code>memcpy</code> at <code>src/backend/nodes/queryjumblefuncs.c:836:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/port.h.html#L496" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/port.h.html&quot;}, '*');"><code>qsort</code></a> at <code>src/backend/nodes/queryjumblefuncs.c:843:3</code> (unresolved), <code>scanner_init</code> at <code>src/backend/nodes/queryjumblefuncs.c:847:14</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/nodes/queryjumblefuncs.c:874:3</code> (unresolved), <code>core_yylex</code> at <code>src/backend/nodes/queryjumblefuncs.c:882:10</code> (unresolved), <code>core_yylex</code> at <code>src/backend/nodes/queryjumblefuncs.c:908:12</code> (unresolved), <code>strlen</code> at <code>src/backend/nodes/queryjumblefuncs.c:917:22</code> (unresolved), <code>scanner_finish</code> at <code>src/backend/nodes/queryjumblefuncs.c:927:2</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/include/parser/scanner.h.html#L66" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__parser__scanner_h__core_yy_extra_type.html&quot;}, '*');"><code>core_yy_extra_type</code></a>, <a class="wiki-source-link" href="../../source/src/include/parser/scanner.h.html#L118" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__parser__scanner_h__core_yyscan_t.html&quot;}, '*');"><code>core_yyscan_t</code></a>, <a class="wiki-source-link" href="../../source/src/include/parser/scanner.h.html#L29" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__parser__scanner_h__core_YYSTYPE.html&quot;}, '*');"><code>core_YYSTYPE</code></a>, <code>JumbleState</code>, <a class="wiki-source-link" href="../../source/src/include/nodes/queryjumble.h.html#L22" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__queryjumble_h__LocationLen.html&quot;}, '*');"><code>LocationLen</code></a>, <a class="wiki-source-link" href="../../source/src/include/nodes/plannodes.h.html#L1141" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__Sort.html&quot;}, '*');"><code>Sort</code></a>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/ecpglib/ecpglib_extern.h.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__ecpglib__ecpglib_extern_h__statement.html&quot;}, '*');"><code>statement</code></a>, <code>string</code>, <a class="wiki-source-link" href="../../source/src/include/snowball/libstemmer/api.h.html#L4" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__snowball__libstemmer__api_h__symbol.html&quot;}, '*');"><code>symbol</code></a>, <a class="wiki-source-link" href="../../source/src/include/c.h.html#L795" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>text</code></a>, <code>token</code>, <code>YYLTYPE</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>LocationLen *
+ComputeConstantLengths(const JumbleState *jstate, const char *query,
+					   int query_loc)
+{
+	LocationLen *locs;
+	core_yyscan_t yyscanner;
+	core_yy_extra_type yyextra;
+	core_YYSTYPE yylval;
+	YYLTYPE		yylloc;
+
+	if (jstate-&gt;clocations_count == 0)
+		return NULL;
+
+	/* Copy constant locations to avoid modifying jstate */
+	locs = palloc_array(LocationLen, jstate-&gt;clocations_count);
+	memcpy(locs, jstate-&gt;clocations, jstate-&gt;clocations_count * sizeof(LocationLen));
+
+	/*
+	 * Sort the records by location so that we can process them in order while
+	 * scanning the query text.
+	 */
+	if (jstate-&gt;clocations_count &gt; 1)
+		qsort(locs, jstate-&gt;clocations_count,
+			  sizeof(LocationLen), CompLocation);
+
+	/* initialize the flex scanner --- should match raw_parser() */
+	yyscanner = scanner_init(query,
+							 &amp;yyextra,
+							 &amp;ScanKeywords,
+							 ScanKeywordTokens);
+
+	/* Search for each constant, in sequence */
+	for (int i = 0; i &lt; jstate-&gt;clocations_count; i++)
+	{
+		int			loc;
+		int			tok;
+
+		/* Ignore constants after the first one in the same location */
+		if (i &gt; 0 &amp;&amp; locs[i].location == locs[i - 1].location)
+		{
+			locs[i].length = -1;
+			continue;
+		}
+
+		if (locs[i].squashed)
+			continue;			/* squashable list, ignore */
+
+		/*
+		 * Adjust the constant&#x27;s location using the provided starting location
+		 * of the current statement.  This allows us to avoid scanning a
+		 * multi-statement string from the beginning.
+		 */
+		loc = locs[i].location - query_loc;
+		Assert(loc &gt;= 0);
+
+		/*
+		 * We have a valid location for a constant that&#x27;s not a dupe. Lex
+		 * tokens until we find the desired constant.
+		 */
+		for (;;)</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

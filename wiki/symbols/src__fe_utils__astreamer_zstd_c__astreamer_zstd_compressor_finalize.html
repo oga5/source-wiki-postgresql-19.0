@@ -1,0 +1,104 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__fe_utils__astreamer_zstd_c__astreamer_zstd_compressor_finalize.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/fe_utils/astreamer_zstd.c.html#L191" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__fe_utils__astreamer_zstd_c__astreamer_zstd_compressor_finalize.html&quot;}, '*');">astreamer_zstd_compressor_finalize</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/fe_utils/astreamer_zstd.c:191</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__fe_utils.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__fe_utils.html&quot;, &quot;source&quot;: &quot;source/src/fe_utils/archive.c.html&quot;}, '*');"><code>module:src/fe_utils</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static void astreamer_zstd_compressor_finalize(astreamer *streamer)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>astreamer *streamer</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 21)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: なし</li>
+<li>呼び出し先: なし</li>
+<li>呼び出し元サイト: なし</li>
+<li>呼び出しサイト: <code>ZSTD_compressBound</code> at <code>src/fe_utils/astreamer_zstd.c:200:24</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/fe_utils/astreamer.h.html#L150" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__fe_utils__astreamer_h__astreamer_content.html&quot;}, '*');"><code>astreamer_content</code></a> at <code>src/fe_utils/astreamer_zstd.c:209:4</code> (unresolved), <code>ZSTD_compressStream2</code> at <code>src/fe_utils/astreamer_zstd.c:220:18</code> (unresolved), <code>ZSTD_isError</code> at <code>src/fe_utils/astreamer_zstd.c:224:7</code> (unresolved), <code>pg_fatal</code> at <code>src/fe_utils/astreamer_zstd.c:225:4</code> (macro), <code>ZSTD_getErrorName</code> at <code>src/fe_utils/astreamer_zstd.c:226:7</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/fe_utils/astreamer.h.html#L150" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__fe_utils__astreamer_h__astreamer_content.html&quot;}, '*');"><code>astreamer_content</code></a> at <code>src/fe_utils/astreamer_zstd.c:232:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/fe_utils/astreamer.h.html#L160" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__fe_utils__astreamer_h__astreamer_finalize.html&quot;}, '*');"><code>astreamer_finalize</code></a> at <code>src/fe_utils/astreamer_zstd.c:237:2</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/include/fe_utils/astreamer.h.html#L40" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__fe_utils__astreamer_h__astreamer.html&quot;}, '*');"><code>astreamer</code></a>, <a class="wiki-source-link" href="../../source/src/fe_utils/astreamer_zstd.c.html#L29" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__fe_utils__astreamer_zstd_c__astreamer_zstd_frame.html&quot;}, '*');"><code>astreamer_zstd_frame</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static void
+astreamer_zstd_compressor_finalize(astreamer *streamer)
+{
+	astreamer_zstd_frame *mystreamer = (astreamer_zstd_frame *) streamer;
+	size_t		yet_to_flush;
+
+	do
+	{
+		ZSTD_inBuffer in = {NULL, 0, 0};
+		size_t		max_needed = ZSTD_compressBound(0);
+
+		/*
+		 * If the output buffer is not left with enough space, send the
+		 * compressed bytes to the next streamer, and empty the buffer.
+		 */
+		if (mystreamer-&gt;zstd_outBuf.size - mystreamer-&gt;zstd_outBuf.pos &lt;
+			max_needed)
+		{
+			astreamer_content(mystreamer-&gt;base.bbs_next, NULL,
+							  mystreamer-&gt;zstd_outBuf.dst,
+							  mystreamer-&gt;zstd_outBuf.pos,
+							  ASTREAMER_UNKNOWN);
+
+			/* Reset the ZSTD output buffer. */
+			mystreamer-&gt;zstd_outBuf.dst = mystreamer-&gt;base.bbs_buffer.data;
+			mystreamer-&gt;zstd_outBuf.size = mystreamer-&gt;base.bbs_buffer.maxlen;
+			mystreamer-&gt;zstd_outBuf.pos = 0;
+		}
+
+		yet_to_flush = ZSTD_compressStream2(mystreamer-&gt;cctx,
+											&amp;mystreamer-&gt;zstd_outBuf,
+											&amp;in, ZSTD_e_end);
+
+		if (ZSTD_isError(yet_to_flush))
+			pg_fatal(&quot;could not compress data: %s&quot;,
+					 ZSTD_getErrorName(yet_to_flush));
+
+	} while (yet_to_flush &gt; 0);
+
+	/* Make sure to pass any remaining bytes to the next streamer. */
+	if (mystreamer-&gt;zstd_outBuf.pos &gt; 0)
+		astreamer_content(mystreamer-&gt;base.bbs_next, NULL,
+						  mystreamer-&gt;zstd_outBuf.dst,
+						  mystreamer-&gt;zstd_outBuf.pos,
+						  ASTREAMER_UNKNOWN);
+
+	astreamer_finalize(mystreamer-&gt;base.bbs_next);
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

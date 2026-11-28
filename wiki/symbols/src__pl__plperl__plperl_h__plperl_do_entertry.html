@@ -1,0 +1,81 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__pl__plperl__plperl_h__plperl_do_entertry.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/pl/plperl/plperl.h.html#L491" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_h__plperl_do_entertry.html&quot;}, '*');">plperl_do_entertry</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/pl/plperl/plperl.h:491</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__pl__plperl.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__pl__plperl.html&quot;, &quot;source&quot;: &quot;source/src/pl/plperl/plperl.c.html&quot;}, '*');"><code>module:src/pl/plperl</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>inline void plperl_do_entertry(pTHX)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <a class="wiki-source-link" href="../../source/src/pl/plperl/ppport.h.html#L12555" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__ppport_h__pTHX.html&quot;}, '*');"><code>pTHX</code></a></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>medium</code> (score 7)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: なし</li>
+<li>呼び出し先: なし</li>
+<li>呼び出し元サイト: なし</li>
+<li>呼び出しサイト: <code>GvSV</code> at <code>src/pl/plperl/plperl.h:494:22</code> (unresolved), <code>GvSV</code> at <code>src/pl/plperl/plperl.h:499:2</code> (unresolved), <code>newSV</code> at <code>src/pl/plperl/plperl.h:499:19</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/pl/plperl/plperl.h:502:2</code> (unresolved), <code>memset</code> at <code>src/pl/plperl/plperl.h:503:2</code> (unresolved), <code>memset</code> at <code>src/pl/plperl/plperl.h:506:2</code> (unresolved), <code>(PL_ppaddr[OP_ENTERTRY])</code> at <code>src/pl/plperl/plperl.h:509:9</code> (indirect), <code>SvREFCNT_dec</code> at <code>src/pl/plperl/plperl.h:512:2</code> (unresolved), <code>GvSV</code> at <code>src/pl/plperl/plperl.h:512:15</code> (unresolved), <code>GvSV</code> at <code>src/pl/plperl/plperl.h:514:2</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/pl/plperl/ppport.h.html#L12555" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__ppport_h__pTHX.html&quot;}, '*');"><code>pTHX</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static inline void
+plperl_do_entertry(pTHX)
+{
+	SV		   *old_errsv = GvSV(PL_errgv);
+	LOGOP		et_op;
+	OP			child_op;
+
+	/* Replace ERRSV with a dummy SV, which ENTERTRY will clear */
+	GvSV(PL_errgv) = newSV(0);
+
+	/* We had better have disabled CATCH_GET, else this does the wrong thing */
+	Assert(!CATCH_GET);
+	memset(&amp;et_op, 0, sizeof(et_op));
+	et_op.op_flags = OPf_WANT_VOID;
+	/* We need a child OP, just to avoid a null-pointer dereference */
+	memset(&amp;child_op, 0, sizeof(child_op));
+	et_op.op_other = &amp;child_op;
+	PL_op = (OP *) &amp;et_op;
+	(void) (PL_ppaddr[OP_ENTERTRY]) (aTHX);
+
+	/* Release the dummy SV&#x27;s one and only refcnt */
+	SvREFCNT_dec(GvSV(PL_errgv));
+	/* ... and put back the old ERRSV value */
+	GvSV(PL_errgv) = old_errsv;
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

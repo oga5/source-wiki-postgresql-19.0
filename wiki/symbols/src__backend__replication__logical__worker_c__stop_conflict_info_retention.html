@@ -1,0 +1,90 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__replication__logical__worker_c__stop_conflict_info_retention.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/replication/logical/worker.c.html#L4858" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__worker_c__stop_conflict_info_retention.html&quot;}, '*');">stop_conflict_info_retention</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/replication/logical/worker.c:4858</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__replication__logical.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__replication__logical.html&quot;, &quot;source&quot;: &quot;source/src/backend/replication/logical/applyparallelworker.c.html&quot;}, '*');"><code>module:src/backend/replication/logical</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static void stop_conflict_info_retention(RetainDeadTuplesData *rdt_data)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>RetainDeadTuplesData *rdt_data</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 14)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/replication/logical/worker.c.html#L4477" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__worker_c__process_rdt_phase_transition.html&quot;}, '*');"><code>process_rdt_phase_transition</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/utils/error/elog.c.html#L1401" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errdetail.html&quot;}, '*');"><code>errdetail</code></a>, <code>errmsg</code>, <a class="wiki-source-link" href="../../source/src/backend/replication/logical/worker.c.html#L4975" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__worker_c__reset_retention_data_fields.html&quot;}, '*');"><code>reset_retention_data_fields</code></a>, <a class="wiki-source-link" href="../../source/src/backend/replication/logical/worker.c.html#L4936" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__worker_c__update_retention_status.html&quot;}, '*');"><code>update_retention_status</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/replication/logical/worker.c.html#L4477" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__worker_c__process_rdt_phase_transition.html&quot;}, '*');"><code>process_rdt_phase_transition</code></a> at <code>src/backend/replication/logical/worker.c:4496:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__replication__logical__worker_c__stop_conflict_info_retention.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__worker_c__stop_conflict_info_retention.html&quot;, &quot;source&quot;: &quot;source/src/backend/replication/logical/worker.c.html#L4858&quot;}, '*');"><code>symbol:src/backend/replication/logical/worker.c#stop_conflict_info_retention</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/backend/replication/logical/worker.c.html#L4936" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__worker_c__update_retention_status.html&quot;}, '*');"><code>update_retention_status</code></a> at <code>src/backend/replication/logical/worker.c:4869:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__replication__logical__worker_c__update_retention_status.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__worker_c__update_retention_status.html&quot;, &quot;source&quot;: &quot;source/src/backend/replication/logical/worker.c.html#L4936&quot;}, '*');"><code>symbol:src/backend/replication/logical/worker.c#update_retention_status</code></a>), <a class="wiki-source-link" href="../../source/src/include/storage/spin.h.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__spin_h__SpinLockAcquire.html&quot;}, '*');"><code>SpinLockAcquire</code></a> at <code>src/backend/replication/logical/worker.c:4872:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/storage/spin.h.html#L61" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__spin_h__SpinLockRelease.html&quot;}, '*');"><code>SpinLockRelease</code></a> at <code>src/backend/replication/logical/worker.c:4874:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/replication/logical/worker.c:4876:3</code> (unresolved), <code>errmsg</code> at <code>src/backend/replication/logical/worker.c:4877:5</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/error/elog.c.html#L1401" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errdetail.html&quot;}, '*');"><code>errdetail</code></a> at <code>src/backend/replication/logical/worker.c:4879:5</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errdetail.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errdetail.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1401&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errdetail</code></a>), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/replication/logical/worker.c:4882:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/transam.h.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/transam.h.html&quot;}, '*');"><code>TransactionIdIsValid</code></a> at <code>src/backend/replication/logical/worker.c:4882:10</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/replication/logical/worker.c.html#L4975" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__worker_c__reset_retention_data_fields.html&quot;}, '*');"><code>reset_retention_data_fields</code></a> at <code>src/backend/replication/logical/worker.c:4890:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__replication__logical__worker_c__reset_retention_data_fields.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__worker_c__reset_retention_data_fields.html&quot;, &quot;source&quot;: &quot;source/src/backend/replication/logical/worker.c.html#L4975&quot;}, '*');"><code>symbol:src/backend/replication/logical/worker.c#reset_retention_data_fields</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/interfaces/ecpg/test/expected/preproc-init.c.html#L82" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__test__expected__preproc-init_c__e.html&quot;}, '*');"><code>e</code></a>, <a class="wiki-source-link" href="../../source/src/backend/replication/logical/worker.c.html#L407" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__worker_c__RetainDeadTuplesData.html&quot;}, '*');"><code>RetainDeadTuplesData</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static void
+stop_conflict_info_retention(RetainDeadTuplesData *rdt_data)
+{
+	/* Stop retention if not yet */
+	if (MySubscription-&gt;retentionactive)
+	{
+		/*
+		 * If the retention status cannot be updated (e.g., due to active
+		 * transaction), skip further processing to avoid inconsistent
+		 * retention behavior.
+		 */
+		if (!update_retention_status(false))
+			return;
+
+		SpinLockAcquire(&amp;MyLogicalRepWorker-&gt;relmutex);
+		MyLogicalRepWorker-&gt;oldest_nonremovable_xid = InvalidTransactionId;
+		SpinLockRelease(&amp;MyLogicalRepWorker-&gt;relmutex);
+
+		ereport(LOG,
+				errmsg(&quot;logical replication worker for subscription \&quot;%s\&quot; has stopped retaining the information for detecting conflicts&quot;,
+					   MySubscription-&gt;name),
+				errdetail(&quot;Retention is stopped because the apply process has not caught up with the publisher within the configured max_retention_duration.&quot;));
+	}
+
+	Assert(!TransactionIdIsValid(MyLogicalRepWorker-&gt;oldest_nonremovable_xid));
+
+	/*
+	 * If retention has been stopped, reset to the initial phase to retry
+	 * resuming retention. This reset is required to recalculate the current
+	 * wait time and resume retention if the time falls within
+	 * max_retention_duration.
+	 */
+	reset_retention_data_fields(rdt_data);
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

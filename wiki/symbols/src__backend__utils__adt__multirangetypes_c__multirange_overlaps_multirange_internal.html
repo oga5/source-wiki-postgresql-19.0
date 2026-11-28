@@ -1,0 +1,112 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__utils__adt__multirangetypes_c__multirange_overlaps_multirange_internal.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/utils/adt/multirangetypes.c.html#L2098" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__multirangetypes_c__multirange_overlaps_multirange_internal.html&quot;}, '*');">multirange_overlaps_multirange_internal</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/utils/adt/multirangetypes.c:2098</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__utils__adt.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__utils__adt.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/acl.c.html&quot;}, '*');"><code>module:src/backend/utils/adt</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>bool multirange_overlaps_multirange_internal(TypeCacheEntry *rangetyp, const MultirangeType *mr1, const MultirangeType *mr2)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>TypeCacheEntry *rangetyp</code>, <code>const MultirangeType *mr1</code>, <code>const MultirangeType *mr2</code></li>
+<li>戻り値: <code>bool</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 18)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/utils/adt/multirangetypes.c.html#L2043" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__multirangetypes_c__multirange_overlaps_multirange.html&quot;}, '*');"><code>multirange_overlaps_multirange</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/utils/adt/multirangetypes.c.html#L756" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__multirangetypes_c__multirange_get_bounds.html&quot;}, '*');"><code>multirange_get_bounds</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/multirangetypes.c.html#L870" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__multirangetypes_c__range_bounds_overlaps.html&quot;}, '*');"><code>range_bounds_overlaps</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/rangetypes.c.html#L2272" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_c__range_cmp_bounds.html&quot;}, '*');"><code>range_cmp_bounds</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/utils/adt/multirangetypes.c.html#L2043" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__multirangetypes_c__multirange_overlaps_multirange.html&quot;}, '*');"><code>multirange_overlaps_multirange</code></a> at <code>src/backend/utils/adt/multirangetypes.c:2052:17</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__multirangetypes_c__multirange_overlaps_multirange_internal.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__multirangetypes_c__multirange_overlaps_multirange_internal.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/multirangetypes.c.html#L2098&quot;}, '*');"><code>symbol:src/backend/utils/adt/multirangetypes.c#multirange_overlaps_multirange_internal</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/utils/multirangetypes.h.html#L42" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/multirangetypes.h.html&quot;}, '*');"><code>MultirangeIsEmpty</code></a> at <code>src/backend/utils/adt/multirangetypes.c:2116:6</code> (macro), <a class="wiki-source-link" href="../../source/src/include/utils/multirangetypes.h.html#L42" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/multirangetypes.h.html&quot;}, '*');"><code>MultirangeIsEmpty</code></a> at <code>src/backend/utils/adt/multirangetypes.c:2116:32</code> (macro), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/multirangetypes.c.html#L756" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__multirangetypes_c__multirange_get_bounds.html&quot;}, '*');"><code>multirange_get_bounds</code></a> at <code>src/backend/utils/adt/multirangetypes.c:2130:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__multirangetypes_c__multirange_get_bounds.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__multirangetypes_c__multirange_get_bounds.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/multirangetypes.c.html#L756&quot;}, '*');"><code>symbol:src/backend/utils/adt/multirangetypes.c#multirange_get_bounds</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/multirangetypes.c.html#L756" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__multirangetypes_c__multirange_get_bounds.html&quot;}, '*');"><code>multirange_get_bounds</code></a> at <code>src/backend/utils/adt/multirangetypes.c:2133:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__multirangetypes_c__multirange_get_bounds.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__multirangetypes_c__multirange_get_bounds.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/multirangetypes.c.html#L756&quot;}, '*');"><code>symbol:src/backend/utils/adt/multirangetypes.c#multirange_get_bounds</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/rangetypes.c.html#L2272" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_c__range_cmp_bounds.html&quot;}, '*');"><code>range_cmp_bounds</code></a> at <code>src/backend/utils/adt/multirangetypes.c:2136:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__rangetypes_c__range_cmp_bounds.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_c__range_cmp_bounds.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/rangetypes.c.html#L2272&quot;}, '*');"><code>symbol:src/backend/utils/adt/rangetypes.c#range_cmp_bounds</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/multirangetypes.c.html#L756" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__multirangetypes_c__multirange_get_bounds.html&quot;}, '*');"><code>multirange_get_bounds</code></a> at <code>src/backend/utils/adt/multirangetypes.c:2140:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__multirangetypes_c__multirange_get_bounds.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__multirangetypes_c__multirange_get_bounds.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/multirangetypes.c.html#L756&quot;}, '*');"><code>symbol:src/backend/utils/adt/multirangetypes.c#multirange_get_bounds</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/multirangetypes.c.html#L870" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__multirangetypes_c__range_bounds_overlaps.html&quot;}, '*');"><code>range_bounds_overlaps</code></a> at <code>src/backend/utils/adt/multirangetypes.c:2147:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__multirangetypes_c__range_bounds_overlaps.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__multirangetypes_c__range_bounds_overlaps.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/multirangetypes.c.html#L870&quot;}, '*');"><code>symbol:src/backend/utils/adt/multirangetypes.c#range_bounds_overlaps</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>int32</code>, <a class="wiki-source-link" href="../../source/src/include/utils/multirangetypes.h.html#L26" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__multirangetypes_h__MultirangeType.html&quot;}, '*');"><code>MultirangeType</code></a>, <code>RangeBound</code>, <code>TypeCacheEntry</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>bool
+multirange_overlaps_multirange_internal(TypeCacheEntry *rangetyp,
+										const MultirangeType *mr1,
+										const MultirangeType *mr2)
+{
+	int32		range_count1;
+	int32		range_count2;
+	int32		i1;
+	int32		i2;
+	RangeBound	lower1,
+				upper1,
+				lower2,
+				upper2;
+
+	/*
+	 * Empties never overlap, even with empties. (This seems strange since
+	 * they *do* contain each other, but we want to follow how ranges work.)
+	 */
+	if (MultirangeIsEmpty(mr1) || MultirangeIsEmpty(mr2))
+		return false;
+
+	range_count1 = mr1-&gt;rangeCount;
+	range_count2 = mr2-&gt;rangeCount;
+
+	/*
+	 * Every range in mr1 gets a chance to overlap with the ranges in mr2, but
+	 * we can use their ordering to avoid O(n^2). This is similar to
+	 * range_overlaps_multirange where r1 : r2 :: mrr : r, but there if we
+	 * don&#x27;t find an overlap with r we&#x27;re done, and here if we don&#x27;t find an
+	 * overlap with r2 we try the next r2.
+	 */
+	i1 = 0;
+	multirange_get_bounds(rangetyp, mr1, i1, &amp;lower1, &amp;upper1);
+	for (i1 = 0, i2 = 0; i2 &lt; range_count2; i2++)
+	{
+		multirange_get_bounds(rangetyp, mr2, i2, &amp;lower2, &amp;upper2);
+
+		/* Discard r1s while r1 &lt;&lt; r2 */
+		while (range_cmp_bounds(rangetyp, &amp;upper1, &amp;lower2) &lt; 0)
+		{
+			if (++i1 &gt;= range_count1)
+				return false;
+			multirange_get_bounds(rangetyp, mr1, i1, &amp;lower1, &amp;upper1);
+		}
+
+		/*
+		 * If r1 &amp;&amp; r2, we&#x27;re done, otherwise we failed to find an overlap for
+		 * r2, so go to the next one.
+		 */
+		if (range_bounds_overlaps(rangetyp, &amp;lower1, &amp;upper1, &amp;lower2, &amp;upper2))
+			return true;
+	}
+
+	/* We looked through all of mr2 without finding an overlap */
+	return false;
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

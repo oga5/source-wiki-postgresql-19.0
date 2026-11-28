@@ -1,0 +1,93 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__optimizer__prep__prepjointree_c__is_safe_append_member.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/optimizer/prep/prepjointree.c.html#L2462" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepjointree_c__is_safe_append_member.html&quot;}, '*');">is_safe_append_member</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/optimizer/prep/prepjointree.c:2462</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__optimizer__prep.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__optimizer__prep.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/prep/prepagg.c.html&quot;}, '*');"><code>module:src/backend/optimizer/prep</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static bool is_safe_append_member(Query *subquery)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>Query *subquery</code></li>
+<li>戻り値: <code>bool</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 20)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/optimizer/prep/prepjointree.c.html#L1424" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepjointree_c__pull_up_simple_subquery.html&quot;}, '*');"><code>pull_up_simple_subquery</code></a>, <a class="wiki-source-link" href="../../source/src/backend/optimizer/prep/prepjointree.c.html#L1279" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepjointree_c__pull_up_subqueries_recurse.html&quot;}, '*');"><code>pull_up_subqueries_recurse</code></a></li>
+<li>呼び出し先: なし</li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/optimizer/prep/prepjointree.c.html#L1279" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepjointree_c__pull_up_subqueries_recurse.html&quot;}, '*');"><code>pull_up_subqueries_recurse</code></a> at <code>src/backend/optimizer/prep/prepjointree.c:1305:5</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__prep__prepjointree_c__is_safe_append_member.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepjointree_c__is_safe_append_member.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/prep/prepjointree.c.html#L2462&quot;}, '*');"><code>symbol:src/backend/optimizer/prep/prepjointree.c#is_safe_append_member</code></a>), <a class="wiki-source-link" href="../../source/src/backend/optimizer/prep/prepjointree.c.html#L1424" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepjointree_c__pull_up_simple_subquery.html&quot;}, '*');"><code>pull_up_simple_subquery</code></a> at <code>src/backend/optimizer/prep/prepjointree.c:1563:36</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__prep__prepjointree_c__is_safe_append_member.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepjointree_c__is_safe_append_member.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/prep/prepjointree.c.html#L2462&quot;}, '*');"><code>symbol:src/backend/optimizer/prep/prepjointree.c#is_safe_append_member</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/optimizer/prep/prepjointree.c:2481:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/nodes/nodes.h.html#L162" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/nodes.h.html&quot;}, '*');"><code>IsA</code></a> at <code>src/backend/optimizer/prep/prepjointree.c:2481:9</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/nodes/nodes.h.html#L162" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/nodes.h.html&quot;}, '*');"><code>IsA</code></a> at <code>src/backend/optimizer/prep/prepjointree.c:2486:9</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L151" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pg_list_h__list_length.html&quot;}, '*');"><code>list_length</code></a> at <code>src/backend/optimizer/prep/prepjointree.c:2490:7</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L178" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/pg_list.h.html&quot;}, '*');"><code>linitial</code></a> at <code>src/backend/optimizer/prep/prepjointree.c:2492:12</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/nodes/nodes.h.html#L162" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/nodes.h.html&quot;}, '*');"><code>IsA</code></a> at <code>src/backend/optimizer/prep/prepjointree.c:2494:7</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/include/nodes/pathnodes.h.html#L3312" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__AppendRelInfo.html&quot;}, '*');"><code>AppendRelInfo</code></a>, <a class="wiki-source-link" href="../../source/src/include/nodes/primnodes.h.html#L2360" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__FromExpr.html&quot;}, '*');"><code>FromExpr</code></a>, <code>Query</code>, <a class="wiki-source-link" href="../../source/src/include/nodes/primnodes.h.html#L2297" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__RangeTblRef.html&quot;}, '*');"><code>RangeTblRef</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static bool
+is_safe_append_member(Query *subquery)
+{
+	FromExpr   *jtnode;
+
+	/*
+	 * It&#x27;s only safe to pull up the child if its jointree contains exactly
+	 * one RTE, else the AppendRelInfo data structure breaks. The one base RTE
+	 * could be buried in several levels of FromExpr, however.  Also, if the
+	 * child&#x27;s jointree is completely empty, we can pull up because
+	 * pull_up_simple_subquery will insert a single RTE_RESULT RTE instead.
+	 *
+	 * Also, the child can&#x27;t have any WHERE quals because there&#x27;s no place to
+	 * put them in an appendrel.  (This is a bit annoying...) If we didn&#x27;t
+	 * need to check this, we&#x27;d just test whether get_relids_in_jointree()
+	 * yields a singleton set, to be more consistent with the coding of
+	 * fix_append_rel_relids().
+	 */
+	jtnode = subquery-&gt;jointree;
+	Assert(IsA(jtnode, FromExpr));
+	/* Check the completely-empty case */
+	if (jtnode-&gt;fromlist == NIL &amp;&amp; jtnode-&gt;quals == NULL)
+		return true;
+	/* Check the more general case */
+	while (IsA(jtnode, FromExpr))
+	{
+		if (jtnode-&gt;quals != NULL)
+			return false;
+		if (list_length(jtnode-&gt;fromlist) != 1)
+			return false;
+		jtnode = linitial(jtnode-&gt;fromlist);
+	}
+	if (!IsA(jtnode, RangeTblRef))
+		return false;
+
+	return true;
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__storage__buffer__bufmgr_c__FlushDatabaseBuffers.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/storage/buffer/bufmgr.c.html#L5554" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__bufmgr_c__FlushDatabaseBuffers.html&quot;}, '*');">FlushDatabaseBuffers</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/storage/buffer/bufmgr.c:5554</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__storage__buffer.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__storage__buffer.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/buffer/buf_init.c.html&quot;}, '*');"><code>module:src/backend/storage/buffer</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>void FlushDatabaseBuffers(Oid dbid)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>Oid dbid</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 18)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/commands/dbcommands.c.html#L3303" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__dbcommands_c__dbase_redo.html&quot;}, '*');"><code>dbase_redo</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/storage/buffer/bufmgr.c.html#L4654" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__bufmgr_c__FlushUnlockedBuffer.html&quot;}, '*');"><code>FlushUnlockedBuffer</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/buffer/bufmgr.c.html#L7572" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__bufmgr_c__LockBufHdr.html&quot;}, '*');"><code>LockBufHdr</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/buffer/bufmgr.c.html#L3412" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__bufmgr_c__PinBuffer_Locked.html&quot;}, '*');"><code>PinBuffer_Locked</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/buffer/bufmgr.c.html#L310" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__bufmgr_c__ReservePrivateRefCountEntry.html&quot;}, '*');"><code>ReservePrivateRefCountEntry</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/resowner/resowner.c.html#L458" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__resowner__resowner_c__ResourceOwnerEnlarge.html&quot;}, '*');"><code>ResourceOwnerEnlarge</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/buffer/bufmgr.c.html#L3480" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__bufmgr_c__UnpinBuffer.html&quot;}, '*');"><code>UnpinBuffer</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/commands/dbcommands.c.html#L3303" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__dbcommands_c__dbase_redo.html&quot;}, '*');"><code>dbase_redo</code></a> at <code>src/backend/commands/dbcommands.c:3368:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__buffer__bufmgr_c__FlushDatabaseBuffers.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__bufmgr_c__FlushDatabaseBuffers.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/buffer/bufmgr.c.html#L5554&quot;}, '*');"><code>symbol:src/backend/storage/buffer/bufmgr.c#FlushDatabaseBuffers</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/storage/buf_internals.h.html#L420" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__buf_internals_h__GetBufferDescriptor.html&quot;}, '*');"><code>GetBufferDescriptor</code></a> at <code>src/backend/storage/buffer/bufmgr.c:5564:12</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/storage/buffer/bufmgr.c.html#L310" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__bufmgr_c__ReservePrivateRefCountEntry.html&quot;}, '*');"><code>ReservePrivateRefCountEntry</code></a> at <code>src/backend/storage/buffer/bufmgr.c:5574:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__buffer__bufmgr_c__ReservePrivateRefCountEntry.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__bufmgr_c__ReservePrivateRefCountEntry.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/buffer/bufmgr.c.html#L310&quot;}, '*');"><code>symbol:src/backend/storage/buffer/bufmgr.c#ReservePrivateRefCountEntry</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/resowner/resowner.c.html#L458" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__resowner__resowner_c__ResourceOwnerEnlarge.html&quot;}, '*');"><code>ResourceOwnerEnlarge</code></a> at <code>src/backend/storage/buffer/bufmgr.c:5575:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__resowner__resowner_c__ResourceOwnerEnlarge.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__resowner__resowner_c__ResourceOwnerEnlarge.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/resowner/resowner.c.html#L458&quot;}, '*');"><code>symbol:src/backend/utils/resowner/resowner.c#ResourceOwnerEnlarge</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/buffer/bufmgr.c.html#L7572" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__bufmgr_c__LockBufHdr.html&quot;}, '*');"><code>LockBufHdr</code></a> at <code>src/backend/storage/buffer/bufmgr.c:5577:15</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__buffer__bufmgr_c__LockBufHdr.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__bufmgr_c__LockBufHdr.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/buffer/bufmgr.c.html#L7572&quot;}, '*');"><code>symbol:src/backend/storage/buffer/bufmgr.c#LockBufHdr</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/buffer/bufmgr.c.html#L3412" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__bufmgr_c__PinBuffer_Locked.html&quot;}, '*');"><code>PinBuffer_Locked</code></a> at <code>src/backend/storage/buffer/bufmgr.c:5581:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__buffer__bufmgr_c__PinBuffer_Locked.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__bufmgr_c__PinBuffer_Locked.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/buffer/bufmgr.c.html#L3412&quot;}, '*');"><code>symbol:src/backend/storage/buffer/bufmgr.c#PinBuffer_Locked</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/buffer/bufmgr.c.html#L4654" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__bufmgr_c__FlushUnlockedBuffer.html&quot;}, '*');"><code>FlushUnlockedBuffer</code></a> at <code>src/backend/storage/buffer/bufmgr.c:5582:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__buffer__bufmgr_c__FlushUnlockedBuffer.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__bufmgr_c__FlushUnlockedBuffer.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/buffer/bufmgr.c.html#L4654&quot;}, '*');"><code>symbol:src/backend/storage/buffer/bufmgr.c#FlushUnlockedBuffer</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/buffer/bufmgr.c.html#L3480" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__bufmgr_c__UnpinBuffer.html&quot;}, '*');"><code>UnpinBuffer</code></a> at <code>src/backend/storage/buffer/bufmgr.c:5583:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__buffer__bufmgr_c__UnpinBuffer.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__bufmgr_c__UnpinBuffer.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/buffer/bufmgr.c.html#L3480&quot;}, '*');"><code>symbol:src/backend/storage/buffer/bufmgr.c#UnpinBuffer</code></a>), <a class="wiki-source-link" href="../../source/src/include/storage/buf_internals.h.html#L456" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__buf_internals_h__UnlockBufHdr.html&quot;}, '*');"><code>UnlockBufHdr</code></a> at <code>src/backend/storage/buffer/bufmgr.c:5586:4</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/include/storage/buf_internals.h.html#L326" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__buf_internals_h__BufferDesc.html&quot;}, '*');"><code>BufferDesc</code></a>, <code>Oid</code>, <code>uint64</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>void
+FlushDatabaseBuffers(Oid dbid)
+{
+	int			i;
+	BufferDesc *bufHdr;
+
+	for (i = 0; i &lt; NBuffers; i++)
+	{
+		uint64		buf_state;
+
+		bufHdr = GetBufferDescriptor(i);
+
+		/*
+		 * As in DropRelationBuffers, an unlocked precheck should be safe and
+		 * saves some cycles.
+		 */
+		if (bufHdr-&gt;tag.dbOid != dbid)
+			continue;
+
+		/* Make sure we can handle the pin */
+		ReservePrivateRefCountEntry();
+		ResourceOwnerEnlarge(CurrentResourceOwner);
+
+		buf_state = LockBufHdr(bufHdr);
+		if (bufHdr-&gt;tag.dbOid == dbid &amp;&amp;
+			(buf_state &amp; (BM_VALID | BM_DIRTY)) == (BM_VALID | BM_DIRTY))
+		{
+			PinBuffer_Locked(bufHdr);
+			FlushUnlockedBuffer(bufHdr, NULL, IOOBJECT_RELATION, IOCONTEXT_NORMAL);
+			UnpinBuffer(bufHdr);
+		}
+		else
+			UnlockBufHdr(bufHdr);
+	}
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

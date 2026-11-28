@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__statistics__stat_utils_c__stats_fill_fcinfo_from_arg_pairs.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/statistics/stat_utils.c.html#L349" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__stat_utils_c__stats_fill_fcinfo_from_arg_pairs.html&quot;}, '*');">stats_fill_fcinfo_from_arg_pairs</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/statistics/stat_utils.c:349</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__statistics.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__statistics.html&quot;, &quot;source&quot;: &quot;source/src/backend/statistics/attribute_stats.c.html&quot;}, '*');"><code>module:src/backend/statistics</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>bool stats_fill_fcinfo_from_arg_pairs(FunctionCallInfo pairs_fcinfo, FunctionCallInfo positional_fcinfo, struct StatsArgInfo *arginfo)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>FunctionCallInfo pairs_fcinfo</code>, <code>FunctionCallInfo positional_fcinfo</code>, <code>struct StatsArgInfo *arginfo</code></li>
+<li>戻り値: <code>bool</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 28)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/statistics/attribute_stats.c.html#L719" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__attribute_stats_c__pg_restore_attribute_stats.html&quot;}, '*');"><code>pg_restore_attribute_stats</code></a>, <a class="wiki-source-link" href="../../source/src/backend/statistics/extended_stats_funcs.c.html#L1750" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_funcs_c__pg_restore_extended_stats.html&quot;}, '*');"><code>pg_restore_extended_stats</code></a>, <a class="wiki-source-link" href="../../source/src/backend/statistics/relation_stats.c.html#L247" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__relation_stats_c__pg_restore_relation_stats.html&quot;}, '*');"><code>pg_restore_relation_stats</code></a></li>
+<li>呼び出し先: <code>errcode</code>, <a class="wiki-source-link" href="../../source/src/backend/utils/error/elog.c.html#L1515" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errhint.html&quot;}, '*');"><code>errhint</code></a>, <code>errmsg</code>, <a class="wiki-source-link" href="../../source/src/backend/utils/fmgr/funcapi.c.html#L2014" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__funcapi_c__extract_variadic_args.html&quot;}, '*');"><code>extract_variadic_args</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/format_type.c.html#L342" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__format_type_c__format_type_be.html&quot;}, '*');"><code>format_type_be</code></a>, <a class="wiki-source-link" href="../../source/src/backend/statistics/stat_utils.c.html#L263" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__stat_utils_c__get_arg_by_name.html&quot;}, '*');"><code>get_arg_by_name</code></a>, <a class="wiki-source-link" href="../../source/src/port/pgstrcasecmp.c.html#L31" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__pgstrcasecmp_c__pg_strcasecmp.html&quot;}, '*');"><code>pg_strcasecmp</code></a>, <a class="wiki-source-link" href="../../source/src/backend/statistics/stat_utils.c.html#L281" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__stat_utils_c__stats_check_arg_type.html&quot;}, '*');"><code>stats_check_arg_type</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/statistics/attribute_stats.c.html#L719" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__attribute_stats_c__pg_restore_attribute_stats.html&quot;}, '*');"><code>pg_restore_attribute_stats</code></a> at <code>src/backend/statistics/attribute_stats.c:728:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__statistics__stat_utils_c__stats_fill_fcinfo_from_arg_pairs.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__stat_utils_c__stats_fill_fcinfo_from_arg_pairs.html&quot;, &quot;source&quot;: &quot;source/src/backend/statistics/stat_utils.c.html#L349&quot;}, '*');"><code>symbol:src/backend/statistics/stat_utils.c#stats_fill_fcinfo_from_arg_pairs</code></a>), <a class="wiki-source-link" href="../../source/src/backend/statistics/extended_stats_funcs.c.html#L1750" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_funcs_c__pg_restore_extended_stats.html&quot;}, '*');"><code>pg_restore_extended_stats</code></a> at <code>src/backend/statistics/extended_stats_funcs.c:1759:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__statistics__stat_utils_c__stats_fill_fcinfo_from_arg_pairs.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__stat_utils_c__stats_fill_fcinfo_from_arg_pairs.html&quot;, &quot;source&quot;: &quot;source/src/backend/statistics/stat_utils.c.html#L349&quot;}, '*');"><code>symbol:src/backend/statistics/stat_utils.c#stats_fill_fcinfo_from_arg_pairs</code></a>), <a class="wiki-source-link" href="../../source/src/backend/statistics/relation_stats.c.html#L247" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__relation_stats_c__pg_restore_relation_stats.html&quot;}, '*');"><code>pg_restore_relation_stats</code></a> at <code>src/backend/statistics/relation_stats.c:257:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__statistics__stat_utils_c__stats_fill_fcinfo_from_arg_pairs.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__stat_utils_c__stats_fill_fcinfo_from_arg_pairs.html&quot;, &quot;source&quot;: &quot;source/src/backend/statistics/stat_utils.c.html#L349&quot;}, '*');"><code>symbol:src/backend/statistics/stat_utils.c#stats_fill_fcinfo_from_arg_pairs</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/backend/utils/fmgr/funcapi.c.html#L2014" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__funcapi_c__extract_variadic_args.html&quot;}, '*');"><code>extract_variadic_args</code></a> at <code>src/backend/statistics/stat_utils.c:367:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__fmgr__funcapi_c__extract_variadic_args.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__funcapi_c__extract_variadic_args.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/fmgr/funcapi.c.html#L2014&quot;}, '*');"><code>symbol:src/backend/utils/fmgr/funcapi.c#extract_variadic_args</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/statistics/stat_utils.c:371:3</code> (unresolved), <code>errcode</code> at <code>src/backend/statistics/stat_utils.c:372:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/backend/statistics/stat_utils.c:373:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/error/elog.c.html#L1515" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errhint.html&quot;}, '*');"><code>errhint</code></a> at <code>src/backend/statistics/stat_utils.c:374:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errhint.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errhint.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1515&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errhint</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/statistics/stat_utils.c:387:4</code> (unresolved), <code>errcode</code> at <code>src/backend/statistics/stat_utils.c:388:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/backend/statistics/stat_utils.c:389:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/statistics/stat_utils.c:392:4</code> (unresolved), <code>errcode</code> at <code>src/backend/statistics/stat_utils.c:393:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/backend/statistics/stat_utils.c:394:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/format_type.c.html#L342" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__format_type_c__format_type_be.html&quot;}, '*');"><code>format_type_be</code></a> at <code>src/backend/statistics/stat_utils.c:395:15</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__format_type_c__format_type_be.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__format_type_c__format_type_be.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/format_type.c.html#L342&quot;}, '*');"><code>symbol:src/backend/utils/adt/format_type.c#format_type_be</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/format_type.c.html#L342" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__format_type_c__format_type_be.html&quot;}, '*');"><code>format_type_be</code></a> at <code>src/backend/statistics/stat_utils.c:396:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__format_type_c__format_type_be.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__format_type_c__format_type_be.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/format_type.c.html#L342&quot;}, '*');"><code>symbol:src/backend/utils/adt/format_type.c#format_type_be</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/builtins.h.html#L99" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/builtins.h.html&quot;}, '*');"><code>TextDatumGetCString</code></a> at <code>src/backend/statistics/stat_utils.c:401:13</code> (macro), <a class="wiki-source-link" href="../../source/src/port/pgstrcasecmp.c.html#L31" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__pgstrcasecmp_c__pg_strcasecmp.html&quot;}, '*');"><code>pg_strcasecmp</code></a> at <code>src/backend/statistics/stat_utils.c:410:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__port__pgstrcasecmp_c__pg_strcasecmp.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__pgstrcasecmp_c__pg_strcasecmp.html&quot;, &quot;source&quot;: &quot;source/src/port/pgstrcasecmp.c.html#L31&quot;}, '*');"><code>symbol:src/port/pgstrcasecmp.c#pg_strcasecmp</code></a>), <a class="wiki-source-link" href="../../source/src/backend/statistics/stat_utils.c.html#L263" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__stat_utils_c__get_arg_by_name.html&quot;}, '*');"><code>get_arg_by_name</code></a> at <code>src/backend/statistics/stat_utils.c:413:12</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__statistics__stat_utils_c__get_arg_by_name.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__stat_utils_c__get_arg_by_name.html&quot;, &quot;source&quot;: &quot;source/src/backend/statistics/stat_utils.c.html#L263&quot;}, '*');"><code>symbol:src/backend/statistics/stat_utils.c#get_arg_by_name</code></a>), <a class="wiki-source-link" href="../../source/src/backend/statistics/stat_utils.c.html#L281" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__stat_utils_c__stats_check_arg_type.html&quot;}, '*');"><code>stats_check_arg_type</code></a> at <code>src/backend/statistics/stat_utils.c:415:22</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__statistics__stat_utils_c__stats_check_arg_type.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__stat_utils_c__stats_check_arg_type.html&quot;, &quot;source&quot;: &quot;source/src/backend/statistics/stat_utils.c.html#L281&quot;}, '*');"><code>symbol:src/backend/statistics/stat_utils.c#stats_check_arg_type</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L198" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__arguments.html&quot;}, '*');"><code>arguments</code></a>, <code>Datum</code>, <code>FunctionCallInfo</code>, <code>Oid</code>, <a class="wiki-source-link" href="../../source/src/include/statistics/stat_utils.h.html#L25" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__statistics__stat_utils_h__StatsArgInfo.html&quot;}, '*');"><code>StatsArgInfo</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>bool
+stats_fill_fcinfo_from_arg_pairs(FunctionCallInfo pairs_fcinfo,
+								 FunctionCallInfo positional_fcinfo,
+								 struct StatsArgInfo *arginfo)
+{
+	Datum	   *args;
+	bool	   *argnulls;
+	Oid		   *types;
+	int			nargs;
+	bool		result = true;
+
+	/* clear positional args */
+	for (int i = 0; arginfo[i].argname != NULL; i++)
+	{
+		positional_fcinfo-&gt;args[i].value = (Datum) 0;
+		positional_fcinfo-&gt;args[i].isnull = true;
+	}
+
+	nargs = extract_variadic_args(pairs_fcinfo, 0, true,
+								  &amp;args, &amp;types, &amp;argnulls);
+
+	if (nargs % 2 != 0)
+		ereport(ERROR,
+				(errcode(ERRCODE_INVALID_PARAMETER_VALUE),
+				 errmsg(&quot;variadic arguments must be name/value pairs&quot;),
+				 errhint(&quot;Provide an even number of variadic arguments that can be divided into pairs.&quot;)));
+
+	/*
+	 * For each argument name/value pair, find corresponding positional
+	 * argument for the argument name, and assign the argument value to
+	 * positional_fcinfo.
+	 */
+	for (int i = 0; i &lt; nargs; i += 2)
+	{
+		int			argnum;
+		char	   *argname;
+
+		if (argnulls[i])
+			ereport(ERROR,
+					(errcode(ERRCODE_NULL_VALUE_NOT_ALLOWED),
+					 errmsg(&quot;name at variadic position %d is null&quot;, i + 1)));
+
+		if (types[i] != TEXTOID)
+			ereport(ERROR,
+					(errcode(ERRCODE_DATATYPE_MISMATCH),
+					 errmsg(&quot;name at variadic position %d has type %s, expected type %s&quot;,
+							i + 1, format_type_be(types[i]),
+							format_type_be(TEXTOID))));
+
+		if (argnulls[i + 1])
+			continue;
+
+		argname = TextDatumGetCString(args[i]);
+
+		/*
+		 * The &#x27;version&#x27; argument is a special case, not handled by arginfo
+		 * because it&#x27;s not a valid positional argument.
+		 *
+		 * For now, &#x27;version&#x27; is accepted but ignored. In the future it can be
+		 * used to interpret older statistics properly.</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

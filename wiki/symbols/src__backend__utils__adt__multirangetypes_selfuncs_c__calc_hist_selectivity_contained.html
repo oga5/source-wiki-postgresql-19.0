@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__utils__adt__multirangetypes_selfuncs_c__calc_hist_selectivity_contained.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1>calc_hist_selectivity_contained</h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/utils/adt/multirangetypes_selfuncs.c:1130</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__utils__adt.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__utils__adt.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/acl.c.html&quot;}, '*');"><code>module:src/backend/utils/adt</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static double calc_hist_selectivity_contained(TypeCacheEntry *typcache, const RangeBound *lower, RangeBound *upper, const RangeBound *hist_lower, int hist_nvalues, const Datum *length_hist_values, int length_hist_nvalues)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>TypeCacheEntry *typcache</code>, <code>const RangeBound *lower</code>, <code>RangeBound *upper</code>, <code>const RangeBound *hist_lower</code>, <code>int hist_nvalues</code>, <code>const Datum *length_hist_values</code>, <code>int length_hist_nvalues</code></li>
+<li>戻り値: <code>double</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 21)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <code>calc_hist_selectivity</code></li>
+<li>呼び出し先: <code>calc_length_hist_frac</code>, <code>get_distance</code>, <code>get_position</code>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/rangetypes.c.html#L2272" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_c__range_cmp_bounds.html&quot;}, '*');"><code>range_cmp_bounds</code></a>, <code>rbound_bsearch</code></li>
+<li>呼び出し元サイト: <code>calc_hist_selectivity</code> at <code>src/backend/utils/adt/multirangetypes_selfuncs.c:673:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__multirangetypes_selfuncs_c__calc_hist_selectivity_contained.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__multirangetypes_selfuncs_c__calc_hist_selectivity_contained.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/multirangetypes_selfuncs.c.html#L1130&quot;}, '*');"><code>symbol:src/backend/utils/adt/multirangetypes_selfuncs.c#calc_hist_selectivity_contained</code></a>)</li>
+<li>呼び出しサイト: <code>rbound_bsearch</code> at <code>src/backend/utils/adt/multirangetypes_selfuncs.c:1150:16</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__multirangetypes_selfuncs_c__rbound_bsearch.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__multirangetypes_selfuncs_c__rbound_bsearch.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/multirangetypes_selfuncs.c.html#L738&quot;}, '*');"><code>symbol:src/backend/utils/adt/multirangetypes_selfuncs.c#rbound_bsearch</code></a>), <code>Min</code> at <code>src/backend/utils/adt/multirangetypes_selfuncs.c:1168:16</code> (unresolved), <code>get_position</code> at <code>src/backend/utils/adt/multirangetypes_selfuncs.c:1175:20</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__multirangetypes_selfuncs_c__get_position.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__multirangetypes_selfuncs_c__get_position.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/multirangetypes_selfuncs.c.html#L793&quot;}, '*');"><code>symbol:src/backend/utils/adt/multirangetypes_selfuncs.c#get_position</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/rangetypes.c.html#L2272" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_c__range_cmp_bounds.html&quot;}, '*');"><code>range_cmp_bounds</code></a> at <code>src/backend/utils/adt/multirangetypes_selfuncs.c:1204:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__rangetypes_c__range_cmp_bounds.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__rangetypes_c__range_cmp_bounds.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/rangetypes.c.html#L2272&quot;}, '*');"><code>symbol:src/backend/utils/adt/rangetypes.c#range_cmp_bounds</code></a>), <code>get_distance</code> at <code>src/backend/utils/adt/multirangetypes_selfuncs.c:1206:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__multirangetypes_selfuncs_c__get_distance.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__multirangetypes_selfuncs_c__get_distance.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/multirangetypes_selfuncs.c.html#L917&quot;}, '*');"><code>symbol:src/backend/utils/adt/multirangetypes_selfuncs.c#get_distance</code></a>), <code>get_position</code> at <code>src/backend/utils/adt/multirangetypes_selfuncs.c:1212:17</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__multirangetypes_selfuncs_c__get_position.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__multirangetypes_selfuncs_c__get_position.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/multirangetypes_selfuncs.c.html#L793&quot;}, '*');"><code>symbol:src/backend/utils/adt/multirangetypes_selfuncs.c#get_position</code></a>), <code>get_distance</code> at <code>src/backend/utils/adt/multirangetypes_selfuncs.c:1219:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__multirangetypes_selfuncs_c__get_distance.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__multirangetypes_selfuncs_c__get_distance.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/multirangetypes_selfuncs.c.html#L917&quot;}, '*');"><code>symbol:src/backend/utils/adt/multirangetypes_selfuncs.c#get_distance</code></a>), <code>calc_length_hist_frac</code> at <code>src/backend/utils/adt/multirangetypes_selfuncs.c:1225:22</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__multirangetypes_selfuncs_c__calc_length_hist_frac.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__multirangetypes_selfuncs_c__calc_length_hist_frac.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/multirangetypes_selfuncs.c.html#L965&quot;}, '*');"><code>symbol:src/backend/utils/adt/multirangetypes_selfuncs.c#calc_length_hist_frac</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>Datum</code>, <a class="wiki-source-link" href="../../source/src/include/c.h.html#L720" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>float8</code></a>, <code>RangeBound</code>, <code>TypeCacheEntry</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>static double
+calc_hist_selectivity_contained(TypeCacheEntry *typcache,
+								const RangeBound *lower, RangeBound *upper,
+								const RangeBound *hist_lower, int hist_nvalues,
+								const Datum *length_hist_values, int length_hist_nvalues)
+{
+	int			i,
+				upper_index;
+	float8		prev_dist;
+	double		bin_width;
+	double		upper_bin_width;
+	double		sum_frac;
+
+	/*
+	 * Begin by finding the bin containing the upper bound, in the lower bound
+	 * histogram. Any range with a lower bound &gt; constant upper bound can&#x27;t
+	 * match, ie. there are no matches in bins greater than upper_index.
+	 */
+	upper-&gt;inclusive = !upper-&gt;inclusive;
+	upper-&gt;lower = true;
+	upper_index = rbound_bsearch(typcache, upper, hist_lower, hist_nvalues,
+								 false);
+
+	/*
+	 * If the upper bound value is below the histogram&#x27;s lower limit, there
+	 * are no matches.
+	 */
+	if (upper_index &lt; 0)
+		return 0.0;
+
+	/*
+	 * If the upper bound value is at or beyond the histogram&#x27;s upper limit,
+	 * start our loop at the last actual bin, as though the upper bound were
+	 * within that bin; get_position will clamp its result to 1.0 anyway.
+	 * (This corresponds to assuming that the data population above the
+	 * histogram&#x27;s upper limit is empty, exactly like what we just assumed for
+	 * the lower limit.)
+	 */
+	upper_index = Min(upper_index, hist_nvalues - 2);
+
+	/*
+	 * Calculate upper_bin_width, ie. the fraction of the (upper_index,
+	 * upper_index + 1) bin which is greater than upper bound of query range
+	 * using linear interpolation of subdiff function.
+	 */
+	upper_bin_width = get_position(typcache, upper,
+								   &amp;hist_lower[upper_index],
+								   &amp;hist_lower[upper_index + 1]);
+
+	/*
+	 * In the loop, dist and prev_dist are the distance of the &quot;current&quot; bin&#x27;s
+	 * lower and upper bounds from the constant upper bound.
+	 *
+	 * bin_width represents the width of the current bin. Normally it is 1.0,
+	 * meaning a full width bin, but can be less in the corner cases: start
+	 * and end of the loop. We start with bin_width = upper_bin_width, because
+	 * we begin at the bin containing the upper bound.
+	 */
+	prev_dist = 0.0;
+	bin_width = upper_bin_width;</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

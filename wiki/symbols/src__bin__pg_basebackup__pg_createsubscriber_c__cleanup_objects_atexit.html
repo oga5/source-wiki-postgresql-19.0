@@ -1,0 +1,115 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__bin__pg_basebackup__pg_createsubscriber_c__cleanup_objects_atexit.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/bin/pg_basebackup/pg_createsubscriber.c.html#L200" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_createsubscriber_c__cleanup_objects_atexit.html&quot;}, '*');">cleanup_objects_atexit</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/bin/pg_basebackup/pg_createsubscriber.c:200</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__bin__pg_basebackup.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__bin__pg_basebackup.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_basebackup/astreamer_inject.c.html&quot;}, '*');"><code>module:src/bin/pg_basebackup</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static void cleanup_objects_atexit(void)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 24)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: なし</li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/bin/pg_basebackup/pg_createsubscriber.c.html#L585" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_createsubscriber_c__connect_database.html&quot;}, '*');"><code>connect_database</code></a>, <a class="wiki-source-link" href="../../source/src/bin/pg_basebackup/pg_createsubscriber.c.html#L625" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_createsubscriber_c__disconnect_database.html&quot;}, '*');"><code>disconnect_database</code></a>, <a class="wiki-source-link" href="../../source/src/bin/pg_basebackup/pg_createsubscriber.c.html#L1871" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_createsubscriber_c__drop_publication.html&quot;}, '*');"><code>drop_publication</code></a>, <a class="wiki-source-link" href="../../source/src/bin/pg_basebackup/pg_createsubscriber.c.html#L1599" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_createsubscriber_c__drop_replication_slot.html&quot;}, '*');"><code>drop_replication_slot</code></a>, <a class="wiki-source-link" href="../../source/src/bin/pg_basebackup/pg_createsubscriber.c.html#L1723" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_createsubscriber_c__stop_standby_server.html&quot;}, '*');"><code>stop_standby_server</code></a></li>
+<li>呼び出し元サイト: なし</li>
+<li>呼び出しサイト: <code>snprintf</code> at <code>src/bin/pg_basebackup/pg_createsubscriber.c:209:3</code> (unresolved), <code>snprintf</code> at <code>src/bin/pg_basebackup/pg_createsubscriber.c:211:3</code> (unresolved), <code>durable_rename</code> at <code>src/bin/pg_basebackup/pg_createsubscriber.c:214:7</code> (unresolved, confidence=low), <a class="wiki-source-link" href="../../source/src/include/common/logging.h.html#L123" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/common/logging.h.html&quot;}, '*');"><code>pg_log_warning_hint</code></a> at <code>src/bin/pg_basebackup/pg_createsubscriber.c:217:4</code> (macro), <code>pg_log_warning</code> at <code>src/bin/pg_basebackup/pg_createsubscriber.c:231:3</code> (macro), <a class="wiki-source-link" href="../../source/src/include/common/logging.h.html#L123" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/common/logging.h.html&quot;}, '*');"><code>pg_log_warning_hint</code></a> at <code>src/bin/pg_basebackup/pg_createsubscriber.c:232:3</code> (macro), <a class="wiki-source-link" href="../../source/src/bin/pg_basebackup/pg_createsubscriber.c.html#L585" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_createsubscriber_c__connect_database.html&quot;}, '*');"><code>connect_database</code></a> at <code>src/bin/pg_basebackup/pg_createsubscriber.c:244:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_basebackup__pg_createsubscriber_c__connect_database.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_createsubscriber_c__connect_database.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_basebackup/pg_createsubscriber.c.html#L585&quot;}, '*');"><code>symbol:src/bin/pg_basebackup/pg_createsubscriber.c#connect_database</code></a>), <a class="wiki-source-link" href="../../source/src/bin/pg_basebackup/pg_createsubscriber.c.html#L1871" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_createsubscriber_c__drop_publication.html&quot;}, '*');"><code>drop_publication</code></a> at <code>src/bin/pg_basebackup/pg_createsubscriber.c:248:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_basebackup__pg_createsubscriber_c__drop_publication.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_createsubscriber_c__drop_publication.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_basebackup/pg_createsubscriber.c.html#L1871&quot;}, '*');"><code>symbol:src/bin/pg_basebackup/pg_createsubscriber.c#drop_publication</code></a>), <a class="wiki-source-link" href="../../source/src/bin/pg_basebackup/pg_createsubscriber.c.html#L1599" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_createsubscriber_c__drop_replication_slot.html&quot;}, '*');"><code>drop_replication_slot</code></a> at <code>src/bin/pg_basebackup/pg_createsubscriber.c:250:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_basebackup__pg_createsubscriber_c__drop_replication_slot.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_createsubscriber_c__drop_replication_slot.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_basebackup/pg_createsubscriber.c.html#L1599&quot;}, '*');"><code>symbol:src/bin/pg_basebackup/pg_createsubscriber.c#drop_replication_slot</code></a>), <a class="wiki-source-link" href="../../source/src/bin/pg_basebackup/pg_createsubscriber.c.html#L625" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_createsubscriber_c__disconnect_database.html&quot;}, '*');"><code>disconnect_database</code></a> at <code>src/bin/pg_basebackup/pg_createsubscriber.c:251:5</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_basebackup__pg_createsubscriber_c__disconnect_database.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_createsubscriber_c__disconnect_database.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_basebackup/pg_createsubscriber.c.html#L625&quot;}, '*');"><code>symbol:src/bin/pg_basebackup/pg_createsubscriber.c#disconnect_database</code></a>), <code>pg_log_warning</code> at <code>src/bin/pg_basebackup/pg_createsubscriber.c:262:6</code> (macro), <a class="wiki-source-link" href="../../source/src/include/common/logging.h.html#L123" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/common/logging.h.html&quot;}, '*');"><code>pg_log_warning_hint</code></a> at <code>src/bin/pg_basebackup/pg_createsubscriber.c:265:6</code> (macro), <code>pg_log_warning</code> at <code>src/bin/pg_basebackup/pg_createsubscriber.c:269:6</code> (macro), <a class="wiki-source-link" href="../../source/src/include/common/logging.h.html#L123" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/common/logging.h.html&quot;}, '*');"><code>pg_log_warning_hint</code></a> at <code>src/bin/pg_basebackup/pg_createsubscriber.c:272:6</code> (macro), <a class="wiki-source-link" href="../../source/src/bin/pg_basebackup/pg_createsubscriber.c.html#L1723" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_createsubscriber_c__stop_standby_server.html&quot;}, '*');"><code>stop_standby_server</code></a> at <code>src/bin/pg_basebackup/pg_createsubscriber.c:279:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_basebackup__pg_createsubscriber_c__stop_standby_server.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_createsubscriber_c__stop_standby_server.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_basebackup/pg_createsubscriber.c.html#L1723&quot;}, '*');"><code>symbol:src/bin/pg_basebackup/pg_createsubscriber.c#stop_standby_server</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/interfaces/ecpg/ecpglib/ecpglib_extern.h.html#L101" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__ecpglib__ecpglib_extern_h__connection.html&quot;}, '*');"><code>connection</code></a>, <a class="wiki-source-link" href="../../source/src/bin/pg_basebackup/pg_createsubscriber.c.html#L76" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_createsubscriber_c__LogicalRepInfo.html&quot;}, '*');"><code>LogicalRepInfo</code></a>, <code>PGconn</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>static void
+cleanup_objects_atexit(void)
+{
+	/* Rename the included configuration file, if necessary. */
+	if (recovery_params_set)
+	{
+		char		conf_filename[MAXPGPATH];
+		char		conf_filename_disabled[MAXPGPATH];
+
+		snprintf(conf_filename, MAXPGPATH, &quot;%s/%s&quot;, subscriber_dir,
+				 INCLUDED_CONF_FILE);
+		snprintf(conf_filename_disabled, MAXPGPATH, &quot;%s/%s&quot;, subscriber_dir,
+				 INCLUDED_CONF_FILE_DISABLED);
+
+		if (durable_rename(conf_filename, conf_filename_disabled) != 0)
+		{
+			/* durable_rename() has already logged something. */
+			pg_log_warning_hint(&quot;A manual removal of the recovery parameters might be required.&quot;);
+		}
+	}
+
+	if (success)
+		return;
+
+	/*
+	 * If the server is promoted, there is no way to use the current setup
+	 * again. Warn the user that a new replication setup should be done before
+	 * trying again.
+	 */
+	if (recovery_ended)
+	{
+		pg_log_warning(&quot;failed after the end of recovery&quot;);
+		pg_log_warning_hint(&quot;The target server cannot be used as a physical replica anymore.  &quot;
+							&quot;You must recreate the physical replica before continuing.&quot;);
+	}
+
+	for (int i = 0; i &lt; num_dbs; i++)
+	{
+		struct LogicalRepInfo *dbinfo = &amp;dbinfos.dbinfo[i];
+
+		if (dbinfo-&gt;made_publication || dbinfo-&gt;made_replslot)
+		{
+			PGconn	   *conn;
+
+			conn = connect_database(dbinfo-&gt;pubconninfo, false);
+			if (conn != NULL)
+			{
+				if (dbinfo-&gt;made_publication)
+					drop_publication(conn, dbinfo-&gt;pubname, dbinfo-&gt;dbname);
+				if (dbinfo-&gt;made_replslot)
+					drop_replication_slot(conn, dbinfo, dbinfo-&gt;replslotname);
+				disconnect_database(conn, false);
+			}
+			else
+			{
+				/*
+				 * If a connection could not be established, inform the user
+				 * that some objects were left on primary and should be
+				 * removed before trying again.
+				 */</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

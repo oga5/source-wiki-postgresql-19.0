@@ -1,0 +1,102 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__access__nbtree__nbtsplitloc_c___bt_defaultinterval.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/access/nbtree/nbtsplitloc.c.html#L876" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtsplitloc_c___bt_defaultinterval.html&quot;}, '*');">_bt_defaultinterval</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/access/nbtree/nbtsplitloc.c:876</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__access__nbtree.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__access__nbtree.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/nbtree/nbtcompare.c.html&quot;}, '*');"><code>module:src/backend/access/nbtree</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static int _bt_defaultinterval(FindSplitData *state)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>FindSplitData *state</code></li>
+<li>戻り値: <code>int</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 13)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/access/nbtree/nbtsplitloc.c.html#L129" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtsplitloc_c___bt_findsplitloc.html&quot;}, '*');"><code>_bt_findsplitloc</code></a></li>
+<li>呼び出し先: なし</li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/access/nbtree/nbtsplitloc.c.html#L129" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtsplitloc_c___bt_findsplitloc.html&quot;}, '*');"><code>_bt_findsplitloc</code></a> at <code>src/backend/access/nbtree/nbtsplitloc.c:349:19</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__nbtree__nbtsplitloc_c___bt_defaultinterval.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtsplitloc_c___bt_defaultinterval.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/nbtree/nbtsplitloc.c.html#L876&quot;}, '*');"><code>symbol:src/backend/access/nbtree/nbtsplitloc.c#_bt_defaultinterval</code></a>)</li>
+<li>呼び出しサイト: なし</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/backend/access/nbtree/nbtsplitloc.c.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtsplitloc_c__FindSplitData.html&quot;}, '*');"><code>FindSplitData</code></a>, <code>int16</code>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/include/pgtypes_interval.h.html#L19" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__include__pgtypes_interval_h__interval.html&quot;}, '*');"><code>interval</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/nbtree/nbtsplitloc.c.html#L29" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtsplitloc_c__SplitPoint.html&quot;}, '*');"><code>SplitPoint</code></a>, <code>state</code>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__when.html&quot;}, '*');"><code>when</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static int
+_bt_defaultinterval(FindSplitData *state)
+{
+	SplitPoint *spaceoptimal;
+	int16		tolerance,
+				lowleftfree,
+				lowrightfree,
+				highleftfree,
+				highrightfree;
+
+	/*
+	 * Determine leftfree and rightfree values that are higher and lower than
+	 * we&#x27;re willing to tolerate.  Note that the final split interval will be
+	 * about 10% of nsplits in the common case where all non-pivot tuples
+	 * (data items) from a leaf page are uniformly sized.  We&#x27;re a bit more
+	 * aggressive when splitting internal pages.
+	 */
+	if (state-&gt;is_leaf)
+		tolerance = state-&gt;olddataitemstotal * LEAF_SPLIT_DISTANCE;
+	else
+		tolerance = state-&gt;olddataitemstotal * INTERNAL_SPLIT_DISTANCE;
+
+	/* First candidate split point is the most evenly balanced */
+	spaceoptimal = state-&gt;splits;
+	lowleftfree = spaceoptimal-&gt;leftfree - tolerance;
+	lowrightfree = spaceoptimal-&gt;rightfree - tolerance;
+	highleftfree = spaceoptimal-&gt;leftfree + tolerance;
+	highrightfree = spaceoptimal-&gt;rightfree + tolerance;
+
+	/*
+	 * Iterate through split points, starting from the split immediately after
+	 * &#x27;spaceoptimal&#x27;.  Find the first split point that divides free space so
+	 * unevenly that including it in the split interval would be unacceptable.
+	 */
+	for (int i = 1; i &lt; state-&gt;nsplits; i++)
+	{
+		SplitPoint *split = state-&gt;splits + i;
+
+		/* Cannot use curdelta here, since its value is often weighted */
+		if (split-&gt;leftfree &lt; lowleftfree || split-&gt;rightfree &lt; lowrightfree ||
+			split-&gt;leftfree &gt; highleftfree || split-&gt;rightfree &gt; highrightfree)
+			return i;
+	}
+
+	return state-&gt;nsplits;
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

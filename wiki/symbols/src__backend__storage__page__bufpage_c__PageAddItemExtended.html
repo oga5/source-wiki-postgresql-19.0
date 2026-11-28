@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__storage__page__bufpage_c__PageAddItemExtended.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/storage/page/bufpage.c.html#L195" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__page__bufpage_c__PageAddItemExtended.html&quot;}, '*');">PageAddItemExtended</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/storage/page/bufpage.c:195</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__storage__page.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__storage__page.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/page/bufpage.c.html&quot;}, '*');"><code>module:src/backend/storage/page</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>OffsetNumber PageAddItemExtended(Page page, const void *item, Size size, OffsetNumber offsetNumber, int flags)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>Page page</code>, <code>const void *item</code>, <code>Size size</code>, <code>OffsetNumber offsetNumber</code>, <code>int flags</code></li>
+<li>戻り値: <code>OffsetNumber</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 33)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: なし</li>
+<li>呼び出し先: <code>errcode</code>, <code>errmsg</code></li>
+<li>呼び出し元サイト: なし</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/storage/page/bufpage.c:217:3</code> (unresolved), <code>errcode</code> at <code>src/backend/storage/page/bufpage.c:218:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/backend/storage/page/bufpage.c:219:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/include/storage/off.h.html#L52" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/storage/off.h.html&quot;}, '*');"><code>OffsetNumberNext</code></a> at <code>src/backend/storage/page/bufpage.c:225:10</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/storage/bufpage.h.html#L396" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__bufpage_h__PageGetMaxOffsetNumber.html&quot;}, '*');"><code>PageGetMaxOffsetNumber</code></a> at <code>src/backend/storage/page/bufpage.c:225:27</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/storage/off.h.html#L39" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/storage/off.h.html&quot;}, '*');"><code>OffsetNumberIsValid</code></a> at <code>src/backend/storage/page/bufpage.c:228:6</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/storage/bufpage.h.html#L268" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__bufpage_h__PageGetItemId.html&quot;}, '*');"><code>PageGetItemId</code></a> at <code>src/backend/storage/page/bufpage.c:235:14</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/storage/itemid.h.html#L92" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/storage/itemid.h.html&quot;}, '*');"><code>ItemIdIsUsed</code></a> at <code>src/backend/storage/page/bufpage.c:236:9</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/storage/itemid.h.html#L120" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/storage/itemid.h.html&quot;}, '*');"><code>ItemIdHasStorage</code></a> at <code>src/backend/storage/page/bufpage.c:236:33</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>elog</code></a> at <code>src/backend/storage/page/bufpage.c:238:6</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/storage/bufpage.h.html#L422" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__bufpage_h__PageHasFreeLinePointers.html&quot;}, '*');"><code>PageHasFreeLinePointers</code></a> at <code>src/backend/storage/page/bufpage.c:253:7</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/storage/bufpage.h.html#L268" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__bufpage_h__PageGetItemId.html&quot;}, '*');"><code>PageGetItemId</code></a> at <code>src/backend/storage/page/bufpage.c:267:14</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/storage/page/bufpage.c:274:5</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/storage/itemid.h.html#L92" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/storage/itemid.h.html&quot;}, '*');"><code>ItemIdIsUsed</code></a> at <code>src/backend/storage/page/bufpage.c:274:12</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/storage/itemid.h.html#L120" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/storage/itemid.h.html&quot;}, '*');"><code>ItemIdHasStorage</code></a> at <code>src/backend/storage/page/bufpage.c:274:37</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/storage/itemid.h.html#L92" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/storage/itemid.h.html&quot;}, '*');"><code>ItemIdIsUsed</code></a> at <code>src/backend/storage/page/bufpage.c:276:10</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/storage/itemid.h.html#L120" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/storage/itemid.h.html&quot;}, '*');"><code>ItemIdHasStorage</code></a> at <code>src/backend/storage/page/bufpage.c:276:35</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/storage/bufpage.h.html#L432" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__bufpage_h__PageClearHasFreeLinePointers.html&quot;}, '*');"><code>PageClearHasFreeLinePointers</code></a> at <code>src/backend/storage/page/bufpage.c:282:5</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>elog</code></a> at <code>src/backend/storage/page/bufpage.c:295:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>elog</code></a> at <code>src/backend/storage/page/bufpage.c:302:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L902" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>MAXALIGN</code></a> at <code>src/backend/storage/page/bufpage.c:317:16</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/storage/bufpage.h.html#L268" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__bufpage_h__PageGetItemId.html&quot;}, '*');"><code>PageGetItemId</code></a> at <code>src/backend/storage/page/bufpage.c:327:11</code> (unresolved), <code>memmove</code> at <code>src/backend/storage/page/bufpage.c:330:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/storage/itemid.h.html#L140" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/storage/itemid.h.html&quot;}, '*');"><code>ItemIdSetNormal</code></a> at <code>src/backend/storage/page/bufpage.c:334:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/memdebug.h.html#L23" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/memdebug.h.html&quot;}, '*');"><code>VALGRIND_CHECK_MEM_IS_DEFINED</code></a> at <code>src/backend/storage/page/bufpage.c:348:2</code> (macro), <code>memcpy</code> at <code>src/backend/storage/page/bufpage.c:351:2</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__index.html&quot;}, '*');"><code>index</code></a>, <a class="wiki-source-link" href="../../source/src/include/storage/itemid.h.html#L32" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__itemid_h__ItemId.html&quot;}, '*');"><code>ItemId</code></a>, <a class="wiki-source-link" href="../../source/src/include/storage/itemid.h.html#L25" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__itemid_h__ItemIdData.html&quot;}, '*');"><code>ItemIdData</code></a>, <a class="wiki-source-link" href="../../source/src/include/storage/bufpage.h.html#L90" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__bufpage_h__LocationIndex.html&quot;}, '*');"><code>LocationIndex</code></a>, <code>OffsetNumber</code>, <a class="wiki-source-link" href="../../source/src/include/storage/bufpage.h.html#L81" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__bufpage_h__Page.html&quot;}, '*');"><code>Page</code></a>, <a class="wiki-source-link" href="../../source/src/include/storage/bufpage.h.html#L199" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__bufpage_h__PageHeader.html&quot;}, '*');"><code>PageHeader</code></a>, <code>rule</code>, <a class="wiki-source-link" href="../../source/src/include/nodes/plannodes.h.html#L536" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__Scan.html&quot;}, '*');"><code>Scan</code></a>, <code>Size</code>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__when.html&quot;}, '*');"><code>when</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>OffsetNumber
+PageAddItemExtended(Page page,
+					const void *item,
+					Size size,
+					OffsetNumber offsetNumber,
+					int flags)
+{
+	PageHeader	phdr = (PageHeader) page;
+	Size		alignedSize;
+	int			lower;
+	int			upper;
+	ItemId		itemId;
+	OffsetNumber limit;
+	bool		needshuffle = false;
+
+	/*
+	 * Be wary about corrupted page pointers
+	 */
+	if (phdr-&gt;pd_lower &lt; SizeOfPageHeaderData ||
+		phdr-&gt;pd_lower &gt; phdr-&gt;pd_upper ||
+		phdr-&gt;pd_upper &gt; phdr-&gt;pd_special ||
+		phdr-&gt;pd_special &gt; BLCKSZ)
+		ereport(PANIC,
+				(errcode(ERRCODE_DATA_CORRUPTED),
+				 errmsg(&quot;corrupted page pointers: lower = %u, upper = %u, special = %u&quot;,
+						phdr-&gt;pd_lower, phdr-&gt;pd_upper, phdr-&gt;pd_special)));
+
+	/*
+	 * Select offsetNumber to place the new item at
+	 */
+	limit = OffsetNumberNext(PageGetMaxOffsetNumber(page));
+
+	/* was offsetNumber passed in? */
+	if (OffsetNumberIsValid(offsetNumber))
+	{
+		/* yes, check it */
+		if ((flags &amp; PAI_OVERWRITE) != 0)
+		{
+			if (offsetNumber &lt; limit)
+			{
+				itemId = PageGetItemId(page, offsetNumber);
+				if (ItemIdIsUsed(itemId) || ItemIdHasStorage(itemId))
+				{
+					elog(WARNING, &quot;will not overwrite a used ItemId&quot;);
+					return InvalidOffsetNumber;
+				}
+			}
+		}
+		else
+		{
+			if (offsetNumber &lt; limit)
+				needshuffle = true; /* need to move existing linp&#x27;s */
+		}
+	}
+	else
+	{
+		/* offsetNumber was not passed in, so find a free slot */
+		/* if no free slot, we&#x27;ll put it at limit (1st open slot) */
+		if (PageHasFreeLinePointers(page))
+		{</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

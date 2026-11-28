@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__catalog__index_c__CompareIndexInfo.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/catalog/index.c.html#L2569" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__CompareIndexInfo.html&quot;}, '*');">CompareIndexInfo</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/catalog/index.c:2569</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__catalog.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__catalog.html&quot;, &quot;source&quot;: &quot;source/src/backend/catalog/aclchk.c.html&quot;}, '*');"><code>module:src/backend/catalog</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>bool CompareIndexInfo(const IndexInfo *info1, const IndexInfo *info2, const Oid *collations1, const Oid *collations2, const Oid *opfamilies1, const Oid *opfamilies2, const AttrMap *attmap)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>const IndexInfo *info1</code>, <code>const IndexInfo *info2</code>, <code>const Oid *collations1</code>, <code>const Oid *collations2</code>, <code>const Oid *opfamilies1</code>, <code>const Oid *opfamilies2</code>, <code>const AttrMap *attmap</code></li>
+<li>戻り値: <code>bool</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 33)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L22940" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__ATExecAttachPartitionIdx.html&quot;}, '*');"><code>ATExecAttachPartitionIdx</code></a>, <a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L21932" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__AttachPartitionEnsureIndexes.html&quot;}, '*');"><code>AttachPartitionEnsureIndexes</code></a>, <a class="wiki-source-link" href="../../source/src/backend/commands/indexcmds.c.html#L547" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__indexcmds_c__DefineIndex.html&quot;}, '*');"><code>DefineIndex</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/nodes/equalfuncs.c.html#L222" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__equalfuncs_c__equal.html&quot;}, '*');"><code>equal</code></a>, <a class="wiki-source-link" href="../../source/src/backend/rewrite/rewriteManip.c.html#L1700" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__map_variable_attnos.html&quot;}, '*');"><code>map_variable_attnos</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/commands/indexcmds.c.html#L547" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__indexcmds_c__DefineIndex.html&quot;}, '*');"><code>DefineIndex</code></a> at <code>src/backend/commands/indexcmds.c:1455:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__catalog__index_c__CompareIndexInfo.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__CompareIndexInfo.html&quot;, &quot;source&quot;: &quot;source/src/backend/catalog/index.c.html#L2569&quot;}, '*');"><code>symbol:src/backend/catalog/index.c#CompareIndexInfo</code></a>), <a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L21932" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__AttachPartitionEnsureIndexes.html&quot;}, '*');"><code>AttachPartitionEnsureIndexes</code></a> at <code>src/backend/commands/tablecmds.c:22038:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__catalog__index_c__CompareIndexInfo.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__CompareIndexInfo.html&quot;, &quot;source&quot;: &quot;source/src/backend/catalog/index.c.html#L2569&quot;}, '*');"><code>symbol:src/backend/catalog/index.c#CompareIndexInfo</code></a>), <a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L22940" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__ATExecAttachPartitionIdx.html&quot;}, '*');"><code>ATExecAttachPartitionIdx</code></a> at <code>src/backend/commands/tablecmds.c:23039:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__catalog__index_c__CompareIndexInfo.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__CompareIndexInfo.html&quot;, &quot;source&quot;: &quot;source/src/backend/catalog/index.c.html#L2569&quot;}, '*');"><code>symbol:src/backend/catalog/index.c#CompareIndexInfo</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>elog</code></a> at <code>src/backend/catalog/index.c:2604:4</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/rewrite/rewriteManip.c.html#L1700" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__map_variable_attnos.html&quot;}, '*');"><code>map_variable_attnos</code></a> at <code>src/backend/catalog/index.c:2642:12</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__rewrite__rewriteManip_c__map_variable_attnos.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__map_variable_attnos.html&quot;, &quot;source&quot;: &quot;source/src/backend/rewrite/rewriteManip.c.html#L1700&quot;}, '*');"><code>symbol:src/backend/rewrite/rewriteManip.c#map_variable_attnos</code></a>), <a class="wiki-source-link" href="../../source/src/backend/nodes/equalfuncs.c.html#L222" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__equalfuncs_c__equal.html&quot;}, '*');"><code>equal</code></a> at <code>src/backend/catalog/index.c:2654:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__equalfuncs_c__equal.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__equalfuncs_c__equal.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/equalfuncs.c.html#L222&quot;}, '*');"><code>symbol:src/backend/nodes/equalfuncs.c#equal</code></a>), <a class="wiki-source-link" href="../../source/src/backend/rewrite/rewriteManip.c.html#L1700" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__map_variable_attnos.html&quot;}, '*');"><code>map_variable_attnos</code></a> at <code>src/backend/catalog/index.c:2666:12</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__rewrite__rewriteManip_c__map_variable_attnos.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__map_variable_attnos.html&quot;, &quot;source&quot;: &quot;source/src/backend/rewrite/rewriteManip.c.html#L1700&quot;}, '*');"><code>symbol:src/backend/rewrite/rewriteManip.c#map_variable_attnos</code></a>), <a class="wiki-source-link" href="../../source/src/backend/nodes/equalfuncs.c.html#L222" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__equalfuncs_c__equal.html&quot;}, '*');"><code>equal</code></a> at <code>src/backend/catalog/index.c:2677:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__equalfuncs_c__equal.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__equalfuncs_c__equal.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/equalfuncs.c.html#L222&quot;}, '*');"><code>symbol:src/backend/nodes/equalfuncs.c#equal</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/interfaces/ecpg/test/expected/preproc-type.c.html#L36" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__test__expected__preproc-type_c__access.html&quot;}, '*');"><code>access</code></a>, <code>AttrMap</code>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__index.html&quot;}, '*');"><code>index</code></a>, <code>IndexInfo</code>, <code>Node</code>, <code>Oid</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>bool
+CompareIndexInfo(const IndexInfo *info1, const IndexInfo *info2,
+				 const Oid *collations1, const Oid *collations2,
+				 const Oid *opfamilies1, const Oid *opfamilies2,
+				 const AttrMap *attmap)
+{
+	int			i;
+
+	if (info1-&gt;ii_Unique != info2-&gt;ii_Unique)
+		return false;
+
+	if (info1-&gt;ii_NullsNotDistinct != info2-&gt;ii_NullsNotDistinct)
+		return false;
+
+	/* indexes are only equivalent if they have the same access method */
+	if (info1-&gt;ii_Am != info2-&gt;ii_Am)
+		return false;
+
+	/* and same number of attributes */
+	if (info1-&gt;ii_NumIndexAttrs != info2-&gt;ii_NumIndexAttrs)
+		return false;
+
+	/* and same number of key attributes */
+	if (info1-&gt;ii_NumIndexKeyAttrs != info2-&gt;ii_NumIndexKeyAttrs)
+		return false;
+
+	/*
+	 * and columns match through the attribute map (actual attribute numbers
+	 * might differ!)  Note that this checks that index columns that are
+	 * expressions appear in the same positions.  We will next compare the
+	 * expressions themselves.
+	 */
+	for (i = 0; i &lt; info1-&gt;ii_NumIndexAttrs; i++)
+	{
+		if (attmap-&gt;maplen &lt; info2-&gt;ii_IndexAttrNumbers[i])
+			elog(ERROR, &quot;incorrect attribute map&quot;);
+
+		/* ignore expressions for now (but check their collation/opfamily) */
+		if (!(info1-&gt;ii_IndexAttrNumbers[i] == InvalidAttrNumber &amp;&amp;
+			  info2-&gt;ii_IndexAttrNumbers[i] == InvalidAttrNumber))
+		{
+			/* fail if just one index has an expression in this column */
+			if (info1-&gt;ii_IndexAttrNumbers[i] == InvalidAttrNumber ||
+				info2-&gt;ii_IndexAttrNumbers[i] == InvalidAttrNumber)
+				return false;
+
+			/* both are columns, so check for match after mapping */
+			if (attmap-&gt;attnums[info2-&gt;ii_IndexAttrNumbers[i] - 1] !=
+				info1-&gt;ii_IndexAttrNumbers[i])
+				return false;
+		}
+
+		/* collation and opfamily are not valid for included columns */
+		if (i &gt;= info1-&gt;ii_NumIndexKeyAttrs)
+			continue;
+
+		if (collations1[i] != collations2[i])
+			return false;
+		if (opfamilies1[i] != opfamilies2[i])
+			return false;</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

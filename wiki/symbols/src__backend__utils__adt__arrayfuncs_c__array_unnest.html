@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__utils__adt__arrayfuncs_c__array_unnest.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/utils/adt/arrayfuncs.c.html#L6305" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__arrayfuncs_c__array_unnest.html&quot;}, '*');">array_unnest</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/utils/adt/arrayfuncs.c:6305</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__utils__adt.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__utils__adt.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/acl.c.html&quot;}, '*');"><code>module:src/backend/utils/adt</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>Datum array_unnest(PG_FUNCTION_ARGS)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>PG_FUNCTION_ARGS</code></li>
+<li>戻り値: <code>Datum</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 17)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: なし</li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/utils/adt/arrayutils.c.html#L56" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__arrayutils_c__ArrayGetNItems.html&quot;}, '*');"><code>ArrayGetNItems</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/cache/lsyscache.c.html#L2582" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__get_typlenbyvalalign.html&quot;}, '*');"><code>get_typlenbyvalalign</code></a></li>
+<li>呼び出し元サイト: なし</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/funcapi.h.html#L305" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/funcapi.h.html&quot;}, '*');"><code>SRF_IS_FIRSTCALL</code></a> at <code>src/backend/utils/adt/arrayfuncs.c:6320:6</code> (macro), <a class="wiki-source-link" href="../../source/src/include/funcapi.h.html#L307" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/funcapi.h.html&quot;}, '*');"><code>SRF_FIRSTCALL_INIT</code></a> at <code>src/backend/utils/adt/arrayfuncs.c:6328:13</code> (macro), <a class="wiki-source-link" href="../../source/src/include/utils/palloc.h.html#L137" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__palloc_h__MemoryContextSwitchTo.html&quot;}, '*');"><code>MemoryContextSwitchTo</code></a> at <code>src/backend/utils/adt/arrayfuncs.c:6333:16</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/array.h.html#L274" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/array.h.html&quot;}, '*');"><code>PG_GETARG_ANY_ARRAY_P</code></a> at <code>src/backend/utils/adt/arrayfuncs.c:6342:9</code> (macro), <code>palloc_object</code> at <code>src/backend/utils/adt/arrayfuncs.c:6345:10</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/expandeddatum.h.html#L130" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/expandeddatum.h.html&quot;}, '*');"><code>VARATT_IS_EXPANDED_HEADER</code></a> at <code>src/backend/utils/adt/arrayfuncs.c:6348:7</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/utils/cache/lsyscache.c.html#L2582" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__get_typlenbyvalalign.html&quot;}, '*');"><code>get_typlenbyvalalign</code></a> at <code>src/backend/utils/adt/arrayfuncs.c:6356:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__cache__lsyscache_c__get_typlenbyvalalign.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__get_typlenbyvalalign.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/cache/lsyscache.c.html#L2582&quot;}, '*');"><code>symbol:src/backend/utils/cache/lsyscache.c#get_typlenbyvalalign</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/array.h.html#L335" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/array.h.html&quot;}, '*');"><code>AARR_ELEMTYPE</code></a> at <code>src/backend/utils/adt/arrayfuncs.c:6356:25</code> (macro), <a class="wiki-source-link" href="../../source/src/include/utils/arrayaccess.h.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__arrayaccess_h__array_iter_setup.html&quot;}, '*');"><code>array_iter_setup</code></a> at <code>src/backend/utils/adt/arrayfuncs.c:6362:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/arrayutils.c.html#L56" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__arrayutils_c__ArrayGetNItems.html&quot;}, '*');"><code>ArrayGetNItems</code></a> at <code>src/backend/utils/adt/arrayfuncs.c:6364:20</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__arrayutils_c__ArrayGetNItems.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__arrayutils_c__ArrayGetNItems.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/arrayutils.c.html#L56&quot;}, '*');"><code>symbol:src/backend/utils/adt/arrayutils.c#ArrayGetNItems</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/array.h.html#L328" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/array.h.html&quot;}, '*');"><code>AARR_NDIM</code></a> at <code>src/backend/utils/adt/arrayfuncs.c:6364:35</code> (macro), <a class="wiki-source-link" href="../../source/src/include/utils/array.h.html#L338" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/array.h.html&quot;}, '*');"><code>AARR_DIMS</code></a> at <code>src/backend/utils/adt/arrayfuncs.c:6364:51</code> (macro), <a class="wiki-source-link" href="../../source/src/include/utils/palloc.h.html#L137" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__palloc_h__MemoryContextSwitchTo.html&quot;}, '*');"><code>MemoryContextSwitchTo</code></a> at <code>src/backend/utils/adt/arrayfuncs.c:6367:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/funcapi.h.html#L309" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/funcapi.h.html&quot;}, '*');"><code>SRF_PERCALL_SETUP</code></a> at <code>src/backend/utils/adt/arrayfuncs.c:6371:12</code> (macro), <a class="wiki-source-link" href="../../source/src/include/utils/arrayaccess.h.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__arrayaccess_h__array_iter_next.html&quot;}, '*');"><code>array_iter_next</code></a> at <code>src/backend/utils/adt/arrayfuncs.c:6379:10</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/funcapi.h.html#L311" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/funcapi.h.html&quot;}, '*');"><code>SRF_RETURN_NEXT</code></a> at <code>src/backend/utils/adt/arrayfuncs.c:6381:3</code> (macro), <a class="wiki-source-link" href="../../source/src/include/funcapi.h.html#L329" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/funcapi.h.html&quot;}, '*');"><code>SRF_RETURN_DONE</code></a> at <code>src/backend/utils/adt/arrayfuncs.c:6386:3</code> (macro)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/include/utils/array.h.html#L177" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__array_h__AnyArrayType.html&quot;}, '*');"><code>AnyArrayType</code></a>, <a class="wiki-source-link" href="../../source/src/include/utils/arrayaccess.h.html#L33" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__arrayaccess_h__array_iter.html&quot;}, '*');"><code>array_iter</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/arrayfuncs.c.html#L6308" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__arrayfuncs_c__array_unnest_fctx.html&quot;}, '*');"><code>array_unnest_fctx</code></a>, <code>Datum</code>, <a class="wiki-source-link" href="../../source/src/include/funcapi.h.html#L57" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__funcapi_h__FuncCallContext.html&quot;}, '*');"><code>FuncCallContext</code></a>, <code>int16</code>, <code>MemoryContext</code>, <code>PG_FUNCTION_ARGS</code>, <code>state</code>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__when.html&quot;}, '*');"><code>when</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>Datum
+array_unnest(PG_FUNCTION_ARGS)
+{
+	typedef struct
+	{
+		array_iter	iter;
+		int			nextelem;
+		int			numelems;
+	} array_unnest_fctx;
+
+	FuncCallContext *funcctx;
+	array_unnest_fctx *fctx;
+	MemoryContext oldcontext;
+
+	/* stuff done only on the first call of the function */
+	if (SRF_IS_FIRSTCALL())
+	{
+		AnyArrayType *arr;
+		int16		elmlen;
+		bool		elmbyval;
+		char		elmalign;
+
+		/* create a function context for cross-call persistence */
+		funcctx = SRF_FIRSTCALL_INIT();
+
+		/*
+		 * switch to memory context appropriate for multiple function calls
+		 */
+		oldcontext = MemoryContextSwitchTo(funcctx-&gt;multi_call_memory_ctx);
+
+		/*
+		 * Get the array value and detoast if needed.  We can&#x27;t do this
+		 * earlier because if we have to detoast, we want the detoasted copy
+		 * to be in multi_call_memory_ctx, so it will go away when we&#x27;re done
+		 * and not before.  (If no detoast happens, we assume the originally
+		 * passed array will stick around till then.)
+		 */
+		arr = PG_GETARG_ANY_ARRAY_P(0);
+
+		/* allocate memory for user context */
+		fctx = palloc_object(array_unnest_fctx);
+
+		/* get element-type data */
+		if (VARATT_IS_EXPANDED_HEADER(arr))
+		{
+			/* we can just grab the type data from expanded array */
+			elmlen = arr-&gt;xpn.typlen;
+			elmbyval = arr-&gt;xpn.typbyval;
+			elmalign = arr-&gt;xpn.typalign;
+		}
+		else
+			get_typlenbyvalalign(AARR_ELEMTYPE(arr),
+								 &amp;elmlen,
+								 &amp;elmbyval,
+								 &amp;elmalign);
+
+		/* initialize state */
+		array_iter_setup(&amp;fctx-&gt;iter, arr, elmlen, elmbyval, elmalign);
+		fctx-&gt;nextelem = 0;
+		fctx-&gt;numelems = ArrayGetNItems(AARR_NDIM(arr), AARR_DIMS(arr));</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

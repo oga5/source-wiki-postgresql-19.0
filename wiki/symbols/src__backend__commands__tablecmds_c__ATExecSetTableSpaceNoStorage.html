@@ -1,0 +1,82 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__commands__tablecmds_c__ATExecSetTableSpaceNoStorage.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L18250" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__ATExecSetTableSpaceNoStorage.html&quot;}, '*');">ATExecSetTableSpaceNoStorage</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/commands/tablecmds.c:18250</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__commands.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__commands.html&quot;, &quot;source&quot;: &quot;source/src/backend/commands/aggregatecmds.c.html&quot;}, '*');"><code>module:src/backend/commands</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static void ATExecSetTableSpaceNoStorage(Relation rel, Oid newTableSpace)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>Relation rel</code>, <code>Oid newTableSpace</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>medium</code> (score 7)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L5433" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__ATExecCmd.html&quot;}, '*');"><code>ATExecCmd</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L3738" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__CheckRelationTableSpaceMove.html&quot;}, '*');"><code>CheckRelationTableSpaceMove</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/transam/xact.c.html#L1130" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xact_c__CommandCounterIncrement.html&quot;}, '*');"><code>CommandCounterIncrement</code></a>, <a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L3795" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__SetRelationTableSpace.html&quot;}, '*');"><code>SetRelationTableSpace</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L5433" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__ATExecCmd.html&quot;}, '*');"><code>ATExecCmd</code></a> at <code>src/backend/commands/tablecmds.c:5608:5</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__commands__tablecmds_c__ATExecSetTableSpaceNoStorage.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__ATExecSetTableSpaceNoStorage.html&quot;, &quot;source&quot;: &quot;source/src/backend/commands/tablecmds.c.html#L18250&quot;}, '*');"><code>symbol:src/backend/commands/tablecmds.c#ATExecSetTableSpaceNoStorage</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/commands/tablecmds.c:18257:2</code> (unresolved), <code>RELKIND_HAS_STORAGE</code> at <code>src/backend/commands/tablecmds.c:18257:10</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L3738" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__CheckRelationTableSpaceMove.html&quot;}, '*');"><code>CheckRelationTableSpaceMove</code></a> at <code>src/backend/commands/tablecmds.c:18260:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__commands__tablecmds_c__CheckRelationTableSpaceMove.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__CheckRelationTableSpaceMove.html&quot;, &quot;source&quot;: &quot;source/src/backend/commands/tablecmds.c.html#L3738&quot;}, '*');"><code>symbol:src/backend/commands/tablecmds.c#CheckRelationTableSpaceMove</code></a>), <a class="wiki-source-link" href="../../source/src/include/catalog/objectaccess.h.html#L197" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/catalog/objectaccess.h.html&quot;}, '*');"><code>InvokeObjectPostAlterHook</code></a> at <code>src/backend/commands/tablecmds.c:18262:3</code> (macro), <a class="wiki-source-link" href="../../source/src/include/utils/rel.h.html#L516" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/rel.h.html&quot;}, '*');"><code>RelationGetRelid</code></a> at <code>src/backend/commands/tablecmds.c:18263:11</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L3795" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__SetRelationTableSpace.html&quot;}, '*');"><code>SetRelationTableSpace</code></a> at <code>src/backend/commands/tablecmds.c:18269:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__commands__tablecmds_c__SetRelationTableSpace.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__SetRelationTableSpace.html&quot;, &quot;source&quot;: &quot;source/src/backend/commands/tablecmds.c.html#L3795&quot;}, '*');"><code>symbol:src/backend/commands/tablecmds.c#SetRelationTableSpace</code></a>), <a class="wiki-source-link" href="../../source/src/include/catalog/objectaccess.h.html#L197" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/catalog/objectaccess.h.html&quot;}, '*');"><code>InvokeObjectPostAlterHook</code></a> at <code>src/backend/commands/tablecmds.c:18271:2</code> (macro), <a class="wiki-source-link" href="../../source/src/include/utils/rel.h.html#L516" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/rel.h.html&quot;}, '*');"><code>RelationGetRelid</code></a> at <code>src/backend/commands/tablecmds.c:18271:48</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/access/transam/xact.c.html#L1130" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xact_c__CommandCounterIncrement.html&quot;}, '*');"><code>CommandCounterIncrement</code></a> at <code>src/backend/commands/tablecmds.c:18274:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__transam__xact_c__CommandCounterIncrement.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xact_c__CommandCounterIncrement.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/xact.c.html#L1130&quot;}, '*');"><code>symbol:src/backend/access/transam/xact.c#CommandCounterIncrement</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>Oid</code>, <code>Relation</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>static void
+ATExecSetTableSpaceNoStorage(Relation rel, Oid newTableSpace)
+{
+	/*
+	 * Shouldn&#x27;t be called on relations having storage; these are processed in
+	 * phase 3.
+	 */
+	Assert(!RELKIND_HAS_STORAGE(rel-&gt;rd_rel-&gt;relkind));
+
+	/* check if relation can be moved to its new tablespace */
+	if (!CheckRelationTableSpaceMove(rel, newTableSpace))
+	{
+		InvokeObjectPostAlterHook(RelationRelationId,
+								  RelationGetRelid(rel),
+								  0);
+		return;
+	}
+
+	/* Update can be done, so change reltablespace */
+	SetRelationTableSpace(rel, newTableSpace, InvalidOid);
+
+	InvokeObjectPostAlterHook(RelationRelationId, RelationGetRelid(rel), 0);
+
+	/* Make sure the reltablespace change is visible */
+	CommandCounterIncrement();
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

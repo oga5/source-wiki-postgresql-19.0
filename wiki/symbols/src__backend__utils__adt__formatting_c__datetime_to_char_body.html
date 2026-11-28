@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__utils__adt__formatting_c__datetime_to_char_body.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/utils/adt/formatting.c.html#L4015" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__formatting_c__datetime_to_char_body.html&quot;}, '*');">datetime_to_char_body</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/utils/adt/formatting.c:4015</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__utils__adt.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__utils__adt.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/acl.c.html&quot;}, '*');"><code>module:src/backend/utils/adt</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static text * datetime_to_char_body(TmToChar *tmtc, const text *fmt, bool is_interval, Oid collid)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>TmToChar *tmtc</code>, <code>const text *fmt</code>, <code>bool is_interval</code>, <code>Oid collid</code></li>
+<li>戻り値: <code>text *</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 15)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/utils/adt/formatting.c.html#L4158" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__formatting_c__interval_to_char.html&quot;}, '*');"><code>interval_to_char</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/formatting.c.html#L4083" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__formatting_c__timestamp_to_char.html&quot;}, '*');"><code>timestamp_to_char</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/formatting.c.html#L4118" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__formatting_c__timestamptz_to_char.html&quot;}, '*');"><code>timestamptz_to_char</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/utils/adt/varlena.c.html#L183" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varlena_c__cstring_to_text.html&quot;}, '*');"><code>cstring_to_text</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/formatting.c.html#L3988" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__formatting_c__DCH_cache_fetch.html&quot;}, '*');"><code>DCH_cache_fetch</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/formatting.c.html#L2580" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__formatting_c__DCH_to_char.html&quot;}, '*');"><code>DCH_to_char</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/formatting.c.html#L1371" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__formatting_c__parse_format.html&quot;}, '*');"><code>parse_format</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/varlena.c.html#L216" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varlena_c__text_to_cstring.html&quot;}, '*');"><code>text_to_cstring</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/utils/adt/formatting.c.html#L4083" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__formatting_c__timestamp_to_char.html&quot;}, '*');"><code>timestamp_to_char</code></a> at <code>src/backend/utils/adt/formatting.c:4112:14</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__formatting_c__datetime_to_char_body.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__formatting_c__datetime_to_char_body.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/formatting.c.html#L4015&quot;}, '*');"><code>symbol:src/backend/utils/adt/formatting.c#datetime_to_char_body</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/formatting.c.html#L4118" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__formatting_c__timestamptz_to_char.html&quot;}, '*');"><code>timestamptz_to_char</code></a> at <code>src/backend/utils/adt/formatting.c:4148:14</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__formatting_c__datetime_to_char_body.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__formatting_c__datetime_to_char_body.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/formatting.c.html#L4015&quot;}, '*');"><code>symbol:src/backend/utils/adt/formatting.c#datetime_to_char_body</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/formatting.c.html#L4158" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__formatting_c__interval_to_char.html&quot;}, '*');"><code>interval_to_char</code></a> at <code>src/backend/utils/adt/formatting.c:4187:14</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__formatting_c__datetime_to_char_body.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__formatting_c__datetime_to_char_body.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/formatting.c.html#L4015&quot;}, '*');"><code>symbol:src/backend/utils/adt/formatting.c#datetime_to_char_body</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/backend/utils/adt/varlena.c.html#L216" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varlena_c__text_to_cstring.html&quot;}, '*');"><code>text_to_cstring</code></a> at <code>src/backend/utils/adt/formatting.c:4028:12</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__varlena_c__text_to_cstring.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varlena_c__text_to_cstring.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/varlena.c.html#L216&quot;}, '*');"><code>symbol:src/backend/utils/adt/varlena.c#text_to_cstring</code></a>), <code>strlen</code> at <code>src/backend/utils/adt/formatting.c:4029:12</code> (unresolved), <code>palloc</code> at <code>src/backend/utils/adt/formatting.c:4034:11</code> (unresolved, confidence=low), <code>mul_size</code> at <code>src/backend/utils/adt/formatting.c:4034:18</code> (unresolved, confidence=low), <code>palloc_array</code> at <code>src/backend/utils/adt/formatting.c:4045:12</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/formatting.c.html#L1371" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__formatting_c__parse_format.html&quot;}, '*');"><code>parse_format</code></a> at <code>src/backend/utils/adt/formatting.c:4047:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__formatting_c__parse_format.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__formatting_c__parse_format.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/formatting.c.html#L1371&quot;}, '*');"><code>symbol:src/backend/utils/adt/formatting.c#parse_format</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/formatting.c.html#L3988" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__formatting_c__DCH_cache_fetch.html&quot;}, '*');"><code>DCH_cache_fetch</code></a> at <code>src/backend/utils/adt/formatting.c:4055:24</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__formatting_c__DCH_cache_fetch.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__formatting_c__DCH_cache_fetch.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/formatting.c.html#L3988&quot;}, '*');"><code>symbol:src/backend/utils/adt/formatting.c#DCH_cache_fetch</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/formatting.c.html#L2580" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__formatting_c__DCH_to_char.html&quot;}, '*');"><code>DCH_to_char</code></a> at <code>src/backend/utils/adt/formatting.c:4062:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__formatting_c__DCH_to_char.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__formatting_c__DCH_to_char.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/formatting.c.html#L2580&quot;}, '*');"><code>symbol:src/backend/utils/adt/formatting.c#DCH_to_char</code></a>), <code>pfree</code> at <code>src/backend/utils/adt/formatting.c:4065:3</code> (unresolved, confidence=low), <code>pfree</code> at <code>src/backend/utils/adt/formatting.c:4067:2</code> (unresolved, confidence=low), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/varlena.c.html#L183" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varlena_c__cstring_to_text.html&quot;}, '*');"><code>cstring_to_text</code></a> at <code>src/backend/utils/adt/formatting.c:4070:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__varlena_c__cstring_to_text.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varlena_c__cstring_to_text.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/varlena.c.html#L183&quot;}, '*');"><code>symbol:src/backend/utils/adt/varlena.c#cstring_to_text</code></a>), <code>pfree</code> at <code>src/backend/utils/adt/formatting.c:4072:2</code> (unresolved, confidence=low)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/backend/utils/adt/formatting.c.html#L383" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__formatting_c__DCHCacheEntry.html&quot;}, '*');"><code>DCHCacheEntry</code></a>, <a class="wiki-source-link" href="../../source/src/bin/psql/command.c.html#L5097" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__command_c__fmt.html&quot;}, '*');"><code>fmt</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/formatting.c.html#L157" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__formatting_c__FormatNode.html&quot;}, '*');"><code>FormatNode</code></a>, <code>Oid</code>, <code>string</code>, <a class="wiki-source-link" href="../../source/src/include/c.h.html#L795" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>text</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/formatting.c.html#L492" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__formatting_c__TmToChar.html&quot;}, '*');"><code>TmToChar</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static text *
+datetime_to_char_body(TmToChar *tmtc, const text *fmt, bool is_interval, Oid collid)
+{
+	FormatNode *format;
+	char	   *fmt_str,
+			   *result;
+	bool		incache;
+	size_t		fmt_len;
+	text	   *res;
+
+	/*
+	 * Convert fmt to C string
+	 */
+	fmt_str = text_to_cstring(fmt);
+	fmt_len = strlen(fmt_str);
+
+	/*
+	 * Allocate workspace for result as C string
+	 */
+	result = palloc(mul_size(fmt_len, DCH_MAX_ITEM_SIZ) + 1);
+	*result = &#x27;\0&#x27;;
+
+	if (fmt_len &gt; DCH_CACHE_SIZE)
+	{
+		/*
+		 * Allocate new memory if format picture is bigger than static cache
+		 * and do not use cache (call parser always)
+		 */
+		incache = false;
+
+		format = palloc_array(FormatNode, fmt_len + 1);
+
+		parse_format(format, fmt_str, DCH_keywords,
+					 DCH_suff, DCH_index, DCH_FLAG, NULL);
+	}
+	else
+	{
+		/*
+		 * Use cache buffers
+		 */
+		DCHCacheEntry *ent = DCH_cache_fetch(fmt_str, false);
+
+		incache = true;
+		format = ent-&gt;format;
+	}
+
+	/* The real work is here */
+	DCH_to_char(format, is_interval, tmtc, result, collid);
+
+	if (!incache)
+		pfree(format);
+
+	pfree(fmt_str);
+
+	/* convert C-string result to TEXT format */
+	res = cstring_to_text(result);
+
+	pfree(result);
+	return res;
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

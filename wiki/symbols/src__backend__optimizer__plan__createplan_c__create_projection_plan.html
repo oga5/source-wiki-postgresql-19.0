@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__optimizer__plan__createplan_c__create_projection_plan.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/createplan.c.html#L1888" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__createplan_c__create_projection_plan.html&quot;}, '*');">create_projection_plan</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/optimizer/plan/createplan.c:1888</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__optimizer__plan.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__optimizer__plan.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/plan/analyzejoins.c.html&quot;}, '*');"><code>module:src/backend/optimizer/plan</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static Plan * create_projection_plan(PlannerInfo *root, ProjectionPath *best_path, int flags)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>PlannerInfo *root</code>, <code>ProjectionPath *best_path</code>, <code>int flags</code></li>
+<li>戻り値: <code>Plan *</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 20)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/createplan.c.html#L393" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__createplan_c__create_plan_recurse.html&quot;}, '*');"><code>create_plan_recurse</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/optimizer/util/tlist.c.html#L782" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__apply_pathtarget_labeling_to_tlist.html&quot;}, '*');"><code>apply_pathtarget_labeling_to_tlist</code></a>, <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/createplan.c.html#L820" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__createplan_c__build_path_tlist.html&quot;}, '*');"><code>build_path_tlist</code></a>, <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/createplan.c.html#L5426" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__createplan_c__copy_generic_path_info.html&quot;}, '*');"><code>copy_generic_path_info</code></a>, <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/createplan.c.html#L393" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__createplan_c__create_plan_recurse.html&quot;}, '*');"><code>create_plan_recurse</code></a>, <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/createplan.c.html#L7306" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__createplan_c__is_projection_capable_path.html&quot;}, '*');"><code>is_projection_capable_path</code></a>, <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/createplan.c.html#L7356" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__createplan_c__is_projection_capable_plan.html&quot;}, '*');"><code>is_projection_capable_plan</code></a>, <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/createplan.c.html#L7007" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__createplan_c__make_gating_result.html&quot;}, '*');"><code>make_gating_result</code></a>, <a class="wiki-source-link" href="../../source/src/backend/optimizer/util/tlist.c.html#L226" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__tlist_same_exprs.html&quot;}, '*');"><code>tlist_same_exprs</code></a>, <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/createplan.c.html#L860" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__createplan_c__use_physical_tlist.html&quot;}, '*');"><code>use_physical_tlist</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/createplan.c.html#L393" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__createplan_c__create_plan_recurse.html&quot;}, '*');"><code>create_plan_recurse</code></a> at <code>src/backend/optimizer/plan/createplan.c:440:12</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__plan__createplan_c__create_projection_plan.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__createplan_c__create_projection_plan.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/plan/createplan.c.html#L1888&quot;}, '*');"><code>symbol:src/backend/optimizer/plan/createplan.c#create_projection_plan</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/createplan.c.html#L860" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__createplan_c__use_physical_tlist.html&quot;}, '*');"><code>use_physical_tlist</code></a> at <code>src/backend/optimizer/plan/createplan.c:1909:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__plan__createplan_c__use_physical_tlist.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__createplan_c__use_physical_tlist.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/plan/createplan.c.html#L860&quot;}, '*');"><code>symbol:src/backend/optimizer/plan/createplan.c#use_physical_tlist</code></a>), <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/createplan.c.html#L393" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__createplan_c__create_plan_recurse.html&quot;}, '*');"><code>create_plan_recurse</code></a> at <code>src/backend/optimizer/plan/createplan.c:1916:13</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__plan__createplan_c__create_plan_recurse.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__createplan_c__create_plan_recurse.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/plan/createplan.c.html#L393&quot;}, '*');"><code>symbol:src/backend/optimizer/plan/createplan.c#create_plan_recurse</code></a>), <a class="wiki-source-link" href="../../source/src/backend/optimizer/util/tlist.c.html#L782" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__apply_pathtarget_labeling_to_tlist.html&quot;}, '*');"><code>apply_pathtarget_labeling_to_tlist</code></a> at <code>src/backend/optimizer/plan/createplan.c:1919:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__util__tlist_c__apply_pathtarget_labeling_to_tlist.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__apply_pathtarget_labeling_to_tlist.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/util/tlist.c.html#L782&quot;}, '*');"><code>symbol:src/backend/optimizer/util/tlist.c#apply_pathtarget_labeling_to_tlist</code></a>), <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/createplan.c.html#L7306" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__createplan_c__is_projection_capable_path.html&quot;}, '*');"><code>is_projection_capable_path</code></a> at <code>src/backend/optimizer/plan/createplan.c:1922:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__plan__createplan_c__is_projection_capable_path.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__createplan_c__is_projection_capable_path.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/plan/createplan.c.html#L7306&quot;}, '*');"><code>symbol:src/backend/optimizer/plan/createplan.c#is_projection_capable_path</code></a>), <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/createplan.c.html#L393" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__createplan_c__create_plan_recurse.html&quot;}, '*');"><code>create_plan_recurse</code></a> at <code>src/backend/optimizer/plan/createplan.c:1930:13</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__plan__createplan_c__create_plan_recurse.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__createplan_c__create_plan_recurse.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/plan/createplan.c.html#L393&quot;}, '*');"><code>symbol:src/backend/optimizer/plan/createplan.c#create_plan_recurse</code></a>), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/optimizer/plan/createplan.c:1932:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/createplan.c.html#L7356" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__createplan_c__is_projection_capable_plan.html&quot;}, '*');"><code>is_projection_capable_plan</code></a> at <code>src/backend/optimizer/plan/createplan.c:1932:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__plan__createplan_c__is_projection_capable_plan.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__createplan_c__is_projection_capable_plan.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/plan/createplan.c.html#L7356&quot;}, '*');"><code>symbol:src/backend/optimizer/plan/createplan.c#is_projection_capable_plan</code></a>), <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/createplan.c.html#L820" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__createplan_c__build_path_tlist.html&quot;}, '*');"><code>build_path_tlist</code></a> at <code>src/backend/optimizer/plan/createplan.c:1933:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__plan__createplan_c__build_path_tlist.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__createplan_c__build_path_tlist.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/plan/createplan.c.html#L820&quot;}, '*');"><code>symbol:src/backend/optimizer/plan/createplan.c#build_path_tlist</code></a>), <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/createplan.c.html#L393" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__createplan_c__create_plan_recurse.html&quot;}, '*');"><code>create_plan_recurse</code></a> at <code>src/backend/optimizer/plan/createplan.c:1941:13</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__plan__createplan_c__create_plan_recurse.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__createplan_c__create_plan_recurse.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/plan/createplan.c.html#L393&quot;}, '*');"><code>symbol:src/backend/optimizer/plan/createplan.c#create_plan_recurse</code></a>), <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/createplan.c.html#L820" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__createplan_c__build_path_tlist.html&quot;}, '*');"><code>build_path_tlist</code></a> at <code>src/backend/optimizer/plan/createplan.c:1942:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__plan__createplan_c__build_path_tlist.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__createplan_c__build_path_tlist.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/plan/createplan.c.html#L820&quot;}, '*');"><code>symbol:src/backend/optimizer/plan/createplan.c#build_path_tlist</code></a>), <a class="wiki-source-link" href="../../source/src/backend/optimizer/util/tlist.c.html#L226" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__tlist_same_exprs.html&quot;}, '*');"><code>tlist_same_exprs</code></a> at <code>src/backend/optimizer/plan/createplan.c:1943:24</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__util__tlist_c__tlist_same_exprs.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__tlist_same_exprs.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/util/tlist.c.html#L226&quot;}, '*');"><code>symbol:src/backend/optimizer/util/tlist.c#tlist_same_exprs</code></a>), <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/createplan.c.html#L7007" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__createplan_c__make_gating_result.html&quot;}, '*');"><code>make_gating_result</code></a> at <code>src/backend/optimizer/plan/createplan.c:1970:19</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__plan__createplan_c__make_gating_result.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__createplan_c__make_gating_result.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/plan/createplan.c.html#L7007&quot;}, '*');"><code>symbol:src/backend/optimizer/plan/createplan.c#make_gating_result</code></a>), <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/createplan.c.html#L5426" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__createplan_c__copy_generic_path_info.html&quot;}, '*');"><code>copy_generic_path_info</code></a> at <code>src/backend/optimizer/plan/createplan.c:1972:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__plan__createplan_c__copy_generic_path_info.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__createplan_c__copy_generic_path_info.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/plan/createplan.c.html#L5426&quot;}, '*');"><code>symbol:src/backend/optimizer/plan/createplan.c#copy_generic_path_info</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>c</code>, <code>List</code>, <a class="wiki-source-link" href="../../source/src/include/nodes/plannodes.h.html#L431" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__MergeAppend.html&quot;}, '*');"><code>MergeAppend</code></a>, <code>Path</code>, <code>Plan</code>, <code>PlannerInfo</code>, <a class="wiki-source-link" href="../../source/src/include/nodes/pathnodes.h.html#L2531" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__ProjectionPath.html&quot;}, '*');"><code>ProjectionPath</code></a>, <a class="wiki-source-link" href="../../source/src/include/nodes/plannodes.h.html#L301" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__Result.html&quot;}, '*');"><code>Result</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static Plan *
+create_projection_plan(PlannerInfo *root, ProjectionPath *best_path, int flags)
+{
+	Plan	   *plan;
+	Plan	   *subplan;
+	List	   *tlist;
+	bool		needs_result_node = false;
+
+	/*
+	 * Convert our subpath to a Plan and determine whether we need a Result
+	 * node.
+	 *
+	 * In most cases where we don&#x27;t need to project, create_projection_path
+	 * will have set dummypp, but not always.  First, some createplan.c
+	 * routines change the tlists of their nodes.  (An example is that
+	 * create_merge_append_plan might add resjunk sort columns to a
+	 * MergeAppend.)  Second, create_projection_path has no way of knowing
+	 * what path node will be placed on top of the projection path and
+	 * therefore can&#x27;t predict whether it will require an exact tlist. For
+	 * both of these reasons, we have to recheck here.
+	 */
+	if (use_physical_tlist(root, &amp;best_path-&gt;path, flags))
+	{
+		/*
+		 * Our caller doesn&#x27;t really care what tlist we return, so we don&#x27;t
+		 * actually need to project.  However, we may still need to ensure
+		 * proper sortgroupref labels, if the caller cares about those.
+		 */
+		subplan = create_plan_recurse(root, best_path-&gt;subpath, 0);
+		tlist = subplan-&gt;targetlist;
+		if (flags &amp; CP_LABEL_TLIST)
+			apply_pathtarget_labeling_to_tlist(tlist,
+											   best_path-&gt;path.pathtarget);
+	}
+	else if (is_projection_capable_path(best_path-&gt;subpath))
+	{
+		/*
+		 * Our caller requires that we return the exact tlist, but no separate
+		 * result node is needed because the subpath is projection-capable.
+		 * Tell create_plan_recurse that we&#x27;re going to ignore the tlist it
+		 * produces.
+		 */
+		subplan = create_plan_recurse(root, best_path-&gt;subpath,
+									  CP_IGNORE_TLIST);
+		Assert(is_projection_capable_plan(subplan));
+		tlist = build_path_tlist(root, &amp;best_path-&gt;path);
+	}
+	else
+	{
+		/*
+		 * It looks like we need a result node, unless by good fortune the
+		 * requested tlist is exactly the one the child wants to produce.
+		 */
+		subplan = create_plan_recurse(root, best_path-&gt;subpath, 0);
+		tlist = build_path_tlist(root, &amp;best_path-&gt;path);
+		needs_result_node = !tlist_same_exprs(tlist, subplan-&gt;targetlist);
+	}
+
+	/*
+	 * If we make a different decision about whether to include a Result node</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

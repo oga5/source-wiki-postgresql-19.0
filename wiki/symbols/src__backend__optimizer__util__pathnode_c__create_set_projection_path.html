@@ -1,0 +1,113 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__optimizer__util__pathnode_c__create_set_projection_path.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/optimizer/util/pathnode.c.html#L2787" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__pathnode_c__create_set_projection_path.html&quot;}, '*');">create_set_projection_path</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/optimizer/util/pathnode.c:2787</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__optimizer__util.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__optimizer__util.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/util/appendinfo.c.html&quot;}, '*');"><code>module:src/backend/optimizer/util</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>ProjectSetPath * create_set_projection_path(PlannerInfo *root, RelOptInfo *rel, Path *subpath, PathTarget *target)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>PlannerInfo *root</code>, <code>RelOptInfo *rel</code>, <code>Path *subpath</code>, <code>PathTarget *target</code></li>
+<li>戻り値: <code>ProjectSetPath *</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 12)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/planner.c.html#L6931" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planner_c__adjust_paths_for_srfs.html&quot;}, '*');"><code>adjust_paths_for_srfs</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/optimizer/util/clauses.c.html#L321" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__clauses_c__expression_returns_set_rows.html&quot;}, '*');"><code>expression_returns_set_rows</code></a>, <a class="wiki-source-link" href="../../source/src/backend/optimizer/util/clauses.c.html#L831" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__clauses_c__is_parallel_safe.html&quot;}, '*');"><code>is_parallel_safe</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/planner.c.html#L6931" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planner_c__adjust_paths_for_srfs.html&quot;}, '*');"><code>adjust_paths_for_srfs</code></a> at <code>src/backend/optimizer/plan/planner.c:6969:24</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__util__pathnode_c__create_set_projection_path.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__pathnode_c__create_set_projection_path.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/util/pathnode.c.html#L2787&quot;}, '*');"><code>symbol:src/backend/optimizer/util/pathnode.c#create_set_projection_path</code></a>), <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/planner.c.html#L6931" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planner_c__adjust_paths_for_srfs.html&quot;}, '*');"><code>adjust_paths_for_srfs</code></a> at <code>src/backend/optimizer/plan/planner.c:7002:24</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__util__pathnode_c__create_set_projection_path.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__pathnode_c__create_set_projection_path.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/util/pathnode.c.html#L2787&quot;}, '*');"><code>symbol:src/backend/optimizer/util/pathnode.c#create_set_projection_path</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/nodes/nodes.h.html#L159" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/nodes.h.html&quot;}, '*');"><code>makeNode</code></a> at <code>src/backend/optimizer/util/pathnode.c:2793:29</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/optimizer/util/clauses.c.html#L831" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__clauses_c__is_parallel_safe.html&quot;}, '*');"><code>is_parallel_safe</code></a> at <code>src/backend/optimizer/util/pathnode.c:2805:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__util__clauses_c__is_parallel_safe.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__clauses_c__is_parallel_safe.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/util/clauses.c.html#L831&quot;}, '*');"><code>symbol:src/backend/optimizer/util/clauses.c#is_parallel_safe</code></a>), <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L405" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/pg_list.h.html&quot;}, '*');"><code>foreach</code></a> at <code>src/backend/optimizer/util/pathnode.c:2817:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L172" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/pg_list.h.html&quot;}, '*');"><code>lfirst</code></a> at <code>src/backend/optimizer/util/pathnode.c:2819:28</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/optimizer/util/clauses.c.html#L321" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__clauses_c__expression_returns_set_rows.html&quot;}, '*');"><code>expression_returns_set_rows</code></a> at <code>src/backend/optimizer/util/pathnode.c:2822:14</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__util__clauses_c__expression_returns_set_rows.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__clauses_c__expression_returns_set_rows.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/util/clauses.c.html#L321&quot;}, '*');"><code>symbol:src/backend/optimizer/util/clauses.c#expression_returns_set_rows</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pg_list_h__ListCell.html&quot;}, '*');"><code>ListCell</code></a>, <code>Node</code>, <code>Path</code>, <a class="wiki-source-link" href="../../source/src/include/nodes/pathnodes.h.html#L1874" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__PathTarget.html&quot;}, '*');"><code>PathTarget</code></a>, <code>PlannerInfo</code>, <a class="wiki-source-link" href="../../source/src/include/nodes/pathnodes.h.html#L2543" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__ProjectSetPath.html&quot;}, '*');"><code>ProjectSetPath</code></a>, <code>RelOptInfo</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>ProjectSetPath *
+create_set_projection_path(PlannerInfo *root,
+						   RelOptInfo *rel,
+						   Path *subpath,
+						   PathTarget *target)
+{
+	ProjectSetPath *pathnode = makeNode(ProjectSetPath);
+	double		tlist_rows;
+	ListCell   *lc;
+
+	pathnode-&gt;path.pathtype = T_ProjectSet;
+	pathnode-&gt;path.parent = rel;
+	pathnode-&gt;path.pathtarget = target;
+	/* For now, assume we are above any joins, so no parameterization */
+	pathnode-&gt;path.param_info = NULL;
+	pathnode-&gt;path.parallel_aware = false;
+	pathnode-&gt;path.parallel_safe = rel-&gt;consider_parallel &amp;&amp;
+		subpath-&gt;parallel_safe &amp;&amp;
+		is_parallel_safe(root, (Node *) target-&gt;exprs);
+	pathnode-&gt;path.parallel_workers = subpath-&gt;parallel_workers;
+	/* Projection does not change the sort order XXX? */
+	pathnode-&gt;path.pathkeys = subpath-&gt;pathkeys;
+
+	pathnode-&gt;subpath = subpath;
+
+	/*
+	 * Estimate number of rows produced by SRFs for each row of input; if
+	 * there&#x27;s more than one in this node, use the maximum.
+	 */
+	tlist_rows = 1;
+	foreach(lc, target-&gt;exprs)
+	{
+		Node	   *node = (Node *) lfirst(lc);
+		double		itemrows;
+
+		itemrows = expression_returns_set_rows(root, node);
+		if (tlist_rows &lt; itemrows)
+			tlist_rows = itemrows;
+	}
+
+	/*
+	 * In addition to the cost of evaluating the tlist, charge cpu_tuple_cost
+	 * per input row, and half of cpu_tuple_cost for each added output row.
+	 * This is slightly bizarre maybe, but it&#x27;s what 9.6 did; we may revisit
+	 * this estimate later.
+	 */
+	pathnode-&gt;path.disabled_nodes = subpath-&gt;disabled_nodes;
+	pathnode-&gt;path.rows = subpath-&gt;rows * tlist_rows;
+	pathnode-&gt;path.startup_cost = subpath-&gt;startup_cost +
+		target-&gt;cost.startup;
+	pathnode-&gt;path.total_cost = subpath-&gt;total_cost +
+		target-&gt;cost.startup +
+		(cpu_tuple_cost + target-&gt;cost.per_tuple) * subpath-&gt;rows +
+		(pathnode-&gt;path.rows - subpath-&gt;rows) * cpu_tuple_cost / 2;
+
+	return pathnode;
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

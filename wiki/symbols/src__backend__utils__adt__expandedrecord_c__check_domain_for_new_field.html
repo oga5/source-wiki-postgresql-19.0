@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__utils__adt__expandedrecord_c__check_domain_for_new_field.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/utils/adt/expandedrecord.c.html#L1393" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__expandedrecord_c__check_domain_for_new_field.html&quot;}, '*');">check_domain_for_new_field</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/utils/adt/expandedrecord.c:1393</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__utils__adt.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__utils__adt.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/acl.c.html&quot;}, '*');"><code>module:src/backend/utils/adt</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static pg_noinline void check_domain_for_new_field(ExpandedRecordHeader *erh, int fnumber, Datum newValue, bool isnull)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>ExpandedRecordHeader *erh</code>, <code>int fnumber</code>, <code>Datum newValue</code>, <code>bool isnull</code></li>
+<li>戻り値: <code>pg_noinline void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 18)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/utils/adt/expandedrecord.c.html#L998" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__expandedrecord_c__expanded_record_set_field_internal.html&quot;}, '*');"><code>expanded_record_set_field_internal</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/utils/adt/expandedrecord.c.html#L1286" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__expandedrecord_c__build_dummy_expanded_header.html&quot;}, '*');"><code>build_dummy_expanded_header</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/expandedrecord.c.html#L867" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__expandedrecord_c__deconstruct_expanded_record.html&quot;}, '*');"><code>deconstruct_expanded_record</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/domains.c.html#L345" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__domains_c__domain_check.html&quot;}, '*');"><code>domain_check</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/mmgr/mcxt.c.html#L405" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__mcxt_c__MemoryContextReset.html&quot;}, '*');"><code>MemoryContextReset</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/utils/adt/expandedrecord.c.html#L998" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__expandedrecord_c__expanded_record_set_field_internal.html&quot;}, '*');"><code>expanded_record_set_field_internal</code></a> at <code>src/backend/utils/adt/expandedrecord.c:1018:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__expandedrecord_c__check_domain_for_new_field.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__expandedrecord_c__check_domain_for_new_field.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/expandedrecord.c.html#L1393&quot;}, '*');"><code>symbol:src/backend/utils/adt/expandedrecord.c#check_domain_for_new_field</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/backend/utils/adt/expandedrecord.c.html#L1286" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__expandedrecord_c__build_dummy_expanded_header.html&quot;}, '*');"><code>build_dummy_expanded_header</code></a> at <code>src/backend/utils/adt/expandedrecord.c:1401:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__expandedrecord_c__build_dummy_expanded_header.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__expandedrecord_c__build_dummy_expanded_header.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/expandedrecord.c.html#L1286&quot;}, '*');"><code>symbol:src/backend/utils/adt/expandedrecord.c#build_dummy_expanded_header</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/expandedrecord.h.html#L158" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/expandedrecord.h.html&quot;}, '*');"><code>ExpandedRecordIsEmpty</code></a> at <code>src/backend/utils/adt/expandedrecord.c:1409:7</code> (macro), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/expandedrecord.c.html#L867" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__expandedrecord_c__deconstruct_expanded_record.html&quot;}, '*');"><code>deconstruct_expanded_record</code></a> at <code>src/backend/utils/adt/expandedrecord.c:1411:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__expandedrecord_c__deconstruct_expanded_record.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__expandedrecord_c__deconstruct_expanded_record.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/expandedrecord.c.html#L867&quot;}, '*');"><code>symbol:src/backend/utils/adt/expandedrecord.c#deconstruct_expanded_record</code></a>), <code>memcpy</code> at <code>src/backend/utils/adt/expandedrecord.c:1412:3</code> (unresolved), <code>memcpy</code> at <code>src/backend/utils/adt/expandedrecord.c:1414:3</code> (unresolved), <code>memset</code> at <code>src/backend/utils/adt/expandedrecord.c:1421:3</code> (unresolved), <code>memset</code> at <code>src/backend/utils/adt/expandedrecord.c:1422:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L442" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>unlikely</code></a> at <code>src/backend/utils/adt/expandedrecord.c:1429:6</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>elog</code></a> at <code>src/backend/utils/adt/expandedrecord.c:1430:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/tupdesc.h.html#L195" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tupdesc_h__TupleDescCompactAttr.html&quot;}, '*');"><code>TupleDescCompactAttr</code></a> at <code>src/backend/utils/adt/expandedrecord.c:1444:28</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/varatt.h.html#L354" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__varatt_h__VARATT_IS_EXTERNAL.html&quot;}, '*');"><code>VARATT_IS_EXTERNAL</code></a> at <code>src/backend/utils/adt/expandedrecord.c:1447:4</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/postgres.h.html#L331" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__postgres_h__DatumGetPointer.html&quot;}, '*');"><code>DatumGetPointer</code></a> at <code>src/backend/utils/adt/expandedrecord.c:1447:23</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/palloc.h.html#L137" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__palloc_h__MemoryContextSwitchTo.html&quot;}, '*');"><code>MemoryContextSwitchTo</code></a> at <code>src/backend/utils/adt/expandedrecord.c:1455:11</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/domains.c.html#L345" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__domains_c__domain_check.html&quot;}, '*');"><code>domain_check</code></a> at <code>src/backend/utils/adt/expandedrecord.c:1461:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__domains_c__domain_check.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__domains_c__domain_check.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/domains.c.html#L345&quot;}, '*');"><code>symbol:src/backend/utils/adt/domains.c#domain_check</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/expandedrecord.h.html#L148" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__expandedrecord_h__ExpandedRecordGetRODatum.html&quot;}, '*');"><code>ExpandedRecordGetRODatum</code></a> at <code>src/backend/utils/adt/expandedrecord.c:1461:15</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/palloc.h.html#L137" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__palloc_h__MemoryContextSwitchTo.html&quot;}, '*');"><code>MemoryContextSwitchTo</code></a> at <code>src/backend/utils/adt/expandedrecord.c:1466:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/utils/mmgr/mcxt.c.html#L405" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__mcxt_c__MemoryContextReset.html&quot;}, '*');"><code>MemoryContextReset</code></a> at <code>src/backend/utils/adt/expandedrecord.c:1469:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__mmgr__mcxt_c__MemoryContextReset.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__mcxt_c__MemoryContextReset.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/mmgr/mcxt.c.html#L405&quot;}, '*');"><code>symbol:src/backend/utils/mmgr/mcxt.c#MemoryContextReset</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/include/access/tupdesc.h.html#L69" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tupdesc_h__CompactAttribute.html&quot;}, '*');"><code>CompactAttribute</code></a>, <code>Datum</code>, <a class="wiki-source-link" href="../../source/src/include/utils/expandedrecord.h.html#L42" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__expandedrecord_h__ExpandedRecordHeader.html&quot;}, '*');"><code>ExpandedRecordHeader</code></a>, <code>MemoryContext</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>static pg_noinline void
+check_domain_for_new_field(ExpandedRecordHeader *erh, int fnumber,
+						   Datum newValue, bool isnull)
+{
+	ExpandedRecordHeader *dummy_erh;
+	MemoryContext oldcxt;
+
+	/* Construct dummy header to contain proposed new field set */
+	build_dummy_expanded_header(erh);
+	dummy_erh = erh-&gt;er_dummy_header;
+
+	/*
+	 * If record isn&#x27;t empty, just deconstruct it (if needed) and copy over
+	 * the existing field values.  If it is empty, just fill fields with nulls
+	 * manually --- don&#x27;t call deconstruct_expanded_record prematurely.
+	 */
+	if (!ExpandedRecordIsEmpty(erh))
+	{
+		deconstruct_expanded_record(erh);
+		memcpy(dummy_erh-&gt;dvalues, erh-&gt;dvalues,
+			   dummy_erh-&gt;nfields * sizeof(Datum));
+		memcpy(dummy_erh-&gt;dnulls, erh-&gt;dnulls,
+			   dummy_erh-&gt;nfields * sizeof(bool));
+		/* There might be some external values in there... */
+		dummy_erh-&gt;flags |= erh-&gt;flags &amp; ER_FLAG_HAVE_EXTERNAL;
+	}
+	else
+	{
+		memset(dummy_erh-&gt;dvalues, 0, dummy_erh-&gt;nfields * sizeof(Datum));
+		memset(dummy_erh-&gt;dnulls, true, dummy_erh-&gt;nfields * sizeof(bool));
+	}
+
+	/* Either way, we now have valid dvalues */
+	dummy_erh-&gt;flags |= ER_FLAG_DVALUES_VALID;
+
+	/* Caller error if fnumber is system column or nonexistent column */
+	if (unlikely(fnumber &lt;= 0 || fnumber &gt; dummy_erh-&gt;nfields))
+		elog(ERROR, &quot;cannot assign to field %d of expanded record&quot;, fnumber);
+
+	/* Insert proposed new value into dummy field array */
+	dummy_erh-&gt;dvalues[fnumber - 1] = newValue;
+	dummy_erh-&gt;dnulls[fnumber - 1] = isnull;
+
+	/*
+	 * The proposed new value might be external, in which case we&#x27;d better set
+	 * the flag for that in dummy_erh.  (This matters in case something in the
+	 * domain check expressions tries to extract a flat value from the dummy
+	 * header.)
+	 */
+	if (!isnull)
+	{
+		CompactAttribute *attr = TupleDescCompactAttr(erh-&gt;er_tupdesc, fnumber - 1);
+
+		if (!attr-&gt;attbyval &amp;&amp; attr-&gt;attlen == -1 &amp;&amp;
+			VARATT_IS_EXTERNAL(DatumGetPointer(newValue)))
+			dummy_erh-&gt;flags |= ER_FLAG_HAVE_EXTERNAL;
+	}
+
+	/*
+	 * We call domain_check in the short-lived context, so that any cruft</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

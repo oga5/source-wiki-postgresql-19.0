@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__storage__ipc__shm_mq_c__shm_mq_send_bytes.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/storage/ipc/shm_mq.c.html#L915" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shm_mq_c__shm_mq_send_bytes.html&quot;}, '*');">shm_mq_send_bytes</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/storage/ipc/shm_mq.c:915</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__storage__ipc.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__storage__ipc.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/barrier.c.html&quot;}, '*');"><code>module:src/backend/storage/ipc</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static shm_mq_result shm_mq_send_bytes(shm_mq_handle *mqh, Size nbytes, const void *data, bool nowait, Size *bytes_written)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>shm_mq_handle *mqh</code>, <code>Size nbytes</code>, <code>const void *data</code>, <code>bool nowait</code>, <code>Size *bytes_written</code></li>
+<li>戻り値: <a class="wiki-source-link" href="../../source/src/include/storage/shm_mq.h.html#L38" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__shm_mq_h__shm_mq_result.html&quot;}, '*');"><code>shm_mq_result</code></a></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 37)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/shm_mq.c.html#L362" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shm_mq_c__shm_mq_sendv.html&quot;}, '*');"><code>shm_mq_sendv</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/latch.c.html#L373" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__latch_c__ResetLatch.html&quot;}, '*');"><code>ResetLatch</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/latch.c.html#L289" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__latch_c__SetLatch.html&quot;}, '*');"><code>SetLatch</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/shm_mq.c.html#L1180" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shm_mq_c__shm_mq_counterparty_gone.html&quot;}, '*');"><code>shm_mq_counterparty_gone</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/shm_mq.c.html#L243" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shm_mq_c__shm_mq_get_receiver.html&quot;}, '*');"><code>shm_mq_get_receiver</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/shm_mq.c.html#L1304" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shm_mq_c__shm_mq_inc_bytes_written.html&quot;}, '*');"><code>shm_mq_inc_bytes_written</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/shm_mq.c.html#L1219" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shm_mq_c__shm_mq_wait_internal.html&quot;}, '*');"><code>shm_mq_wait_internal</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/latch.c.html#L171" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__latch_c__WaitLatch.html&quot;}, '*');"><code>WaitLatch</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/shm_mq.c.html#L362" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shm_mq_c__shm_mq_sendv.html&quot;}, '*');"><code>shm_mq_sendv</code></a> at <code>src/backend/storage/ipc/shm_mq.c:392:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__ipc__shm_mq_c__shm_mq_send_bytes.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shm_mq_c__shm_mq_send_bytes.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/shm_mq.c.html#L915&quot;}, '*');"><code>symbol:src/backend/storage/ipc/shm_mq.c#shm_mq_send_bytes</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/shm_mq.c.html#L362" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shm_mq_c__shm_mq_sendv.html&quot;}, '*');"><code>shm_mq_sendv</code></a> at <code>src/backend/storage/ipc/shm_mq.c:471:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__ipc__shm_mq_c__shm_mq_send_bytes.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shm_mq_c__shm_mq_send_bytes.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/shm_mq.c.html#L915&quot;}, '*');"><code>symbol:src/backend/storage/ipc/shm_mq.c#shm_mq_send_bytes</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/shm_mq.c.html#L362" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shm_mq_c__shm_mq_sendv.html&quot;}, '*');"><code>shm_mq_sendv</code></a> at <code>src/backend/storage/ipc/shm_mq.c:495:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__ipc__shm_mq_c__shm_mq_send_bytes.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shm_mq_c__shm_mq_send_bytes.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/shm_mq.c.html#L915&quot;}, '*');"><code>symbol:src/backend/storage/ipc/shm_mq.c#shm_mq_send_bytes</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/port/atomics.h.html#L466" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__port__atomics_h__pg_atomic_read_u64.html&quot;}, '*');"><code>pg_atomic_read_u64</code></a> at <code>src/backend/storage/ipc/shm_mq.c:931:8</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/port/atomics.h.html#L466" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__port__atomics_h__pg_atomic_read_u64.html&quot;}, '*');"><code>pg_atomic_read_u64</code></a> at <code>src/backend/storage/ipc/shm_mq.c:932:8</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/storage/ipc/shm_mq.c:933:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/storage/ipc/shm_mq.c:935:3</code> (unresolved), <code>Min</code> at <code>src/backend/storage/ipc/shm_mq.c:936:15</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/port/atomics.h.html#L129" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/port/atomics.h.html&quot;}, '*');"><code>pg_compiler_barrier</code></a> at <code>src/backend/storage/ipc/shm_mq.c:947:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/shm_mq.c.html#L1180" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shm_mq_c__shm_mq_counterparty_gone.html&quot;}, '*');"><code>shm_mq_counterparty_gone</code></a> at <code>src/backend/storage/ipc/shm_mq.c:962:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__ipc__shm_mq_c__shm_mq_counterparty_gone.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shm_mq_c__shm_mq_counterparty_gone.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/shm_mq.c.html#L1180&quot;}, '*');"><code>symbol:src/backend/storage/ipc/shm_mq.c#shm_mq_counterparty_gone</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/shm_mq.c.html#L243" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shm_mq_c__shm_mq_get_receiver.html&quot;}, '*');"><code>shm_mq_get_receiver</code></a> at <code>src/backend/storage/ipc/shm_mq.c:967:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__ipc__shm_mq_c__shm_mq_get_receiver.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shm_mq_c__shm_mq_get_receiver.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/shm_mq.c.html#L243&quot;}, '*');"><code>symbol:src/backend/storage/ipc/shm_mq.c#shm_mq_get_receiver</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/shm_mq.c.html#L1219" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shm_mq_c__shm_mq_wait_internal.html&quot;}, '*');"><code>shm_mq_wait_internal</code></a> at <code>src/backend/storage/ipc/shm_mq.c:973:14</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__ipc__shm_mq_c__shm_mq_wait_internal.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shm_mq_c__shm_mq_wait_internal.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/shm_mq.c.html#L1219&quot;}, '*');"><code>symbol:src/backend/storage/ipc/shm_mq.c#shm_mq_wait_internal</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/shm_mq.c.html#L1304" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shm_mq_c__shm_mq_inc_bytes_written.html&quot;}, '*');"><code>shm_mq_inc_bytes_written</code></a> at <code>src/backend/storage/ipc/shm_mq.c:990:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__ipc__shm_mq_c__shm_mq_inc_bytes_written.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__shm_mq_c__shm_mq_inc_bytes_written.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/shm_mq.c.html#L1304&quot;}, '*');"><code>symbol:src/backend/storage/ipc/shm_mq.c#shm_mq_inc_bytes_written</code></a>), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/storage/ipc/shm_mq.c:997:4</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/latch.c.html#L289" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__latch_c__SetLatch.html&quot;}, '*');"><code>SetLatch</code></a> at <code>src/backend/storage/ipc/shm_mq.c:998:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__ipc__latch_c__SetLatch.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__latch_c__SetLatch.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/latch.c.html#L289&quot;}, '*');"><code>symbol:src/backend/storage/ipc/latch.c#SetLatch</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/latch.c.html#L171" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__latch_c__WaitLatch.html&quot;}, '*');"><code>WaitLatch</code></a> at <code>src/backend/storage/ipc/shm_mq.c:1020:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__ipc__latch_c__WaitLatch.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__latch_c__WaitLatch.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/latch.c.html#L171&quot;}, '*');"><code>symbol:src/backend/storage/ipc/latch.c#WaitLatch</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/latch.c.html#L373" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__latch_c__ResetLatch.html&quot;}, '*');"><code>ResetLatch</code></a> at <code>src/backend/storage/ipc/shm_mq.c:1024:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__ipc__latch_c__ResetLatch.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__latch_c__ResetLatch.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/latch.c.html#L373&quot;}, '*');"><code>symbol:src/backend/storage/ipc/latch.c#ResetLatch</code></a>), <a class="wiki-source-link" href="../../source/src/include/miscadmin.h.html#L125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/miscadmin.h.html&quot;}, '*');"><code>CHECK_FOR_INTERRUPTS</code></a> at <code>src/backend/storage/ipc/shm_mq.c:1027:4</code> (macro), <code>Min</code> at <code>src/backend/storage/ipc/shm_mq.c:1035:14</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/port/atomics.h.html#L141" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/port/atomics.h.html&quot;}, '*');"><code>pg_memory_barrier</code></a> at <code>src/backend/storage/ipc/shm_mq.c:1044:4</code> (unresolved), <code>memcpy</code> at <code>src/backend/storage/ipc/shm_mq.c:1045:4</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/storage/ipc/shm_mq.c:1055:4</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L902" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>MAXALIGN</code></a> at <code>src/backend/storage/ipc/shm_mq.c:1055:40</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L902" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>MAXALIGN</code></a> at <code>src/backend/storage/ipc/shm_mq.c:1063:29</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>shm_mq</code>, <code>shm_mq_handle</code>, <a class="wiki-source-link" href="../../source/src/include/storage/shm_mq.h.html#L38" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__shm_mq_h__shm_mq_result.html&quot;}, '*');"><code>shm_mq_result</code></a>, <code>Size</code>, <code>state</code>, <code>uint64</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>static shm_mq_result
+shm_mq_send_bytes(shm_mq_handle *mqh, Size nbytes, const void *data,
+				  bool nowait, Size *bytes_written)
+{
+	shm_mq	   *mq = mqh-&gt;mqh_queue;
+	Size		sent = 0;
+	uint64		used;
+	Size		ringsize = mq-&gt;mq_ring_size;
+	Size		available;
+
+	while (sent &lt; nbytes)
+	{
+		uint64		rb;
+		uint64		wb;
+
+		/* Compute number of ring buffer bytes used and available. */
+		rb = pg_atomic_read_u64(&amp;mq-&gt;mq_bytes_read);
+		wb = pg_atomic_read_u64(&amp;mq-&gt;mq_bytes_written) + mqh-&gt;mqh_send_pending;
+		Assert(wb &gt;= rb);
+		used = wb - rb;
+		Assert(used &lt;= ringsize);
+		available = Min(ringsize - used, nbytes - sent);
+
+		/*
+		 * Bail out if the queue has been detached.  Note that we would be in
+		 * trouble if the compiler decided to cache the value of
+		 * mq-&gt;mq_detached in a register or on the stack across loop
+		 * iterations.  It probably shouldn&#x27;t do that anyway since we&#x27;ll
+		 * always return, call an external function that performs a system
+		 * call, or reach a memory barrier at some point later in the loop,
+		 * but just to be sure, insert a compiler barrier here.
+		 */
+		pg_compiler_barrier();
+		if (mq-&gt;mq_detached)
+		{
+			*bytes_written = sent;
+			return SHM_MQ_DETACHED;
+		}
+
+		if (available == 0 &amp;&amp; !mqh-&gt;mqh_counterparty_attached)
+		{
+			/*
+			 * The queue is full, so if the receiver isn&#x27;t yet known to be
+			 * attached, we must wait for that to happen.
+			 */
+			if (nowait)
+			{
+				if (shm_mq_counterparty_gone(mq, mqh-&gt;mqh_handle))
+				{
+					*bytes_written = sent;
+					return SHM_MQ_DETACHED;
+				}
+				if (shm_mq_get_receiver(mq) == NULL)
+				{
+					*bytes_written = sent;
+					return SHM_MQ_WOULD_BLOCK;
+				}
+			}
+			else if (!shm_mq_wait_internal(mq, &amp;mq-&gt;mq_receiver,
+										   mqh-&gt;mqh_handle))</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

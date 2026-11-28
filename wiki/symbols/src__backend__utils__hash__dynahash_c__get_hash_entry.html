@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__utils__hash__dynahash_c__get_hash_entry.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/utils/hash/dynahash.c.html#L1187" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__get_hash_entry.html&quot;}, '*');">get_hash_entry</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/utils/hash/dynahash.c:1187</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__utils__hash.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__utils__hash.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/hash/dynahash.c.html&quot;}, '*');"><code>module:src/backend/utils/hash</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static HASHBUCKET get_hash_entry(HTAB *hashp, int freelist_idx)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>HTAB *hashp</code>, <code>int freelist_idx</code></li>
+<li>戻り値: <a class="wiki-source-link" href="../../source/src/backend/utils/hash/dynahash.c.html#L133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__HASHBUCKET.html&quot;}, '*');"><code>HASHBUCKET</code></a></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 42)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/utils/hash/dynahash.c.html#L901" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__hash_search_with_hash_value.html&quot;}, '*');"><code>hash_search_with_hash_value</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/utils/hash/dynahash.c.html#L1638" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__element_alloc.html&quot;}, '*');"><code>element_alloc</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/utils/hash/dynahash.c.html#L901" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__hash_search_with_hash_value.html&quot;}, '*');"><code>hash_search_with_hash_value</code></a> at <code>src/backend/utils/hash/dynahash.c:1017:17</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__hash__dynahash_c__get_hash_entry.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__get_hash_entry.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/hash/dynahash.c.html#L1187&quot;}, '*');"><code>symbol:src/backend/utils/hash/dynahash.c#get_hash_entry</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/backend/utils/hash/dynahash.c.html#L215" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/hash/dynahash.c.html&quot;}, '*');"><code>IS_PARTITIONED</code></a> at <code>src/backend/utils/hash/dynahash.c:1196:7</code> (macro), <a class="wiki-source-link" href="../../source/src/include/storage/spin.h.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__spin_h__SpinLockAcquire.html&quot;}, '*');"><code>SpinLockAcquire</code></a> at <code>src/backend/utils/hash/dynahash.c:1197:4</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/utils/hash/dynahash.c.html#L215" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/hash/dynahash.c.html&quot;}, '*');"><code>IS_PARTITIONED</code></a> at <code>src/backend/utils/hash/dynahash.c:1205:7</code> (macro), <a class="wiki-source-link" href="../../source/src/include/storage/spin.h.html#L61" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__spin_h__SpinLockRelease.html&quot;}, '*');"><code>SpinLockRelease</code></a> at <code>src/backend/utils/hash/dynahash.c:1206:4</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/utils/hash/dynahash.c.html#L1638" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__element_alloc.html&quot;}, '*');"><code>element_alloc</code></a> at <code>src/backend/utils/hash/dynahash.c:1220:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__hash__dynahash_c__element_alloc.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__element_alloc.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/hash/dynahash.c.html#L1638&quot;}, '*');"><code>symbol:src/backend/utils/hash/dynahash.c#element_alloc</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/hash/dynahash.c.html#L215" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/hash/dynahash.c.html&quot;}, '*');"><code>IS_PARTITIONED</code></a> at <code>src/backend/utils/hash/dynahash.c:1224:9</code> (macro), <a class="wiki-source-link" href="../../source/src/include/storage/spin.h.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__spin_h__SpinLockAcquire.html&quot;}, '*');"><code>SpinLockAcquire</code></a> at <code>src/backend/utils/hash/dynahash.c:1235:5</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/storage/spin.h.html#L61" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__spin_h__SpinLockRelease.html&quot;}, '*');"><code>SpinLockRelease</code></a> at <code>src/backend/utils/hash/dynahash.c:1241:6</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/storage/spin.h.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__spin_h__SpinLockAcquire.html&quot;}, '*');"><code>SpinLockAcquire</code></a> at <code>src/backend/utils/hash/dynahash.c:1244:6</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/storage/spin.h.html#L61" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__spin_h__SpinLockRelease.html&quot;}, '*');"><code>SpinLockRelease</code></a> at <code>src/backend/utils/hash/dynahash.c:1246:6</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/storage/spin.h.html#L61" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__spin_h__SpinLockRelease.html&quot;}, '*');"><code>SpinLockRelease</code></a> at <code>src/backend/utils/hash/dynahash.c:1251:5</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/utils/hash/dynahash.c.html#L215" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/hash/dynahash.c.html&quot;}, '*');"><code>IS_PARTITIONED</code></a> at <code>src/backend/utils/hash/dynahash.c:1263:6</code> (macro), <a class="wiki-source-link" href="../../source/src/include/storage/spin.h.html#L61" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__spin_h__SpinLockRelease.html&quot;}, '*');"><code>SpinLockRelease</code></a> at <code>src/backend/utils/hash/dynahash.c:1264:3</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/backend/utils/hash/dynahash.c.html#L133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__HASHBUCKET.html&quot;}, '*');"><code>HASHBUCKET</code></a>, <code>HASHHDR</code>, <code>HTAB</code>, <code>link</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>static HASHBUCKET
+get_hash_entry(HTAB *hashp, int freelist_idx)
+{
+	HASHHDR    *hctl = hashp-&gt;hctl;
+	HASHBUCKET	newElement;
+
+	for (;;)
+	{
+		/* if partitioned, must lock to touch nentries and freeList */
+		if (IS_PARTITIONED(hctl))
+			SpinLockAcquire(&amp;hctl-&gt;freeList[freelist_idx].mutex);
+
+		/* try to get an entry from the freelist */
+		newElement = hctl-&gt;freeList[freelist_idx].freeList;
+
+		if (newElement != NULL)
+			break;
+
+		if (IS_PARTITIONED(hctl))
+			SpinLockRelease(&amp;hctl-&gt;freeList[freelist_idx].mutex);
+
+		/*
+		 * No free elements in this freelist.  In a partitioned table, there
+		 * might be entries in other freelists, but to reduce contention we
+		 * prefer to first try to get another chunk of buckets from the main
+		 * shmem allocator.  If that fails, though, we *MUST* root through all
+		 * the other freelists before giving up.  There are multiple callers
+		 * that assume that they can allocate every element in the initially
+		 * requested table size, or that deleting an element guarantees they
+		 * can insert a new element, even if shared memory is entirely full.
+		 * Failing because the needed element is in a different freelist is
+		 * not acceptable.
+		 */
+		if (!element_alloc(hashp, hctl-&gt;nelem_alloc, freelist_idx))
+		{
+			int			borrow_from_idx;
+
+			if (!IS_PARTITIONED(hctl))
+				return NULL;	/* out of memory */
+
+			/* try to borrow element from another freelist */
+			borrow_from_idx = freelist_idx;
+			for (;;)
+			{
+				borrow_from_idx = (borrow_from_idx + 1) % NUM_FREELISTS;
+				if (borrow_from_idx == freelist_idx)
+					break;		/* examined all freelists, fail */
+
+				SpinLockAcquire(&amp;(hctl-&gt;freeList[borrow_from_idx].mutex));
+				newElement = hctl-&gt;freeList[borrow_from_idx].freeList;
+
+				if (newElement != NULL)
+				{
+					hctl-&gt;freeList[borrow_from_idx].freeList = newElement-&gt;link;
+					SpinLockRelease(&amp;(hctl-&gt;freeList[borrow_from_idx].mutex));
+
+					/* careful: count the new element in its proper freelist */
+					SpinLockAcquire(&amp;hctl-&gt;freeList[freelist_idx].mutex);
+					hctl-&gt;freeList[freelist_idx].nentries++;
+					SpinLockRelease(&amp;hctl-&gt;freeList[freelist_idx].mutex);</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

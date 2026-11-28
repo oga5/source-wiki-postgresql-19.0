@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__access__heap__vacuumlazy_c__lazy_check_wraparound_failsafe.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/access/heap/vacuumlazy.c.html#L2908" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__lazy_check_wraparound_failsafe.html&quot;}, '*');">lazy_check_wraparound_failsafe</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/access/heap/vacuumlazy.c:2908</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__access__heap.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__access__heap.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/heap/heapam.c.html&quot;}, '*');"><code>module:src/backend/access/heap</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static bool lazy_check_wraparound_failsafe(LVRelState *vacrel)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>LVRelState *vacrel</code></li>
+<li>戻り値: <code>bool</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 16)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/access/heap/vacuumlazy.c.html#L624" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__heap_vacuum_rel.html&quot;}, '*');"><code>heap_vacuum_rel</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/heap/vacuumlazy.c.html#L1279" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__lazy_scan_heap.html&quot;}, '*');"><code>lazy_scan_heap</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/heap/vacuumlazy.c.html#L2512" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__lazy_vacuum_all_indexes.html&quot;}, '*');"><code>lazy_vacuum_all_indexes</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/utils/error/elog.c.html#L1401" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errdetail.html&quot;}, '*');"><code>errdetail</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/error/elog.c.html#L1515" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errhint.html&quot;}, '*');"><code>errhint</code></a>, <code>errmsg</code>, <a class="wiki-source-link" href="../../source/src/backend/utils/activity/backend_progress.c.html#L119" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__backend_progress_c__pgstat_progress_update_multi_param.html&quot;}, '*');"><code>pgstat_progress_update_multi_param</code></a>, <a class="wiki-source-link" href="../../source/src/backend/commands/vacuum.c.html#L1273" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__vacuum_c__vacuum_xid_failsafe_check.html&quot;}, '*');"><code>vacuum_xid_failsafe_check</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/access/heap/vacuumlazy.c.html#L624" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__heap_vacuum_rel.html&quot;}, '*');"><code>heap_vacuum_rel</code></a> at <code>src/backend/access/heap/vacuumlazy.c:856:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__heap__vacuumlazy_c__lazy_check_wraparound_failsafe.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__lazy_check_wraparound_failsafe.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/heap/vacuumlazy.c.html#L2908&quot;}, '*');"><code>symbol:src/backend/access/heap/vacuumlazy.c#lazy_check_wraparound_failsafe</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/heap/vacuumlazy.c.html#L1279" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__lazy_scan_heap.html&quot;}, '*');"><code>lazy_scan_heap</code></a> at <code>src/backend/access/heap/vacuumlazy.c:1347:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__heap__vacuumlazy_c__lazy_check_wraparound_failsafe.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__lazy_check_wraparound_failsafe.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/heap/vacuumlazy.c.html#L2908&quot;}, '*');"><code>symbol:src/backend/access/heap/vacuumlazy.c#lazy_check_wraparound_failsafe</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/heap/vacuumlazy.c.html#L2512" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__lazy_vacuum_all_indexes.html&quot;}, '*');"><code>lazy_vacuum_all_indexes</code></a> at <code>src/backend/access/heap/vacuumlazy.c:2534:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__heap__vacuumlazy_c__lazy_check_wraparound_failsafe.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__lazy_check_wraparound_failsafe.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/heap/vacuumlazy.c.html#L2908&quot;}, '*');"><code>symbol:src/backend/access/heap/vacuumlazy.c#lazy_check_wraparound_failsafe</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/heap/vacuumlazy.c.html#L2512" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__lazy_vacuum_all_indexes.html&quot;}, '*');"><code>lazy_vacuum_all_indexes</code></a> at <code>src/backend/access/heap/vacuumlazy.c:2563:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__heap__vacuumlazy_c__lazy_check_wraparound_failsafe.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__lazy_check_wraparound_failsafe.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/heap/vacuumlazy.c.html#L2908&quot;}, '*');"><code>symbol:src/backend/access/heap/vacuumlazy.c#lazy_check_wraparound_failsafe</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/heap/vacuumlazy.c.html#L2512" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__lazy_vacuum_all_indexes.html&quot;}, '*');"><code>lazy_vacuum_all_indexes</code></a> at <code>src/backend/access/heap/vacuumlazy.c:2582:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__heap__vacuumlazy_c__lazy_check_wraparound_failsafe.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__lazy_check_wraparound_failsafe.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/heap/vacuumlazy.c.html#L2908&quot;}, '*');"><code>symbol:src/backend/access/heap/vacuumlazy.c#lazy_check_wraparound_failsafe</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/c.h.html#L442" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>unlikely</code></a> at <code>src/backend/access/heap/vacuumlazy.c:2915:6</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/commands/vacuum.c.html#L1273" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__vacuum_c__vacuum_xid_failsafe_check.html&quot;}, '*');"><code>vacuum_xid_failsafe_check</code></a> at <code>src/backend/access/heap/vacuumlazy.c:2915:15</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__commands__vacuum_c__vacuum_xid_failsafe_check.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__vacuum_c__vacuum_xid_failsafe_check.html&quot;, &quot;source&quot;: &quot;source/src/backend/commands/vacuum.c.html#L1273&quot;}, '*');"><code>symbol:src/backend/commands/vacuum.c#vacuum_xid_failsafe_check</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/activity/backend_progress.c.html#L119" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__backend_progress_c__pgstat_progress_update_multi_param.html&quot;}, '*');"><code>pgstat_progress_update_multi_param</code></a> at <code>src/backend/access/heap/vacuumlazy.c:2949:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__activity__backend_progress_c__pgstat_progress_update_multi_param.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__backend_progress_c__pgstat_progress_update_multi_param.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/activity/backend_progress.c.html#L119&quot;}, '*');"><code>symbol:src/backend/utils/activity/backend_progress.c#pgstat_progress_update_multi_param</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/access/heap/vacuumlazy.c:2951:3</code> (unresolved), <code>errmsg</code> at <code>src/backend/access/heap/vacuumlazy.c:2952:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/error/elog.c.html#L1401" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errdetail.html&quot;}, '*');"><code>errdetail</code></a> at <code>src/backend/access/heap/vacuumlazy.c:2955:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errdetail.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errdetail.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1401&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errdetail</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/error/elog.c.html#L1515" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errhint.html&quot;}, '*');"><code>errhint</code></a> at <code>src/backend/access/heap/vacuumlazy.c:2956:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errhint.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errhint.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1515&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errhint</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>BufferAccessStrategy</code>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__index.html&quot;}, '*');"><code>index</code></a>, <code>int64</code>, <a class="wiki-source-link" href="../../source/src/backend/access/heap/vacuumlazy.c.html#L252" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__vacuumlazy_c__LVRelState.html&quot;}, '*');"><code>LVRelState</code></a>, <code>warn</code>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__when.html&quot;}, '*');"><code>when</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static bool
+lazy_check_wraparound_failsafe(LVRelState *vacrel)
+{
+	/* Don&#x27;t warn more than once per VACUUM */
+	if (VacuumFailsafeActive)
+		return true;
+
+	if (unlikely(vacuum_xid_failsafe_check(&amp;vacrel-&gt;cutoffs)))
+	{
+		const int	progress_index[] = {
+			PROGRESS_VACUUM_INDEXES_TOTAL,
+			PROGRESS_VACUUM_INDEXES_PROCESSED,
+			PROGRESS_VACUUM_MODE
+		};
+		int64		progress_val[3] = {0, 0, PROGRESS_VACUUM_MODE_FAILSAFE};
+
+		VacuumFailsafeActive = true;
+
+		/*
+		 * We abandon use of the strategy in failsafe mode to allow use of all
+		 * of shared buffers. vacrel-&gt;bstrategy is not the source of truth for
+		 * an ongoing heap scan, but clear it just for tidiness. Any ongoing
+		 * phase I heap scan has its own references to the strategy and clears
+		 * them separately (see lazy_scan_heap()). And none of the other
+		 * vacuum phases will read from vacrel-&gt;bstrategy once failsafe mode
+		 * is engaged. The phase I read stream clears the strategy references
+		 * held by the ReadBuffersOperations outside of this function because
+		 * lazy_check_wraparound_failsafe() may be called from any phase of
+		 * vacuum, including when the phase I stream is inactive.
+		 *
+		 * We assume the caller who allocated the memory for the
+		 * BufferAccessStrategy will free it.
+		 */
+		vacrel-&gt;bstrategy = NULL;
+
+		/* Disable index vacuuming, index cleanup, and heap rel truncation */
+		vacrel-&gt;do_index_vacuuming = false;
+		vacrel-&gt;do_index_cleanup = false;
+		vacrel-&gt;do_rel_truncate = false;
+
+		/* Reset the progress counters and set the failsafe mode */
+		pgstat_progress_update_multi_param(3, progress_index, progress_val);
+
+		ereport(WARNING,
+				(errmsg(&quot;bypassing nonessential maintenance of table \&quot;%s.%s.%s\&quot; as a failsafe after %d index scans&quot;,
+						vacrel-&gt;dbname, vacrel-&gt;relnamespace, vacrel-&gt;relname,
+						vacrel-&gt;num_index_scans),
+				 errdetail(&quot;The table&#x27;s relfrozenxid or relminmxid is too far in the past.&quot;),
+				 errhint(&quot;Consider increasing configuration parameter \&quot;maintenance_work_mem\&quot; or \&quot;autovacuum_work_mem\&quot;.\n&quot;
+						 &quot;You might also need to consider other ways for VACUUM to keep up with the allocation of transaction IDs.&quot;)));
+
+		/* Stop applying cost limits from this point on */
+		VacuumCostActive = false;
+		VacuumCostBalance = 0;
+
+		return true;
+	}
+
+	return false;
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

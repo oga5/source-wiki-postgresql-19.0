@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__utils__adt__timestamp_c__timestamp_trunc.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/utils/adt/timestamp.c.html#L4689" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__timestamp_c__timestamp_trunc.html&quot;}, '*');">timestamp_trunc</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/utils/adt/timestamp.c:4689</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__utils__adt.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__utils__adt.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/acl.c.html&quot;}, '*');"><code>module:src/backend/utils/adt</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>Datum timestamp_trunc(PG_FUNCTION_ARGS)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>PG_FUNCTION_ARGS</code></li>
+<li>戻り値: <code>Datum</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 28)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: なし</li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/utils/adt/timestamp.c.html#L5333" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__timestamp_c__date2isoweek.html&quot;}, '*');"><code>date2isoweek</code></a>, <a class="wiki-source-link" href="../../source/src/backend/parser/scansup.c.html#L36" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__scansup_c__downcase_truncate_identifier.html&quot;}, '*');"><code>downcase_truncate_identifier</code></a>, <code>errcode</code>, <code>errmsg</code>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/format_type.c.html#L342" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__format_type_c__format_type_be.html&quot;}, '*');"><code>format_type_be</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/timestamp.c.html#L5300" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__timestamp_c__isoweek2date.html&quot;}, '*');"><code>isoweek2date</code></a>, <code>timestamp2tm</code></li>
+<li>呼び出し元サイト: なし</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/fmgr.h.html#L318" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/fmgr.h.html&quot;}, '*');"><code>PG_GETARG_TEXT_PP</code></a> at <code>src/backend/utils/adt/timestamp.c:4692:19</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/timestamp.h.html#L63" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/timestamp.h.html&quot;}, '*');"><code>PG_GETARG_TIMESTAMP</code></a> at <code>src/backend/utils/adt/timestamp.c:4693:24</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/parser/scansup.c.html#L36" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__scansup_c__downcase_truncate_identifier.html&quot;}, '*');"><code>downcase_truncate_identifier</code></a> at <code>src/backend/utils/adt/timestamp.c:4702:13</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__parser__scansup_c__downcase_truncate_identifier.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__scansup_c__downcase_truncate_identifier.html&quot;, &quot;source&quot;: &quot;source/src/backend/parser/scansup.c.html#L36&quot;}, '*');"><code>symbol:src/backend/parser/scansup.c#downcase_truncate_identifier</code></a>), <a class="wiki-source-link" href="../../source/src/include/varatt.h.html#L486" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__varatt_h__VARDATA_ANY.html&quot;}, '*');"><code>VARDATA_ANY</code></a> at <code>src/backend/utils/adt/timestamp.c:4702:42</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/varatt.h.html#L472" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__varatt_h__VARSIZE_ANY_EXHDR.html&quot;}, '*');"><code>VARSIZE_ANY_EXHDR</code></a> at <code>src/backend/utils/adt/timestamp.c:4703:12</code> (unresolved), <code>DecodeUnits</code> at <code>src/backend/utils/adt/timestamp.c:4706:9</code> (unresolved, confidence=low), <code>TIMESTAMP_NOT_FINITE</code> at <code>src/backend/utils/adt/timestamp.c:4710:7</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/timestamp.h.html#L67" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/timestamp.h.html&quot;}, '*');"><code>PG_RETURN_TIMESTAMP</code></a> at <code>src/backend/utils/adt/timestamp.c:4732:6</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/utils/adt/timestamp.c:4735:6</code> (unresolved), <code>errcode</code> at <code>src/backend/utils/adt/timestamp.c:4736:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/backend/utils/adt/timestamp.c:4737:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/format_type.c.html#L342" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__format_type_c__format_type_be.html&quot;}, '*');"><code>format_type_be</code></a> at <code>src/backend/utils/adt/timestamp.c:4738:20</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__format_type_c__format_type_be.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__format_type_c__format_type_be.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/format_type.c.html#L342&quot;}, '*');"><code>symbol:src/backend/utils/adt/format_type.c#format_type_be</code></a>), <code>timestamp2tm</code> at <code>src/backend/utils/adt/timestamp.c:4743:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__timestamp_c__timestamp2tm.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__timestamp_c__timestamp2tm.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/timestamp.c.html#L1917&quot;}, '*');"><code>symbol:src/backend/utils/adt/timestamp.c#timestamp2tm</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/utils/adt/timestamp.c:4744:4</code> (unresolved), <code>errcode</code> at <code>src/backend/utils/adt/timestamp.c:4745:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/backend/utils/adt/timestamp.c:4746:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/timestamp.c.html#L5333" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__timestamp_c__date2isoweek.html&quot;}, '*');"><code>date2isoweek</code></a> at <code>src/backend/utils/adt/timestamp.c:4754:12</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__timestamp_c__date2isoweek.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__timestamp_c__date2isoweek.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/timestamp.c.html#L5333&quot;}, '*');"><code>symbol:src/backend/utils/adt/timestamp.c#date2isoweek</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/timestamp.c.html#L5300" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__timestamp_c__isoweek2date.html&quot;}, '*');"><code>isoweek2date</code></a> at <code>src/backend/utils/adt/timestamp.c:4765:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__timestamp_c__isoweek2date.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__timestamp_c__isoweek2date.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/timestamp.c.html#L5300&quot;}, '*');"><code>symbol:src/backend/utils/adt/timestamp.c#isoweek2date</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/utils/adt/timestamp.c:4826:5</code> (unresolved), <code>errcode</code> at <code>src/backend/utils/adt/timestamp.c:4827:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/backend/utils/adt/timestamp.c:4828:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/format_type.c.html#L342" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__format_type_c__format_type_be.html&quot;}, '*');"><code>format_type_be</code></a> at <code>src/backend/utils/adt/timestamp.c:4829:19</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__format_type_c__format_type_be.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__format_type_c__format_type_be.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/format_type.c.html#L342&quot;}, '*');"><code>symbol:src/backend/utils/adt/format_type.c#format_type_be</code></a>), <code>tm2timestamp</code> at <code>src/backend/utils/adt/timestamp.c:4833:7</code> (unresolved, confidence=low), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/utils/adt/timestamp.c:4834:4</code> (unresolved), <code>errcode</code> at <code>src/backend/utils/adt/timestamp.c:4835:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/backend/utils/adt/timestamp.c:4836:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/utils/adt/timestamp.c:4840:3</code> (unresolved), <code>errcode</code> at <code>src/backend/utils/adt/timestamp.c:4841:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/backend/utils/adt/timestamp.c:4842:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/format_type.c.html#L342" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__format_type_c__format_type_be.html&quot;}, '*');"><code>format_type_be</code></a> at <code>src/backend/utils/adt/timestamp.c:4843:17</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__format_type_c__format_type_be.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__format_type_c__format_type_be.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/format_type.c.html#L342&quot;}, '*');"><code>symbol:src/backend/utils/adt/format_type.c#format_type_be</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/timestamp.h.html#L67" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/timestamp.h.html&quot;}, '*');"><code>PG_RETURN_TIMESTAMP</code></a> at <code>src/backend/utils/adt/timestamp.c:4847:2</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>Datum</code>, <code>fsec_t</code>, <code>PG_FUNCTION_ARGS</code>, <a class="wiki-source-link" href="../../source/src/include/pgtime.h.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__pgtime_h__pg_tm.html&quot;}, '*');"><code>pg_tm</code></a>, <a class="wiki-source-link" href="../../source/src/include/c.h.html#L795" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>text</code></a>, <a class="wiki-source-link" href="../../source/src/include/datatype/timestamp.h.html#L38" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__datatype__timestamp_h__Timestamp.html&quot;}, '*');"><code>Timestamp</code></a>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/include/pgtypes_timestamp.h.html#L10" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__include__pgtypes_timestamp_h__timestamp.html&quot;}, '*');"><code>timestamp</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>Datum
+timestamp_trunc(PG_FUNCTION_ARGS)
+{
+	text	   *units = PG_GETARG_TEXT_PP(0);
+	Timestamp	timestamp = PG_GETARG_TIMESTAMP(1);
+	Timestamp	result;
+	int			type,
+				val;
+	char	   *lowunits;
+	fsec_t		fsec;
+	struct pg_tm tt,
+			   *tm = &amp;tt;
+
+	lowunits = downcase_truncate_identifier(VARDATA_ANY(units),
+											VARSIZE_ANY_EXHDR(units),
+											false);
+
+	type = DecodeUnits(0, lowunits, &amp;val);
+
+	if (type == UNITS)
+	{
+		if (TIMESTAMP_NOT_FINITE(timestamp))
+		{
+			/*
+			 * Errors thrown here for invalid units should exactly match those
+			 * below, else there will be unexpected discrepancies between
+			 * finite- and infinite-input cases.
+			 */
+			switch (val)
+			{
+				case DTK_WEEK:
+				case DTK_MILLENNIUM:
+				case DTK_CENTURY:
+				case DTK_DECADE:
+				case DTK_YEAR:
+				case DTK_QUARTER:
+				case DTK_MONTH:
+				case DTK_DAY:
+				case DTK_HOUR:
+				case DTK_MINUTE:
+				case DTK_SECOND:
+				case DTK_MILLISEC:
+				case DTK_MICROSEC:
+					PG_RETURN_TIMESTAMP(timestamp);
+					break;
+				default:
+					ereport(ERROR,
+							(errcode(ERRCODE_FEATURE_NOT_SUPPORTED),
+							 errmsg(&quot;unit \&quot;%s\&quot; not supported for type %s&quot;,
+									lowunits, format_type_be(TIMESTAMPOID))));
+					result = 0;
+			}
+		}
+
+		if (timestamp2tm(timestamp, NULL, tm, &amp;fsec, NULL, NULL) != 0)
+			ereport(ERROR,
+					(errcode(ERRCODE_DATETIME_VALUE_OUT_OF_RANGE),
+					 errmsg(&quot;timestamp out of range&quot;)));
+
+		switch (val)</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

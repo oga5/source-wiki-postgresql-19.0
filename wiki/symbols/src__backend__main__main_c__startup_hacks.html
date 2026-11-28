@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__main__main_c__startup_hacks.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/main/main.c.html#L279" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__main__main_c__startup_hacks.html&quot;}, '*');">startup_hacks</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/main/main.c:279</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__main.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__main.html&quot;, &quot;source&quot;: &quot;source/src/backend/main/main.c.html&quot;}, '*');"><code>module:src/backend/main</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static void startup_hacks(const char *progname)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>const char *progname</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>medium</code> (score 10)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <code>main</code></li>
+<li>呼び出し先: <code>write_stderr</code></li>
+<li>呼び出し元サイト: <code>main</code> at <code>src/backend/main/main.c:91:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__main__main_c__startup_hacks.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__main__main_c__startup_hacks.html&quot;, &quot;source&quot;: &quot;source/src/backend/main/main.c.html#L279&quot;}, '*');"><code>symbol:src/backend/main/main.c#startup_hacks</code></a>)</li>
+<li>呼び出しサイト: <code>setvbuf</code> at <code>src/backend/main/main.c:291:3</code> (unresolved), <code>setvbuf</code> at <code>src/backend/main/main.c:292:3</code> (unresolved), <code>WSAStartup</code> at <code>src/backend/main/main.c:295:9</code> (unresolved), <code>MAKEWORD</code> at <code>src/backend/main/main.c:295:20</code> (unresolved), <code>write_stderr</code> at <code>src/backend/main/main.c:298:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__write_stderr.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__write_stderr.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L4250&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#write_stderr</code></a>), <code>exit</code> at <code>src/backend/main/main.c:300:4</code> (unresolved), <code>_set_abort_behavior</code> at <code>src/backend/main/main.c:314:3</code> (unresolved), <code>SetErrorMode</code> at <code>src/backend/main/main.c:330:3</code> (unresolved), <code>_set_error_mode</code> at <code>src/backend/main/main.c:336:3</code> (unresolved), <code>_CrtSetReportMode</code> at <code>src/backend/main/main.c:346:3</code> (unresolved), <code>_CrtSetReportFile</code> at <code>src/backend/main/main.c:347:3</code> (unresolved), <code>_CrtSetReportMode</code> at <code>src/backend/main/main.c:348:3</code> (unresolved), <code>_CrtSetReportFile</code> at <code>src/backend/main/main.c:349:3</code> (unresolved), <code>_CrtSetReportMode</code> at <code>src/backend/main/main.c:350:3</code> (unresolved), <code>_CrtSetReportFile</code> at <code>src/backend/main/main.c:351:3</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p>なし</p>
+<h2>ソース抜粋</h2>
+<pre><code>static void
+startup_hacks(const char *progname)
+{
+	/*
+	 * Windows-specific execution environment hacking.
+	 */
+#ifdef WIN32
+	{
+		WSADATA		wsaData;
+		int			err;
+
+		/* Make output streams unbuffered by default */
+		setvbuf(stdout, NULL, _IONBF, 0);
+		setvbuf(stderr, NULL, _IONBF, 0);
+
+		/* Prepare Winsock */
+		err = WSAStartup(MAKEWORD(2, 2), &amp;wsaData);
+		if (err != 0)
+		{
+			write_stderr(&quot;%s: WSAStartup failed: %d\n&quot;,
+						 progname, err);
+			exit(1);
+		}
+
+		/*
+		 * By default abort() only generates a crash-dump in *non* debug
+		 * builds. As our Assert() / ExceptionalCondition() uses abort(),
+		 * leaving the default in place would make debugging harder.
+		 *
+		 * MINGW&#x27;s own C runtime doesn&#x27;t have _set_abort_behavior(). When
+		 * targeting Microsoft&#x27;s UCRT with mingw, it never links to the debug
+		 * version of the library and thus doesn&#x27;t need the call to
+		 * _set_abort_behavior() either.
+		 */
+#if !defined(__MINGW32__) &amp;&amp; !defined(__MINGW64__)
+		_set_abort_behavior(_CALL_REPORTFAULT | _WRITE_ABORT_MSG,
+							_CALL_REPORTFAULT | _WRITE_ABORT_MSG);
+#endif							/* !defined(__MINGW32__) &amp;&amp;
+								 * !defined(__MINGW64__) */
+
+		/*
+		 * SEM_FAILCRITICALERRORS causes more errors to be reported to
+		 * callers.
+		 *
+		 * We used to also specify SEM_NOGPFAULTERRORBOX, but that prevents
+		 * windows crash reporting from working. Which includes registered
+		 * just-in-time debuggers, making it unnecessarily hard to debug
+		 * problems on windows. Now we try to disable sources of popups
+		 * separately below (note that SEM_NOGPFAULTERRORBOX did not actually
+		 * prevent all sources of such popups).
+		 */
+		SetErrorMode(SEM_FAILCRITICALERRORS);
+
+		/*
+		 * Show errors on stderr instead of popup box (note this doesn&#x27;t
+		 * affect errors originating in the C runtime, see below).
+		 */
+		_set_error_mode(_OUT_TO_STDERR);
+
+		/*</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

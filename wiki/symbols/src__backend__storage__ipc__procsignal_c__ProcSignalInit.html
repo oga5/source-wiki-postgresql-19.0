@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__storage__ipc__procsignal_c__ProcSignalInit.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/storage/ipc/procsignal.c.html#L168" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__procsignal_c__ProcSignalInit.html&quot;}, '*');">ProcSignalInit</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/storage/ipc/procsignal.c:168</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__storage__ipc.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__storage__ipc.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/barrier.c.html&quot;}, '*');"><code>module:src/backend/storage/ipc</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>void ProcSignalInit(const uint8 *cancel_key, int cancel_key_len)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>const uint8 *cancel_key</code>, <code>int cancel_key_len</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 24)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/postmaster/auxprocess.c.html#L40" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__auxprocess_c__AuxiliaryProcessMainCommon.html&quot;}, '*');"><code>AuxiliaryProcessMainCommon</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/init/postinit.c.html#L722" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__postinit_c__InitPostgres.html&quot;}, '*');"><code>InitPostgres</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/ipc.c.html#L371" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__ipc_c__on_shmem_exit.html&quot;}, '*');"><code>on_shmem_exit</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/postmaster/auxprocess.c.html#L40" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__auxprocess_c__AuxiliaryProcessMainCommon.html&quot;}, '*');"><code>AuxiliaryProcessMainCommon</code></a> at <code>src/backend/postmaster/auxprocess.c:71:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__ipc__procsignal_c__ProcSignalInit.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__procsignal_c__ProcSignalInit.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/procsignal.c.html#L168&quot;}, '*');"><code>symbol:src/backend/storage/ipc/procsignal.c#ProcSignalInit</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/init/postinit.c.html#L722" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__postinit_c__InitPostgres.html&quot;}, '*');"><code>InitPostgres</code></a> at <code>src/backend/utils/init/postinit.c:763:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__ipc__procsignal_c__ProcSignalInit.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__procsignal_c__ProcSignalInit.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/procsignal.c.html#L168&quot;}, '*');"><code>symbol:src/backend/storage/ipc/procsignal.c#ProcSignalInit</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/storage/ipc/procsignal.c:175:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>elog</code></a> at <code>src/backend/storage/ipc/procsignal.c:177:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>elog</code></a> at <code>src/backend/storage/ipc/procsignal.c:179:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/storage/spin.h.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__spin_h__SpinLockAcquire.html&quot;}, '*');"><code>SpinLockAcquire</code></a> at <code>src/backend/storage/ipc/procsignal.c:182:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/port/atomics.h.html#L236" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__port__atomics_h__pg_atomic_read_u32.html&quot;}, '*');"><code>pg_atomic_read_u32</code></a> at <code>src/backend/storage/ipc/procsignal.c:185:16</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L1113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>MemSet</code></a> at <code>src/backend/storage/ipc/procsignal.c:188:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/port/atomics.h.html#L314" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__port__atomics_h__pg_atomic_write_membarrier_u32.html&quot;}, '*');"><code>pg_atomic_write_membarrier_u32</code></a> at <code>src/backend/storage/ipc/procsignal.c:197:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/port/atomics.h.html#L273" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__port__atomics_h__pg_atomic_write_u32.html&quot;}, '*');"><code>pg_atomic_write_u32</code></a> at <code>src/backend/storage/ipc/procsignal.c:210:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/port/atomics.h.html#L466" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__port__atomics_h__pg_atomic_read_u64.html&quot;}, '*');"><code>pg_atomic_read_u64</code></a> at <code>src/backend/storage/ipc/procsignal.c:212:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/port/atomics.h.html#L484" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__port__atomics_h__pg_atomic_write_u64.html&quot;}, '*');"><code>pg_atomic_write_u64</code></a> at <code>src/backend/storage/ipc/procsignal.c:213:2</code> (unresolved), <code>memcpy</code> at <code>src/backend/storage/ipc/procsignal.c:216:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/storage/spin.h.html#L61" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__spin_h__SpinLockRelease.html&quot;}, '*');"><code>SpinLockRelease</code></a> at <code>src/backend/storage/ipc/procsignal.c:219:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>elog</code></a> at <code>src/backend/storage/ipc/procsignal.c:223:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/ipc.c.html#L371" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__ipc_c__on_shmem_exit.html&quot;}, '*');"><code>on_shmem_exit</code></a> at <code>src/backend/storage/ipc/procsignal.c:230:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__ipc__ipc_c__on_shmem_exit.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__ipc_c__on_shmem_exit.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/ipc.c.html#L371&quot;}, '*');"><code>symbol:src/backend/storage/ipc/ipc.c#on_shmem_exit</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>Datum</code>, <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/procsignal.c.html#L69" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__procsignal_c__ProcSignalSlot.html&quot;}, '*');"><code>ProcSignalSlot</code></a>, <code>state</code>, <code>uint32</code>, <code>uint64</code>, <code>uint8</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>void
+ProcSignalInit(const uint8 *cancel_key, int cancel_key_len)
+{
+	ProcSignalSlot *slot;
+	uint64		barrier_generation;
+	uint32		old_pss_pid;
+
+	Assert(cancel_key_len &gt;= 0 &amp;&amp; cancel_key_len &lt;= MAX_CANCEL_KEY_LENGTH);
+	if (MyProcNumber &lt; 0)
+		elog(ERROR, &quot;MyProcNumber not set&quot;);
+	if (MyProcNumber &gt;= NumProcSignalSlots)
+		elog(ERROR, &quot;unexpected MyProcNumber %d in ProcSignalInit (max %d)&quot;, MyProcNumber, NumProcSignalSlots);
+	slot = &amp;ProcSignal-&gt;psh_slot[MyProcNumber];
+
+	SpinLockAcquire(&amp;slot-&gt;pss_mutex);
+
+	/* Value used for sanity check below */
+	old_pss_pid = pg_atomic_read_u32(&amp;slot-&gt;pss_pid);
+
+	/* Clear out any leftover signal reasons */
+	MemSet(slot-&gt;pss_signalFlags, 0, NUM_PROCSIGNALS * sizeof(sig_atomic_t));
+
+	/*
+	 * Publish the PID before reading the global barrier generation to ensure
+	 * that EmitProcSignalBarrier() doesn&#x27;t skip us while we are grabbing an
+	 * older generation. We need a memory barrier here to make sure that the
+	 * update of pss_pid is ordered before the subsequent load of
+	 * psh_barrierGeneration.
+	 */
+	pg_atomic_write_membarrier_u32(&amp;slot-&gt;pss_pid, MyProcPid);
+
+	/*
+	 * Initialize barrier state. Since we&#x27;re a brand-new process, there
+	 * shouldn&#x27;t be any leftover backend-private state that needs to be
+	 * updated. Therefore, we can broadcast the latest barrier generation and
+	 * disregard any previously-set check bits.
+	 *
+	 * NB: This only works if this initialization happens early enough in the
+	 * startup sequence that we haven&#x27;t yet cached any state that might need
+	 * to be invalidated. That&#x27;s also why we have a memory barrier here, to be
+	 * sure that any later reads of memory happen strictly after this.
+	 */
+	pg_atomic_write_u32(&amp;slot-&gt;pss_barrierCheckMask, 0);
+	barrier_generation =
+		pg_atomic_read_u64(&amp;ProcSignal-&gt;psh_barrierGeneration);
+	pg_atomic_write_u64(&amp;slot-&gt;pss_barrierGeneration, barrier_generation);
+
+	if (cancel_key_len &gt; 0)
+		memcpy(slot-&gt;pss_cancel_key, cancel_key, cancel_key_len);
+	slot-&gt;pss_cancel_key_len = cancel_key_len;
+
+	SpinLockRelease(&amp;slot-&gt;pss_mutex);
+
+	/* Spinlock is released, do the check */
+	if (old_pss_pid != 0)
+		elog(LOG, &quot;process %d taking over ProcSignal slot %d, but it&#x27;s not empty&quot;,
+			 MyProcPid, MyProcNumber);
+
+	/* Remember slot location for CheckProcSignal */
+	MyProcSignalSlot = slot;</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

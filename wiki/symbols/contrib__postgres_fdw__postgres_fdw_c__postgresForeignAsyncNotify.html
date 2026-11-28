@@ -1,0 +1,90 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/contrib__postgres_fdw__postgres_fdw_c__postgresForeignAsyncNotify.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/contrib/postgres_fdw/postgres_fdw.c.html#L8208" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__postgres_fdw_c__postgresForeignAsyncNotify.html&quot;}, '*');">postgresForeignAsyncNotify</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>contrib/postgres_fdw/postgres_fdw.c:8208</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/contrib__postgres_fdw.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/contrib__postgres_fdw.html&quot;, &quot;source&quot;: &quot;source/contrib/postgres_fdw/connection.c.html&quot;}, '*');"><code>module:contrib/postgres_fdw</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static void postgresForeignAsyncNotify(AsyncRequest *areq)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>AsyncRequest *areq</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 15)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: なし</li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/postgres_fdw.c.html#L3887" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__postgres_fdw_c__fetch_more_data.html&quot;}, '*');"><code>fetch_more_data</code></a>, <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/connection.c.html#L1138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_report_error.html&quot;}, '*');"><code>pgfdw_report_error</code></a>, <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-exec.c.html#L2000" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-exec_c__PQconsumeInput.html&quot;}, '*');"><code>PQconsumeInput</code></a>, <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/postgres_fdw.c.html#L8246" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__postgres_fdw_c__produce_tuple_asynchronously.html&quot;}, '*');"><code>produce_tuple_asynchronously</code></a></li>
+<li>呼び出し元サイト: なし</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>contrib/postgres_fdw/postgres_fdw.c:8215:2</code> (unresolved), <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/postgres_fdw.c.html#L8246" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__postgres_fdw_c__produce_tuple_asynchronously.html&quot;}, '*');"><code>produce_tuple_asynchronously</code></a> at <code>contrib/postgres_fdw/postgres_fdw.c:8224:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="contrib__postgres_fdw__postgres_fdw_c__produce_tuple_asynchronously.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__postgres_fdw_c__produce_tuple_asynchronously.html&quot;, &quot;source&quot;: &quot;source/contrib/postgres_fdw/postgres_fdw.c.html#L8246&quot;}, '*');"><code>symbol:contrib/postgres_fdw/postgres_fdw.c#produce_tuple_asynchronously</code></a>), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>contrib/postgres_fdw/postgres_fdw.c:8229:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>contrib/postgres_fdw/postgres_fdw.c:8232:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-exec.c.html#L2000" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-exec_c__PQconsumeInput.html&quot;}, '*');"><code>PQconsumeInput</code></a> at <code>contrib/postgres_fdw/postgres_fdw.c:8235:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-exec_c__PQconsumeInput.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-exec_c__PQconsumeInput.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-exec.c.html#L2000&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-exec.c#PQconsumeInput</code></a>), <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/connection.c.html#L1138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_report_error.html&quot;}, '*');"><code>pgfdw_report_error</code></a> at <code>contrib/postgres_fdw/postgres_fdw.c:8236:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="contrib__postgres_fdw__connection_c__pgfdw_report_error.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_report_error.html&quot;, &quot;source&quot;: &quot;source/contrib/postgres_fdw/connection.c.html#L1138&quot;}, '*');"><code>symbol:contrib/postgres_fdw/connection.c#pgfdw_report_error</code></a>), <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/postgres_fdw.c.html#L3887" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__postgres_fdw_c__fetch_more_data.html&quot;}, '*');"><code>fetch_more_data</code></a> at <code>contrib/postgres_fdw/postgres_fdw.c:8238:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="contrib__postgres_fdw__postgres_fdw_c__fetch_more_data.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__postgres_fdw_c__fetch_more_data.html&quot;, &quot;source&quot;: &quot;source/contrib/postgres_fdw/postgres_fdw.c.html#L3887&quot;}, '*');"><code>symbol:contrib/postgres_fdw/postgres_fdw.c#fetch_more_data</code></a>), <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/postgres_fdw.c.html#L8246" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__postgres_fdw_c__produce_tuple_asynchronously.html&quot;}, '*');"><code>produce_tuple_asynchronously</code></a> at <code>contrib/postgres_fdw/postgres_fdw.c:8240:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="contrib__postgres_fdw__postgres_fdw_c__produce_tuple_asynchronously.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__postgres_fdw_c__produce_tuple_asynchronously.html&quot;, &quot;source&quot;: &quot;source/contrib/postgres_fdw/postgres_fdw.c.html#L8246&quot;}, '*');"><code>symbol:contrib/postgres_fdw/postgres_fdw.c#produce_tuple_asynchronously</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>AsyncRequest</code>, <code>ForeignScanState</code>, <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/postgres_fdw.c.html#L145" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__postgres_fdw_c__PgFdwScanState.html&quot;}, '*');"><code>PgFdwScanState</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static void
+postgresForeignAsyncNotify(AsyncRequest *areq)
+{
+	ForeignScanState *node = (ForeignScanState *) areq-&gt;requestee;
+	PgFdwScanState *fsstate = (PgFdwScanState *) node-&gt;fdw_state;
+
+	/* The core code would have initialized the callback_pending flag */
+	Assert(!areq-&gt;callback_pending);
+
+	/*
+	 * If process_pending_request() has been invoked on the given request
+	 * before we get here, we might have some tuples already; in which case
+	 * produce the next tuple
+	 */
+	if (fsstate-&gt;next_tuple &lt; fsstate-&gt;num_tuples)
+	{
+		produce_tuple_asynchronously(areq, true);
+		return;
+	}
+
+	/* We must have run out of tuples */
+	Assert(fsstate-&gt;next_tuple &gt;= fsstate-&gt;num_tuples);
+
+	/* The request should be currently in-process */
+	Assert(fsstate-&gt;conn_state-&gt;pendingAreq == areq);
+
+	/* On error, report the original query, not the FETCH. */
+	if (!PQconsumeInput(fsstate-&gt;conn))
+		pgfdw_report_error(NULL, fsstate-&gt;conn, fsstate-&gt;query);
+
+	fetch_more_data(node);
+
+	produce_tuple_asynchronously(areq, true);
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

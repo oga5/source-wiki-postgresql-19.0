@@ -1,0 +1,110 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/contrib__amcheck__verify_heapam_c__HeapCheckContext.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/contrib/amcheck/verify_heapam.c.html#L88" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_heapam_c__HeapCheckContext.html&quot;}, '*');">HeapCheckContext</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>struct</code></li>
+<li>定義箇所: <code>contrib/amcheck/verify_heapam.c:88</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/contrib__amcheck.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/contrib__amcheck.html&quot;, &quot;source&quot;: &quot;source/contrib/amcheck/verify_common.c.html&quot;}, '*');"><code>module:contrib/amcheck</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>typedef struct HeapCheckContext</code></li>
+</ul>
+<h2>入力と出力</h2>
+<p>まだ解析していません。</p>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: なし</li>
+<li>呼び出し先: なし</li>
+<li>呼び出し元サイト: なし</li>
+<li>呼び出しサイト: なし</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>AttrNumber</code>, <code>BlockNumber</code>, <a class="wiki-source-link" href="../../source/src/include/storage/buf.h.html#L23" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__buf_h__Buffer.html&quot;}, '*');"><code>Buffer</code></a>, <code>BufferAccessStrategy</code>, <code>descriptor</code>, <code>FullTransactionId</code>, <a class="wiki-source-link" href="../../source/src/include/access/htup.h.html#L23" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__htup_h__HeapTupleHeader.html&quot;}, '*');"><code>HeapTupleHeader</code></a>, <a class="wiki-source-link" href="../../source/src/include/storage/itemid.h.html#L32" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__itemid_h__ItemId.html&quot;}, '*');"><code>ItemId</code></a>, <code>List</code>, <a class="wiki-source-link" href="../../source/src/include/c.h.html#L752" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>MultiXactId</code></a>, <code>OffsetNumber</code>, <a class="wiki-source-link" href="../../source/src/include/storage/bufpage.h.html#L81" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__bufpage_h__Page.html&quot;}, '*');"><code>Page</code></a>, <code>Relation</code>, <a class="wiki-source-link" href="../../source/contrib/amcheck/verify_heapam.c.html#L76" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_heapam_c__ToastedAttribute.html&quot;}, '*');"><code>ToastedAttribute</code></a>, <code>TransactionId</code>, <code>TupleDesc</code>, <code>Tuplestorestate</code>, <code>uint16</code>, <code>uint32</code>, <a class="wiki-source-link" href="../../source/contrib/amcheck/verify_heapam.c.html#L56" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__amcheck__verify_heapam_c__XidCommitStatus.html&quot;}, '*');"><code>XidCommitStatus</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>typedef struct HeapCheckContext
+{
+	/*
+	 * Cached copies of values from TransamVariables and computed values from
+	 * them.
+	 */
+	FullTransactionId next_fxid;	/* TransamVariables-&gt;nextXid */
+	TransactionId next_xid;		/* 32-bit version of next_fxid */
+	TransactionId oldest_xid;	/* TransamVariables-&gt;oldestXid */
+	FullTransactionId oldest_fxid;	/* 64-bit version of oldest_xid, computed
+									 * relative to next_fxid */
+	TransactionId safe_xmin;	/* this XID and newer ones can&#x27;t become
+								 * all-visible while we&#x27;re running */
+
+	/*
+	 * Cached copy of value from MultiXactState
+	 */
+	MultiXactId next_mxact;		/* MultiXactState-&gt;nextMXact */
+	MultiXactId oldest_mxact;	/* MultiXactState-&gt;oldestMultiXactId */
+
+	/*
+	 * Cached copies of the most recently checked xid and its status.
+	 */
+	TransactionId cached_xid;
+	XidCommitStatus cached_status;
+
+	/* Values concerning the heap relation being checked */
+	Relation	rel;
+	TransactionId relfrozenxid;
+	FullTransactionId relfrozenfxid;
+	TransactionId relminmxid;
+	Relation	toast_rel;
+	Relation   *toast_indexes;
+	Relation	valid_toast_index;
+	int			num_toast_indexes;
+
+	/*
+	 * Values for iterating over pages in the relation. `blkno` is the most
+	 * recent block in the buffer yielded by the read stream API.
+	 */
+	BlockNumber blkno;
+	BufferAccessStrategy bstrategy;
+	Buffer		buffer;
+	Page		page;
+
+	/* Values for iterating over tuples within a page */
+	OffsetNumber offnum;
+	ItemId		itemid;
+	uint16		lp_len;
+	uint16		lp_off;
+	HeapTupleHeader tuphdr;
+	int			natts;
+
+	/* Values for iterating over attributes within the tuple */
+	uint32		offset;			/* offset in tuple data */
+	AttrNumber	attnum;
+
+	/* True if tuple&#x27;s xmax makes it eligible for pruning */
+	bool		tuple_could_be_pruned;
+</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

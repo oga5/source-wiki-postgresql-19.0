@@ -1,0 +1,105 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__utils__adt__json_c__json_validate.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/utils/adt/json.c.html#L1822" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__json_validate.html&quot;}, '*');">json_validate</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/utils/adt/json.c:1822</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__utils__adt.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__utils__adt.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/acl.c.html&quot;}, '*');"><code>module:src/backend/utils/adt</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>bool json_validate(text *json, bool check_unique_keys, bool throw_error)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>text *json</code>, <code>bool check_unique_keys</code>, <code>bool throw_error</code></li>
+<li>戻り値: <code>bool</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 22)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/executor/execExprInterp.c.html#L4732" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execExprInterp_c__ExecEvalJsonConstructor.html&quot;}, '*');"><code>ExecEvalJsonConstructor</code></a>, <a class="wiki-source-link" href="../../source/src/backend/executor/execExprInterp.c.html#L4810" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execExprInterp_c__ExecEvalJsonIsPredicate.html&quot;}, '*');"><code>ExecEvalJsonIsPredicate</code></a></li>
+<li>呼び出し先: <code>errcode</code>, <code>errmsg</code>, <a class="wiki-source-link" href="../../source/src/common/jsonapi.c.html#L687" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__freeJsonLexContext.html&quot;}, '*');"><code>freeJsonLexContext</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonfuncs.c.html#L641" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonfuncs_c__json_errsave_error.html&quot;}, '*');"><code>json_errsave_error</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/json.c.html#L942" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__json_unique_check_init.html&quot;}, '*');"><code>json_unique_check_init</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonfuncs.c.html#L540" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonfuncs_c__makeJsonLexContext.html&quot;}, '*');"><code>makeJsonLexContext</code></a>, <a class="wiki-source-link" href="../../source/src/common/jsonapi.c.html#L744" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__pg_parse_json.html&quot;}, '*');"><code>pg_parse_json</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/executor/execExprInterp.c.html#L4732" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execExprInterp_c__ExecEvalJsonConstructor.html&quot;}, '*');"><code>ExecEvalJsonConstructor</code></a> at <code>src/backend/executor/execExprInterp.c:4795:12</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__json_c__json_validate.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__json_validate.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/json.c.html#L1822&quot;}, '*');"><code>symbol:src/backend/utils/adt/json.c#json_validate</code></a>), <a class="wiki-source-link" href="../../source/src/backend/executor/execExprInterp.c.html#L4810" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execExprInterp_c__ExecEvalJsonIsPredicate.html&quot;}, '*');"><code>ExecEvalJsonIsPredicate</code></a> at <code>src/backend/executor/execExprInterp.c:4858:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__json_c__json_validate.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__json_validate.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/json.c.html#L1822&quot;}, '*');"><code>symbol:src/backend/utils/adt/json.c#json_validate</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonfuncs.c.html#L540" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonfuncs_c__makeJsonLexContext.html&quot;}, '*');"><code>makeJsonLexContext</code></a> at <code>src/backend/utils/adt/json.c:1830:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__jsonfuncs_c__makeJsonLexContext.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonfuncs_c__makeJsonLexContext.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/jsonfuncs.c.html#L540&quot;}, '*');"><code>symbol:src/backend/utils/adt/jsonfuncs.c#makeJsonLexContext</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/json.c.html#L942" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__json_unique_check_init.html&quot;}, '*');"><code>json_unique_check_init</code></a> at <code>src/backend/utils/adt/json.c:1838:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__json_c__json_unique_check_init.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__json_unique_check_init.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/json.c.html#L942&quot;}, '*');"><code>symbol:src/backend/utils/adt/json.c#json_unique_check_init</code></a>), <a class="wiki-source-link" href="../../source/src/common/jsonapi.c.html#L744" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__pg_parse_json.html&quot;}, '*');"><code>pg_parse_json</code></a> at <code>src/backend/utils/adt/json.c:1846:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__common__jsonapi_c__pg_parse_json.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__pg_parse_json.html&quot;, &quot;source&quot;: &quot;source/src/common/jsonapi.c.html#L744&quot;}, '*');"><code>symbol:src/common/jsonapi.c#pg_parse_json</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonfuncs.c.html#L641" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonfuncs_c__json_errsave_error.html&quot;}, '*');"><code>json_errsave_error</code></a> at <code>src/backend/utils/adt/json.c:1851:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__jsonfuncs_c__json_errsave_error.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonfuncs_c__json_errsave_error.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/jsonfuncs.c.html#L641&quot;}, '*');"><code>symbol:src/backend/utils/adt/jsonfuncs.c#json_errsave_error</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/utils/adt/json.c:1859:4</code> (unresolved), <code>errcode</code> at <code>src/backend/utils/adt/json.c:1860:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/backend/utils/adt/json.c:1861:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/common/jsonapi.c.html#L687" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__freeJsonLexContext.html&quot;}, '*');"><code>freeJsonLexContext</code></a> at <code>src/backend/utils/adt/json.c:1867:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__common__jsonapi_c__freeJsonLexContext.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__jsonapi_c__freeJsonLexContext.html&quot;, &quot;source&quot;: &quot;source/src/common/jsonapi.c.html#L687&quot;}, '*');"><code>symbol:src/common/jsonapi.c#freeJsonLexContext</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/include/common/jsonapi.h.html#L100" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__common__jsonapi_h__JsonLexContext.html&quot;}, '*');"><code>JsonLexContext</code></a>, <a class="wiki-source-link" href="../../source/src/include/common/jsonapi.h.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__common__jsonapi_h__JsonParseErrorType.html&quot;}, '*');"><code>JsonParseErrorType</code></a>, <a class="wiki-source-link" href="../../source/src/include/common/jsonapi.h.html#L151" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__common__jsonapi_h__JsonSemAction.html&quot;}, '*');"><code>JsonSemAction</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/json.c.html#L63" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__json_c__JsonUniqueParsingState.html&quot;}, '*');"><code>JsonUniqueParsingState</code></a>, <code>state</code>, <a class="wiki-source-link" href="../../source/src/include/c.h.html#L795" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>text</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>bool
+json_validate(text *json, bool check_unique_keys, bool throw_error)
+{
+	JsonLexContext lex;
+	JsonSemAction uniqueSemAction = {0};
+	JsonUniqueParsingState state;
+	JsonParseErrorType result;
+
+	makeJsonLexContext(&amp;lex, json, check_unique_keys);
+
+	if (check_unique_keys)
+	{
+		state.lex = &amp;lex;
+		state.stack = NULL;
+		state.id_counter = 0;
+		state.unique = true;
+		json_unique_check_init(&amp;state.check);
+
+		uniqueSemAction.semstate = &amp;state;
+		uniqueSemAction.object_start = json_unique_object_start;
+		uniqueSemAction.object_field_start = json_unique_object_field_start;
+		uniqueSemAction.object_end = json_unique_object_end;
+	}
+
+	result = pg_parse_json(&amp;lex, check_unique_keys ? &amp;uniqueSemAction : &amp;nullSemAction);
+
+	if (result != JSON_SUCCESS)
+	{
+		if (throw_error)
+			json_errsave_error(result, &amp;lex, NULL);
+
+		return false;			/* invalid json */
+	}
+
+	if (check_unique_keys &amp;&amp; !state.unique)
+	{
+		if (throw_error)
+			ereport(ERROR,
+					(errcode(ERRCODE_DUPLICATE_JSON_OBJECT_KEY_VALUE),
+					 errmsg(&quot;duplicate JSON object key value&quot;)));
+
+		return false;			/* not unique keys */
+	}
+
+	if (check_unique_keys)
+		freeJsonLexContext(&amp;lex);
+
+	return true;				/* ok */
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

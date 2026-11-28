@@ -1,0 +1,91 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__executor__execPartition_c__ExecDoInitialPruning.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/executor/execPartition.c.html#L1931" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execPartition_c__ExecDoInitialPruning.html&quot;}, '*');">ExecDoInitialPruning</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/executor/execPartition.c:1931</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__executor.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__executor.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/execAmi.c.html&quot;}, '*');"><code>module:src/backend/executor</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>void ExecDoInitialPruning(EState *estate)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>EState *estate</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 15)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/executor/execMain.c.html#L846" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execMain_c__InitPlan.html&quot;}, '*');"><code>InitPlan</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/nodes/bitmapset.c.html#L900" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_add_members.html&quot;}, '*');"><code>bms_add_members</code></a>, <a class="wiki-source-link" href="../../source/src/backend/executor/execPartition.c.html#L2111" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execPartition_c__CreatePartitionPruneState.html&quot;}, '*');"><code>CreatePartitionPruneState</code></a>, <a class="wiki-source-link" href="../../source/src/backend/executor/execPartition.c.html#L2633" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execPartition_c__ExecFindMatchingSubPlans.html&quot;}, '*');"><code>ExecFindMatchingSubPlans</code></a>, <a class="wiki-source-link" href="../../source/src/backend/nodes/list.c.html#L338" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__list_c__lappend.html&quot;}, '*');"><code>lappend</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/executor/execMain.c.html#L846" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execMain_c__InitPlan.html&quot;}, '*');"><code>InitPlan</code></a> at <code>src/backend/executor/execMain.c:882:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__executor__execPartition_c__ExecDoInitialPruning.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execPartition_c__ExecDoInitialPruning.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/execPartition.c.html#L1931&quot;}, '*');"><code>symbol:src/backend/executor/execPartition.c#ExecDoInitialPruning</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L405" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/pg_list.h.html&quot;}, '*');"><code>foreach</code></a> at <code>src/backend/executor/execPartition.c:1936:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L176" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/pg_list.h.html&quot;}, '*');"><code>lfirst_node</code></a> at <code>src/backend/executor/execPartition.c:1938:35</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/executor/execPartition.c.html#L2111" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execPartition_c__CreatePartitionPruneState.html&quot;}, '*');"><code>CreatePartitionPruneState</code></a> at <code>src/backend/executor/execPartition.c:1945:16</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__executor__execPartition_c__CreatePartitionPruneState.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execPartition_c__CreatePartitionPruneState.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/execPartition.c.html#L2111&quot;}, '*');"><code>symbol:src/backend/executor/execPartition.c#CreatePartitionPruneState</code></a>), <a class="wiki-source-link" href="../../source/src/backend/nodes/list.c.html#L338" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__list_c__lappend.html&quot;}, '*');"><code>lappend</code></a> at <code>src/backend/executor/execPartition.c:1947:34</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__list_c__lappend.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__list_c__lappend.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/list.c.html#L338&quot;}, '*');"><code>symbol:src/backend/nodes/list.c#lappend</code></a>), <a class="wiki-source-link" href="../../source/src/backend/executor/execPartition.c.html#L2633" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execPartition_c__ExecFindMatchingSubPlans.html&quot;}, '*');"><code>ExecFindMatchingSubPlans</code></a> at <code>src/backend/executor/execPartition.c:1955:20</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__executor__execPartition_c__ExecFindMatchingSubPlans.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execPartition_c__ExecFindMatchingSubPlans.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/execPartition.c.html#L2633&quot;}, '*');"><code>symbol:src/backend/executor/execPartition.c#ExecFindMatchingSubPlans</code></a>), <a class="wiki-source-link" href="../../source/src/backend/nodes/bitmapset.c.html#L900" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_add_members.html&quot;}, '*');"><code>bms_add_members</code></a> at <code>src/backend/executor/execPartition.c:1960:32</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__bitmapset_c__bms_add_members.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_add_members.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/bitmapset.c.html#L900&quot;}, '*');"><code>symbol:src/backend/nodes/bitmapset.c#bms_add_members</code></a>), <a class="wiki-source-link" href="../../source/src/backend/nodes/list.c.html#L338" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__list_c__lappend.html&quot;}, '*');"><code>lappend</code></a> at <code>src/backend/executor/execPartition.c:1962:35</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__list_c__lappend.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__list_c__lappend.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/list.c.html#L338&quot;}, '*');"><code>symbol:src/backend/nodes/list.c#lappend</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/include/nodes/bitmapset.h.html#L49" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__bitmapset_h__Bitmapset.html&quot;}, '*');"><code>Bitmapset</code></a>, <code>EState</code>, <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pg_list_h__ListCell.html&quot;}, '*');"><code>ListCell</code></a>, <a class="wiki-source-link" href="../../source/src/include/nodes/plannodes.h.html#L1661" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__PartitionPruneInfo.html&quot;}, '*');"><code>PartitionPruneInfo</code></a>, <a class="wiki-source-link" href="../../source/src/include/executor/execPartition.h.html#L121" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__execPartition_h__PartitionPruneState.html&quot;}, '*');"><code>PartitionPruneState</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>void
+ExecDoInitialPruning(EState *estate)
+{
+	ListCell   *lc;
+
+	foreach(lc, estate-&gt;es_part_prune_infos)
+	{
+		PartitionPruneInfo *pruneinfo = lfirst_node(PartitionPruneInfo, lc);
+		PartitionPruneState *prunestate;
+		Bitmapset  *validsubplans = NULL;
+		Bitmapset  *all_leafpart_rtis = NULL;
+		Bitmapset  *validsubplan_rtis = NULL;
+
+		/* Create and save the PartitionPruneState. */
+		prunestate = CreatePartitionPruneState(estate, pruneinfo,
+											   &amp;all_leafpart_rtis);
+		estate-&gt;es_part_prune_states = lappend(estate-&gt;es_part_prune_states,
+											   prunestate);
+
+		/*
+		 * Perform initial pruning steps, if any, and save the result
+		 * bitmapset or NULL as described in the header comment.
+		 */
+		if (prunestate-&gt;do_initial_prune)
+			validsubplans = ExecFindMatchingSubPlans(prunestate, true,
+													 &amp;validsubplan_rtis);
+		else
+			validsubplan_rtis = all_leafpart_rtis;
+
+		estate-&gt;es_unpruned_relids = bms_add_members(estate-&gt;es_unpruned_relids,
+													 validsubplan_rtis);
+		estate-&gt;es_part_prune_results = lappend(estate-&gt;es_part_prune_results,
+												validsubplans);
+	}
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

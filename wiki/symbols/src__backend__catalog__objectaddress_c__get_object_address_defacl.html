@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__catalog__objectaddress_c__get_object_address_defacl.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/catalog/objectaddress.c.html#L2009" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__objectaddress_c__get_object_address_defacl.html&quot;}, '*');">get_object_address_defacl</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/catalog/objectaddress.c:2009</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__catalog.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__catalog.html&quot;, &quot;source&quot;: &quot;source/src/backend/catalog/aclchk.c.html&quot;}, '*');"><code>module:src/backend/catalog</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static ObjectAddress get_object_address_defacl(List *object, bool missing_ok)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>List *object</code>, <code>bool missing_ok</code></li>
+<li>戻り値: <code>ObjectAddress</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 30)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/catalog/objectaddress.c.html#L929" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__objectaddress_c__get_object_address.html&quot;}, '*');"><code>get_object_address</code></a></li>
+<li>呼び出し先: <code>errcode</code>, <a class="wiki-source-link" href="../../source/src/backend/utils/error/elog.c.html#L1515" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errhint.html&quot;}, '*');"><code>errhint</code></a>, <code>errmsg</code>, <a class="wiki-source-link" href="../../source/src/backend/catalog/namespace.c.html#L3606" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__namespace_c__get_namespace_oid.html&quot;}, '*');"><code>get_namespace_oid</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/cache/syscache.c.html#L264" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__ReleaseSysCache.html&quot;}, '*');"><code>ReleaseSysCache</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/cache/syscache.c.html#L220" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__SearchSysCache1.html&quot;}, '*');"><code>SearchSysCache1</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/cache/syscache.c.html#L240" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__SearchSysCache3.html&quot;}, '*');"><code>SearchSysCache3</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/catalog/objectaddress.c.html#L929" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__objectaddress_c__get_object_address.html&quot;}, '*');"><code>get_object_address</code></a> at <code>src/backend/catalog/objectaddress.c:1130:15</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__catalog__objectaddress_c__get_object_address_defacl.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__objectaddress_c__get_object_address_defacl.html&quot;, &quot;source&quot;: &quot;source/src/backend/catalog/objectaddress.c.html#L2009&quot;}, '*');"><code>symbol:src/backend/catalog/objectaddress.c#get_object_address_defacl</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/catalog/objectaddress.h.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/catalog/objectaddress.h.html&quot;}, '*');"><code>ObjectAddressSet</code></a> at <code>src/backend/catalog/objectaddress.c:2021:2</code> (macro), <a class="wiki-source-link" href="../../source/src/include/nodes/value.h.html#L82" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/value.h.html&quot;}, '*');"><code>strVal</code></a> at <code>src/backend/catalog/objectaddress.c:2027:13</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L183" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/pg_list.h.html&quot;}, '*');"><code>lsecond</code></a> at <code>src/backend/catalog/objectaddress.c:2027:20</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L151" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pg_list_h__list_length.html&quot;}, '*');"><code>list_length</code></a> at <code>src/backend/catalog/objectaddress.c:2028:6</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/nodes/value.h.html#L82" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/value.h.html&quot;}, '*');"><code>strVal</code></a> at <code>src/backend/catalog/objectaddress.c:2029:21</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L188" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/pg_list.h.html&quot;}, '*');"><code>lthird</code></a> at <code>src/backend/catalog/objectaddress.c:2029:28</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/nodes/value.h.html#L82" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/value.h.html&quot;}, '*');"><code>strVal</code></a> at <code>src/backend/catalog/objectaddress.c:2037:22</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L178" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/pg_list.h.html&quot;}, '*');"><code>linitial</code></a> at <code>src/backend/catalog/objectaddress.c:2037:29</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/catalog/objectaddress.c:2059:4</code> (unresolved), <code>errcode</code> at <code>src/backend/catalog/objectaddress.c:2060:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/backend/catalog/objectaddress.c:2061:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/error/elog.c.html#L1515" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errhint.html&quot;}, '*');"><code>errhint</code></a> at <code>src/backend/catalog/objectaddress.c:2062:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errhint.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errhint.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1515&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errhint</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/cache/syscache.c.html#L220" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__SearchSysCache1.html&quot;}, '*');"><code>SearchSysCache1</code></a> at <code>src/backend/catalog/objectaddress.c:2075:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__cache__syscache_c__SearchSysCache1.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__SearchSysCache1.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/cache/syscache.c.html#L220&quot;}, '*');"><code>symbol:src/backend/utils/cache/syscache.c#SearchSysCache1</code></a>), <a class="wiki-source-link" href="../../source/src/include/postgres.h.html#L382" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__postgres_h__CStringGetDatum.html&quot;}, '*');"><code>CStringGetDatum</code></a> at <code>src/backend/catalog/objectaddress.c:2076:8</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/htup.h.html#L78" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/htup.h.html&quot;}, '*');"><code>HeapTupleIsValid</code></a> at <code>src/backend/catalog/objectaddress.c:2077:7</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/htup_details.h.html#L872" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__htup_details_h__GETSTRUCT.html&quot;}, '*');"><code>GETSTRUCT</code></a> at <code>src/backend/catalog/objectaddress.c:2079:29</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/utils/cache/syscache.c.html#L264" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__ReleaseSysCache.html&quot;}, '*');"><code>ReleaseSysCache</code></a> at <code>src/backend/catalog/objectaddress.c:2080:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__cache__syscache_c__ReleaseSysCache.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__ReleaseSysCache.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/cache/syscache.c.html#L264&quot;}, '*');"><code>symbol:src/backend/utils/cache/syscache.c#ReleaseSysCache</code></a>), <a class="wiki-source-link" href="../../source/src/backend/catalog/namespace.c.html#L3606" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__namespace_c__get_namespace_oid.html&quot;}, '*');"><code>get_namespace_oid</code></a> at <code>src/backend/catalog/objectaddress.c:2088:14</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__catalog__namespace_c__get_namespace_oid.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__namespace_c__get_namespace_oid.html&quot;, &quot;source&quot;: &quot;source/src/backend/catalog/namespace.c.html#L3606&quot;}, '*');"><code>symbol:src/backend/catalog/namespace.c#get_namespace_oid</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/cache/syscache.c.html#L240" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__SearchSysCache3.html&quot;}, '*');"><code>SearchSysCache3</code></a> at <code>src/backend/catalog/objectaddress.c:2096:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__cache__syscache_c__SearchSysCache3.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__SearchSysCache3.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/cache/syscache.c.html#L240&quot;}, '*');"><code>symbol:src/backend/utils/cache/syscache.c#SearchSysCache3</code></a>), <a class="wiki-source-link" href="../../source/src/include/postgres.h.html#L251" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__postgres_h__ObjectIdGetDatum.html&quot;}, '*');"><code>ObjectIdGetDatum</code></a> at <code>src/backend/catalog/objectaddress.c:2097:8</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/postgres.h.html#L251" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__postgres_h__ObjectIdGetDatum.html&quot;}, '*');"><code>ObjectIdGetDatum</code></a> at <code>src/backend/catalog/objectaddress.c:2098:8</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/postgres.h.html#L131" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__postgres_h__CharGetDatum.html&quot;}, '*');"><code>CharGetDatum</code></a> at <code>src/backend/catalog/objectaddress.c:2099:8</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/htup.h.html#L78" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/htup.h.html&quot;}, '*');"><code>HeapTupleIsValid</code></a> at <code>src/backend/catalog/objectaddress.c:2100:7</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/htup_details.h.html#L872" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__htup_details_h__GETSTRUCT.html&quot;}, '*');"><code>GETSTRUCT</code></a> at <code>src/backend/catalog/objectaddress.c:2103:44</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/utils/cache/syscache.c.html#L264" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__ReleaseSysCache.html&quot;}, '*');"><code>ReleaseSysCache</code></a> at <code>src/backend/catalog/objectaddress.c:2104:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__cache__syscache_c__ReleaseSysCache.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__ReleaseSysCache.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/cache/syscache.c.html#L264&quot;}, '*');"><code>symbol:src/backend/utils/cache/syscache.c#ReleaseSysCache</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/catalog/objectaddress.c:2112:4</code> (unresolved), <code>errcode</code> at <code>src/backend/catalog/objectaddress.c:2113:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/backend/catalog/objectaddress.c:2114:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/catalog/objectaddress.c:2117:4</code> (unresolved), <code>errcode</code> at <code>src/backend/catalog/objectaddress.c:2118:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/backend/catalog/objectaddress.c:2119:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>c</code>, <code>HeapTuple</code>, <code>List</code>, <code>ObjectAddress</code>, <code>Oid</code>, <code>string</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>static ObjectAddress
+get_object_address_defacl(List *object, bool missing_ok)
+{
+	HeapTuple	tp;
+	Oid			userid;
+	Oid			schemaid;
+	char	   *username;
+	char	   *schema;
+	char		objtype;
+	char	   *objtype_str;
+	ObjectAddress address;
+
+	ObjectAddressSet(address, DefaultAclRelationId, InvalidOid);
+
+	/*
+	 * First figure out the textual attributes so that they can be used for
+	 * error reporting.
+	 */
+	username = strVal(lsecond(object));
+	if (list_length(object) &gt;= 3)
+		schema = (char *) strVal(lthird(object));
+	else
+		schema = NULL;
+
+	/*
+	 * Decode defaclobjtype.  Only first char is considered; the rest of the
+	 * string, if any, is blissfully ignored.
+	 */
+	objtype = ((char *) strVal(linitial(object)))[0];
+	switch (objtype)
+	{
+		case DEFACLOBJ_RELATION:
+			objtype_str = &quot;tables&quot;;
+			break;
+		case DEFACLOBJ_SEQUENCE:
+			objtype_str = &quot;sequences&quot;;
+			break;
+		case DEFACLOBJ_FUNCTION:
+			objtype_str = &quot;functions&quot;;
+			break;
+		case DEFACLOBJ_TYPE:
+			objtype_str = &quot;types&quot;;
+			break;
+		case DEFACLOBJ_NAMESPACE:
+			objtype_str = &quot;schemas&quot;;
+			break;
+		case DEFACLOBJ_LARGEOBJECT:
+			objtype_str = &quot;large objects&quot;;
+			break;
+		default:
+			ereport(ERROR,
+					(errcode(ERRCODE_INVALID_PARAMETER_VALUE),
+					 errmsg(&quot;unrecognized default ACL object type \&quot;%c\&quot;&quot;, objtype),
+					 errhint(&quot;Valid object types are \&quot;%c\&quot;, \&quot;%c\&quot;, \&quot;%c\&quot;, \&quot;%c\&quot;, \&quot;%c\&quot;, \&quot;%c\&quot;.&quot;,
+							 DEFACLOBJ_RELATION,
+							 DEFACLOBJ_SEQUENCE,
+							 DEFACLOBJ_FUNCTION,
+							 DEFACLOBJ_TYPE,
+							 DEFACLOBJ_NAMESPACE,
+							 DEFACLOBJ_LARGEOBJECT)));</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

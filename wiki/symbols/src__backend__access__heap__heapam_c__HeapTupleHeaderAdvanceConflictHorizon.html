@@ -1,0 +1,84 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__access__heap__heapam_c__HeapTupleHeaderAdvanceConflictHorizon.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/access/heap/heapam.c.html#L8214" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_c__HeapTupleHeaderAdvanceConflictHorizon.html&quot;}, '*');">HeapTupleHeaderAdvanceConflictHorizon</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/access/heap/heapam.c:8214</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__access__heap.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__access__heap.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/heap/heapam.c.html&quot;}, '*');"><code>module:src/backend/access/heap</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>void HeapTupleHeaderAdvanceConflictHorizon(HeapTupleHeader tuple, TransactionId *snapshotConflictHorizon)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>HeapTupleHeader tuple</code>, <code>TransactionId *snapshotConflictHorizon</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 13)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/access/heap/heapam.c.html#L8359" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_c__heap_index_delete_tuples.html&quot;}, '*');"><code>heap_index_delete_tuples</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/heap/pruneheap.c.html#L1540" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__pruneheap_c__heap_prune_chain.html&quot;}, '*');"><code>heap_prune_chain</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/heap/pruneheap.c.html#L561" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__pruneheap_c__prune_freeze_plan.html&quot;}, '*');"><code>prune_freeze_plan</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/access/transam/transam.c.html#L125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__transam_c__TransactionIdDidCommit.html&quot;}, '*');"><code>TransactionIdDidCommit</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/access/heap/heapam.c.html#L8359" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_c__heap_index_delete_tuples.html&quot;}, '*');"><code>heap_index_delete_tuples</code></a> at <code>src/backend/access/heap/heapam.c:8629:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__heap__heapam_c__HeapTupleHeaderAdvanceConflictHorizon.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_c__HeapTupleHeaderAdvanceConflictHorizon.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/heap/heapam.c.html#L8214&quot;}, '*');"><code>symbol:src/backend/access/heap/heapam.c#HeapTupleHeaderAdvanceConflictHorizon</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/heap/pruneheap.c.html#L561" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__pruneheap_c__prune_freeze_plan.html&quot;}, '*');"><code>prune_freeze_plan</code></a> at <code>src/backend/access/heap/pruneheap.c:713:5</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__heap__heapam_c__HeapTupleHeaderAdvanceConflictHorizon.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_c__HeapTupleHeaderAdvanceConflictHorizon.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/heap/heapam.c.html#L8214&quot;}, '*');"><code>symbol:src/backend/access/heap/heapam.c#HeapTupleHeaderAdvanceConflictHorizon</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/heap/pruneheap.c.html#L1540" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__pruneheap_c__heap_prune_chain.html&quot;}, '*');"><code>heap_prune_chain</code></a> at <code>src/backend/access/heap/pruneheap.c:1629:5</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__heap__heapam_c__HeapTupleHeaderAdvanceConflictHorizon.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_c__HeapTupleHeaderAdvanceConflictHorizon.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/heap/heapam.c.html#L8214&quot;}, '*');"><code>symbol:src/backend/access/heap/heapam.c#HeapTupleHeaderAdvanceConflictHorizon</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/access/htup_details.h.html#L360" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__htup_details_h__HeapTupleHeaderGetXmin.html&quot;}, '*');"><code>HeapTupleHeaderGetXmin</code></a> at <code>src/backend/access/heap/heapam.c:8218:23</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/htup_details.h.html#L419" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__htup_details_h__HeapTupleHeaderGetUpdateXid.html&quot;}, '*');"><code>HeapTupleHeaderGetUpdateXid</code></a> at <code>src/backend/access/heap/heapam.c:8219:23</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/htup_details.h.html#L464" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__htup_details_h__HeapTupleHeaderGetXvac.html&quot;}, '*');"><code>HeapTupleHeaderGetXvac</code></a> at <code>src/backend/access/heap/heapam.c:8220:23</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/transam.h.html#L262" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__transam_h__TransactionIdPrecedes.html&quot;}, '*');"><code>TransactionIdPrecedes</code></a> at <code>src/backend/access/heap/heapam.c:8224:7</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/htup_details.h.html#L373" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__htup_details_h__HeapTupleHeaderXminCommitted.html&quot;}, '*');"><code>HeapTupleHeaderXminCommitted</code></a> at <code>src/backend/access/heap/heapam.c:8234:6</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/htup_details.h.html#L379" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__htup_details_h__HeapTupleHeaderXminInvalid.html&quot;}, '*');"><code>HeapTupleHeaderXminInvalid</code></a> at <code>src/backend/access/heap/heapam.c:8235:5</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/access/transam/transam.c.html#L125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__transam_c__TransactionIdDidCommit.html&quot;}, '*');"><code>TransactionIdDidCommit</code></a> at <code>src/backend/access/heap/heapam.c:8235:42</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__transam__transam_c__TransactionIdDidCommit.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__transam_c__TransactionIdDidCommit.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/transam.c.html#L125&quot;}, '*');"><code>symbol:src/backend/access/transam/transam.c#TransactionIdDidCommit</code></a>), <a class="wiki-source-link" href="../../source/src/include/access/transam.h.html#L296" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__transam_h__TransactionIdFollows.html&quot;}, '*');"><code>TransactionIdFollows</code></a> at <code>src/backend/access/heap/heapam.c:8238:4</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/include/access/htup.h.html#L23" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__htup_h__HeapTupleHeader.html&quot;}, '*');"><code>HeapTupleHeader</code></a>, <code>TransactionId</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>void
+HeapTupleHeaderAdvanceConflictHorizon(HeapTupleHeader tuple,
+									  TransactionId *snapshotConflictHorizon)
+{
+	TransactionId xmin = HeapTupleHeaderGetXmin(tuple);
+	TransactionId xmax = HeapTupleHeaderGetUpdateXid(tuple);
+	TransactionId xvac = HeapTupleHeaderGetXvac(tuple);
+
+	if (tuple-&gt;t_infomask &amp; HEAP_MOVED)
+	{
+		if (TransactionIdPrecedes(*snapshotConflictHorizon, xvac))
+			*snapshotConflictHorizon = xvac;
+	}
+
+	/*
+	 * Ignore tuples inserted by an aborted transaction or if the tuple was
+	 * updated/deleted by the inserting transaction.
+	 *
+	 * Look for a committed hint bit, or if no xmin bit is set, check clog.
+	 */
+	if (HeapTupleHeaderXminCommitted(tuple) ||
+		(!HeapTupleHeaderXminInvalid(tuple) &amp;&amp; TransactionIdDidCommit(xmin)))
+	{
+		if (xmax != xmin &amp;&amp;
+			TransactionIdFollows(xmax, *snapshotConflictHorizon))
+			*snapshotConflictHorizon = xmax;
+	}
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

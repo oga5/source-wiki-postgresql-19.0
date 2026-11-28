@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__bin__pg_dump__pg_dump_c__selectDumpableNamespace.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_dump.c.html#L1987" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_dump_c__selectDumpableNamespace.html&quot;}, '*');">selectDumpableNamespace</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/bin/pg_dump/pg_dump.c:1987</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__bin__pg_dump.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__bin__pg_dump.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_dump/common.c.html&quot;}, '*');"><code>module:src/bin/pg_dump</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static void selectDumpableNamespace(NamespaceInfo *nsinfo, Archive *fout)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>NamespaceInfo *nsinfo</code>, <code>Archive *fout</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 21)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_dump.c.html#L6116" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_dump_c__getNamespaces.html&quot;}, '*');"><code>getNamespaces</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_dump.c.html#L1937" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_dump_c__checkExtensionMembership.html&quot;}, '*');"><code>checkExtensionMembership</code></a>, <a class="wiki-source-link" href="../../source/src/fe_utils/simple_list.c.html#L44" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__fe_utils__simple_list_c__simple_oid_list_member.html&quot;}, '*');"><code>simple_oid_list_member</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_dump.c.html#L6116" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_dump_c__getNamespaces.html&quot;}, '*');"><code>getNamespaces</code></a> at <code>src/bin/pg_dump/pg_dump.c:6174:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_dump__pg_dump_c__selectDumpableNamespace.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_dump_c__selectDumpableNamespace.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_dump/pg_dump.c.html#L1987&quot;}, '*');"><code>symbol:src/bin/pg_dump/pg_dump.c#selectDumpableNamespace</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/fe_utils/simple_list.c.html#L44" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__fe_utils__simple_list_c__simple_oid_list_member.html&quot;}, '*');"><code>simple_oid_list_member</code></a> at <code>src/bin/pg_dump/pg_dump.c:2006:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__fe_utils__simple_list_c__simple_oid_list_member.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__fe_utils__simple_list_c__simple_oid_list_member.html&quot;, &quot;source&quot;: &quot;source/src/fe_utils/simple_list.c.html#L44&quot;}, '*');"><code>symbol:src/fe_utils/simple_list.c#simple_oid_list_member</code></a>), <code>strcmp</code> at <code>src/bin/pg_dump/pg_dump.c:2010:5</code> (unresolved), <code>strncmp</code> at <code>src/bin/pg_dump/pg_dump.c:2019:11</code> (unresolved), <code>strcmp</code> at <code>src/bin/pg_dump/pg_dump.c:2020:5</code> (unresolved), <code>strcmp</code> at <code>src/bin/pg_dump/pg_dump.c:2025:11</code> (unresolved), <a class="wiki-source-link" href="../../source/src/fe_utils/simple_list.c.html#L44" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__fe_utils__simple_list_c__simple_oid_list_member.html&quot;}, '*');"><code>simple_oid_list_member</code></a> at <code>src/bin/pg_dump/pg_dump.c:2055:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__fe_utils__simple_list_c__simple_oid_list_member.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__fe_utils__simple_list_c__simple_oid_list_member.html&quot;, &quot;source&quot;: &quot;source/src/fe_utils/simple_list.c.html#L44&quot;}, '*');"><code>symbol:src/fe_utils/simple_list.c#simple_oid_list_member</code></a>), <a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_dump.c.html#L1937" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_dump_c__checkExtensionMembership.html&quot;}, '*');"><code>checkExtensionMembership</code></a> at <code>src/bin/pg_dump/pg_dump.c:2066:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_dump__pg_dump_c__checkExtensionMembership.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_dump_c__checkExtensionMembership.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_dump/pg_dump.c.html#L1937&quot;}, '*');"><code>symbol:src/bin/pg_dump/pg_dump.c#checkExtensionMembership</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>Archive</code>, <a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_dump.h.html#L184" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_dump_h__NamespaceInfo.html&quot;}, '*');"><code>NamespaceInfo</code></a>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/ecpglib/ecpglib_extern.h.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__ecpglib__ecpglib_extern_h__statement.html&quot;}, '*');"><code>statement</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static void
+selectDumpableNamespace(NamespaceInfo *nsinfo, Archive *fout)
+{
+	/*
+	 * DUMP_COMPONENT_DEFINITION typically implies a CREATE SCHEMA statement
+	 * and (for --clean) a DROP SCHEMA statement.  (In the absence of
+	 * DUMP_COMPONENT_DEFINITION, this value is irrelevant.)
+	 */
+	nsinfo-&gt;create = true;
+
+	/*
+	 * If specific tables are being dumped, do not dump any complete
+	 * namespaces. If specific namespaces are being dumped, dump just those
+	 * namespaces. Otherwise, dump all non-system namespaces.
+	 */
+	if (table_include_oids.head != NULL)
+		nsinfo-&gt;dobj.dump_contains = nsinfo-&gt;dobj.dump = DUMP_COMPONENT_NONE;
+	else if (schema_include_oids.head != NULL)
+		nsinfo-&gt;dobj.dump_contains = nsinfo-&gt;dobj.dump =
+			simple_oid_list_member(&amp;schema_include_oids,
+								   nsinfo-&gt;dobj.catId.oid) ?
+			DUMP_COMPONENT_ALL : DUMP_COMPONENT_NONE;
+	else if (fout-&gt;remoteVersion &gt;= 90600 &amp;&amp;
+			 strcmp(nsinfo-&gt;dobj.name, &quot;pg_catalog&quot;) == 0)
+	{
+		/*
+		 * In 9.6 and above, we dump out any ACLs defined in pg_catalog, if
+		 * they are interesting (and not the original ACLs which were set at
+		 * initdb time, see pg_init_privs).
+		 */
+		nsinfo-&gt;dobj.dump_contains = nsinfo-&gt;dobj.dump = DUMP_COMPONENT_ACL;
+	}
+	else if (strncmp(nsinfo-&gt;dobj.name, &quot;pg_&quot;, 3) == 0 ||
+			 strcmp(nsinfo-&gt;dobj.name, &quot;information_schema&quot;) == 0)
+	{
+		/* Other system schemas don&#x27;t get dumped */
+		nsinfo-&gt;dobj.dump_contains = nsinfo-&gt;dobj.dump = DUMP_COMPONENT_NONE;
+	}
+	else if (strcmp(nsinfo-&gt;dobj.name, &quot;public&quot;) == 0)
+	{
+		/*
+		 * The public schema is a strange beast that sits in a sort of
+		 * no-mans-land between being a system object and a user object.
+		 * CREATE SCHEMA would fail, so its DUMP_COMPONENT_DEFINITION is just
+		 * a comment and an indication of ownership.  If the owner is the
+		 * default, omit that superfluous DUMP_COMPONENT_DEFINITION.  Before
+		 * v15, the default owner was BOOTSTRAP_SUPERUSERID.
+		 */
+		nsinfo-&gt;create = false;
+		nsinfo-&gt;dobj.dump = DUMP_COMPONENT_ALL;
+		if (nsinfo-&gt;nspowner == ROLE_PG_DATABASE_OWNER)
+			nsinfo-&gt;dobj.dump &amp;= ~DUMP_COMPONENT_DEFINITION;
+		nsinfo-&gt;dobj.dump_contains = DUMP_COMPONENT_ALL;
+
+		/*
+		 * Also, make like it has a comment even if it doesn&#x27;t; this is so
+		 * that we&#x27;ll emit a command to drop the comment, if appropriate.
+		 * (Without this, we&#x27;d not call dumpCommentExtended for it.)
+		 */
+		nsinfo-&gt;dobj.components |= DUMP_COMPONENT_COMMENT;</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

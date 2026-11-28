@@ -1,0 +1,110 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__include__nodes__pathnodes_h__IndexOptInfo.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1>IndexOptInfo</h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>struct</code></li>
+<li>定義箇所: <code>src/include/nodes/pathnodes.h:1349</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__include__nodes.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__include__nodes.html&quot;, &quot;source&quot;: &quot;source/src/include/nodes/bitmapset.h.html&quot;}, '*');"><code>module:src/include/nodes</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>typedef struct IndexOptInfo</code></li>
+</ul>
+<h2>入力と出力</h2>
+<p>まだ解析していません。</p>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: なし</li>
+<li>呼び出し先: なし</li>
+<li>呼び出し元サイト: なし</li>
+<li>呼び出しサイト: なし</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/interfaces/ecpg/test/expected/preproc-type.c.html#L36" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__test__expected__preproc-type_c__access.html&quot;}, '*');"><code>access</code></a>, <code>BlockNumber</code>, <a class="wiki-source-link" href="../../source/src/include/c.h.html#L794" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>bytea</code></a>, <a class="wiki-source-link" href="../../source/src/include/nodes/nodes.h.html#L260" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__nodes_h__Cardinality.html&quot;}, '*');"><code>Cardinality</code></a>, <a class="wiki-source-link" href="../../source/src/include/nodes/nodes.h.html#L259" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__nodes_h__Cost.html&quot;}, '*');"><code>Cost</code></a>, <code>descriptor</code>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__index.html&quot;}, '*');"><code>index</code></a>, <a class="wiki-source-link" href="../../source/src/include/access/amapi.h.html#L233" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__amapi_h__IndexAmRoutine.html&quot;}, '*');"><code>IndexAmRoutine</code></a>, <code>IndexPath</code>, <code>link</code>, <code>List</code>, <code>NodeTag</code>, <code>Oid</code>, <code>options</code>, <code>PlannerInfo</code>, <code>RelOptInfo</code>, <code>Selectivity</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>typedef struct IndexOptInfo
+{
+	pg_node_attr(no_copy_equal, no_read, no_query_jumble)
+
+	NodeTag		type;
+
+	/* OID of the index relation */
+	Oid			indexoid;
+	/* tablespace of index (not table) */
+	Oid			reltablespace;
+	/* back-link to index&#x27;s table; don&#x27;t print, else infinite recursion */
+	RelOptInfo *rel pg_node_attr(read_write_ignore);
+
+	/*
+	 * index-size statistics (from pg_class and elsewhere)
+	 */
+	/* number of disk pages in index */
+	BlockNumber pages;
+	/* number of index tuples in index */
+	Cardinality tuples;
+	/* index tree height, or -1 if unknown */
+	int			tree_height;
+
+	/*
+	 * index descriptor information
+	 */
+	/* number of columns in index */
+	int			ncolumns;
+	/* number of key columns in index */
+	int			nkeycolumns;
+
+	/*
+	 * table column numbers of index&#x27;s columns (both key and included
+	 * columns), or 0 for expression columns
+	 */
+	int		   *indexkeys pg_node_attr(array_size(ncolumns));
+	/* OIDs of collations of index columns */
+	Oid		   *indexcollations pg_node_attr(array_size(nkeycolumns));
+	/* OIDs of operator families for columns */
+	Oid		   *opfamily pg_node_attr(array_size(nkeycolumns));
+	/* OIDs of opclass declared input data types */
+	Oid		   *opcintype pg_node_attr(array_size(nkeycolumns));
+	/* OIDs of btree opfamilies, if orderable.  NULL if partitioned index */
+	Oid		   *sortopfamily pg_node_attr(array_size(nkeycolumns));
+	/* is sort order descending? or NULL if partitioned index */
+	bool	   *reverse_sort pg_node_attr(array_size(nkeycolumns));
+	/* do NULLs come first in the sort order? or NULL if partitioned index */
+	bool	   *nulls_first pg_node_attr(array_size(nkeycolumns));
+	/* opclass-specific options for columns */
+	bytea	  **opclassoptions pg_node_attr(read_write_ignore);
+	/* which index cols can be returned in an index-only scan? */
+	bool	   *canreturn pg_node_attr(array_size(ncolumns));
+	/* OID of the access method (in pg_am) */
+	Oid			relam;
+
+	/*
+	 * expressions for non-simple index columns; redundant to print since we
+	 * print indextlist
+	 */
+	List	   *indexprs pg_node_attr(read_write_ignore);</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__utils__adt__numeric_c__numeric_gcd.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/utils/adt/numeric.c.html#L3507" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numeric_c__numeric_gcd.html&quot;}, '*');">numeric_gcd</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/utils/adt/numeric.c:3507</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__utils__adt.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__utils__adt.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/acl.c.html&quot;}, '*');"><code>module:src/backend/utils/adt</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>Datum numeric_gcd(PG_FUNCTION_ARGS)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>PG_FUNCTION_ARGS</code></li>
+<li>戻り値: <code>Datum</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>medium</code> (score 8)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: なし</li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/utils/adt/numeric.c.html#L6766" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numeric_c__free_var.html&quot;}, '*');"><code>free_var</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/numeric.c.html#L9928" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numeric_c__gcd_var.html&quot;}, '*');"><code>gcd_var</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/numeric.c.html#L7248" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numeric_c__init_var_from_num.html&quot;}, '*');"><code>init_var_from_num</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/numeric.c.html#L7672" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numeric_c__make_result.html&quot;}, '*');"><code>make_result</code></a></li>
+<li>呼び出し元サイト: なし</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/utils/numeric.h.html#L81" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/numeric.h.html&quot;}, '*');"><code>PG_GETARG_NUMERIC</code></a> at <code>src/backend/utils/adt/numeric.c:3510:18</code> (macro), <a class="wiki-source-link" href="../../source/src/include/utils/numeric.h.html#L81" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/numeric.h.html&quot;}, '*');"><code>PG_GETARG_NUMERIC</code></a> at <code>src/backend/utils/adt/numeric.c:3511:18</code> (macro), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/numeric.c.html#L176" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/adt/numeric.c.html&quot;}, '*');"><code>NUMERIC_IS_SPECIAL</code></a> at <code>src/backend/utils/adt/numeric.c:3521:6</code> (macro), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/numeric.c.html#L176" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/adt/numeric.c.html&quot;}, '*');"><code>NUMERIC_IS_SPECIAL</code></a> at <code>src/backend/utils/adt/numeric.c:3521:34</code> (macro), <a class="wiki-source-link" href="../../source/src/include/utils/numeric.h.html#L83" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/numeric.h.html&quot;}, '*');"><code>PG_RETURN_NUMERIC</code></a> at <code>src/backend/utils/adt/numeric.c:3522:3</code> (macro), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/numeric.c.html#L7672" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numeric_c__make_result.html&quot;}, '*');"><code>make_result</code></a> at <code>src/backend/utils/adt/numeric.c:3522:21</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__numeric_c__make_result.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numeric_c__make_result.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/numeric.c.html#L7672&quot;}, '*');"><code>symbol:src/backend/utils/adt/numeric.c#make_result</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/numeric.c.html#L7248" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numeric_c__init_var_from_num.html&quot;}, '*');"><code>init_var_from_num</code></a> at <code>src/backend/utils/adt/numeric.c:3527:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__numeric_c__init_var_from_num.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numeric_c__init_var_from_num.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/numeric.c.html#L7248&quot;}, '*');"><code>symbol:src/backend/utils/adt/numeric.c#init_var_from_num</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/numeric.c.html#L7248" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numeric_c__init_var_from_num.html&quot;}, '*');"><code>init_var_from_num</code></a> at <code>src/backend/utils/adt/numeric.c:3528:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__numeric_c__init_var_from_num.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numeric_c__init_var_from_num.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/numeric.c.html#L7248&quot;}, '*');"><code>symbol:src/backend/utils/adt/numeric.c#init_var_from_num</code></a>), <code>init_var</code> at <code>src/backend/utils/adt/numeric.c:3530:2</code> (macro), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/numeric.c.html#L9928" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numeric_c__gcd_var.html&quot;}, '*');"><code>gcd_var</code></a> at <code>src/backend/utils/adt/numeric.c:3535:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__numeric_c__gcd_var.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numeric_c__gcd_var.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/numeric.c.html#L9928&quot;}, '*');"><code>symbol:src/backend/utils/adt/numeric.c#gcd_var</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/numeric.c.html#L7672" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numeric_c__make_result.html&quot;}, '*');"><code>make_result</code></a> at <code>src/backend/utils/adt/numeric.c:3537:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__numeric_c__make_result.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numeric_c__make_result.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/numeric.c.html#L7672&quot;}, '*');"><code>symbol:src/backend/utils/adt/numeric.c#make_result</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/numeric.c.html#L6766" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numeric_c__free_var.html&quot;}, '*');"><code>free_var</code></a> at <code>src/backend/utils/adt/numeric.c:3539:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__numeric_c__free_var.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numeric_c__free_var.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/numeric.c.html#L6766&quot;}, '*');"><code>symbol:src/backend/utils/adt/numeric.c#free_var</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/numeric.h.html#L83" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/numeric.h.html&quot;}, '*');"><code>PG_RETURN_NUMERIC</code></a> at <code>src/backend/utils/adt/numeric.c:3541:2</code> (macro)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L198" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__arguments.html&quot;}, '*');"><code>arguments</code></a>, <code>Datum</code>, <a class="wiki-source-link" href="../../source/src/include/utils/numeric.h.html#L57" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__numeric_h__Numeric.html&quot;}, '*');"><code>Numeric</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/numeric.c.html#L314" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numeric_c__NumericVar.html&quot;}, '*');"><code>NumericVar</code></a>, <code>PG_FUNCTION_ARGS</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>Datum
+numeric_gcd(PG_FUNCTION_ARGS)
+{
+	Numeric		num1 = PG_GETARG_NUMERIC(0);
+	Numeric		num2 = PG_GETARG_NUMERIC(1);
+	NumericVar	arg1;
+	NumericVar	arg2;
+	NumericVar	result;
+	Numeric		res;
+
+	/*
+	 * Handle NaN and infinities: we consider the result to be NaN in all such
+	 * cases.
+	 */
+	if (NUMERIC_IS_SPECIAL(num1) || NUMERIC_IS_SPECIAL(num2))
+		PG_RETURN_NUMERIC(make_result(&amp;const_nan));
+
+	/*
+	 * Unpack the arguments
+	 */
+	init_var_from_num(num1, &amp;arg1);
+	init_var_from_num(num2, &amp;arg2);
+
+	init_var(&amp;result);
+
+	/*
+	 * Find the GCD and return the result
+	 */
+	gcd_var(&amp;arg1, &amp;arg2, &amp;result);
+
+	res = make_result(&amp;result);
+
+	free_var(&amp;result);
+
+	PG_RETURN_NUMERIC(res);
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

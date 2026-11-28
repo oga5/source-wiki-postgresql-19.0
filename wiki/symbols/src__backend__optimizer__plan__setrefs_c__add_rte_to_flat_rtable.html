@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__optimizer__plan__setrefs_c__add_rte_to_flat_rtable.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/setrefs.c.html#L567" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__setrefs_c__add_rte_to_flat_rtable.html&quot;}, '*');">add_rte_to_flat_rtable</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/optimizer/plan/setrefs.c:567</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__optimizer__plan.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__optimizer__plan.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/plan/analyzejoins.c.html&quot;}, '*');"><code>module:src/backend/optimizer/plan</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static void add_rte_to_flat_rtable(PlannerGlobal *glob, List *rteperminfos, RangeTblEntry *rte)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>PlannerGlobal *glob</code>, <code>List *rteperminfos</code>, <code>RangeTblEntry *rte</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 18)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/setrefs.c.html#L401" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__setrefs_c__add_rtes_to_flat_rtable.html&quot;}, '*');"><code>add_rtes_to_flat_rtable</code></a>, <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/setrefs.c.html#L522" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__setrefs_c__flatten_rtes_walker.html&quot;}, '*');"><code>flatten_rtes_walker</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/parser/parse_relation.c.html#L3955" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_relation_c__addRTEPermissionInfo.html&quot;}, '*');"><code>addRTEPermissionInfo</code></a>, <a class="wiki-source-link" href="../../source/src/backend/nodes/bitmapset.c.html#L798" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_add_member.html&quot;}, '*');"><code>bms_add_member</code></a>, <a class="wiki-source-link" href="../../source/src/backend/parser/parse_relation.c.html#L3984" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_relation_c__getRTEPermissionInfo.html&quot;}, '*');"><code>getRTEPermissionInfo</code></a>, <a class="wiki-source-link" href="../../source/src/backend/nodes/list.c.html#L338" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__list_c__lappend.html&quot;}, '*');"><code>lappend</code></a>, <a class="wiki-source-link" href="../../source/src/backend/nodes/list.c.html#L374" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__list_c__lappend_oid.html&quot;}, '*');"><code>lappend_oid</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/setrefs.c.html#L401" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__setrefs_c__add_rtes_to_flat_rtable.html&quot;}, '*');"><code>add_rtes_to_flat_rtable</code></a> at <code>src/backend/optimizer/plan/setrefs.c:442:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__plan__setrefs_c__add_rte_to_flat_rtable.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__setrefs_c__add_rte_to_flat_rtable.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/plan/setrefs.c.html#L567&quot;}, '*');"><code>symbol:src/backend/optimizer/plan/setrefs.c#add_rte_to_flat_rtable</code></a>), <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/setrefs.c.html#L522" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__setrefs_c__flatten_rtes_walker.html&quot;}, '*');"><code>flatten_rtes_walker</code></a> at <code>src/backend/optimizer/plan/setrefs.c:534:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__plan__setrefs_c__add_rte_to_flat_rtable.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__setrefs_c__add_rte_to_flat_rtable.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/plan/setrefs.c.html#L567&quot;}, '*');"><code>symbol:src/backend/optimizer/plan/setrefs.c#add_rte_to_flat_rtable</code></a>)</li>
+<li>呼び出しサイト: <code>palloc_object</code> at <code>src/backend/optimizer/plan/setrefs.c:574:11</code> (unresolved), <code>memcpy</code> at <code>src/backend/optimizer/plan/setrefs.c:575:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/nodes/list.c.html#L338" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__list_c__lappend.html&quot;}, '*');"><code>lappend</code></a> at <code>src/backend/optimizer/plan/setrefs.c:593:22</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__list_c__lappend.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__list_c__lappend.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/list.c.html#L338&quot;}, '*');"><code>symbol:src/backend/nodes/list.c#lappend</code></a>), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L864" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>OidIsValid</code></a> at <code>src/backend/optimizer/plan/setrefs.c:610:39</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/nodes/list.c.html#L374" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__list_c__lappend_oid.html&quot;}, '*');"><code>lappend_oid</code></a> at <code>src/backend/optimizer/plan/setrefs.c:612:24</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__list_c__lappend_oid.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__list_c__lappend_oid.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/list.c.html#L374&quot;}, '*');"><code>symbol:src/backend/nodes/list.c#lappend_oid</code></a>), <a class="wiki-source-link" href="../../source/src/backend/nodes/bitmapset.c.html#L798" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_add_member.html&quot;}, '*');"><code>bms_add_member</code></a> at <code>src/backend/optimizer/plan/setrefs.c:613:21</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__bitmapset_c__bms_add_member.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_add_member.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/bitmapset.c.html#L798&quot;}, '*');"><code>symbol:src/backend/nodes/bitmapset.c#bms_add_member</code></a>), <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L151" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pg_list_h__list_length.html&quot;}, '*');"><code>list_length</code></a> at <code>src/backend/optimizer/plan/setrefs.c:614:12</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/parser/parse_relation.c.html#L3984" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_relation_c__getRTEPermissionInfo.html&quot;}, '*');"><code>getRTEPermissionInfo</code></a> at <code>src/backend/optimizer/plan/setrefs.c:627:14</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__parser__parse_relation_c__getRTEPermissionInfo.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_relation_c__getRTEPermissionInfo.html&quot;, &quot;source&quot;: &quot;source/src/backend/parser/parse_relation.c.html#L3984&quot;}, '*');"><code>symbol:src/backend/parser/parse_relation.c#getRTEPermissionInfo</code></a>), <a class="wiki-source-link" href="../../source/src/backend/parser/parse_relation.c.html#L3955" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_relation_c__addRTEPermissionInfo.html&quot;}, '*');"><code>addRTEPermissionInfo</code></a> at <code>src/backend/optimizer/plan/setrefs.c:636:17</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__parser__parse_relation_c__addRTEPermissionInfo.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_relation_c__addRTEPermissionInfo.html&quot;, &quot;source&quot;: &quot;source/src/backend/parser/parse_relation.c.html#L3955&quot;}, '*');"><code>symbol:src/backend/parser/parse_relation.c#addRTEPermissionInfo</code></a>), <code>memcpy</code> at <code>src/backend/optimizer/plan/setrefs.c:637:3</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__index.html&quot;}, '*');"><code>index</code></a>, <code>List</code>, <a class="wiki-source-link" href="../../source/src/include/nodes/pathnodes.h.html#L168" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__PlannerGlobal.html&quot;}, '*');"><code>PlannerGlobal</code></a>, <code>RangeTblEntry</code>, <a class="wiki-source-link" href="../../source/src/include/nodes/parsenodes.h.html#L1318" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__parsenodes_h__RTEPermissionInfo.html&quot;}, '*');"><code>RTEPermissionInfo</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static void
+add_rte_to_flat_rtable(PlannerGlobal *glob, List *rteperminfos,
+					   RangeTblEntry *rte)
+{
+	RangeTblEntry *newrte;
+
+	/* flat copy to duplicate all the scalar fields */
+	newrte = palloc_object(RangeTblEntry);
+	memcpy(newrte, rte, sizeof(RangeTblEntry));
+
+	/* zap unneeded sub-structure */
+	newrte-&gt;tablesample = NULL;
+	newrte-&gt;subquery = NULL;
+	newrte-&gt;joinaliasvars = NIL;
+	newrte-&gt;joinleftcols = NIL;
+	newrte-&gt;joinrightcols = NIL;
+	newrte-&gt;join_using_alias = NULL;
+	newrte-&gt;functions = NIL;
+	newrte-&gt;tablefunc = NULL;
+	newrte-&gt;values_lists = NIL;
+	newrte-&gt;coltypes = NIL;
+	newrte-&gt;coltypmods = NIL;
+	newrte-&gt;colcollations = NIL;
+	newrte-&gt;groupexprs = NIL;
+	newrte-&gt;securityQuals = NIL;
+
+	glob-&gt;finalrtable = lappend(glob-&gt;finalrtable, newrte);
+
+	/*
+	 * If it&#x27;s a plain relation RTE (or a subquery that was once a view
+	 * reference), add the relation OID to relationOids.  Also add its new RT
+	 * index to the set of relations to be potentially accessed during
+	 * execution.
+	 *
+	 * We do this even though the RTE might be unreferenced in the plan tree;
+	 * this would correspond to cases such as views that were expanded, child
+	 * tables that were eliminated by constraint exclusion, etc. Schema
+	 * invalidation on such a rel must still force rebuilding of the plan.
+	 *
+	 * Note we don&#x27;t bother to avoid making duplicate list entries.  We could,
+	 * but it would probably cost more cycles than it would save.
+	 */
+	if (newrte-&gt;rtekind == RTE_RELATION ||
+		(newrte-&gt;rtekind == RTE_SUBQUERY &amp;&amp; OidIsValid(newrte-&gt;relid)))
+	{
+		glob-&gt;relationOids = lappend_oid(glob-&gt;relationOids, newrte-&gt;relid);
+		glob-&gt;allRelids = bms_add_member(glob-&gt;allRelids,
+										 list_length(glob-&gt;finalrtable));
+	}
+
+	/*
+	 * Add a copy of the RTEPermissionInfo, if any, corresponding to this RTE
+	 * to the flattened global list.
+	 */
+	if (rte-&gt;perminfoindex &gt; 0)
+	{
+		RTEPermissionInfo *perminfo;
+		RTEPermissionInfo *newperminfo;
+
+		/* Get the existing one from this query&#x27;s rteperminfos. */</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__bin__pg_dump__pg_backup_archiver_c___getObjectDescription.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_backup_archiver.c.html#L3852" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_archiver_c___getObjectDescription.html&quot;}, '*');">_getObjectDescription</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/bin/pg_dump/pg_backup_archiver.c:3852</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__bin__pg_dump.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__bin__pg_dump.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_dump/common.c.html&quot;}, '*');"><code>module:src/bin/pg_dump</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static void _getObjectDescription(PQExpBuffer buf, const TocEntry *te)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>PQExpBuffer buf</code>, <code>const TocEntry *te</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 22)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_backup_archiver.c.html#L3952" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_archiver_c___printTocEntry.html&quot;}, '*');"><code>_printTocEntry</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/interfaces/libpq/pqexpbuffer.c.html#L264" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__pqexpbuffer_c__appendPQExpBuffer.html&quot;}, '*');"><code>appendPQExpBuffer</code></a>, <a class="wiki-source-link" href="../../source/src/interfaces/libpq/pqexpbuffer.c.html#L366" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__pqexpbuffer_c__appendPQExpBufferStr.html&quot;}, '*');"><code>appendPQExpBufferStr</code></a>, <a class="wiki-source-link" href="../../source/src/fe_utils/string_utils.c.html#L247" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__fe_utils__string_utils_c__fmtId.html&quot;}, '*');"><code>fmtId</code></a>, <code>pg_fatal</code>, <a class="wiki-source-link" href="../../source/src/common/fe_memutils.c.html#L90" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__fe_memutils_c__pg_strdup.html&quot;}, '*');"><code>pg_strdup</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_backup_archiver.c.html#L3952" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_archiver_c___printTocEntry.html&quot;}, '*');"><code>_printTocEntry</code></a> at <code>src/bin/pg_dump/pg_backup_archiver.c:4143:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_dump__pg_backup_archiver_c___getObjectDescription.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_archiver_c___getObjectDescription.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_dump/pg_backup_archiver.c.html#L3852&quot;}, '*');"><code>symbol:src/bin/pg_dump/pg_backup_archiver.c#_getObjectDescription</code></a>)</li>
+<li>呼び出しサイト: <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3858:6</code> (unresolved), <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3859:3</code> (unresolved), <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3860:3</code> (unresolved), <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3861:3</code> (unresolved), <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3862:3</code> (unresolved), <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3863:3</code> (unresolved), <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3864:3</code> (unresolved), <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3865:3</code> (unresolved), <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3866:3</code> (unresolved), <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3867:3</code> (unresolved), <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3868:3</code> (unresolved), <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3869:3</code> (unresolved), <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3871:3</code> (unresolved), <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3872:3</code> (unresolved), <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3873:3</code> (unresolved), <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3874:3</code> (unresolved), <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3875:3</code> (unresolved), <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3876:3</code> (unresolved), <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3877:3</code> (unresolved), <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3878:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/pqexpbuffer.c.html#L264" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__pqexpbuffer_c__appendPQExpBuffer.html&quot;}, '*');"><code>appendPQExpBuffer</code></a> at <code>src/bin/pg_dump/pg_backup_archiver.c:3880:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__pqexpbuffer_c__appendPQExpBuffer.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__pqexpbuffer_c__appendPQExpBuffer.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/pqexpbuffer.c.html#L264&quot;}, '*');"><code>symbol:src/interfaces/libpq/pqexpbuffer.c#appendPQExpBuffer</code></a>), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/pqexpbuffer.c.html#L264" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__pqexpbuffer_c__appendPQExpBuffer.html&quot;}, '*');"><code>appendPQExpBuffer</code></a> at <code>src/bin/pg_dump/pg_backup_archiver.c:3882:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__pqexpbuffer_c__appendPQExpBuffer.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__pqexpbuffer_c__appendPQExpBuffer.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/pqexpbuffer.c.html#L264&quot;}, '*');"><code>symbol:src/interfaces/libpq/pqexpbuffer.c#appendPQExpBuffer</code></a>), <a class="wiki-source-link" href="../../source/src/fe_utils/string_utils.c.html#L247" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__fe_utils__string_utils_c__fmtId.html&quot;}, '*');"><code>fmtId</code></a> at <code>src/bin/pg_dump/pg_backup_archiver.c:3882:34</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__fe_utils__string_utils_c__fmtId.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__fe_utils__string_utils_c__fmtId.html&quot;, &quot;source&quot;: &quot;source/src/fe_utils/string_utils.c.html#L247&quot;}, '*');"><code>symbol:src/fe_utils/string_utils.c#fmtId</code></a>), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/pqexpbuffer.c.html#L366" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__pqexpbuffer_c__appendPQExpBufferStr.html&quot;}, '*');"><code>appendPQExpBufferStr</code></a> at <code>src/bin/pg_dump/pg_backup_archiver.c:3883:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__pqexpbuffer_c__appendPQExpBufferStr.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__pqexpbuffer_c__appendPQExpBufferStr.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/pqexpbuffer.c.html#L366&quot;}, '*');"><code>symbol:src/interfaces/libpq/pqexpbuffer.c#appendPQExpBufferStr</code></a>), <a class="wiki-source-link" href="../../source/src/fe_utils/string_utils.c.html#L247" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__fe_utils__string_utils_c__fmtId.html&quot;}, '*');"><code>fmtId</code></a> at <code>src/bin/pg_dump/pg_backup_archiver.c:3883:29</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__fe_utils__string_utils_c__fmtId.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__fe_utils__string_utils_c__fmtId.html&quot;, &quot;source&quot;: &quot;source/src/fe_utils/string_utils.c.html#L247&quot;}, '*');"><code>symbol:src/fe_utils/string_utils.c#fmtId</code></a>), <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3886:11</code> (unresolved), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/pqexpbuffer.c.html#L264" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__pqexpbuffer_c__appendPQExpBuffer.html&quot;}, '*');"><code>appendPQExpBuffer</code></a> at <code>src/bin/pg_dump/pg_backup_archiver.c:3888:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__pqexpbuffer_c__appendPQExpBuffer.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__pqexpbuffer_c__appendPQExpBuffer.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/pqexpbuffer.c.html#L264&quot;}, '*');"><code>symbol:src/interfaces/libpq/pqexpbuffer.c#appendPQExpBuffer</code></a>), <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3895:11</code> (unresolved), <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3896:5</code> (unresolved), <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3897:5</code> (unresolved), <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3898:5</code> (unresolved), <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3899:5</code> (unresolved), <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3900:5</code> (unresolved), <code>strncmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3905:7</code> (unresolved), <code>pg_fatal</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3906:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_upgrade__util_c__pg_fatal.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_upgrade__util_c__pg_fatal.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_upgrade/util.c.html#L269&quot;}, '*');"><code>symbol:src/bin/pg_upgrade/util.c#pg_fatal</code></a>), <a class="wiki-source-link" href="../../source/src/common/fe_memutils.c.html#L90" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__fe_memutils_c__pg_strdup.html&quot;}, '*');"><code>pg_strdup</code></a> at <code>src/bin/pg_dump/pg_backup_archiver.c:3910:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__common__fe_memutils_c__pg_strdup.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__fe_memutils_c__pg_strdup.html&quot;, &quot;source&quot;: &quot;source/src/common/fe_memutils.c.html#L90&quot;}, '*');"><code>symbol:src/common/fe_memutils.c#pg_strdup</code></a>), <code>strlen</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3913:18</code> (unresolved), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/pqexpbuffer.c.html#L366" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__pqexpbuffer_c__appendPQExpBufferStr.html&quot;}, '*');"><code>appendPQExpBufferStr</code></a> at <code>src/bin/pg_dump/pg_backup_archiver.c:3920:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__pqexpbuffer_c__appendPQExpBufferStr.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__pqexpbuffer_c__appendPQExpBufferStr.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/pqexpbuffer.c.html#L366&quot;}, '*');"><code>symbol:src/interfaces/libpq/pqexpbuffer.c#appendPQExpBufferStr</code></a>), <a class="wiki-source-link" href="../../source/src/include/snowball/snowball_runtime.h.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/snowball/snowball_runtime.h.html&quot;}, '*');"><code>free</code></a> at <code>src/bin/pg_dump/pg_backup_archiver.c:3922:3</code> (unresolved), <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3926:11</code> (unresolved), <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3927:5</code> (unresolved), <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3928:5</code> (unresolved), <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3929:5</code> (unresolved), <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3930:5</code> (unresolved), <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3931:5</code> (unresolved), <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3932:5</code> (unresolved), <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3933:5</code> (unresolved), <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3934:5</code> (unresolved), <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3935:5</code> (unresolved), <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3936:5</code> (unresolved), <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3937:5</code> (unresolved), <code>pg_fatal</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:3942:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_upgrade__util_c__pg_fatal.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_upgrade__util_c__pg_fatal.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_upgrade/util.c.html#L269&quot;}, '*');"><code>symbol:src/bin/pg_upgrade/util.c#pg_fatal</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>numeric</code>, <a class="wiki-source-link" href="../../source/src/interfaces/libpq/pqexpbuffer.h.html#L51" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__pqexpbuffer_h__PQExpBuffer.html&quot;}, '*');"><code>PQExpBuffer</code></a>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/ecpglib/ecpglib_extern.h.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__ecpglib__ecpglib_extern_h__statement.html&quot;}, '*');"><code>statement</code></a>, <code>string</code>, <code>TocEntry</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>static void
+_getObjectDescription(PQExpBuffer buf, const TocEntry *te)
+{
+	const char *type = te-&gt;desc;
+
+	/* objects that don&#x27;t require special decoration */
+	if (strcmp(type, &quot;COLLATION&quot;) == 0 ||
+		strcmp(type, &quot;CONVERSION&quot;) == 0 ||
+		strcmp(type, &quot;DOMAIN&quot;) == 0 ||
+		strcmp(type, &quot;FOREIGN TABLE&quot;) == 0 ||
+		strcmp(type, &quot;MATERIALIZED VIEW&quot;) == 0 ||
+		strcmp(type, &quot;SEQUENCE&quot;) == 0 ||
+		strcmp(type, &quot;STATISTICS&quot;) == 0 ||
+		strcmp(type, &quot;TABLE&quot;) == 0 ||
+		strcmp(type, &quot;TEXT SEARCH DICTIONARY&quot;) == 0 ||
+		strcmp(type, &quot;TEXT SEARCH CONFIGURATION&quot;) == 0 ||
+		strcmp(type, &quot;TYPE&quot;) == 0 ||
+		strcmp(type, &quot;VIEW&quot;) == 0 ||
+	/* non-schema-specified objects */
+		strcmp(type, &quot;DATABASE&quot;) == 0 ||
+		strcmp(type, &quot;PROCEDURAL LANGUAGE&quot;) == 0 ||
+		strcmp(type, &quot;SCHEMA&quot;) == 0 ||
+		strcmp(type, &quot;EVENT TRIGGER&quot;) == 0 ||
+		strcmp(type, &quot;FOREIGN DATA WRAPPER&quot;) == 0 ||
+		strcmp(type, &quot;SERVER&quot;) == 0 ||
+		strcmp(type, &quot;PUBLICATION&quot;) == 0 ||
+		strcmp(type, &quot;SUBSCRIPTION&quot;) == 0)
+	{
+		appendPQExpBuffer(buf, &quot;%s &quot;, type);
+		if (te-&gt;namespace &amp;&amp; *te-&gt;namespace)
+			appendPQExpBuffer(buf, &quot;%s.&quot;, fmtId(te-&gt;namespace));
+		appendPQExpBufferStr(buf, fmtId(te-&gt;tag));
+	}
+	/* LOs just have a name, but it&#x27;s numeric so must not use fmtId */
+	else if (strcmp(type, &quot;BLOB&quot;) == 0)
+	{
+		appendPQExpBuffer(buf, &quot;LARGE OBJECT %s&quot;, te-&gt;tag);
+	}
+
+	/*
+	 * These object types require additional decoration.  Fortunately, the
+	 * information needed is exactly what&#x27;s in the DROP command.
+	 */
+	else if (strcmp(type, &quot;AGGREGATE&quot;) == 0 ||
+			 strcmp(type, &quot;FUNCTION&quot;) == 0 ||
+			 strcmp(type, &quot;OPERATOR&quot;) == 0 ||
+			 strcmp(type, &quot;OPERATOR CLASS&quot;) == 0 ||
+			 strcmp(type, &quot;OPERATOR FAMILY&quot;) == 0 ||
+			 strcmp(type, &quot;PROCEDURE&quot;) == 0)
+	{
+		char	   *first;
+		char	   *last;
+
+		if (strncmp(te-&gt;dropStmt, &quot;DROP &quot;, 5) != 0)
+			pg_fatal(&quot;unexpected DROP statement for object type \&quot;%s\&quot; -- perhaps a corrupt TOC&quot;,
+					 type);
+
+		/* Chop &quot;DROP &quot; off the front and make a modifiable copy */
+		first = pg_strdup(te-&gt;dropStmt + 5);
+</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

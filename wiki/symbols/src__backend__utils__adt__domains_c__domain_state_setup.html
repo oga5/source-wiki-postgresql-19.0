@@ -1,0 +1,106 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__utils__adt__domains_c__domain_state_setup.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/utils/adt/domains.c.html#L75" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__domains_c__domain_state_setup.html&quot;}, '*');">domain_state_setup</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/utils/adt/domains.c:75</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__utils__adt.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__utils__adt.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/acl.c.html&quot;}, '*');"><code>module:src/backend/utils/adt</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static DomainIOData * domain_state_setup(Oid domainType, bool binary, MemoryContext mcxt)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>Oid domainType</code>, <code>bool binary</code>, <code>MemoryContext mcxt</code></li>
+<li>戻り値: <code>DomainIOData *</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 15)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/utils/adt/domains.c.html#L370" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__domains_c__domain_check_internal.html&quot;}, '*');"><code>domain_check_internal</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/domains.c.html#L226" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__domains_c__domain_in.html&quot;}, '*');"><code>domain_in</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/domains.c.html#L286" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__domains_c__domain_recv.html&quot;}, '*');"><code>domain_recv</code></a></li>
+<li>呼び出し先: <code>errcode</code>, <code>errmsg</code>, <a class="wiki-source-link" href="../../source/src/backend/utils/fmgr/fmgr.c.html#L138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__fmgr_c__fmgr_info_cxt.html&quot;}, '*');"><code>fmgr_info_cxt</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/format_type.c.html#L342" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__format_type_c__format_type_be.html&quot;}, '*');"><code>format_type_be</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/cache/lsyscache.c.html#L3253" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__getTypeBinaryInputInfo.html&quot;}, '*');"><code>getTypeBinaryInputInfo</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/cache/lsyscache.c.html#L3187" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__getTypeInputInfo.html&quot;}, '*');"><code>getTypeInputInfo</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/cache/typcache.c.html#L1381" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__typcache_c__InitDomainConstraintRef.html&quot;}, '*');"><code>InitDomainConstraintRef</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/cache/typcache.c.html#L384" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__typcache_c__lookup_type_cache.html&quot;}, '*');"><code>lookup_type_cache</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/mmgr/mcxt.c.html#L1234" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__mcxt_c__MemoryContextAlloc.html&quot;}, '*');"><code>MemoryContextAlloc</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/utils/adt/domains.c.html#L226" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__domains_c__domain_in.html&quot;}, '*');"><code>domain_in</code></a> at <code>src/backend/utils/adt/domains.c:256:14</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__domains_c__domain_state_setup.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__domains_c__domain_state_setup.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/domains.c.html#L75&quot;}, '*');"><code>symbol:src/backend/utils/adt/domains.c#domain_state_setup</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/domains.c.html#L286" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__domains_c__domain_recv.html&quot;}, '*');"><code>domain_recv</code></a> at <code>src/backend/utils/adt/domains.c:315:14</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__domains_c__domain_state_setup.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__domains_c__domain_state_setup.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/domains.c.html#L75&quot;}, '*');"><code>symbol:src/backend/utils/adt/domains.c#domain_state_setup</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/domains.c.html#L370" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__domains_c__domain_check_internal.html&quot;}, '*');"><code>domain_check_internal</code></a> at <code>src/backend/utils/adt/domains.c:389:14</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__domains_c__domain_state_setup.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__domains_c__domain_state_setup.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/domains.c.html#L75&quot;}, '*');"><code>symbol:src/backend/utils/adt/domains.c#domain_state_setup</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/backend/utils/mmgr/mcxt.c.html#L1234" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__mcxt_c__MemoryContextAlloc.html&quot;}, '*');"><code>MemoryContextAlloc</code></a> at <code>src/backend/utils/adt/domains.c:82:30</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__mmgr__mcxt_c__MemoryContextAlloc.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__mcxt_c__MemoryContextAlloc.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/mmgr/mcxt.c.html#L1234&quot;}, '*');"><code>symbol:src/backend/utils/mmgr/mcxt.c#MemoryContextAlloc</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/cache/typcache.c.html#L384" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__typcache_c__lookup_type_cache.html&quot;}, '*');"><code>lookup_type_cache</code></a> at <code>src/backend/utils/adt/domains.c:91:13</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__cache__typcache_c__lookup_type_cache.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__typcache_c__lookup_type_cache.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/cache/typcache.c.html#L384&quot;}, '*');"><code>symbol:src/backend/utils/cache/typcache.c#lookup_type_cache</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/utils/adt/domains.c:93:3</code> (unresolved), <code>errcode</code> at <code>src/backend/utils/adt/domains.c:94:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/backend/utils/adt/domains.c:95:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/format_type.c.html#L342" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__format_type_c__format_type_be.html&quot;}, '*');"><code>format_type_be</code></a> at <code>src/backend/utils/adt/domains.c:96:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__format_type_c__format_type_be.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__format_type_c__format_type_be.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/format_type.c.html#L342&quot;}, '*');"><code>symbol:src/backend/utils/adt/format_type.c#format_type_be</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/cache/lsyscache.c.html#L3253" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__getTypeBinaryInputInfo.html&quot;}, '*');"><code>getTypeBinaryInputInfo</code></a> at <code>src/backend/utils/adt/domains.c:104:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__cache__lsyscache_c__getTypeBinaryInputInfo.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__getTypeBinaryInputInfo.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/cache/lsyscache.c.html#L3253&quot;}, '*');"><code>symbol:src/backend/utils/cache/lsyscache.c#getTypeBinaryInputInfo</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/cache/lsyscache.c.html#L3187" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__getTypeInputInfo.html&quot;}, '*');"><code>getTypeInputInfo</code></a> at <code>src/backend/utils/adt/domains.c:108:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__cache__lsyscache_c__getTypeInputInfo.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__getTypeInputInfo.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/cache/lsyscache.c.html#L3187&quot;}, '*');"><code>symbol:src/backend/utils/cache/lsyscache.c#getTypeInputInfo</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/fmgr/fmgr.c.html#L138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__fmgr_c__fmgr_info_cxt.html&quot;}, '*');"><code>fmgr_info_cxt</code></a> at <code>src/backend/utils/adt/domains.c:111:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__fmgr__fmgr_c__fmgr_info_cxt.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__fmgr_c__fmgr_info_cxt.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/fmgr/fmgr.c.html#L138&quot;}, '*');"><code>symbol:src/backend/utils/fmgr/fmgr.c#fmgr_info_cxt</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/cache/typcache.c.html#L1381" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__typcache_c__InitDomainConstraintRef.html&quot;}, '*');"><code>InitDomainConstraintRef</code></a> at <code>src/backend/utils/adt/domains.c:114:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__cache__typcache_c__InitDomainConstraintRef.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__typcache_c__InitDomainConstraintRef.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/cache/typcache.c.html#L1381&quot;}, '*');"><code>symbol:src/backend/utils/cache/typcache.c#InitDomainConstraintRef</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L198" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__arguments.html&quot;}, '*');"><code>arguments</code></a>, <code>DomainIOData</code>, <code>ExprContext</code>, <code>MemoryContext</code>, <code>Oid</code>, <code>TypeCacheEntry</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>static DomainIOData *
+domain_state_setup(Oid domainType, bool binary, MemoryContext mcxt)
+{
+	DomainIOData *my_extra;
+	TypeCacheEntry *typentry;
+	Oid			baseType;
+
+	my_extra = (DomainIOData *) MemoryContextAlloc(mcxt, sizeof(DomainIOData));
+
+	/*
+	 * Verify that domainType represents a valid domain type.  We need to be
+	 * careful here because domain_in and domain_recv can be called from SQL,
+	 * possibly with incorrect arguments.  We use lookup_type_cache mainly
+	 * because it will throw a clean user-facing error for a bad OID; but also
+	 * it can cache the underlying base type info.
+	 */
+	typentry = lookup_type_cache(domainType, TYPECACHE_DOMAIN_BASE_INFO);
+	if (typentry-&gt;typtype != TYPTYPE_DOMAIN)
+		ereport(ERROR,
+				(errcode(ERRCODE_DATATYPE_MISMATCH),
+				 errmsg(&quot;type %s is not a domain&quot;,
+						format_type_be(domainType))));
+
+	/* Find out the base type */
+	baseType = typentry-&gt;domainBaseType;
+	my_extra-&gt;typtypmod = typentry-&gt;domainBaseTypmod;
+
+	/* Look up underlying I/O function */
+	if (binary)
+		getTypeBinaryInputInfo(baseType,
+							   &amp;my_extra-&gt;typiofunc,
+							   &amp;my_extra-&gt;typioparam);
+	else
+		getTypeInputInfo(baseType,
+						 &amp;my_extra-&gt;typiofunc,
+						 &amp;my_extra-&gt;typioparam);
+	fmgr_info_cxt(my_extra-&gt;typiofunc, &amp;my_extra-&gt;proc, mcxt);
+
+	/* Look up constraints for domain */
+	InitDomainConstraintRef(domainType, &amp;my_extra-&gt;constraint_ref, mcxt, true);
+
+	/* We don&#x27;t make an ExprContext until needed */
+	my_extra-&gt;econtext = NULL;
+	my_extra-&gt;mcxt = mcxt;
+
+	/* Mark cache valid */
+	my_extra-&gt;domain_type = domainType;
+
+	return my_extra;
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

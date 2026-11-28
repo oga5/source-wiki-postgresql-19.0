@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__storage__lmgr__condition_variable_c__ConditionVariableTimedSleep.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/condition_variable.c.html#L113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__condition_variable_c__ConditionVariableTimedSleep.html&quot;}, '*');">ConditionVariableTimedSleep</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/storage/lmgr/condition_variable.c:113</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__storage__lmgr.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__storage__lmgr.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/condition_variable.c.html&quot;}, '*');"><code>module:src/backend/storage/lmgr</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>bool ConditionVariableTimedSleep(ConditionVariable *cv, long timeout, uint32 wait_event_info)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>ConditionVariable *cv</code>, <code>long timeout</code>, <code>uint32 wait_event_info</code></li>
+<li>戻り値: <code>bool</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 29)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/condition_variable.c.html#L97" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__condition_variable_c__ConditionVariableSleep.html&quot;}, '*');"><code>ConditionVariableSleep</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/transam/xlogrecovery.c.html#L2916" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogrecovery_c__recoveryPausesHere.html&quot;}, '*');"><code>recoveryPausesHere</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/transam/xlogrecovery.c.html#L4710" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogrecovery_c__RecoveryRequiresIntParameter.html&quot;}, '*');"><code>RecoveryRequiresIntParameter</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/procsignal.c.html#L434" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__procsignal_c__WaitForProcSignalBarrier.html&quot;}, '*');"><code>WaitForProcSignalBarrier</code></a>, <a class="wiki-source-link" href="../../source/src/backend/replication/slot.c.html#L3266" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__WaitForStandbyConfirmation.html&quot;}, '*');"><code>WaitForStandbyConfirmation</code></a>, <a class="wiki-source-link" href="../../source/src/backend/postmaster/walsummarizer.c.html#L699" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__walsummarizer_c__WaitForWalSummarization.html&quot;}, '*');"><code>WaitForWalSummarization</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/condition_variable.c.html#L57" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__condition_variable_c__ConditionVariablePrepareToSleep.html&quot;}, '*');"><code>ConditionVariablePrepareToSleep</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/latch.c.html#L373" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__latch_c__ResetLatch.html&quot;}, '*');"><code>ResetLatch</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/latch.c.html#L171" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__latch_c__WaitLatch.html&quot;}, '*');"><code>WaitLatch</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/access/transam/xlogrecovery.c.html#L2916" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogrecovery_c__recoveryPausesHere.html&quot;}, '*');"><code>recoveryPausesHere</code></a> at <code>src/backend/access/transam/xlogrecovery.c:2954:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__lmgr__condition_variable_c__ConditionVariableTimedSleep.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__condition_variable_c__ConditionVariableTimedSleep.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/condition_variable.c.html#L113&quot;}, '*');"><code>symbol:src/backend/storage/lmgr/condition_variable.c#ConditionVariableTimedSleep</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/transam/xlogrecovery.c.html#L4710" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogrecovery_c__RecoveryRequiresIntParameter.html&quot;}, '*');"><code>RecoveryRequiresIntParameter</code></a> at <code>src/backend/access/transam/xlogrecovery.c:4769:5</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__lmgr__condition_variable_c__ConditionVariableTimedSleep.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__condition_variable_c__ConditionVariableTimedSleep.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/condition_variable.c.html#L113&quot;}, '*');"><code>symbol:src/backend/storage/lmgr/condition_variable.c#ConditionVariableTimedSleep</code></a>), <a class="wiki-source-link" href="../../source/src/backend/postmaster/walsummarizer.c.html#L699" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__walsummarizer_c__WaitForWalSummarization.html&quot;}, '*');"><code>WaitForWalSummarization</code></a> at <code>src/backend/postmaster/walsummarizer.c:815:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__lmgr__condition_variable_c__ConditionVariableTimedSleep.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__condition_variable_c__ConditionVariableTimedSleep.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/condition_variable.c.html#L113&quot;}, '*');"><code>symbol:src/backend/storage/lmgr/condition_variable.c#ConditionVariableTimedSleep</code></a>), <a class="wiki-source-link" href="../../source/src/backend/replication/slot.c.html#L3266" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__slot_c__WaitForStandbyConfirmation.html&quot;}, '*');"><code>WaitForStandbyConfirmation</code></a> at <code>src/backend/replication/slot.c:3298:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__lmgr__condition_variable_c__ConditionVariableTimedSleep.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__condition_variable_c__ConditionVariableTimedSleep.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/condition_variable.c.html#L113&quot;}, '*');"><code>symbol:src/backend/storage/lmgr/condition_variable.c#ConditionVariableTimedSleep</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/procsignal.c.html#L434" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__procsignal_c__WaitForProcSignalBarrier.html&quot;}, '*');"><code>WaitForProcSignalBarrier</code></a> at <code>src/backend/storage/ipc/procsignal.c:458:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__lmgr__condition_variable_c__ConditionVariableTimedSleep.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__condition_variable_c__ConditionVariableTimedSleep.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/condition_variable.c.html#L113&quot;}, '*');"><code>symbol:src/backend/storage/lmgr/condition_variable.c#ConditionVariableTimedSleep</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/condition_variable.c.html#L97" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__condition_variable_c__ConditionVariableSleep.html&quot;}, '*');"><code>ConditionVariableSleep</code></a> at <code>src/backend/storage/lmgr/condition_variable.c:100:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__lmgr__condition_variable_c__ConditionVariableTimedSleep.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__condition_variable_c__ConditionVariableTimedSleep.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/condition_variable.c.html#L113&quot;}, '*');"><code>symbol:src/backend/storage/lmgr/condition_variable.c#ConditionVariableTimedSleep</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/condition_variable.c.html#L57" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__condition_variable_c__ConditionVariablePrepareToSleep.html&quot;}, '*');"><code>ConditionVariablePrepareToSleep</code></a> at <code>src/backend/storage/lmgr/condition_variable.c:139:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__lmgr__condition_variable_c__ConditionVariablePrepareToSleep.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__condition_variable_c__ConditionVariablePrepareToSleep.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/condition_variable.c.html#L57&quot;}, '*');"><code>symbol:src/backend/storage/lmgr/condition_variable.c#ConditionVariablePrepareToSleep</code></a>), <a class="wiki-source-link" href="../../source/src/include/portability/instr_time.h.html#L434" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/portability/instr_time.h.html&quot;}, '*');"><code>INSTR_TIME_SET_CURRENT</code></a> at <code>src/backend/storage/lmgr/condition_variable.c:149:3</code> (macro), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/storage/lmgr/condition_variable.c:150:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/latch.c.html#L171" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__latch_c__WaitLatch.html&quot;}, '*');"><code>WaitLatch</code></a> at <code>src/backend/storage/lmgr/condition_variable.c:165:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__ipc__latch_c__WaitLatch.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__latch_c__WaitLatch.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/latch.c.html#L171&quot;}, '*');"><code>symbol:src/backend/storage/ipc/latch.c#WaitLatch</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/latch.c.html#L373" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__latch_c__ResetLatch.html&quot;}, '*');"><code>ResetLatch</code></a> at <code>src/backend/storage/lmgr/condition_variable.c:168:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__ipc__latch_c__ResetLatch.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__latch_c__ResetLatch.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/latch.c.html#L373&quot;}, '*');"><code>symbol:src/backend/storage/ipc/latch.c#ResetLatch</code></a>), <a class="wiki-source-link" href="../../source/src/include/storage/spin.h.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__spin_h__SpinLockAcquire.html&quot;}, '*');"><code>SpinLockAcquire</code></a> at <code>src/backend/storage/lmgr/condition_variable.c:185:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/storage/proclist.h.html#L195" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/storage/proclist.h.html&quot;}, '*');"><code>proclist_contains</code></a> at <code>src/backend/storage/lmgr/condition_variable.c:186:8</code> (macro), <a class="wiki-source-link" href="../../source/src/include/storage/proclist.h.html#L191" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/storage/proclist.h.html&quot;}, '*');"><code>proclist_push_tail</code></a> at <code>src/backend/storage/lmgr/condition_variable.c:189:4</code> (macro), <a class="wiki-source-link" href="../../source/src/include/storage/spin.h.html#L61" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__spin_h__SpinLockRelease.html&quot;}, '*');"><code>SpinLockRelease</code></a> at <code>src/backend/storage/lmgr/condition_variable.c:191:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/miscadmin.h.html#L125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/miscadmin.h.html&quot;}, '*');"><code>CHECK_FOR_INTERRUPTS</code></a> at <code>src/backend/storage/lmgr/condition_variable.c:198:3</code> (macro), <a class="wiki-source-link" href="../../source/src/include/portability/instr_time.h.html#L434" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/portability/instr_time.h.html&quot;}, '*');"><code>INSTR_TIME_SET_CURRENT</code></a> at <code>src/backend/storage/lmgr/condition_variable.c:209:4</code> (macro), <a class="wiki-source-link" href="../../source/src/include/portability/instr_time.h.html#L444" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/portability/instr_time.h.html&quot;}, '*');"><code>INSTR_TIME_SUBTRACT</code></a> at <code>src/backend/storage/lmgr/condition_variable.c:210:4</code> (macro), <a class="wiki-source-link" href="../../source/src/include/portability/instr_time.h.html#L459" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/portability/instr_time.h.html&quot;}, '*');"><code>INSTR_TIME_GET_MILLISEC</code></a> at <code>src/backend/storage/lmgr/condition_variable.c:211:35</code> (macro)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/include/storage/condition_variable.h.html#L28" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__condition_variable_h__ConditionVariable.html&quot;}, '*');"><code>ConditionVariable</code></a>, <a class="wiki-source-link" href="../../source/src/include/portability/instr_time.h.html#L76" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__portability__instr_time_h__instr_time.html&quot;}, '*');"><code>instr_time</code></a>, <code>state</code>, <code>uint32</code>, <code>variable</code>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__when.html&quot;}, '*');"><code>when</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>bool
+ConditionVariableTimedSleep(ConditionVariable *cv, long timeout,
+							uint32 wait_event_info)
+{
+	long		cur_timeout = -1;
+	instr_time	start_time;
+	instr_time	cur_time;
+	int			wait_events;
+
+	/*
+	 * If the caller didn&#x27;t prepare to sleep explicitly, then do so now and
+	 * return immediately.  The caller&#x27;s predicate loop should immediately
+	 * call again if its exit condition is not yet met.  This will result in
+	 * the exit condition being tested twice before we first sleep.  The extra
+	 * test can be prevented by calling ConditionVariablePrepareToSleep(cv)
+	 * first.  Whether it&#x27;s worth doing that depends on whether you expect the
+	 * exit condition to be met initially, in which case skipping the prepare
+	 * is recommended because it avoids manipulations of the wait list, or not
+	 * met initially, in which case preparing first is better because it
+	 * avoids one extra test of the exit condition.
+	 *
+	 * If we are currently prepared to sleep on some other CV, we just cancel
+	 * that and prepare this one; see ConditionVariablePrepareToSleep.
+	 */
+	if (cv_sleep_target != cv)
+	{
+		ConditionVariablePrepareToSleep(cv);
+		return false;
+	}
+
+	/*
+	 * Record the current time so that we can calculate the remaining timeout
+	 * if we are woken up spuriously.
+	 */
+	if (timeout &gt;= 0)
+	{
+		INSTR_TIME_SET_CURRENT(start_time);
+		Assert(timeout &gt;= 0 &amp;&amp; timeout &lt;= INT_MAX);
+		cur_timeout = timeout;
+		wait_events = WL_LATCH_SET | WL_TIMEOUT | WL_EXIT_ON_PM_DEATH;
+	}
+	else
+		wait_events = WL_LATCH_SET | WL_EXIT_ON_PM_DEATH;
+
+	while (true)
+	{
+		bool		done = false;
+
+		/*
+		 * Wait for latch to be set.  (If we&#x27;re awakened for some other
+		 * reason, the code below will cope anyway.)
+		 */
+		(void) WaitLatch(MyLatch, wait_events, cur_timeout, wait_event_info);
+
+		/* Reset latch before examining the state of the wait list. */
+		ResetLatch(MyLatch);
+
+		/*
+		 * If this process has been taken out of the wait list, then we know
+		 * that it has been signaled by ConditionVariableSignal (or</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

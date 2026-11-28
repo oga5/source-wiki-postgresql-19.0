@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__optimizer__path__allpaths_c__remove_unused_subquery_outputs.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/optimizer/path/allpaths.c.html#L4833" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__allpaths_c__remove_unused_subquery_outputs.html&quot;}, '*');">remove_unused_subquery_outputs</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/optimizer/path/allpaths.c:4833</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__optimizer__path.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__optimizer__path.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/path/allpaths.c.html&quot;}, '*');"><code>module:src/backend/optimizer/path</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static void remove_unused_subquery_outputs(Query *subquery, RelOptInfo *rel, Bitmapset *extra_used_attrs)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>Query *subquery</code>, <code>RelOptInfo *rel</code>, <code>Bitmapset *extra_used_attrs</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 19)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/optimizer/path/allpaths.c.html#L2686" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__allpaths_c__set_subquery_pathlist.html&quot;}, '*');"><code>set_subquery_pathlist</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/nodes/bitmapset.c.html#L509" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_is_member.html&quot;}, '*');"><code>bms_is_member</code></a>, <a class="wiki-source-link" href="../../source/src/backend/optimizer/util/clauses.c.html#L614" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__clauses_c__contain_volatile_functions.html&quot;}, '*');"><code>contain_volatile_functions</code></a>, <a class="wiki-source-link" href="../../source/src/backend/nodes/nodeFuncs.c.html#L820" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__exprCollation.html&quot;}, '*');"><code>exprCollation</code></a>, <a class="wiki-source-link" href="../../source/src/backend/nodes/nodeFuncs.c.html#L762" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__expression_returns_set.html&quot;}, '*');"><code>expression_returns_set</code></a>, <a class="wiki-source-link" href="../../source/src/backend/nodes/nodeFuncs.c.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__exprType.html&quot;}, '*');"><code>exprType</code></a>, <a class="wiki-source-link" href="../../source/src/backend/nodes/nodeFuncs.c.html#L300" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__exprTypmod.html&quot;}, '*');"><code>exprTypmod</code></a>, <a class="wiki-source-link" href="../../source/src/backend/nodes/makefuncs.c.html#L387" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__makefuncs_c__makeNullConst.html&quot;}, '*');"><code>makeNullConst</code></a>, <a class="wiki-source-link" href="../../source/src/backend/optimizer/util/var.c.html#L296" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__var_c__pull_varattnos.html&quot;}, '*');"><code>pull_varattnos</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/optimizer/path/allpaths.c.html#L2686" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__allpaths_c__set_subquery_pathlist.html&quot;}, '*');"><code>set_subquery_pathlist</code></a> at <code>src/backend/optimizer/path/allpaths.c:2819:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__path__allpaths_c__remove_unused_subquery_outputs.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__allpaths_c__remove_unused_subquery_outputs.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/path/allpaths.c.html#L4833&quot;}, '*');"><code>symbol:src/backend/optimizer/path/allpaths.c#remove_unused_subquery_outputs</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/backend/optimizer/util/var.c.html#L296" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__var_c__pull_varattnos.html&quot;}, '*');"><code>pull_varattnos</code></a> at <code>src/backend/optimizer/path/allpaths.c:4870:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__util__var_c__pull_varattnos.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__var_c__pull_varattnos.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/util/var.c.html#L296&quot;}, '*');"><code>symbol:src/backend/optimizer/util/var.c#pull_varattnos</code></a>), <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L405" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/pg_list.h.html&quot;}, '*');"><code>foreach</code></a> at <code>src/backend/optimizer/path/allpaths.c:4873:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L172" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/pg_list.h.html&quot;}, '*');"><code>lfirst</code></a> at <code>src/backend/optimizer/path/allpaths.c:4875:42</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/optimizer/util/var.c.html#L296" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__var_c__pull_varattnos.html&quot;}, '*');"><code>pull_varattnos</code></a> at <code>src/backend/optimizer/path/allpaths.c:4877:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__util__var_c__pull_varattnos.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__var_c__pull_varattnos.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/util/var.c.html#L296&quot;}, '*');"><code>symbol:src/backend/optimizer/util/var.c#pull_varattnos</code></a>), <a class="wiki-source-link" href="../../source/src/backend/nodes/bitmapset.c.html#L509" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_is_member.html&quot;}, '*');"><code>bms_is_member</code></a> at <code>src/backend/optimizer/path/allpaths.c:4884:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__bitmapset_c__bms_is_member.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_is_member.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/bitmapset.c.html#L509&quot;}, '*');"><code>symbol:src/backend/nodes/bitmapset.c#bms_is_member</code></a>), <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L405" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/pg_list.h.html&quot;}, '*');"><code>foreach</code></a> at <code>src/backend/optimizer/path/allpaths.c:4892:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L172" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/pg_list.h.html&quot;}, '*');"><code>lfirst</code></a> at <code>src/backend/optimizer/path/allpaths.c:4894:38</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/nodes/bitmapset.c.html#L509" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_is_member.html&quot;}, '*');"><code>bms_is_member</code></a> at <code>src/backend/optimizer/path/allpaths.c:4911:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__bitmapset_c__bms_is_member.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_is_member.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/bitmapset.c.html#L509&quot;}, '*');"><code>symbol:src/backend/nodes/bitmapset.c#bms_is_member</code></a>), <a class="wiki-source-link" href="../../source/src/backend/nodes/nodeFuncs.c.html#L762" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__expression_returns_set.html&quot;}, '*');"><code>expression_returns_set</code></a> at <code>src/backend/optimizer/path/allpaths.c:4920:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__nodeFuncs_c__expression_returns_set.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__expression_returns_set.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/nodeFuncs.c.html#L762&quot;}, '*');"><code>symbol:src/backend/nodes/nodeFuncs.c#expression_returns_set</code></a>), <a class="wiki-source-link" href="../../source/src/backend/optimizer/util/clauses.c.html#L614" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__clauses_c__contain_volatile_functions.html&quot;}, '*');"><code>contain_volatile_functions</code></a> at <code>src/backend/optimizer/path/allpaths.c:4927:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__util__clauses_c__contain_volatile_functions.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__clauses_c__contain_volatile_functions.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/util/clauses.c.html#L614&quot;}, '*');"><code>symbol:src/backend/optimizer/util/clauses.c#contain_volatile_functions</code></a>), <a class="wiki-source-link" href="../../source/src/backend/nodes/makefuncs.c.html#L387" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__makefuncs_c__makeNullConst.html&quot;}, '*');"><code>makeNullConst</code></a> at <code>src/backend/optimizer/path/allpaths.c:4935:24</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__makefuncs_c__makeNullConst.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__makefuncs_c__makeNullConst.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/makefuncs.c.html#L387&quot;}, '*');"><code>symbol:src/backend/nodes/makefuncs.c#makeNullConst</code></a>), <a class="wiki-source-link" href="../../source/src/backend/nodes/nodeFuncs.c.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__exprType.html&quot;}, '*');"><code>exprType</code></a> at <code>src/backend/optimizer/path/allpaths.c:4935:38</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__nodeFuncs_c__exprType.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__exprType.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/nodeFuncs.c.html#L41&quot;}, '*');"><code>symbol:src/backend/nodes/nodeFuncs.c#exprType</code></a>), <a class="wiki-source-link" href="../../source/src/backend/nodes/nodeFuncs.c.html#L300" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__exprTypmod.html&quot;}, '*');"><code>exprTypmod</code></a> at <code>src/backend/optimizer/path/allpaths.c:4936:14</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__nodeFuncs_c__exprTypmod.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__exprTypmod.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/nodeFuncs.c.html#L300&quot;}, '*');"><code>symbol:src/backend/nodes/nodeFuncs.c#exprTypmod</code></a>), <a class="wiki-source-link" href="../../source/src/backend/nodes/nodeFuncs.c.html#L820" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__exprCollation.html&quot;}, '*');"><code>exprCollation</code></a> at <code>src/backend/optimizer/path/allpaths.c:4937:14</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__nodeFuncs_c__exprCollation.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__exprCollation.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/nodeFuncs.c.html#L820&quot;}, '*');"><code>symbol:src/backend/nodes/nodeFuncs.c#exprCollation</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/include/nodes/bitmapset.h.html#L49" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__bitmapset_h__Bitmapset.html&quot;}, '*');"><code>Bitmapset</code></a>, <a class="wiki-source-link" href="../../source/src/include/nodes/primnodes.h.html#L189" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__Expr.html&quot;}, '*');"><code>Expr</code></a>, <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pg_list_h__ListCell.html&quot;}, '*');"><code>ListCell</code></a>, <code>Node</code>, <code>Query</code>, <code>RelOptInfo</code>, <a class="wiki-source-link" href="../../source/src/include/nodes/pathnodes.h.html#L2915" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__RestrictInfo.html&quot;}, '*');"><code>RestrictInfo</code></a>, <a class="wiki-source-link" href="../../source/src/include/nodes/primnodes.h.html#L2240" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__TargetEntry.html&quot;}, '*');"><code>TargetEntry</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static void
+remove_unused_subquery_outputs(Query *subquery, RelOptInfo *rel,
+							   Bitmapset *extra_used_attrs)
+{
+	Bitmapset  *attrs_used;
+	ListCell   *lc;
+
+	/*
+	 * Just point directly to extra_used_attrs. No need to bms_copy as none of
+	 * the current callers use the Bitmapset after calling this function.
+	 */
+	attrs_used = extra_used_attrs;
+
+	/*
+	 * Do nothing if subquery has UNION/INTERSECT/EXCEPT: in principle we
+	 * could update all the child SELECTs&#x27; tlists, but it seems not worth the
+	 * trouble presently.
+	 */
+	if (subquery-&gt;setOperations)
+		return;
+
+	/*
+	 * If subquery has regular DISTINCT (not DISTINCT ON), we&#x27;re wasting our
+	 * time: all its output columns must be used in the distinctClause.
+	 */
+	if (subquery-&gt;distinctClause &amp;&amp; !subquery-&gt;hasDistinctOn)
+		return;
+
+	/*
+	 * Collect a bitmap of all the output column numbers used by the upper
+	 * query.
+	 *
+	 * Add all the attributes needed for joins or final output.  Note: we must
+	 * look at rel&#x27;s targetlist, not the attr_needed data, because attr_needed
+	 * isn&#x27;t computed for inheritance child rels, cf set_append_rel_size().
+	 * (XXX might be worth changing that sometime.)
+	 */
+	pull_varattnos((Node *) rel-&gt;reltarget-&gt;exprs, rel-&gt;relid, &amp;attrs_used);
+
+	/* Add all the attributes used by un-pushed-down restriction clauses. */
+	foreach(lc, rel-&gt;baserestrictinfo)
+	{
+		RestrictInfo *rinfo = (RestrictInfo *) lfirst(lc);
+
+		pull_varattnos((Node *) rinfo-&gt;clause, rel-&gt;relid, &amp;attrs_used);
+	}
+
+	/*
+	 * If there&#x27;s a whole-row reference to the subquery, we can&#x27;t remove
+	 * anything.
+	 */
+	if (bms_is_member(0 - FirstLowInvalidHeapAttributeNumber, attrs_used))
+		return;
+
+	/*
+	 * Run through the tlist and zap entries we don&#x27;t need.  It&#x27;s okay to
+	 * modify the tlist items in-place because set_subquery_pathlist made a
+	 * copy of the subquery.
+	 */
+	foreach(lc, subquery-&gt;targetList)</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

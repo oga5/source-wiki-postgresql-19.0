@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__port__win32__crashdump_c__crashDumpHandler.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/port/win32/crashdump.c.html#L75" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__port__win32__crashdump_c__crashDumpHandler.html&quot;}, '*');">crashDumpHandler</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/port/win32/crashdump.c:75</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__port__win32.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__port__win32.html&quot;, &quot;source&quot;: &quot;source/src/backend/port/win32/crashdump.c.html&quot;}, '*');"><code>module:src/backend/port/win32</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static LONG WINAPI crashDumpHandler(struct _EXCEPTION_POINTERS *pExceptionInfo)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>struct _EXCEPTION_POINTERS *pExceptionInfo</code></li>
+<li>戻り値: <code>LONG WINAPI</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 25)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: なし</li>
+<li>呼び出し先: <code>write_stderr</code></li>
+<li>呼び出し元サイト: なし</li>
+<li>呼び出しサイト: <code>GetFileAttributesA</code> at <code>src/backend/port/win32/crashdump.c:82:19</code> (unresolved), <code>GetCurrentProcess</code> at <code>src/backend/port/win32/crashdump.c:91:28</code> (unresolved), <code>GetProcessId</code> at <code>src/backend/port/win32/crashdump.c:92:20</code> (unresolved), <code>GetCurrentThreadId</code> at <code>src/backend/port/win32/crashdump.c:97:21</code> (unresolved), <code>LoadLibrary</code> at <code>src/backend/port/win32/crashdump.c:102:10</code> (unresolved), <code>write_stderr</code> at <code>src/backend/port/win32/crashdump.c:105:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__write_stderr.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__write_stderr.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L4250&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#write_stderr</code></a>), <code>GetProcAddress</code> at <code>src/backend/port/win32/crashdump.c:109:46</code> (unresolved), <code>write_stderr</code> at <code>src/backend/port/win32/crashdump.c:113:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__write_stderr.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__write_stderr.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L4250&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#write_stderr</code></a>), <code>GetProcAddress</code> at <code>src/backend/port/win32/crashdump.c:126:7</code> (unresolved), <code>GetTickCount</code> at <code>src/backend/port/win32/crashdump.c:133:17</code> (unresolved), <code>snprintf</code> at <code>src/backend/port/win32/crashdump.c:134:3</code> (unresolved), <code>CreateFile</code> at <code>src/backend/port/win32/crashdump.c:139:14</code> (unresolved), <code>write_stderr</code> at <code>src/backend/port/win32/crashdump.c:144:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__write_stderr.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__write_stderr.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L4250&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#write_stderr</code></a>), <code>GetLastError</code> at <code>src/backend/port/win32/crashdump.c:145:18</code> (unresolved), <code>(*pDump)</code> at <code>src/backend/port/win32/crashdump.c:149:7</code> (indirect), <code>write_stderr</code> at <code>src/backend/port/win32/crashdump.c:151:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__write_stderr.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__write_stderr.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L4250&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#write_stderr</code></a>), <code>write_stderr</code> at <code>src/backend/port/win32/crashdump.c:153:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__write_stderr.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__write_stderr.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L4250&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#write_stderr</code></a>), <code>GetLastError</code> at <code>src/backend/port/win32/crashdump.c:154:18</code> (unresolved), <code>CloseHandle</code> at <code>src/backend/port/win32/crashdump.c:156:3</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/port/win32error.c.html#L20" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__win32error_c__DWORD.html&quot;}, '*');"><code>DWORD</code></a>, <a class="wiki-source-link" href="../../source/src/include/c.h.html#L555" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__c_h__pg_funcptr_t.html&quot;}, '*');"><code>pg_funcptr_t</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static LONG WINAPI
+crashDumpHandler(struct _EXCEPTION_POINTERS *pExceptionInfo)
+{
+	/*
+	 * We only write crash dumps if the &quot;crashdumps&quot; directory within the
+	 * postgres data directory exists.
+	 */
+	DWORD		attribs = GetFileAttributesA(&quot;crashdumps&quot;);
+
+	if (attribs != INVALID_FILE_ATTRIBUTES &amp;&amp; (attribs &amp; FILE_ATTRIBUTE_DIRECTORY))
+	{
+		/* &#x27;crashdumps&#x27; exists and is a directory. Try to write a dump&#x27; */
+		HMODULE		hDll = NULL;
+		MINIDUMPWRITEDUMP pDump = NULL;
+		MINIDUMP_TYPE dumpType;
+		char		dumpPath[_MAX_PATH];
+		HANDLE		selfProcHandle = GetCurrentProcess();
+		DWORD		selfPid = GetProcessId(selfProcHandle);
+		HANDLE		dumpFile;
+		DWORD		systemTicks;
+		struct _MINIDUMP_EXCEPTION_INFORMATION ExInfo;
+
+		ExInfo.ThreadId = GetCurrentThreadId();
+		ExInfo.ExceptionPointers = pExceptionInfo;
+		ExInfo.ClientPointers = FALSE;
+
+		/* Load the dbghelp.dll library and functions */
+		hDll = LoadLibrary(&quot;dbghelp.dll&quot;);
+		if (hDll == NULL)
+		{
+			write_stderr(&quot;could not load dbghelp.dll, cannot write crash dump\n&quot;);
+			return EXCEPTION_CONTINUE_SEARCH;
+		}
+
+		pDump = (MINIDUMPWRITEDUMP) (pg_funcptr_t) GetProcAddress(hDll, &quot;MiniDumpWriteDump&quot;);
+
+		if (pDump == NULL)
+		{
+			write_stderr(&quot;could not load required functions in dbghelp.dll, cannot write crash dump\n&quot;);
+			return EXCEPTION_CONTINUE_SEARCH;
+		}
+
+		/*
+		 * Dump as much as we can, except shared memory, code segments, and
+		 * memory mapped files. Exactly what we can dump depends on the
+		 * version of dbghelp.dll, see:
+		 * http://msdn.microsoft.com/en-us/library/ms680519(v=VS.85).aspx
+		 */
+		dumpType = MiniDumpNormal | MiniDumpWithHandleData |
+			MiniDumpWithDataSegs;
+
+		if (GetProcAddress(hDll, &quot;EnumDirTree&quot;) != NULL)
+		{
+			/* If this function exists, we have version 5.2 or newer */
+			dumpType |= MiniDumpWithIndirectlyReferencedMemory |
+				MiniDumpWithPrivateReadWriteMemory;
+		}
+
+		systemTicks = GetTickCount();
+		snprintf(dumpPath, _MAX_PATH,</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

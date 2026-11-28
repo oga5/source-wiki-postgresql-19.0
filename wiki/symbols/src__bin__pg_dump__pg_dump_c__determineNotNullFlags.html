@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__bin__pg_dump__pg_dump_c__determineNotNullFlags.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_dump.c.html#L10176" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_dump_c__determineNotNullFlags.html&quot;}, '*');">determineNotNullFlags</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/bin/pg_dump/pg_dump.c:10176</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__bin__pg_dump.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__bin__pg_dump.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_dump/common.c.html&quot;}, '*');"><code>module:src/bin/pg_dump</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static void determineNotNullFlags(Archive *fout, PGresult *res, int r, TableInfo *tbinfo, int j, int i_notnull_name, int i_notnull_comment, int i_notnull_invalidoid, int i_notnull_noinherit, int i_notnull_islocal, PQExpBuffer *invalidnotnulloids)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>Archive *fout</code>, <code>PGresult *res</code>, <code>int r</code>, <code>TableInfo *tbinfo</code>, <code>int j</code>, <code>int i_notnull_name</code>, <code>int i_notnull_comment</code>, <code>int i_notnull_invalidoid</code>, <code>int i_notnull_noinherit</code>, <code>int i_notnull_islocal</code>, <code>PQExpBuffer *invalidnotnulloids</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 35)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_dump.c.html#L9355" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_dump_c__getTableAttrs.html&quot;}, '*');"><code>getTableAttrs</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/interfaces/libpq/pqexpbuffer.c.html#L264" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__pqexpbuffer_c__appendPQExpBuffer.html&quot;}, '*');"><code>appendPQExpBuffer</code></a>, <a class="wiki-source-link" href="../../source/src/interfaces/libpq/pqexpbuffer.c.html#L377" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__pqexpbuffer_c__appendPQExpBufferChar.html&quot;}, '*');"><code>appendPQExpBufferChar</code></a>, <a class="wiki-source-link" href="../../source/src/interfaces/libpq/pqexpbuffer.c.html#L366" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__pqexpbuffer_c__appendPQExpBufferStr.html&quot;}, '*');"><code>appendPQExpBufferStr</code></a>, <a class="wiki-source-link" href="../../source/src/interfaces/libpq/pqexpbuffer.c.html#L71" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__pqexpbuffer_c__createPQExpBuffer.html&quot;}, '*');"><code>createPQExpBuffer</code></a>, <code>PQgetisnull</code>, <code>PQgetvalue</code>, <a class="wiki-source-link" href="../../source/src/common/psprintf.c.html#L42" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__psprintf_c__psprintf.html&quot;}, '*');"><code>psprintf</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_dump.c.html#L9355" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_dump_c__getTableAttrs.html&quot;}, '*');"><code>getTableAttrs</code></a> at <code>src/bin/pg_dump/pg_dump.c:9725:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_dump__pg_dump_c__determineNotNullFlags.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_dump_c__determineNotNullFlags.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_dump/pg_dump.c.html#L10176&quot;}, '*');"><code>symbol:src/bin/pg_dump/pg_dump.c#determineNotNullFlags</code></a>)</li>
+<li>呼び出しサイト: <code>PQgetisnull</code> at <code>src/bin/pg_dump/pg_dump.c:10197:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-exec_c__PQgetisnull.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-exec_c__PQgetisnull.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-exec.c.html#L3933&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-exec.c#PQgetisnull</code></a>), <code>PQgetvalue</code> at <code>src/bin/pg_dump/pg_dump.c:10199:24</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-exec_c__PQgetvalue.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-exec_c__PQgetvalue.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-exec.c.html#L3906&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-exec.c#PQgetvalue</code></a>), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/pqexpbuffer.c.html#L71" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__pqexpbuffer_c__createPQExpBuffer.html&quot;}, '*');"><code>createPQExpBuffer</code></a> at <code>src/bin/pg_dump/pg_dump.c:10203:26</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__pqexpbuffer_c__createPQExpBuffer.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__pqexpbuffer_c__createPQExpBuffer.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/pqexpbuffer.c.html#L71&quot;}, '*');"><code>symbol:src/interfaces/libpq/pqexpbuffer.c#createPQExpBuffer</code></a>), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/pqexpbuffer.c.html#L377" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__pqexpbuffer_c__appendPQExpBufferChar.html&quot;}, '*');"><code>appendPQExpBufferChar</code></a> at <code>src/bin/pg_dump/pg_dump.c:10204:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__pqexpbuffer_c__appendPQExpBufferChar.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__pqexpbuffer_c__appendPQExpBufferChar.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/pqexpbuffer.c.html#L377&quot;}, '*');"><code>symbol:src/interfaces/libpq/pqexpbuffer.c#appendPQExpBufferChar</code></a>), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/pqexpbuffer.c.html#L366" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__pqexpbuffer_c__appendPQExpBufferStr.html&quot;}, '*');"><code>appendPQExpBufferStr</code></a> at <code>src/bin/pg_dump/pg_dump.c:10205:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__pqexpbuffer_c__appendPQExpBufferStr.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__pqexpbuffer_c__appendPQExpBufferStr.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/pqexpbuffer.c.html#L366&quot;}, '*');"><code>symbol:src/interfaces/libpq/pqexpbuffer.c#appendPQExpBufferStr</code></a>), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/pqexpbuffer.c.html#L264" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__pqexpbuffer_c__appendPQExpBuffer.html&quot;}, '*');"><code>appendPQExpBuffer</code></a> at <code>src/bin/pg_dump/pg_dump.c:10208:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__pqexpbuffer_c__appendPQExpBuffer.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__pqexpbuffer_c__appendPQExpBuffer.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/pqexpbuffer.c.html#L264&quot;}, '*');"><code>symbol:src/interfaces/libpq/pqexpbuffer.c#appendPQExpBuffer</code></a>), <code>PQgetvalue</code> at <code>src/bin/pg_dump/pg_dump.c:10225:29</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-exec_c__PQgetvalue.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-exec_c__PQgetvalue.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-exec.c.html#L3906&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-exec.c#PQgetvalue</code></a>), <code>PQgetvalue</code> at <code>src/bin/pg_dump/pg_dump.c:10226:31</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-exec_c__PQgetvalue.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-exec_c__PQgetvalue.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-exec.c.html#L3906&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-exec.c#PQgetvalue</code></a>), <code>PQgetisnull</code> at <code>src/bin/pg_dump/pg_dump.c:10241:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-exec_c__PQgetisnull.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-exec_c__PQgetisnull.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-exec.c.html#L3933&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-exec.c#PQgetisnull</code></a>), <code>PQgetisnull</code> at <code>src/bin/pg_dump/pg_dump.c:10248:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-exec_c__PQgetisnull.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-exec_c__PQgetisnull.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-exec.c.html#L3933&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-exec.c#PQgetisnull</code></a>), <code>PQgetisnull</code> at <code>src/bin/pg_dump/pg_dump.c:10260:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-exec_c__PQgetisnull.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-exec_c__PQgetisnull.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-exec.c.html#L3933&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-exec.c#PQgetisnull</code></a>), <code>pstrdup</code> at <code>src/bin/pg_dump/pg_dump.c:10263:6</code> (unresolved, confidence=low), <code>PQgetvalue</code> at <code>src/bin/pg_dump/pg_dump.c:10263:14</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-exec_c__PQgetvalue.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-exec_c__PQgetvalue.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-exec.c.html#L3906&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-exec.c#PQgetvalue</code></a>), <a class="wiki-source-link" href="../../source/src/common/psprintf.c.html#L42" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__psprintf_c__psprintf.html&quot;}, '*');"><code>psprintf</code></a> at <code>src/bin/pg_dump/pg_dump.c:10270:20</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__common__psprintf_c__psprintf.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__psprintf_c__psprintf.html&quot;, &quot;source&quot;: &quot;source/src/common/psprintf.c.html#L42&quot;}, '*');"><code>symbol:src/common/psprintf.c#psprintf</code></a>), <code>strcmp</code> at <code>src/bin/pg_dump/pg_dump.c:10272:9</code> (unresolved), <code>PQgetvalue</code> at <code>src/bin/pg_dump/pg_dump.c:10273:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-exec_c__PQgetvalue.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-exec_c__PQgetvalue.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-exec.c.html#L3906&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-exec.c#PQgetvalue</code></a>), <code>pstrdup</code> at <code>src/bin/pg_dump/pg_dump.c:10278:7</code> (unresolved, confidence=low), <code>PQgetvalue</code> at <code>src/bin/pg_dump/pg_dump.c:10278:15</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-exec_c__PQgetvalue.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-exec_c__PQgetvalue.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-exec.c.html#L3906&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-exec.c#PQgetvalue</code></a>), <a class="wiki-source-link" href="../../source/src/include/snowball/snowball_runtime.h.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/snowball/snowball_runtime.h.html&quot;}, '*');"><code>free</code></a> at <code>src/bin/pg_dump/pg_dump.c:10280:5</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>Archive</code>, <a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_backup.h.html#L171" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_h__DumpOptions.html&quot;}, '*');"><code>DumpOptions</code></a>, <code>PGresult</code>, <a class="wiki-source-link" href="../../source/src/interfaces/libpq/pqexpbuffer.h.html#L51" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__pqexpbuffer_h__PQExpBuffer.html&quot;}, '*');"><code>PQExpBuffer</code></a>, <code>state</code>, <code>string</code>, <a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_dump.h.html#L302" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_dump_h__TableInfo.html&quot;}, '*');"><code>TableInfo</code></a>, <a class="wiki-source-link" href="../../source/src/include/c.h.html#L795" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>text</code></a>, <a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_dump.h.html#L571" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_dump_h__TSParserInfo.html&quot;}, '*');"><code>TSParserInfo</code></a>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__when.html&quot;}, '*');"><code>when</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static void
+determineNotNullFlags(Archive *fout, PGresult *res, int r,
+					  TableInfo *tbinfo, int j,
+					  int i_notnull_name,
+					  int i_notnull_comment,
+					  int i_notnull_invalidoid,
+					  int i_notnull_noinherit,
+					  int i_notnull_islocal,
+					  PQExpBuffer *invalidnotnulloids)
+{
+	DumpOptions *dopt = fout-&gt;dopt;
+
+	/*
+	 * If this not-null constraint is not valid, list its OID in
+	 * invalidnotnulloids and do nothing further.  It&#x27;ll be processed
+	 * elsewhere later.
+	 *
+	 * Because invalid not-null constraints are rare, we don&#x27;t want to malloc
+	 * invalidnotnulloids until we&#x27;re sure we&#x27;re going it need it, which
+	 * happens here.
+	 */
+	if (!PQgetisnull(res, r, i_notnull_invalidoid))
+	{
+		char	   *constroid = PQgetvalue(res, r, i_notnull_invalidoid);
+
+		if (*invalidnotnulloids == NULL)
+		{
+			*invalidnotnulloids = createPQExpBuffer();
+			appendPQExpBufferChar(*invalidnotnulloids, &#x27;{&#x27;);
+			appendPQExpBufferStr(*invalidnotnulloids, constroid);
+		}
+		else
+			appendPQExpBuffer(*invalidnotnulloids, &quot;,%s&quot;, constroid);
+
+		/*
+		 * Track when a parent constraint is invalid for the cases where a
+		 * child constraint has been validated independenly.
+		 */
+		tbinfo-&gt;notnull_invalid[j] = true;
+
+		/* nothing else to do */
+		tbinfo-&gt;notnull_constrs[j] = NULL;
+		return;
+	}
+
+	/*
+	 * notnull_noinh is straight from the query result. notnull_islocal also,
+	 * though flagInhAttrs may change that one later.
+	 */
+	tbinfo-&gt;notnull_noinh[j] = PQgetvalue(res, r, i_notnull_noinherit)[0] == &#x27;t&#x27;;
+	tbinfo-&gt;notnull_islocal[j] = PQgetvalue(res, r, i_notnull_islocal)[0] == &#x27;t&#x27;;
+	tbinfo-&gt;notnull_invalid[j] = false;
+
+	/*
+	 * Determine a constraint name to use.  If the column is not marked not-
+	 * null, we set NULL which cues ... to do nothing.  An empty string says
+	 * to print an unnamed NOT NULL, and anything else is a constraint name to
+	 * use.
+	 */
+	if (fout-&gt;remoteVersion &lt; 180000)</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

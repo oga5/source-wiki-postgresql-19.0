@@ -1,0 +1,110 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__lib__integerset_c__IntegerSet.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1>IntegerSet</h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>struct</code></li>
+<li>定義箇所: <code>src/backend/lib/integerset.c:196</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__lib.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__lib.html&quot;, &quot;source&quot;: &quot;source/src/backend/lib/bipartite_match.c.html&quot;}, '*');"><code>module:src/backend/lib</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>struct IntegerSet</code></li>
+</ul>
+<h2>入力と出力</h2>
+<p>まだ解析していません。</p>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: なし</li>
+<li>呼び出し先: なし</li>
+<li>呼び出し元サイト: なし</li>
+<li>呼び出しサイト: なし</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>c</code>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__index.html&quot;}, '*');"><code>index</code></a>, <a class="wiki-source-link" href="../../source/src/backend/lib/integerset.c.html#L134" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__integerset_c__intset_leaf_node.html&quot;}, '*');"><code>intset_leaf_node</code></a>, <a class="wiki-source-link" href="../../source/src/backend/lib/integerset.c.html#L133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__lib__integerset_c__intset_node.html&quot;}, '*');"><code>intset_node</code></a>, <code>MemoryContext</code>, <code>uint64</code>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__when.html&quot;}, '*');"><code>when</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>struct IntegerSet
+{
+	/*
+	 * &#x27;context&#x27; is the memory context holding this integer set and all its
+	 * tree nodes.
+	 *
+	 * &#x27;mem_used&#x27; tracks the amount of memory used.  We don&#x27;t do anything with
+	 * it in integerset.c itself, but the callers can ask for it with
+	 * intset_memory_usage().
+	 */
+	MemoryContext context;
+	uint64		mem_used;
+
+	uint64		num_entries;	/* total # of values in the set */
+	uint64		highest_value;	/* highest value stored in this set */
+
+	/*
+	 * B-tree to hold the packed values.
+	 *
+	 * &#x27;rightmost_nodes&#x27; hold pointers to the rightmost node on each level.
+	 * rightmost_parent[0] is rightmost leaf, rightmost_parent[1] is its
+	 * parent, and so forth, all the way up to the root. These are needed when
+	 * adding new values. (Currently, we require that new values are added at
+	 * the end.)
+	 */
+	int			num_levels;		/* height of the tree */
+	intset_node *root;			/* root node */
+	intset_node *rightmost_nodes[MAX_TREE_LEVELS];
+	intset_leaf_node *leftmost_leaf;	/* leftmost leaf node */
+
+	/*
+	 * Holding area for new items that haven&#x27;t been inserted to the tree yet.
+	 */
+	uint64		buffered_values[MAX_BUFFERED_VALUES];
+	int			num_buffered_values;
+
+	/*
+	 * Iterator support.
+	 *
+	 * &#x27;iter_values&#x27; is an array of integers ready to be returned to the
+	 * caller; &#x27;iter_num_values&#x27; is the length of that array, and
+	 * &#x27;iter_valueno&#x27; is the next index.  &#x27;iter_node&#x27; and &#x27;iter_itemno&#x27; point
+	 * to the leaf node, and item within the leaf node, to get the next batch
+	 * of values from.
+	 *
+	 * Normally, &#x27;iter_values&#x27; points to &#x27;iter_values_buf&#x27;, which holds items
+	 * decoded from a leaf item.  But after we have scanned the whole B-tree,
+	 * we iterate through all the unbuffered values, too, by pointing
+	 * iter_values to &#x27;buffered_values&#x27;.
+	 */
+	bool		iter_active;	/* is iteration in progress? */
+
+	const uint64 *iter_values;
+	int			iter_num_values;	/* number of elements in &#x27;iter_values&#x27; */
+	int			iter_valueno;	/* next index into &#x27;iter_values&#x27; */
+
+	intset_leaf_node *iter_node;	/* current leaf node */
+	int			iter_itemno;	/* next item in &#x27;iter_node&#x27; to decode */
+
+	uint64		iter_values_buf[MAX_VALUES_PER_LEAF_ITEM];</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

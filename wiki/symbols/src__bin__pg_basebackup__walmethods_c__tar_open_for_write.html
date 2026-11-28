@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__bin__pg_basebackup__walmethods_c__tar_open_for_write.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/bin/pg_basebackup/walmethods.c.html#L836" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__tar_open_for_write.html&quot;}, '*');">tar_open_for_write</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/bin/pg_basebackup/walmethods.c:836</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__bin__pg_basebackup.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__bin__pg_basebackup.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_basebackup/astreamer_inject.c.html&quot;}, '*');"><code>module:src/bin/pg_basebackup</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static Walfile * tar_open_for_write(WalWriteMethod *wwmethod, const char *pathname, const char *temp_suffix, size_t pad_to_size)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>WalWriteMethod *wwmethod</code>, <code>const char *pathname</code>, <code>const char *temp_suffix</code>, <code>size_t pad_to_size</code></li>
+<li>戻り値: <code>Walfile *</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 31)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: なし</li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/common/fe_memutils.c.html#L110" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__fe_memutils_c__pg_free.html&quot;}, '*');"><code>pg_free</code></a>, <a class="wiki-source-link" href="../../source/src/common/fe_memutils.c.html#L90" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__fe_memutils_c__pg_strdup.html&quot;}, '*');"><code>pg_strdup</code></a>, <a class="wiki-source-link" href="../../source/src/bin/pg_basebackup/walmethods.c.html#L824" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__tar_get_file_name.html&quot;}, '*');"><code>tar_get_file_name</code></a>, <a class="wiki-source-link" href="../../source/src/bin/pg_basebackup/walmethods.c.html#L712" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__tar_write_compressed_data.html&quot;}, '*');"><code>tar_write_compressed_data</code></a>, <a class="wiki-source-link" href="../../source/src/bin/pg_basebackup/walmethods.c.html#L804" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__tar_write_padding_data.html&quot;}, '*');"><code>tar_write_padding_data</code></a>, <a class="wiki-source-link" href="../../source/src/port/tar.c.html#L142" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__tar_c__tarCreateHeader.html&quot;}, '*');"><code>tarCreateHeader</code></a></li>
+<li>呼び出し元サイト: なし</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/bin/pg_basebackup/walmethods.c.html#L98" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/bin/pg_basebackup/walmethods.c.html&quot;}, '*');"><code>clear_error</code></a> at <code>src/bin/pg_basebackup/walmethods.c:843:2</code> (macro), <a class="wiki-source-link" href="../../source/src/include/port.h.html#L366" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/port.h.html&quot;}, '*');"><code>open</code></a> at <code>src/bin/pg_basebackup/walmethods.c:850:18</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/common/fe_memutils.h.html#L61" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/common/fe_memutils.h.html&quot;}, '*');"><code>pg_malloc_object</code></a> at <code>src/bin/pg_basebackup/walmethods.c:862:19</code> (unresolved), <code>deflateInit2</code> at <code>src/bin/pg_basebackup/walmethods.c:874:8</code> (unresolved), <a class="wiki-source-link" href="../../source/src/common/fe_memutils.c.html#L110" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__fe_memutils_c__pg_free.html&quot;}, '*');"><code>pg_free</code></a> at <code>src/bin/pg_basebackup/walmethods.c:877:5</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__common__fe_memutils_c__pg_free.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__fe_memutils_c__pg_free.html&quot;, &quot;source&quot;: &quot;source/src/common/fe_memutils.c.html#L110&quot;}, '*');"><code>symbol:src/common/fe_memutils.c#pg_free</code></a>), <code>_</code> at <code>src/bin/pg_basebackup/walmethods.c:880:6</code> (unresolved), <code>_</code> at <code>src/bin/pg_basebackup/walmethods.c:892:4</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/common/fe_memutils.h.html#L62" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/common/fe_memutils.h.html&quot;}, '*');"><code>pg_malloc0_object</code></a> at <code>src/bin/pg_basebackup/walmethods.c:896:26</code> (unresolved), <a class="wiki-source-link" href="../../source/src/bin/pg_basebackup/walmethods.c.html#L824" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__tar_get_file_name.html&quot;}, '*');"><code>tar_get_file_name</code></a> at <code>src/bin/pg_basebackup/walmethods.c:899:12</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_basebackup__walmethods_c__tar_get_file_name.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__tar_get_file_name.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_basebackup/walmethods.c.html#L824&quot;}, '*');"><code>symbol:src/bin/pg_basebackup/walmethods.c#tar_get_file_name</code></a>), <a class="wiki-source-link" href="../../source/src/port/tar.c.html#L142" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__tar_c__tarCreateHeader.html&quot;}, '*');"><code>tarCreateHeader</code></a> at <code>src/bin/pg_basebackup/walmethods.c:902:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__port__tar_c__tarCreateHeader.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__tar_c__tarCreateHeader.html&quot;, &quot;source&quot;: &quot;source/src/port/tar.c.html#L142&quot;}, '*');"><code>symbol:src/port/tar.c#tarCreateHeader</code></a>), <code>time</code> at <code>src/bin/pg_basebackup/walmethods.c:902:96</code> (unresolved), <a class="wiki-source-link" href="../../source/src/common/fe_memutils.c.html#L110" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__fe_memutils_c__pg_free.html&quot;}, '*');"><code>pg_free</code></a> at <code>src/bin/pg_basebackup/walmethods.c:904:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__common__fe_memutils_c__pg_free.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__fe_memutils_c__pg_free.html&quot;, &quot;source&quot;: &quot;source/src/common/fe_memutils.c.html#L110&quot;}, '*');"><code>symbol:src/common/fe_memutils.c#pg_free</code></a>), <a class="wiki-source-link" href="../../source/src/common/fe_memutils.c.html#L110" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__fe_memutils_c__pg_free.html&quot;}, '*');"><code>pg_free</code></a> at <code>src/bin/pg_basebackup/walmethods.c:905:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__common__fe_memutils_c__pg_free.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__fe_memutils_c__pg_free.html&quot;, &quot;source&quot;: &quot;source/src/common/fe_memutils.c.html#L110&quot;}, '*');"><code>symbol:src/common/fe_memutils.c#pg_free</code></a>), <code>_</code> at <code>src/bin/pg_basebackup/walmethods.c:907:29</code> (unresolved), <a class="wiki-source-link" href="../../source/src/common/fe_memutils.c.html#L110" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__fe_memutils_c__pg_free.html&quot;}, '*');"><code>pg_free</code></a> at <code>src/bin/pg_basebackup/walmethods.c:911:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__common__fe_memutils_c__pg_free.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__fe_memutils_c__pg_free.html&quot;, &quot;source&quot;: &quot;source/src/common/fe_memutils.c.html#L110&quot;}, '*');"><code>symbol:src/common/fe_memutils.c#pg_free</code></a>), <a class="wiki-source-link" href="../../source/src/bin/pg_basebackup/walmethods.c.html#L712" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__tar_write_compressed_data.html&quot;}, '*');"><code>tar_write_compressed_data</code></a> at <code>src/bin/pg_basebackup/walmethods.c:917:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_basebackup__walmethods_c__tar_write_compressed_data.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__tar_write_compressed_data.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_basebackup/walmethods.c.html#L712&quot;}, '*');"><code>symbol:src/bin/pg_basebackup/walmethods.c#tar_write_compressed_data</code></a>), <code>deflateParams</code> at <code>src/bin/pg_basebackup/walmethods.c:921:7</code> (unresolved), <code>_</code> at <code>src/bin/pg_basebackup/walmethods.c:924:5</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/port.h.html#L343" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/port.h.html&quot;}, '*');"><code>lseek</code></a> at <code>src/bin/pg_basebackup/walmethods.c:930:37</code> (unresolved), <a class="wiki-source-link" href="../../source/src/common/fe_memutils.c.html#L110" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__fe_memutils_c__pg_free.html&quot;}, '*');"><code>pg_free</code></a> at <code>src/bin/pg_basebackup/walmethods.c:934:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__common__fe_memutils_c__pg_free.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__fe_memutils_c__pg_free.html&quot;, &quot;source&quot;: &quot;source/src/common/fe_memutils.c.html#L110&quot;}, '*');"><code>symbol:src/common/fe_memutils.c#pg_free</code></a>), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/win32.h.html#L14" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/interfaces/libpq/win32.h.html&quot;}, '*');"><code>write</code></a> at <code>src/bin/pg_basebackup/walmethods.c:943:7</code> (unresolved), <a class="wiki-source-link" href="../../source/src/common/fe_memutils.c.html#L110" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__fe_memutils_c__pg_free.html&quot;}, '*');"><code>pg_free</code></a> at <code>src/bin/pg_basebackup/walmethods.c:948:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__common__fe_memutils_c__pg_free.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__fe_memutils_c__pg_free.html&quot;, &quot;source&quot;: &quot;source/src/common/fe_memutils.c.html#L110&quot;}, '*');"><code>symbol:src/common/fe_memutils.c#pg_free</code></a>), <a class="wiki-source-link" href="../../source/src/bin/pg_basebackup/walmethods.c.html#L712" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__tar_write_compressed_data.html&quot;}, '*');"><code>tar_write_compressed_data</code></a> at <code>src/bin/pg_basebackup/walmethods.c:957:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_basebackup__walmethods_c__tar_write_compressed_data.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__tar_write_compressed_data.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_basebackup/walmethods.c.html#L712&quot;}, '*');"><code>symbol:src/bin/pg_basebackup/walmethods.c#tar_write_compressed_data</code></a>), <code>deflateParams</code> at <code>src/bin/pg_basebackup/walmethods.c:962:7</code> (unresolved), <code>_</code> at <code>src/bin/pg_basebackup/walmethods.c:965:30</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/bin/pg_basebackup/walmethods.c:973:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/common/fe_memutils.c.html#L90" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__fe_memutils_c__pg_strdup.html&quot;}, '*');"><code>pg_strdup</code></a> at <code>src/bin/pg_basebackup/walmethods.c:976:41</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__common__fe_memutils_c__pg_strdup.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__fe_memutils_c__pg_strdup.html&quot;, &quot;source&quot;: &quot;source/src/common/fe_memutils.c.html#L90&quot;}, '*');"><code>symbol:src/common/fe_memutils.c#pg_strdup</code></a>), <a class="wiki-source-link" href="../../source/src/bin/pg_basebackup/walmethods.c.html#L804" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__tar_write_padding_data.html&quot;}, '*');"><code>tar_write_padding_data</code></a> at <code>src/bin/pg_basebackup/walmethods.c:988:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_basebackup__walmethods_c__tar_write_padding_data.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__tar_write_padding_data.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_basebackup/walmethods.c.html#L804&quot;}, '*');"><code>symbol:src/bin/pg_basebackup/walmethods.c#tar_write_padding_data</code></a>), <a class="wiki-source-link" href="../../source/src/include/port.h.html#L343" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/port.h.html&quot;}, '*');"><code>lseek</code></a> at <code>src/bin/pg_basebackup/walmethods.c:991:8</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/bin/pg_basebackup/walmethods.c.html#L699" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__TarMethodData.html&quot;}, '*');"><code>TarMethodData</code></a>, <a class="wiki-source-link" href="../../source/src/bin/pg_basebackup/walmethods.c.html#L691" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_c__TarMethodFile.html&quot;}, '*');"><code>TarMethodFile</code></a>, <a class="wiki-source-link" href="../../source/src/bin/pg_basebackup/walmethods.h.html#L17" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_h__Walfile.html&quot;}, '*');"><code>Walfile</code></a>, <a class="wiki-source-link" href="../../source/src/bin/pg_basebackup/walmethods.h.html#L15" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__walmethods_h__WalWriteMethod.html&quot;}, '*');"><code>WalWriteMethod</code></a>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__when.html&quot;}, '*');"><code>when</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static Walfile *
+tar_open_for_write(WalWriteMethod *wwmethod, const char *pathname,
+				   const char *temp_suffix, size_t pad_to_size)
+{
+	TarMethodData *tar_data = (TarMethodData *) wwmethod;
+	char	   *tmppath;
+
+	clear_error(wwmethod);
+
+	if (tar_data-&gt;fd &lt; 0)
+	{
+		/*
+		 * We open the tar file only when we first try to write to it.
+		 */
+		tar_data-&gt;fd = open(tar_data-&gt;tarfilename,
+							O_WRONLY | O_CREAT | PG_BINARY,
+							pg_file_create_mode);
+		if (tar_data-&gt;fd &lt; 0)
+		{
+			wwmethod-&gt;lasterrno = errno;
+			return NULL;
+		}
+
+#ifdef HAVE_LIBZ
+		if (wwmethod-&gt;compression_algorithm == PG_COMPRESSION_GZIP)
+		{
+			tar_data-&gt;zp = pg_malloc_object(z_stream);
+			tar_data-&gt;zp-&gt;zalloc = Z_NULL;
+			tar_data-&gt;zp-&gt;zfree = Z_NULL;
+			tar_data-&gt;zp-&gt;opaque = Z_NULL;
+			tar_data-&gt;zp-&gt;next_out = tar_data-&gt;zlibOut;
+			tar_data-&gt;zp-&gt;avail_out = ZLIB_OUT_SIZE;
+
+			/*
+			 * Initialize deflation library. Adding the magic value 16 to the
+			 * default 15 for the windowBits parameter makes the output be
+			 * gzip instead of zlib.
+			 */
+			if (deflateInit2(tar_data-&gt;zp, wwmethod-&gt;compression_level,
+							 Z_DEFLATED, 15 + 16, 8, Z_DEFAULT_STRATEGY) != Z_OK)
+			{
+				pg_free(tar_data-&gt;zp);
+				tar_data-&gt;zp = NULL;
+				wwmethod-&gt;lasterrstring =
+					_(&quot;could not initialize compression library&quot;);
+				return NULL;
+			}
+		}
+#endif
+
+		/* There&#x27;s no tar header itself, the file starts with regular files */
+	}
+
+	if (tar_data-&gt;currentfile != NULL)
+	{
+		wwmethod-&gt;lasterrstring =
+			_(&quot;implementation error: tar files can&#x27;t have more than one open file&quot;);
+		return NULL;
+	}
+</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

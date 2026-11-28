@@ -1,0 +1,115 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__bin__psql__common_c__ExecQueryTuples.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/bin/psql/common.c.html#L869" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__common_c__ExecQueryTuples.html&quot;}, '*');">ExecQueryTuples</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/bin/psql/common.c:869</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__bin__psql.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__bin__psql.html&quot;, &quot;source&quot;: &quot;source/src/bin/psql/command.c.html&quot;}, '*');"><code>module:src/bin/psql</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static bool ExecQueryTuples(const PGresult *result)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>const PGresult *result</code></li>
+<li>戻り値: <code>bool</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 17)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/bin/psql/common.c.html#L1045" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__common_c__PrintQueryResult.html&quot;}, '*');"><code>PrintQueryResult</code></a></li>
+<li>呼び出し先: <code>PQgetisnull</code>, <code>PQgetvalue</code>, <code>PQnfields</code>, <code>PQntuples</code>, <a class="wiki-source-link" href="../../source/src/bin/psql/common.c.html#L1128" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__common_c__SendQuery.html&quot;}, '*');"><code>SendQuery</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/bin/psql/common.c.html#L1045" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__common_c__PrintQueryResult.html&quot;}, '*');"><code>PrintQueryResult</code></a> at <code>src/bin/psql/common.c:1062:15</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__psql__common_c__ExecQueryTuples.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__common_c__ExecQueryTuples.html&quot;, &quot;source&quot;: &quot;source/src/bin/psql/common.c.html#L869&quot;}, '*');"><code>symbol:src/bin/psql/common.c#ExecQueryTuples</code></a>)</li>
+<li>呼び出しサイト: <code>PQntuples</code> at <code>src/bin/psql/common.c:873:16</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-exec_c__PQntuples.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-exec_c__PQntuples.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-exec.c.html#L3511&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-exec.c#PQntuples</code></a>), <code>PQnfields</code> at <code>src/bin/psql/common.c:874:19</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-exec_c__PQnfields.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-exec_c__PQnfields.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-exec.c.html#L3519&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-exec.c#PQnfields</code></a>), <code>PQgetisnull</code> at <code>src/bin/psql/common.c:887:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-exec_c__PQgetisnull.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-exec_c__PQgetisnull.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-exec.c.html#L3933&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-exec.c#PQgetisnull</code></a>), <code>PQgetvalue</code> at <code>src/bin/psql/common.c:889:25</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-exec_c__PQgetvalue.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-exec_c__PQgetvalue.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-exec.c.html#L3906&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-exec.c#PQgetvalue</code></a>), <code>puts</code> at <code>src/bin/psql/common.c:901:6</code> (unresolved), <code>fflush</code> at <code>src/bin/psql/common.c:902:6</code> (unresolved), <a class="wiki-source-link" href="../../source/src/bin/psql/common.c.html#L1128" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__common_c__SendQuery.html&quot;}, '*');"><code>SendQuery</code></a> at <code>src/bin/psql/common.c:905:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__psql__common_c__SendQuery.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__common_c__SendQuery.html&quot;, &quot;source&quot;: &quot;source/src/bin/psql/common.c.html#L1128&quot;}, '*');"><code>symbol:src/bin/psql/common.c#SendQuery</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>c</code>, <code>PGresult</code>, <code>state</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>static bool
+ExecQueryTuples(const PGresult *result)
+{
+	bool		success = true;
+	int			nrows = PQntuples(result);
+	int			ncolumns = PQnfields(result);
+	int			r,
+				c;
+
+	/*
+	 * We must turn off gexec_flag to avoid infinite recursion.
+	 */
+	pset.gexec_flag = false;
+
+	for (r = 0; r &lt; nrows; r++)
+	{
+		for (c = 0; c &lt; ncolumns; c++)
+		{
+			if (!PQgetisnull(result, r, c))
+			{
+				const char *query = PQgetvalue(result, r, c);
+
+				/* Abandon execution if cancel_pressed */
+				if (cancel_pressed)
+					goto loop_exit;
+
+				/*
+				 * ECHO_ALL mode should echo these queries, but SendQuery
+				 * assumes that MainLoop did that, so we have to do it here.
+				 */
+				if (pset.echo == PSQL_ECHO_ALL &amp;&amp; !pset.singlestep)
+				{
+					puts(query);
+					fflush(stdout);
+				}
+
+				if (!SendQuery(query, -1))
+				{
+					/* Error - abandon execution if ON_ERROR_STOP */
+					success = false;
+					if (pset.on_error_stop)
+						goto loop_exit;
+				}
+			}
+		}
+	}
+
+loop_exit:
+
+	/*
+	 * Restore state.  We know gexec_flag was on, else we&#x27;d not be here. (We
+	 * also know it&#x27;ll get turned off at end of command, but that&#x27;s not ours
+	 * to do here.)
+	 */
+	pset.gexec_flag = true;
+
+	/* Return true if all queries were successful */
+	return success;
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

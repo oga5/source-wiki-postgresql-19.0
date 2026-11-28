@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__optimizer__plan__planner_c__make_pathkeys_for_window.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/planner.c.html#L6581" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planner_c__make_pathkeys_for_window.html&quot;}, '*');">make_pathkeys_for_window</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/optimizer/plan/planner.c:6581</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__optimizer__plan.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__optimizer__plan.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/plan/analyzejoins.c.html&quot;}, '*');"><code>module:src/backend/optimizer/plan</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static List * make_pathkeys_for_window(PlannerInfo *root, WindowClause *wc, List *tlist)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>PlannerInfo *root</code>, <code>WindowClause *wc</code>, <code>List *tlist</code></li>
+<li>戻り値: <code>List *</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 20)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/planner.c.html#L4920" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planner_c__create_one_window_path.html&quot;}, '*');"><code>create_one_window_path</code></a>, <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/planner.c.html#L3760" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planner_c__standard_qp_callback.html&quot;}, '*');"><code>standard_qp_callback</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/optimizer/path/pathkeys.c.html#L106" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__pathkeys_c__append_pathkeys.html&quot;}, '*');"><code>append_pathkeys</code></a>, <code>errcode</code>, <a class="wiki-source-link" href="../../source/src/backend/utils/error/elog.c.html#L1401" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errdetail.html&quot;}, '*');"><code>errdetail</code></a>, <code>errmsg</code>, <a class="wiki-source-link" href="../../source/src/backend/optimizer/util/tlist.c.html#L548" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__grouping_is_sortable.html&quot;}, '*');"><code>grouping_is_sortable</code></a>, <a class="wiki-source-link" href="../../source/src/backend/optimizer/path/pathkeys.c.html#L1343" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__pathkeys_c__make_pathkeys_for_sortclauses.html&quot;}, '*');"><code>make_pathkeys_for_sortclauses</code></a>, <a class="wiki-source-link" href="../../source/src/backend/optimizer/path/pathkeys.c.html#L1388" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__pathkeys_c__make_pathkeys_for_sortclauses_extended.html&quot;}, '*');"><code>make_pathkeys_for_sortclauses_extended</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/planner.c.html#L3760" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planner_c__standard_qp_callback.html&quot;}, '*');"><code>standard_qp_callback</code></a> at <code>src/backend/optimizer/plan/planner.c:3859:27</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__plan__planner_c__make_pathkeys_for_window.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planner_c__make_pathkeys_for_window.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/plan/planner.c.html#L6581&quot;}, '*');"><code>symbol:src/backend/optimizer/plan/planner.c#make_pathkeys_for_window</code></a>), <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/planner.c.html#L4920" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planner_c__create_one_window_path.html&quot;}, '*');"><code>create_one_window_path</code></a> at <code>src/backend/optimizer/plan/planner.c:4960:21</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__plan__planner_c__make_pathkeys_for_window.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planner_c__make_pathkeys_for_window.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/plan/planner.c.html#L6581&quot;}, '*');"><code>symbol:src/backend/optimizer/plan/planner.c#make_pathkeys_for_window</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/backend/optimizer/util/tlist.c.html#L548" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__grouping_is_sortable.html&quot;}, '*');"><code>grouping_is_sortable</code></a> at <code>src/backend/optimizer/plan/planner.c:6588:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__util__tlist_c__grouping_is_sortable.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__grouping_is_sortable.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/util/tlist.c.html#L548&quot;}, '*');"><code>symbol:src/backend/optimizer/util/tlist.c#grouping_is_sortable</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/optimizer/plan/planner.c:6589:3</code> (unresolved), <code>errcode</code> at <code>src/backend/optimizer/plan/planner.c:6590:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/backend/optimizer/plan/planner.c:6591:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/error/elog.c.html#L1401" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errdetail.html&quot;}, '*');"><code>errdetail</code></a> at <code>src/backend/optimizer/plan/planner.c:6592:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errdetail.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errdetail.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1401&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errdetail</code></a>), <a class="wiki-source-link" href="../../source/src/backend/optimizer/util/tlist.c.html#L548" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__grouping_is_sortable.html&quot;}, '*');"><code>grouping_is_sortable</code></a> at <code>src/backend/optimizer/plan/planner.c:6593:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__util__tlist_c__grouping_is_sortable.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__tlist_c__grouping_is_sortable.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/util/tlist.c.html#L548&quot;}, '*');"><code>symbol:src/backend/optimizer/util/tlist.c#grouping_is_sortable</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/optimizer/plan/planner.c:6594:3</code> (unresolved), <code>errcode</code> at <code>src/backend/optimizer/plan/planner.c:6595:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/backend/optimizer/plan/planner.c:6596:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/error/elog.c.html#L1401" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errdetail.html&quot;}, '*');"><code>errdetail</code></a> at <code>src/backend/optimizer/plan/planner.c:6597:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errdetail.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errdetail.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1401&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errdetail</code></a>), <a class="wiki-source-link" href="../../source/src/backend/optimizer/path/pathkeys.c.html#L1388" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__pathkeys_c__make_pathkeys_for_sortclauses_extended.html&quot;}, '*');"><code>make_pathkeys_for_sortclauses_extended</code></a> at <code>src/backend/optimizer/plan/planner.c:6607:21</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__path__pathkeys_c__make_pathkeys_for_sortclauses_extended.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__pathkeys_c__make_pathkeys_for_sortclauses_extended.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/path/pathkeys.c.html#L1388&quot;}, '*');"><code>symbol:src/backend/optimizer/path/pathkeys.c#make_pathkeys_for_sortclauses_extended</code></a>), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/optimizer/plan/planner.c:6615:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/optimizer/path/pathkeys.c.html#L1343" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__pathkeys_c__make_pathkeys_for_sortclauses.html&quot;}, '*');"><code>make_pathkeys_for_sortclauses</code></a> at <code>src/backend/optimizer/plan/planner.c:6629:22</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__path__pathkeys_c__make_pathkeys_for_sortclauses.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__pathkeys_c__make_pathkeys_for_sortclauses.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/path/pathkeys.c.html#L1343&quot;}, '*');"><code>symbol:src/backend/optimizer/path/pathkeys.c#make_pathkeys_for_sortclauses</code></a>), <a class="wiki-source-link" href="../../source/src/backend/optimizer/path/pathkeys.c.html#L106" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__pathkeys_c__append_pathkeys.html&quot;}, '*');"><code>append_pathkeys</code></a> at <code>src/backend/optimizer/plan/planner.c:6635:22</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__path__pathkeys_c__append_pathkeys.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__pathkeys_c__append_pathkeys.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/path/pathkeys.c.html#L106&quot;}, '*');"><code>symbol:src/backend/optimizer/path/pathkeys.c#append_pathkeys</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>List</code>, <code>PlannerInfo</code>, <code>WindowClause</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>static List *
+make_pathkeys_for_window(PlannerInfo *root, WindowClause *wc,
+						 List *tlist)
+{
+	List	   *window_pathkeys = NIL;
+
+	/* Throw error if can&#x27;t sort */
+	if (!grouping_is_sortable(wc-&gt;partitionClause))
+		ereport(ERROR,
+				(errcode(ERRCODE_FEATURE_NOT_SUPPORTED),
+				 errmsg(&quot;could not implement window PARTITION BY&quot;),
+				 errdetail(&quot;Window partitioning columns must be of sortable datatypes.&quot;)));
+	if (!grouping_is_sortable(wc-&gt;orderClause))
+		ereport(ERROR,
+				(errcode(ERRCODE_FEATURE_NOT_SUPPORTED),
+				 errmsg(&quot;could not implement window ORDER BY&quot;),
+				 errdetail(&quot;Window ordering columns must be of sortable datatypes.&quot;)));
+
+	/*
+	 * First fetch the pathkeys for the PARTITION BY clause.  We can safely
+	 * remove any clauses from the wc-&gt;partitionClause for redundant pathkeys.
+	 */
+	if (wc-&gt;partitionClause != NIL)
+	{
+		bool		sortable;
+
+		window_pathkeys = make_pathkeys_for_sortclauses_extended(root,
+																 &amp;wc-&gt;partitionClause,
+																 tlist,
+																 true,
+																 false,
+																 &amp;sortable,
+																 false);
+
+		Assert(sortable);
+	}
+
+	/*
+	 * In principle, we could also consider removing redundant ORDER BY items
+	 * too as doing so does not alter the result of peer row checks done by
+	 * the executor.  However, we must *not* remove the ordering column for
+	 * RANGE OFFSET cases, as the executor needs that for in_range tests even
+	 * if it&#x27;s known to be equal to some partitioning column.
+	 */
+	if (wc-&gt;orderClause != NIL)
+	{
+		List	   *orderby_pathkeys;
+
+		orderby_pathkeys = make_pathkeys_for_sortclauses(root,
+														 wc-&gt;orderClause,
+														 tlist);
+
+		/* Okay, make the combined pathkeys */
+		if (window_pathkeys != NIL)
+			window_pathkeys = append_pathkeys(window_pathkeys, orderby_pathkeys);
+		else
+			window_pathkeys = orderby_pathkeys;
+	}
+
+	return window_pathkeys;</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

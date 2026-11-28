@@ -1,0 +1,105 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__interfaces__libpq__fe-protocol3_c__pqGetlineAsync3.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-protocol3.c.html#L2029" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-protocol3_c__pqGetlineAsync3.html&quot;}, '*');">pqGetlineAsync3</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/interfaces/libpq/fe-protocol3.c:2029</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__interfaces__libpq.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__interfaces__libpq.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-auth-oauth.c.html&quot;}, '*');"><code>module:src/interfaces/libpq</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>int pqGetlineAsync3(PGconn *conn, char *buffer, int bufsize)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>PGconn *conn</code>, <code>char *buffer</code>, <code>int bufsize</code></li>
+<li>戻り値: <code>int</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 15)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-exec.c.html#L2917" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-exec_c__PQgetlineAsync.html&quot;}, '*');"><code>PQgetlineAsync</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-protocol3.c.html#L1807" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-protocol3_c__getCopyDataMessage.html&quot;}, '*');"><code>getCopyDataMessage</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-exec.c.html#L2917" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-exec_c__PQgetlineAsync.html&quot;}, '*');"><code>PQgetlineAsync</code></a> at <code>src/interfaces/libpq/fe-exec.c:2923:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-protocol3_c__pqGetlineAsync3.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-protocol3_c__pqGetlineAsync3.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-protocol3.c.html#L2029&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-protocol3.c#pqGetlineAsync3</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-protocol3.c.html#L1807" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-protocol3_c__getCopyDataMessage.html&quot;}, '*');"><code>getCopyDataMessage</code></a> at <code>src/interfaces/libpq/fe-protocol3.c:2045:14</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-protocol3_c__getCopyDataMessage.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-protocol3_c__getCopyDataMessage.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-protocol3.c.html#L1807&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-protocol3.c#getCopyDataMessage</code></a>), <code>memcpy</code> at <code>src/interfaces/libpq/fe-protocol3.c:2062:3</code> (unresolved), <code>memcpy</code> at <code>src/interfaces/libpq/fe-protocol3.c:2072:3</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>PGconn</code>, <code>state</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>int
+pqGetlineAsync3(PGconn *conn, char *buffer, int bufsize)
+{
+	int			msgLength;
+	int			avail;
+
+	if (conn-&gt;asyncStatus != PGASYNC_COPY_OUT
+		&amp;&amp; conn-&gt;asyncStatus != PGASYNC_COPY_BOTH)
+		return -1;				/* we are not doing a copy... */
+
+	/*
+	 * Recognize the next input message.  To make life simpler for async
+	 * callers, we keep returning 0 until the next message is fully available
+	 * even if it is not Copy Data.  This should keep PQendcopy from blocking.
+	 * (Note: unlike pqGetCopyData3, we do not change asyncStatus here.)
+	 */
+	msgLength = getCopyDataMessage(conn);
+	if (msgLength &lt; 0)
+		return -1;				/* end-of-copy or error */
+	if (msgLength == 0)
+		return 0;				/* no data yet */
+
+	/*
+	 * Move data from libpq&#x27;s buffer to the caller&#x27;s.  In the case where a
+	 * prior call found the caller&#x27;s buffer too small, we use
+	 * conn-&gt;copy_already_done to remember how much of the row was already
+	 * returned to the caller.
+	 */
+	conn-&gt;inCursor += conn-&gt;copy_already_done;
+	avail = msgLength - 4 - conn-&gt;copy_already_done;
+	if (avail &lt;= bufsize)
+	{
+		/* Able to consume the whole message */
+		memcpy(buffer, &amp;conn-&gt;inBuffer[conn-&gt;inCursor], avail);
+		/* Mark message consumed */
+		conn-&gt;inStart = conn-&gt;inCursor + avail;
+		/* Reset state for next time */
+		conn-&gt;copy_already_done = 0;
+		return avail;
+	}
+	else
+	{
+		/* We must return a partial message */
+		memcpy(buffer, &amp;conn-&gt;inBuffer[conn-&gt;inCursor], bufsize);
+		/* The message is NOT consumed from libpq&#x27;s buffer */
+		conn-&gt;copy_already_done += bufsize;
+		return bufsize;
+	}
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

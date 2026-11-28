@@ -1,0 +1,108 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__parser__parse_expr_c__makeJsonConstructorExpr.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/parser/parse_expr.c.html#L3676" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_expr_c__makeJsonConstructorExpr.html&quot;}, '*');">makeJsonConstructorExpr</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/parser/parse_expr.c:3676</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__parser.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__parser.html&quot;, &quot;source&quot;: &quot;source/src/backend/parser/analyze.c.html&quot;}, '*');"><code>module:src/backend/parser</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static Node * makeJsonConstructorExpr(ParseState *pstate, JsonConstructorType type, List *args, Expr *fexpr, JsonReturning *returning, bool unique, bool absent_on_null, int location)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>ParseState *pstate</code>, <code>JsonConstructorType type</code>, <code>List *args</code>, <code>Expr *fexpr</code>, <code>JsonReturning *returning</code>, <code>bool unique</code>, <code>bool absent_on_null</code>, <code>int location</code></li>
+<li>戻り値: <code>Node *</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 14)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/parser/parse_expr.c.html#L3932" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_expr_c__transformJsonAggConstructor.html&quot;}, '*');"><code>transformJsonAggConstructor</code></a>, <a class="wiki-source-link" href="../../source/src/backend/parser/parse_expr.c.html#L4120" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_expr_c__transformJsonArrayConstructor.html&quot;}, '*');"><code>transformJsonArrayConstructor</code></a>, <a class="wiki-source-link" href="../../source/src/backend/parser/parse_expr.c.html#L3789" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_expr_c__transformJsonArrayQueryConstructor.html&quot;}, '*');"><code>transformJsonArrayQueryConstructor</code></a>, <a class="wiki-source-link" href="../../source/src/backend/parser/parse_expr.c.html#L3736" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_expr_c__transformJsonObjectConstructor.html&quot;}, '*');"><code>transformJsonObjectConstructor</code></a>, <a class="wiki-source-link" href="../../source/src/backend/parser/parse_expr.c.html#L4274" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_expr_c__transformJsonParseExpr.html&quot;}, '*');"><code>transformJsonParseExpr</code></a>, <a class="wiki-source-link" href="../../source/src/backend/parser/parse_expr.c.html#L4323" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_expr_c__transformJsonScalarExpr.html&quot;}, '*');"><code>transformJsonScalarExpr</code></a>, <a class="wiki-source-link" href="../../source/src/backend/parser/parse_expr.c.html#L4346" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_expr_c__transformJsonSerializeExpr.html&quot;}, '*');"><code>transformJsonSerializeExpr</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/parser/parse_expr.c.html#L3612" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_expr_c__coerceJsonFuncExpr.html&quot;}, '*');"><code>coerceJsonFuncExpr</code></a>, <a class="wiki-source-link" href="../../source/src/backend/nodes/nodeFuncs.c.html#L820" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__exprCollation.html&quot;}, '*');"><code>exprCollation</code></a>, <a class="wiki-source-link" href="../../source/src/backend/nodes/nodeFuncs.c.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__exprType.html&quot;}, '*');"><code>exprType</code></a>, <a class="wiki-source-link" href="../../source/src/backend/nodes/nodeFuncs.c.html#L300" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__exprTypmod.html&quot;}, '*');"><code>exprTypmod</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/parser/parse_expr.c.html#L3736" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_expr_c__transformJsonObjectConstructor.html&quot;}, '*');"><code>transformJsonObjectConstructor</code></a> at <code>src/backend/parser/parse_expr.c:3764:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__parser__parse_expr_c__makeJsonConstructorExpr.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_expr_c__makeJsonConstructorExpr.html&quot;, &quot;source&quot;: &quot;source/src/backend/parser/parse_expr.c.html#L3676&quot;}, '*');"><code>symbol:src/backend/parser/parse_expr.c#makeJsonConstructorExpr</code></a>), <a class="wiki-source-link" href="../../source/src/backend/parser/parse_expr.c.html#L3789" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_expr_c__transformJsonArrayQueryConstructor.html&quot;}, '*');"><code>transformJsonArrayQueryConstructor</code></a> at <code>src/backend/parser/parse_expr.c:3919:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__parser__parse_expr_c__makeJsonConstructorExpr.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_expr_c__makeJsonConstructorExpr.html&quot;, &quot;source&quot;: &quot;source/src/backend/parser/parse_expr.c.html#L3676&quot;}, '*');"><code>symbol:src/backend/parser/parse_expr.c#makeJsonConstructorExpr</code></a>), <a class="wiki-source-link" href="../../source/src/backend/parser/parse_expr.c.html#L3932" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_expr_c__transformJsonAggConstructor.html&quot;}, '*');"><code>transformJsonAggConstructor</code></a> at <code>src/backend/parser/parse_expr.c:4004:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__parser__parse_expr_c__makeJsonConstructorExpr.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_expr_c__makeJsonConstructorExpr.html&quot;, &quot;source&quot;: &quot;source/src/backend/parser/parse_expr.c.html#L3676&quot;}, '*');"><code>symbol:src/backend/parser/parse_expr.c#makeJsonConstructorExpr</code></a>), <a class="wiki-source-link" href="../../source/src/backend/parser/parse_expr.c.html#L4120" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_expr_c__transformJsonArrayConstructor.html&quot;}, '*');"><code>transformJsonArrayConstructor</code></a> at <code>src/backend/parser/parse_expr.c:4145:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__parser__parse_expr_c__makeJsonConstructorExpr.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_expr_c__makeJsonConstructorExpr.html&quot;, &quot;source&quot;: &quot;source/src/backend/parser/parse_expr.c.html#L3676&quot;}, '*');"><code>symbol:src/backend/parser/parse_expr.c#makeJsonConstructorExpr</code></a>), <a class="wiki-source-link" href="../../source/src/backend/parser/parse_expr.c.html#L4274" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_expr_c__transformJsonParseExpr.html&quot;}, '*');"><code>transformJsonParseExpr</code></a> at <code>src/backend/parser/parse_expr.c:4311:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__parser__parse_expr_c__makeJsonConstructorExpr.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_expr_c__makeJsonConstructorExpr.html&quot;, &quot;source&quot;: &quot;source/src/backend/parser/parse_expr.c.html#L3676&quot;}, '*');"><code>symbol:src/backend/parser/parse_expr.c#makeJsonConstructorExpr</code></a>), <a class="wiki-source-link" href="../../source/src/backend/parser/parse_expr.c.html#L4323" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_expr_c__transformJsonScalarExpr.html&quot;}, '*');"><code>transformJsonScalarExpr</code></a> at <code>src/backend/parser/parse_expr.c:4335:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__parser__parse_expr_c__makeJsonConstructorExpr.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_expr_c__makeJsonConstructorExpr.html&quot;, &quot;source&quot;: &quot;source/src/backend/parser/parse_expr.c.html#L3676&quot;}, '*');"><code>symbol:src/backend/parser/parse_expr.c#makeJsonConstructorExpr</code></a>), <a class="wiki-source-link" href="../../source/src/backend/parser/parse_expr.c.html#L4346" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_expr_c__transformJsonSerializeExpr.html&quot;}, '*');"><code>transformJsonSerializeExpr</code></a> at <code>src/backend/parser/parse_expr.c:4384:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__parser__parse_expr_c__makeJsonConstructorExpr.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_expr_c__makeJsonConstructorExpr.html&quot;, &quot;source&quot;: &quot;source/src/backend/parser/parse_expr.c.html#L3676&quot;}, '*');"><code>symbol:src/backend/parser/parse_expr.c#makeJsonConstructorExpr</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/nodes/nodes.h.html#L159" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/nodes.h.html&quot;}, '*');"><code>makeNode</code></a> at <code>src/backend/parser/parse_expr.c:3681:32</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/nodes/nodes.h.html#L159" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/nodes.h.html&quot;}, '*');"><code>makeNode</code></a> at <code>src/backend/parser/parse_expr.c:3701:23</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/nodes/nodeFuncs.c.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__exprType.html&quot;}, '*');"><code>exprType</code></a> at <code>src/backend/parser/parse_expr.c:3703:17</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__nodeFuncs_c__exprType.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__exprType.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/nodeFuncs.c.html#L41&quot;}, '*');"><code>symbol:src/backend/nodes/nodeFuncs.c#exprType</code></a>), <a class="wiki-source-link" href="../../source/src/backend/nodes/nodeFuncs.c.html#L300" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__exprTypmod.html&quot;}, '*');"><code>exprTypmod</code></a> at <code>src/backend/parser/parse_expr.c:3704:18</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__nodeFuncs_c__exprTypmod.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__exprTypmod.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/nodeFuncs.c.html#L300&quot;}, '*');"><code>symbol:src/backend/nodes/nodeFuncs.c#exprTypmod</code></a>), <a class="wiki-source-link" href="../../source/src/backend/nodes/nodeFuncs.c.html#L820" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__exprCollation.html&quot;}, '*');"><code>exprCollation</code></a> at <code>src/backend/parser/parse_expr.c:3705:20</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__nodeFuncs_c__exprCollation.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__exprCollation.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/nodeFuncs.c.html#L820&quot;}, '*');"><code>symbol:src/backend/nodes/nodeFuncs.c#exprCollation</code></a>), <a class="wiki-source-link" href="../../source/src/include/nodes/nodes.h.html#L159" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/nodes.h.html&quot;}, '*');"><code>makeNode</code></a> at <code>src/backend/parser/parse_expr.c:3711:23</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/parser/parse_expr.c.html#L3612" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_expr_c__coerceJsonFuncExpr.html&quot;}, '*');"><code>coerceJsonFuncExpr</code></a> at <code>src/backend/parser/parse_expr.c:3721:13</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__parser__parse_expr_c__coerceJsonFuncExpr.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_expr_c__coerceJsonFuncExpr.html&quot;, &quot;source&quot;: &quot;source/src/backend/parser/parse_expr.c.html#L3612&quot;}, '*');"><code>symbol:src/backend/parser/parse_expr.c#coerceJsonFuncExpr</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/include/nodes/primnodes.h.html#L1372" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__CaseTestExpr.html&quot;}, '*');"><code>CaseTestExpr</code></a>, <a class="wiki-source-link" href="../../source/src/include/nodes/primnodes.h.html#L189" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__Expr.html&quot;}, '*');"><code>Expr</code></a>, <a class="wiki-source-link" href="../../source/src/include/nodes/primnodes.h.html#L1730" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__JsonConstructorExpr.html&quot;}, '*');"><code>JsonConstructorExpr</code></a>, <a class="wiki-source-link" href="../../source/src/include/nodes/primnodes.h.html#L1700" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/primnodes.h.html&quot;}, '*');"><code>JsonConstructorType</code></a>, <a class="wiki-source-link" href="../../source/src/include/nodes/primnodes.h.html#L1672" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__JsonReturning.html&quot;}, '*');"><code>JsonReturning</code></a>, <code>List</code>, <code>Node</code>, <code>ParseState</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>static Node *
+makeJsonConstructorExpr(ParseState *pstate, JsonConstructorType type,
+						List *args, Expr *fexpr, JsonReturning *returning,
+						bool unique, bool absent_on_null, int location)
+{
+	JsonConstructorExpr *jsctor = makeNode(JsonConstructorExpr);
+	Node	   *placeholder;
+	Node	   *coercion;
+
+	jsctor-&gt;args = args;
+	jsctor-&gt;func = fexpr;
+	jsctor-&gt;type = type;
+	jsctor-&gt;returning = returning;
+	jsctor-&gt;unique = unique;
+	jsctor-&gt;absent_on_null = absent_on_null;
+	jsctor-&gt;location = location;
+
+	/*
+	 * Coerce to the RETURNING type and format, if needed.  We abuse
+	 * CaseTestExpr here as placeholder to pass the result of either
+	 * evaluating &#x27;fexpr&#x27; or whatever is produced by ExecEvalJsonConstructor()
+	 * that is of type JSON or JSONB to the coercion function.
+	 */
+	if (fexpr)
+	{
+		CaseTestExpr *cte = makeNode(CaseTestExpr);
+
+		cte-&gt;typeId = exprType((Node *) fexpr);
+		cte-&gt;typeMod = exprTypmod((Node *) fexpr);
+		cte-&gt;collation = exprCollation((Node *) fexpr);
+
+		placeholder = (Node *) cte;
+	}
+	else
+	{
+		CaseTestExpr *cte = makeNode(CaseTestExpr);
+
+		cte-&gt;typeId = returning-&gt;format-&gt;format_type == JS_FORMAT_JSONB ?
+			JSONBOID : JSONOID;
+		cte-&gt;typeMod = -1;
+		cte-&gt;collation = InvalidOid;
+
+		placeholder = (Node *) cte;
+	}
+
+	coercion = coerceJsonFuncExpr(pstate, placeholder, returning, true);
+
+	if (coercion != placeholder)
+		jsctor-&gt;coercion = (Expr *) coercion;
+
+	return (Node *) jsctor;
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

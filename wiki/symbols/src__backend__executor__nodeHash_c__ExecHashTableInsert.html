@@ -1,0 +1,135 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__executor__nodeHash_c__ExecHashTableInsert.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/executor/nodeHash.c.html#L1773" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecHashTableInsert.html&quot;}, '*');">ExecHashTableInsert</a></h1>
+<h2>ソースコード情報</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/executor/nodeHash.c:1773</code></li>
+<li>シグネチャ: <code>void ExecHashTableInsert(HashJoinTable hashtable, TupleTableSlot *slot, uint32 hashvalue)</code></li>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/executor/nodeHashjoin.c.html#L1294" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHashjoin_c__ExecHashJoinNewBatch.html&quot;}, '*');"><code>ExecHashJoinNewBatch</code></a>, <a class="wiki-source-link" href="../../source/src/backend/executor/nodeHash.c.html#L138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__MultiExecPrivateHash.html&quot;}, '*');"><code>MultiExecPrivateHash</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/executor/nodeHash.c.html#L2953" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__dense_alloc.html&quot;}, '*');"><code>dense_alloc</code></a>, <a class="wiki-source-link" href="../../source/src/backend/executor/execTuples.c.html#L2038" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execTuples_c__ExecFetchSlotMinimalTuple.html&quot;}, '*');"><code>ExecFetchSlotMinimalTuple</code></a>, <a class="wiki-source-link" href="../../source/src/backend/executor/nodeHash.c.html#L1985" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecHashGetBucketAndBatch.html&quot;}, '*');"><code>ExecHashGetBucketAndBatch</code></a>, <a class="wiki-source-link" href="../../source/src/backend/executor/nodeHash.c.html#L1054" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecHashIncreaseNumBatches.html&quot;}, '*');"><code>ExecHashIncreaseNumBatches</code></a>, <a class="wiki-source-link" href="../../source/src/backend/executor/nodeHashjoin.c.html#L1586" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHashjoin_c__ExecHashJoinSaveTuple.html&quot;}, '*');"><code>ExecHashJoinSaveTuple</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/common/heaptuple.c.html#L2192" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_free_minimal_tuple.html&quot;}, '*');"><code>heap_free_minimal_tuple</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/executor/nodeHash.c.html#L138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__MultiExecPrivateHash.html&quot;}, '*');"><code>MultiExecPrivateHash</code></a> at <code>src/backend/executor/nodeHash.c:197:5</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__executor__nodeHash_c__ExecHashTableInsert.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecHashTableInsert.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/nodeHash.c.html#L1773&quot;}, '*');"><code>symbol:src/backend/executor/nodeHash.c#ExecHashTableInsert</code></a>), <a class="wiki-source-link" href="../../source/src/backend/executor/nodeHashjoin.c.html#L1294" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHashjoin_c__ExecHashJoinNewBatch.html&quot;}, '*');"><code>ExecHashJoinNewBatch</code></a> at <code>src/backend/executor/nodeHashjoin.c:1406:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__executor__nodeHash_c__ExecHashTableInsert.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecHashTableInsert.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/nodeHash.c.html#L1773&quot;}, '*');"><code>symbol:src/backend/executor/nodeHash.c#ExecHashTableInsert</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/backend/executor/execTuples.c.html#L2038" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execTuples_c__ExecFetchSlotMinimalTuple.html&quot;}, '*');"><code>ExecFetchSlotMinimalTuple</code></a> at <code>src/backend/executor/nodeHash.c:1779:23</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__executor__execTuples_c__ExecFetchSlotMinimalTuple.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execTuples_c__ExecFetchSlotMinimalTuple.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/execTuples.c.html#L2038&quot;}, '*');"><code>symbol:src/backend/executor/execTuples.c#ExecFetchSlotMinimalTuple</code></a>), <a class="wiki-source-link" href="../../source/src/backend/executor/nodeHash.c.html#L1985" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecHashGetBucketAndBatch.html&quot;}, '*');"><code>ExecHashGetBucketAndBatch</code></a> at <code>src/backend/executor/nodeHash.c:1783:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__executor__nodeHash_c__ExecHashGetBucketAndBatch.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecHashGetBucketAndBatch.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/nodeHash.c.html#L1985&quot;}, '*');"><code>symbol:src/backend/executor/nodeHash.c#ExecHashGetBucketAndBatch</code></a>), <a class="wiki-source-link" href="../../source/src/backend/executor/nodeHash.c.html#L2953" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__dense_alloc.html&quot;}, '*');"><code>dense_alloc</code></a> at <code>src/backend/executor/nodeHash.c:1799:31</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__executor__nodeHash_c__dense_alloc.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__dense_alloc.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/nodeHash.c.html#L2953&quot;}, '*');"><code>symbol:src/backend/executor/nodeHash.c#dense_alloc</code></a>), <code>memcpy</code> at <code>src/backend/executor/nodeHash.c:1802:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/executor/hashjoin.h.html#L103" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/executor/hashjoin.h.html&quot;}, '*');"><code>HJTUPLE_MINTUPLE</code></a> at <code>src/backend/executor/nodeHash.c:1802:10</code> (macro), <a class="wiki-source-link" href="../../source/src/include/access/htup_details.h.html#L862" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__htup_details_h__HeapTupleHeaderClearMatch.html&quot;}, '*');"><code>HeapTupleHeaderClearMatch</code></a> at <code>src/backend/executor/nodeHash.c:1810:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/executor/hashjoin.h.html#L103" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/executor/hashjoin.h.html&quot;}, '*');"><code>HJTUPLE_MINTUPLE</code></a> at <code>src/backend/executor/nodeHash.c:1810:29</code> (macro), <a class="wiki-source-link" href="../../source/src/backend/executor/nodeHash.c.html#L1054" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecHashIncreaseNumBatches.html&quot;}, '*');"><code>ExecHashIncreaseNumBatches</code></a> at <code>src/backend/executor/nodeHash.c:1842:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__executor__nodeHash_c__ExecHashIncreaseNumBatches.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecHashIncreaseNumBatches.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/nodeHash.c.html#L1054&quot;}, '*');"><code>symbol:src/backend/executor/nodeHash.c#ExecHashIncreaseNumBatches</code></a>), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/executor/nodeHash.c:1849:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/executor/nodeHashjoin.c.html#L1586" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHashjoin_c__ExecHashJoinSaveTuple.html&quot;}, '*');"><code>ExecHashJoinSaveTuple</code></a> at <code>src/backend/executor/nodeHash.c:1850:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__executor__nodeHashjoin_c__ExecHashJoinSaveTuple.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHashjoin_c__ExecHashJoinSaveTuple.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/nodeHashjoin.c.html#L1586&quot;}, '*');"><code>symbol:src/backend/executor/nodeHashjoin.c#ExecHashJoinSaveTuple</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/common/heaptuple.c.html#L2192" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_free_minimal_tuple.html&quot;}, '*');"><code>heap_free_minimal_tuple</code></a> at <code>src/backend/executor/nodeHash.c:1857:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__common__heaptuple_c__heap_free_minimal_tuple.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_free_minimal_tuple.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/common/heaptuple.c.html#L2192&quot;}, '*');"><code>symbol:src/backend/access/common/heaptuple.c#heap_free_minimal_tuple</code></a>)</li>
+<li>関連型: <code>HashJoinTable</code>, <a class="wiki-source-link" href="../../source/src/include/nodes/execnodes.h.html#L2225" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__HashJoinTuple.html&quot;}, '*');"><code>HashJoinTuple</code></a>, <a class="wiki-source-link" href="../../source/src/include/access/htup.h.html#L27" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__htup_h__MinimalTuple.html&quot;}, '*');"><code>MinimalTuple</code></a>, <code>TupleTableSlot</code>, <code>uint32</code>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__when.html&quot;}, '*');"><code>when</code></a></li>
+<li>複雑度: <code>high</code> (score 21)</li>
+</ul>
+<h3>ソース抜粋</h3>
+<pre><code>void
+ExecHashTableInsert(HashJoinTable hashtable,
+					TupleTableSlot *slot,
+					uint32 hashvalue)
+{
+	bool		shouldFree;
+	MinimalTuple tuple = ExecFetchSlotMinimalTuple(slot, &amp;shouldFree);
+	int			bucketno;
+	int			batchno;
+
+	ExecHashGetBucketAndBatch(hashtable, hashvalue,
+							  &amp;bucketno, &amp;batchno);
+
+	/*
+	 * decide whether to put the tuple in the hash table or a temp file
+	 */
+	if (batchno == hashtable-&gt;curbatch)
+	{
+		/*
+		 * put the tuple in hash table
+		 */
+		HashJoinTuple hashTuple;
+		int			hashTupleSize;
+
+		/* Create the HashJoinTuple */
+		hashTupleSize = HJTUPLE_OVERHEAD + tuple-&gt;t_len;
+		hashTuple = (HashJoinTuple) dense_alloc(hashtable, hashTupleSize);
+
+		hashTuple-&gt;hashvalue = hashvalue;
+		memcpy(HJTUPLE_MINTUPLE(hashTuple), tuple, tuple-&gt;t_len);
+
+		/*
+		 * We always reset the tuple-matched flag on insertion.  This is okay
+		 * even when reloading a tuple from a batch file, since the tuple
+		 * could not possibly have been matched to an outer tuple before it
+		 * went into the batch file.
+		 */
+		HeapTupleHeaderClearMatch(HJTUPLE_MINTUPLE(hashTuple));
+
+		/* Push it onto the front of the bucket&#x27;s list */
+		hashTuple-&gt;next.unshared = hashtable-&gt;buckets.unshared[bucketno];
+		hashtable-&gt;buckets.unshared[bucketno] = hashTuple;
+
+		/*
+		 * Increase the (optimal) number of buckets if we just exceeded the
+		 * NTUP_PER_BUCKET threshold, but only when there&#x27;s still a single
+		 * batch.  Note that totalTuples - skewTuples is a reliable indicator
+		 * of the hash table&#x27;s size only as long as there&#x27;s just one batch.
+		 */
+		if (hashtable-&gt;nbatch == 1 &amp;&amp;
+			(hashtable-&gt;totalTuples - hashtable-&gt;skewTuples) &gt;
+			(hashtable-&gt;nbuckets_optimal * NTUP_PER_BUCKET))
+		{
+			/* Guard against integer overflow and alloc size overflow */
+			if (hashtable-&gt;nbuckets_optimal &lt;= INT_MAX / 2 &amp;&amp;
+				hashtable-&gt;nbuckets_optimal * 2 &lt;= MaxAllocSize / sizeof(HashJoinTuple))
+			{
+				hashtable-&gt;nbuckets_optimal *= 2;
+				hashtable-&gt;log2_nbuckets_optimal += 1;
+			}</code></pre>
+<h2>目的</h2>
+<p>入力タプルと対応するハッシュ値を受け取り、それを現在のバッチに応じてインメモリハッシュテーブルまたは一時ファイルへ振り分けて挿入する。</p>
+<h2>入力と出力</h2>
+<ul>
+<li>引数:</li>
+<li><code>HashJoinTable hashtable</code>: 挿入先のハッシュ結合テーブル構造体。</li>
+<li><code>TupleTableSlot *slot</code>: 挿入対象のタプルを格納するタプルテーブルスロット。</li>
+<li><code>uint32 hashvalue</code>: 入力タプルのハッシュ値。</li>
+<li>戻り値: なし (<code>void</code>)</li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<ul>
+<li>タプルがハッシュテーブルに新規挿入される際、タプルのマッチフラグは常にクリアされる。</li>
+<li>一時ファイルへ保存する分岐では、対象のバッチ番号が現在のバッチ番号よりも大きい (<code>batchno &gt; hashtable-&gt;curbatch</code>) ことが前提となる。</li>
+</ul>
+<h2>アルゴリズムまたは振る舞い</h2>
+<p>1. <strong>タプルとバケット/バッチの取得</strong>:</p>
+<ul>
+<li>入力スロットからミニマルタプル（<a class="wiki-source-link" href="../../source/src/include/access/htup.h.html#L27" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__htup_h__MinimalTuple.html&quot;}, '*');"><code>MinimalTuple</code></a>）を取得する。必要に応じて <code>shouldFree</code> フラグが立つ。</li>
+<li>ハッシュ値 (<code>hashvalue</code>) をもとに、<a class="wiki-source-link" href="../../source/src/backend/executor/nodeHash.c.html#L1985" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecHashGetBucketAndBatch.html&quot;}, '*');"><code>ExecHashGetBucketAndBatch</code></a> を呼び出して格納すべきバケット番号 (<code>bucketno</code>) とバッチ番号 (<code>batchno</code>) を計算する。</li>
+</ul>
+<p>2. <strong>バッチ判定と分岐</strong>:</p>
+<ul>
+<li><strong>インメモリハッシュテーブルへの挿入 (<code>batchno == hashtable-&gt;curbatch</code>)</strong>:</li>
+<li>タプルサイズとオーバーヘッドから <code>hashTupleSize</code> を算出し、<a class="wiki-source-link" href="../../source/src/backend/executor/nodeHash.c.html#L2953" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__dense_alloc.html&quot;}, '*');"><code>dense_alloc</code></a> を用いてハッシュ結合用タプル領域を確保する。</li>
+<li>ハッシュ値を設定し、タプルデータをコピーする。</li>
+<li><a class="wiki-source-link" href="../../source/src/include/access/htup_details.h.html#L862" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__htup_details_h__HeapTupleHeaderClearMatch.html&quot;}, '*');"><code>HeapTupleHeaderClearMatch</code></a> を呼び出して、挿入するタプルのマッチフラグをクリアする。</li>
+<li>該当バケットの先頭に新しいハッシュタプルをチェインとして追加する。</li>
+<li>バッチ数が1であり、かつスキュータプルを除いたタプル数が最適バケット数の閾値 (<a class="wiki-source-link" href="../../source/src/backend/executor/nodeHash.c.html#L680" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeHash.c.html&quot;}, '*');"><code>NTUP_PER_BUCKET</code></a>) を超過した場合、整数オーバーホールやアロケーションサイズの制限に抵触しない限り、最適バケット数 (<code>nbuckets_optimal</code>) とその対数表現を倍増させる。</li>
+<li>使用メモリ量 (<code>spaceUsed</code>) を更新し、ピーク値を更新する。さらに許可されたメモリ上限 (<code>spaceAllowed</code>) を超えた場合は、<a class="wiki-source-link" href="../../source/src/backend/executor/nodeHash.c.html#L1054" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__ExecHashIncreaseNumBatches.html&quot;}, '*');"><code>ExecHashIncreaseNumBatches</code></a> を呼び出してバッチ数を増加させる。</li>
+<li><strong>一時ファイルへの退避 (<code>batchno != hashtable-&gt;curbatch</code>)</strong>:</li>
+<li><code>batchno &gt; hashtable-&gt;curbatch</code> であることをアサートで確認した後、後続バッチ用の内部一時ファイルへ <a class="wiki-source-link" href="../../source/src/backend/executor/nodeHashjoin.c.html#L1586" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHashjoin_c__ExecHashJoinSaveTuple.html&quot;}, '*');"><code>ExecHashJoinSaveTuple</code></a> を用いてタプルを保存する。</li>
+</ul>
+<p>3. <strong>クリーンアップ</strong>:</p>
+<ul>
+<li>スロットからの取得時に割り当てが必要と判定された場合 (<code>shouldFree</code> が真）、<a class="wiki-source-link" href="../../source/src/backend/access/common/heaptuple.c.html#L2192" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_free_minimal_tuple.html&quot;}, '*');"><code>heap_free_minimal_tuple</code></a> を呼び出してミニマルタプルを解放する。</li>
+</ul>
+<h2>失敗モードと境界条件</h2>
+<ul>
+<li>メモリ使用量が許容量を超過した際の境界条件として、<code>spaceUsed</code> と最適バケット分のメモリサイズの和が <code>spaceAllowed</code> を超えると、バッチ数が動的に増加する。</li>
+<li>最適バケット数の倍増時には、整数オーバーフロー (<code>INT_MAX / 2</code>) およびアロケーションサイズ制限 (<code>MaxAllocSize</code>) を超えないかどうかのガード条件が評価される。</li>
+</ul>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>挿入時にタプルマッチフラグを常にリセットしているのは、バッチファイルからタプルを再ロードする場合であっても、バッチファイル行きになる前に外側タプルとマッチしているはずがないため問題ない。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

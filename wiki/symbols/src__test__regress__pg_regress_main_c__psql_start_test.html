@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__test__regress__pg_regress_main_c__psql_start_test.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/test/regress/pg_regress_main.c.html#L28" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__test__regress__pg_regress_main_c__psql_start_test.html&quot;}, '*');">psql_start_test</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/test/regress/pg_regress_main.c:28</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__test__regress.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__test__regress.html&quot;, &quot;source&quot;: &quot;source/src/test/regress/pg_regress.c.html&quot;}, '*');"><code>module:src/test/regress</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static PID_TYPE psql_start_test(const char *testname, _stringlist **resultfiles, _stringlist **expectfiles, _stringlist **tags)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>const char *testname</code>, <code>_stringlist **resultfiles</code>, <code>_stringlist **expectfiles</code>, <code>_stringlist **tags</code></li>
+<li>戻り値: <a class="wiki-source-link" href="../../source/src/test/regress/pg_regress.h.html#L14" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/test/regress/pg_regress.h.html&quot;}, '*');"><code>PID_TYPE</code></a></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 18)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: なし</li>
+<li>呼び出し先: <code>add_stringlist_item</code>, <a class="wiki-source-link" href="../../source/src/common/stringinfo.c.html#L144" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__stringinfo_c__appendStringInfo.html&quot;}, '*');"><code>appendStringInfo</code></a>, <a class="wiki-source-link" href="../../source/src/test/regress/pg_regress.c.html#L1317" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__test__regress__pg_regress_c__file_exists.html&quot;}, '*');"><code>file_exists</code></a>, <a class="wiki-source-link" href="../../source/src/common/stringinfo.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__stringinfo_c__initStringInfo.html&quot;}, '*');"><code>initStringInfo</code></a>, <a class="wiki-source-link" href="../../source/src/common/psprintf.c.html#L42" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__psprintf_c__psprintf.html&quot;}, '*');"><code>psprintf</code></a>, <a class="wiki-source-link" href="../../source/src/test/regress/pg_regress.c.html#L1214" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__test__regress__pg_regress_c__spawn_process.html&quot;}, '*');"><code>spawn_process</code></a></li>
+<li>呼び出し元サイト: なし</li>
+<li>呼び出しサイト: <code>snprintf</code> at <code>src/test/regress/pg_regress_main.c:47:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/test/regress/pg_regress.c.html#L1317" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__test__regress__pg_regress_c__file_exists.html&quot;}, '*');"><code>file_exists</code></a> at <code>src/test/regress/pg_regress_main.c:49:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__test__regress__pg_regress_c__file_exists.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__test__regress__pg_regress_c__file_exists.html&quot;, &quot;source&quot;: &quot;source/src/test/regress/pg_regress.c.html#L1317&quot;}, '*');"><code>symbol:src/test/regress/pg_regress.c#file_exists</code></a>), <code>snprintf</code> at <code>src/test/regress/pg_regress_main.c:50:3</code> (unresolved), <code>snprintf</code> at <code>src/test/regress/pg_regress_main.c:53:2</code> (unresolved), <code>snprintf</code> at <code>src/test/regress/pg_regress_main.c:56:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/test/regress/pg_regress.c.html#L1317" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__test__regress__pg_regress_c__file_exists.html&quot;}, '*');"><code>file_exists</code></a> at <code>src/test/regress/pg_regress_main.c:58:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__test__regress__pg_regress_c__file_exists.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__test__regress__pg_regress_c__file_exists.html&quot;, &quot;source&quot;: &quot;source/src/test/regress/pg_regress.c.html#L1317&quot;}, '*');"><code>symbol:src/test/regress/pg_regress.c#file_exists</code></a>), <code>snprintf</code> at <code>src/test/regress/pg_regress_main.c:59:3</code> (unresolved), <code>add_stringlist_item</code> at <code>src/test/regress/pg_regress_main.c:62:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__test__regress__pg_regress_c__add_stringlist_item.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__test__regress__pg_regress_c__add_stringlist_item.html&quot;, &quot;source&quot;: &quot;source/src/test/regress/pg_regress.c.html#L201&quot;}, '*');"><code>symbol:src/test/regress/pg_regress.c#add_stringlist_item</code></a>), <code>add_stringlist_item</code> at <code>src/test/regress/pg_regress_main.c:63:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__test__regress__pg_regress_c__add_stringlist_item.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__test__regress__pg_regress_c__add_stringlist_item.html&quot;, &quot;source&quot;: &quot;source/src/test/regress/pg_regress.c.html#L201&quot;}, '*');"><code>symbol:src/test/regress/pg_regress.c#add_stringlist_item</code></a>), <a class="wiki-source-link" href="../../source/src/common/stringinfo.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__stringinfo_c__initStringInfo.html&quot;}, '*');"><code>initStringInfo</code></a> at <code>src/test/regress/pg_regress_main.c:65:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__common__stringinfo_c__initStringInfo.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__stringinfo_c__initStringInfo.html&quot;, &quot;source&quot;: &quot;source/src/common/stringinfo.c.html#L96&quot;}, '*');"><code>symbol:src/common/stringinfo.c#initStringInfo</code></a>), <a class="wiki-source-link" href="../../source/src/common/stringinfo.c.html#L144" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__stringinfo_c__appendStringInfo.html&quot;}, '*');"><code>appendStringInfo</code></a> at <code>src/test/regress/pg_regress_main.c:68:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__common__stringinfo_c__appendStringInfo.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__stringinfo_c__appendStringInfo.html&quot;, &quot;source&quot;: &quot;source/src/common/stringinfo.c.html#L144&quot;}, '*');"><code>symbol:src/common/stringinfo.c#appendStringInfo</code></a>), <a class="wiki-source-link" href="../../source/src/common/stringinfo.c.html#L144" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__stringinfo_c__appendStringInfo.html&quot;}, '*');"><code>appendStringInfo</code></a> at <code>src/test/regress/pg_regress_main.c:74:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__common__stringinfo_c__appendStringInfo.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__stringinfo_c__appendStringInfo.html&quot;, &quot;source&quot;: &quot;source/src/common/stringinfo.c.html#L144&quot;}, '*');"><code>symbol:src/common/stringinfo.c#appendStringInfo</code></a>), <a class="wiki-source-link" href="../../source/src/common/psprintf.c.html#L42" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__psprintf_c__psprintf.html&quot;}, '*');"><code>psprintf</code></a> at <code>src/test/regress/pg_regress_main.c:83:15</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__common__psprintf_c__psprintf.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__psprintf_c__psprintf.html&quot;, &quot;source&quot;: &quot;source/src/common/psprintf.c.html#L42&quot;}, '*');"><code>symbol:src/common/psprintf.c#psprintf</code></a>), <a class="wiki-source-link" href="../../source/src/include/port/win32_port.h.html#L542" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/port/win32_port.h.html&quot;}, '*');"><code>setenv</code></a> at <code>src/test/regress/pg_regress_main.c:84:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/snowball/snowball_runtime.h.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/snowball/snowball_runtime.h.html&quot;}, '*');"><code>free</code></a> at <code>src/test/regress/pg_regress_main.c:85:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/test/regress/pg_regress.c.html#L1214" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__test__regress__pg_regress_c__spawn_process.html&quot;}, '*');"><code>spawn_process</code></a> at <code>src/test/regress/pg_regress_main.c:87:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__test__regress__pg_regress_c__spawn_process.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__test__regress__pg_regress_c__spawn_process.html&quot;, &quot;source&quot;: &quot;source/src/test/regress/pg_regress.c.html#L1214&quot;}, '*');"><code>symbol:src/test/regress/pg_regress.c#spawn_process</code></a>), <code>fprintf</code> at <code>src/test/regress/pg_regress_main.c:91:3</code> (unresolved), <code>_</code> at <code>src/test/regress/pg_regress_main.c:91:19</code> (unresolved), <code>exit</code> at <code>src/test/regress/pg_regress_main.c:93:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/port/win32_port.h.html#L543" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/port/win32_port.h.html&quot;}, '*');"><code>unsetenv</code></a> at <code>src/test/regress/pg_regress_main.c:96:2</code> (unresolved), <code>pfree</code> at <code>src/test/regress/pg_regress_main.c:98:2</code> (unresolved, confidence=low)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>_stringlist</code>, <a class="wiki-source-link" href="../../source/src/include/lib/stringinfo.h.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__lib__stringinfo_h__StringInfoData.html&quot;}, '*');"><code>StringInfoData</code></a>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__when.html&quot;}, '*');"><code>when</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static PID_TYPE
+psql_start_test(const char *testname,
+				_stringlist **resultfiles,
+				_stringlist **expectfiles,
+				_stringlist **tags)
+{
+	PID_TYPE	pid;
+	char		infile[MAXPGPATH];
+	char		outfile[MAXPGPATH];
+	char		expectfile[MAXPGPATH];
+	StringInfoData psql_cmd;
+	char	   *appnameenv;
+
+	/*
+	 * Look for files in the output dir first, consistent with a vpath search.
+	 * This is mainly to create more reasonable error messages if the file is
+	 * not found.  It also allows local test overrides when running pg_regress
+	 * outside of the source tree.
+	 */
+	snprintf(infile, sizeof(infile), &quot;%s/sql/%s.sql&quot;,
+			 outputdir, testname);
+	if (!file_exists(infile))
+		snprintf(infile, sizeof(infile), &quot;%s/sql/%s.sql&quot;,
+				 inputdir, testname);
+
+	snprintf(outfile, sizeof(outfile), &quot;%s/results/%s.out&quot;,
+			 outputdir, testname);
+
+	snprintf(expectfile, sizeof(expectfile), &quot;%s/expected/%s.out&quot;,
+			 expecteddir, testname);
+	if (!file_exists(expectfile))
+		snprintf(expectfile, sizeof(expectfile), &quot;%s/expected/%s.out&quot;,
+				 inputdir, testname);
+
+	add_stringlist_item(resultfiles, outfile);
+	add_stringlist_item(expectfiles, expectfile);
+
+	initStringInfo(&amp;psql_cmd);
+
+	if (launcher)
+		appendStringInfo(&amp;psql_cmd, &quot;%s &quot;, launcher);
+
+	/*
+	 * Use HIDE_TABLEAM to hide different AMs to allow to use regression tests
+	 * against different AMs without unnecessary differences.
+	 */
+	appendStringInfo(&amp;psql_cmd,
+					 &quot;\&quot;%s%spsql\&quot; -X -a -q -d \&quot;%s\&quot; %s &lt; \&quot;%s\&quot; &gt; \&quot;%s\&quot; 2&gt;&amp;1&quot;,
+					 bindir ? bindir : &quot;&quot;,
+					 bindir ? &quot;/&quot; : &quot;&quot;,
+					 dblist-&gt;str,
+					 &quot;-v HIDE_TABLEAM=on -v HIDE_TOAST_COMPRESSION=on&quot;,
+					 infile,
+					 outfile);
+
+	appnameenv = psprintf(&quot;pg_regress/%s&quot;, testname);
+	setenv(&quot;PGAPPNAME&quot;, appnameenv, 1);
+	free(appnameenv);
+
+	pid = spawn_process(psql_cmd.data);</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

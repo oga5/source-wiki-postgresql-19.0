@@ -1,0 +1,74 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__postmaster__postmaster_c__checkControlFile.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1>checkControlFile</h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/postmaster/postmaster.c:1528</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__postmaster.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__postmaster.html&quot;, &quot;source&quot;: &quot;source/src/backend/postmaster/autovacuum.c.html&quot;}, '*');"><code>module:src/backend/postmaster</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static void checkControlFile(void)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>medium</code> (score 6)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/postmaster/postmaster.c.html#L495" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__postmaster_c__PostmasterMain.html&quot;}, '*');"><code>PostmasterMain</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/storage/file/fd.c.html#L2630" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__fd_c__AllocateFile.html&quot;}, '*');"><code>AllocateFile</code></a>, <a class="wiki-source-link" href="../../source/src/backend/postmaster/postmaster.c.html#L3700" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__postmaster_c__ExitPostmaster.html&quot;}, '*');"><code>ExitPostmaster</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/file/fd.c.html#L2829" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__fd_c__FreeFile.html&quot;}, '*');"><code>FreeFile</code></a>, <code>write_stderr</code></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/postmaster/postmaster.c.html#L495" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__postmaster_c__PostmasterMain.html&quot;}, '*');"><code>PostmasterMain</code></a> at <code>src/backend/postmaster/postmaster.c:836:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__postmaster__postmaster_c__checkControlFile.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__postmaster_c__checkControlFile.html&quot;, &quot;source&quot;: &quot;source/src/backend/postmaster/postmaster.c.html#L1528&quot;}, '*');"><code>symbol:src/backend/postmaster/postmaster.c#checkControlFile</code></a>)</li>
+<li>呼び出しサイト: <code>snprintf</code> at <code>src/backend/postmaster/postmaster.c:1534:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/storage/file/fd.c.html#L2630" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__fd_c__AllocateFile.html&quot;}, '*');"><code>AllocateFile</code></a> at <code>src/backend/postmaster/postmaster.c:1536:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__file__fd_c__AllocateFile.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__fd_c__AllocateFile.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/file/fd.c.html#L2630&quot;}, '*');"><code>symbol:src/backend/storage/file/fd.c#AllocateFile</code></a>), <code>write_stderr</code> at <code>src/backend/postmaster/postmaster.c:1539:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__write_stderr.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__write_stderr.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L4250&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#write_stderr</code></a>), <a class="wiki-source-link" href="../../source/src/backend/postmaster/postmaster.c.html#L3700" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__postmaster_c__ExitPostmaster.html&quot;}, '*');"><code>ExitPostmaster</code></a> at <code>src/backend/postmaster/postmaster.c:1543:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__postmaster__postmaster_c__ExitPostmaster.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__postmaster_c__ExitPostmaster.html&quot;, &quot;source&quot;: &quot;source/src/backend/postmaster/postmaster.c.html#L3700&quot;}, '*');"><code>symbol:src/backend/postmaster/postmaster.c#ExitPostmaster</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/file/fd.c.html#L2829" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__fd_c__FreeFile.html&quot;}, '*');"><code>FreeFile</code></a> at <code>src/backend/postmaster/postmaster.c:1545:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__file__fd_c__FreeFile.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__fd_c__FreeFile.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/file/fd.c.html#L2829&quot;}, '*');"><code>symbol:src/backend/storage/file/fd.c#FreeFile</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p>なし</p>
+<h2>ソース抜粋</h2>
+<pre><code>static void
+checkControlFile(void)
+{
+	char		path[MAXPGPATH];
+	FILE	   *fp;
+
+	snprintf(path, sizeof(path), &quot;%s/%s&quot;, DataDir, XLOG_CONTROL_FILE);
+
+	fp = AllocateFile(path, PG_BINARY_R);
+	if (fp == NULL)
+	{
+		write_stderr(&quot;%s: could not find the database system\n&quot;
+					 &quot;Expected to find it in the directory \&quot;%s\&quot;,\n&quot;
+					 &quot;but could not open file \&quot;%s\&quot;: %m\n&quot;,
+					 progname, DataDir, path);
+		ExitPostmaster(2);
+	}
+	FreeFile(fp);
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

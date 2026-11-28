@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__storage__ipc__waiteventset_c__ModifyWaitEvent.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/storage/ipc/waiteventset.c.html#L655" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__ModifyWaitEvent.html&quot;}, '*');">ModifyWaitEvent</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/storage/ipc/waiteventset.c:655</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__storage__ipc.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__storage__ipc.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/barrier.c.html&quot;}, '*');"><code>module:src/backend/storage/ipc</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>void ModifyWaitEvent(WaitEventSet *set, int pos, uint32 events, Latch *latch)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>WaitEventSet *set</code>, <code>int pos</code>, <code>uint32 events</code>, <code>Latch *latch</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 35)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/libpq/pqcomm.c.html#L2056" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__pq_check_connection.html&quot;}, '*');"><code>pq_check_connection</code></a>, <a class="wiki-source-link" href="../../source/src/backend/libpq/be-secure.c.html#L182" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure_c__secure_read.html&quot;}, '*');"><code>secure_read</code></a>, <a class="wiki-source-link" href="../../source/src/backend/libpq/be-secure.c.html#L308" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure_c__secure_write.html&quot;}, '*');"><code>secure_write</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/init/miscinit.c.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__SwitchBackToLocalLatch.html&quot;}, '*');"><code>SwitchBackToLocalLatch</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/init/miscinit.c.html#L215" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__SwitchToSharedLatch.html&quot;}, '*');"><code>SwitchToSharedLatch</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/latch.c.html#L171" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__latch_c__WaitLatch.html&quot;}, '*');"><code>WaitLatch</code></a>, <a class="wiki-source-link" href="../../source/src/backend/replication/walsender.c.html#L4089" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__WalSndWait.html&quot;}, '*');"><code>WalSndWait</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/waiteventset.c.html#L737" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__WaitEventAdjustEpoll.html&quot;}, '*');"><code>WaitEventAdjustEpoll</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/waiteventset.c.html#L876" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__WaitEventAdjustKqueue.html&quot;}, '*');"><code>WaitEventAdjustKqueue</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/waiteventset.c.html#L789" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__WaitEventAdjustPoll.html&quot;}, '*');"><code>WaitEventAdjustPoll</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/waiteventset.c.html#L984" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__WaitEventAdjustWin32.html&quot;}, '*');"><code>WaitEventAdjustWin32</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/libpq/be-secure.c.html#L182" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure_c__secure_read.html&quot;}, '*');"><code>secure_read</code></a> at <code>src/backend/libpq/be-secure.c:220:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__ipc__waiteventset_c__ModifyWaitEvent.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__ModifyWaitEvent.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/waiteventset.c.html#L655&quot;}, '*');"><code>symbol:src/backend/storage/ipc/waiteventset.c#ModifyWaitEvent</code></a>), <a class="wiki-source-link" href="../../source/src/backend/libpq/be-secure.c.html#L308" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__be-secure_c__secure_write.html&quot;}, '*');"><code>secure_write</code></a> at <code>src/backend/libpq/be-secure.c:345:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__ipc__waiteventset_c__ModifyWaitEvent.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__ModifyWaitEvent.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/waiteventset.c.html#L655&quot;}, '*');"><code>symbol:src/backend/storage/ipc/waiteventset.c#ModifyWaitEvent</code></a>), <a class="wiki-source-link" href="../../source/src/backend/libpq/pqcomm.c.html#L2056" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__pq_check_connection.html&quot;}, '*');"><code>pq_check_connection</code></a> at <code>src/backend/libpq/pqcomm.c:2066:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__ipc__waiteventset_c__ModifyWaitEvent.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__ModifyWaitEvent.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/waiteventset.c.html#L655&quot;}, '*');"><code>symbol:src/backend/storage/ipc/waiteventset.c#ModifyWaitEvent</code></a>), <a class="wiki-source-link" href="../../source/src/backend/replication/walsender.c.html#L4089" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walsender_c__WalSndWait.html&quot;}, '*');"><code>WalSndWait</code></a> at <code>src/backend/replication/walsender.c:4094:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__ipc__waiteventset_c__ModifyWaitEvent.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__ModifyWaitEvent.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/waiteventset.c.html#L655&quot;}, '*');"><code>symbol:src/backend/storage/ipc/waiteventset.c#ModifyWaitEvent</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/latch.c.html#L171" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__latch_c__WaitLatch.html&quot;}, '*');"><code>WaitLatch</code></a> at <code>src/backend/storage/ipc/latch.c:189:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__ipc__waiteventset_c__ModifyWaitEvent.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__ModifyWaitEvent.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/waiteventset.c.html#L655&quot;}, '*');"><code>symbol:src/backend/storage/ipc/waiteventset.c#ModifyWaitEvent</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/latch.c.html#L171" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__latch_c__WaitLatch.html&quot;}, '*');"><code>WaitLatch</code></a> at <code>src/backend/storage/ipc/latch.c:192:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__ipc__waiteventset_c__ModifyWaitEvent.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__ModifyWaitEvent.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/waiteventset.c.html#L655&quot;}, '*');"><code>symbol:src/backend/storage/ipc/waiteventset.c#ModifyWaitEvent</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/init/miscinit.c.html#L215" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__SwitchToSharedLatch.html&quot;}, '*');"><code>SwitchToSharedLatch</code></a> at <code>src/backend/utils/init/miscinit.c:224:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__ipc__waiteventset_c__ModifyWaitEvent.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__ModifyWaitEvent.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/waiteventset.c.html#L655&quot;}, '*');"><code>symbol:src/backend/storage/ipc/waiteventset.c#ModifyWaitEvent</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/init/miscinit.c.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__SwitchBackToLocalLatch.html&quot;}, '*');"><code>SwitchBackToLocalLatch</code></a> at <code>src/backend/utils/init/miscinit.c:251:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__ipc__waiteventset_c__ModifyWaitEvent.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__ModifyWaitEvent.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/waiteventset.c.html#L655&quot;}, '*');"><code>symbol:src/backend/storage/ipc/waiteventset.c#ModifyWaitEvent</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/storage/ipc/waiteventset.c:663:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>elog</code></a> at <code>src/backend/storage/ipc/waiteventset.c:680:4</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>elog</code></a> at <code>src/backend/storage/ipc/waiteventset.c:696:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>elog</code></a> at <code>src/backend/storage/ipc/waiteventset.c:704:4</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/waiteventset.c.html#L737" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__WaitEventAdjustEpoll.html&quot;}, '*');"><code>WaitEventAdjustEpoll</code></a> at <code>src/backend/storage/ipc/waiteventset.c:723:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__ipc__waiteventset_c__WaitEventAdjustEpoll.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__WaitEventAdjustEpoll.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/waiteventset.c.html#L737&quot;}, '*');"><code>symbol:src/backend/storage/ipc/waiteventset.c#WaitEventAdjustEpoll</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/waiteventset.c.html#L876" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__WaitEventAdjustKqueue.html&quot;}, '*');"><code>WaitEventAdjustKqueue</code></a> at <code>src/backend/storage/ipc/waiteventset.c:725:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__ipc__waiteventset_c__WaitEventAdjustKqueue.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__WaitEventAdjustKqueue.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/waiteventset.c.html#L876&quot;}, '*');"><code>symbol:src/backend/storage/ipc/waiteventset.c#WaitEventAdjustKqueue</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/waiteventset.c.html#L789" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__WaitEventAdjustPoll.html&quot;}, '*');"><code>WaitEventAdjustPoll</code></a> at <code>src/backend/storage/ipc/waiteventset.c:727:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__ipc__waiteventset_c__WaitEventAdjustPoll.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__WaitEventAdjustPoll.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/waiteventset.c.html#L789&quot;}, '*');"><code>symbol:src/backend/storage/ipc/waiteventset.c#WaitEventAdjustPoll</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/waiteventset.c.html#L984" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__WaitEventAdjustWin32.html&quot;}, '*');"><code>WaitEventAdjustWin32</code></a> at <code>src/backend/storage/ipc/waiteventset.c:729:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__ipc__waiteventset_c__WaitEventAdjustWin32.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__waiteventset_c__WaitEventAdjustWin32.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/waiteventset.c.html#L984&quot;}, '*');"><code>symbol:src/backend/storage/ipc/waiteventset.c#WaitEventAdjustWin32</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/include/storage/latch.h.html#L115" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__latch_h__Latch.html&quot;}, '*');"><code>Latch</code></a>, <code>uint32</code>, <a class="wiki-source-link" href="../../source/src/include/storage/waiteventset.h.html#L59" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__waiteventset_h__WaitEvent.html&quot;}, '*');"><code>WaitEvent</code></a>, <code>WaitEventSet</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>void
+ModifyWaitEvent(WaitEventSet *set, int pos, uint32 events, Latch *latch)
+{
+	WaitEvent  *event;
+#if defined(WAIT_USE_KQUEUE)
+	int			old_events;
+#endif
+
+	Assert(pos &lt; set-&gt;nevents);
+
+	event = &amp;set-&gt;events[pos];
+#if defined(WAIT_USE_KQUEUE)
+	old_events = event-&gt;events;
+#endif
+
+	/*
+	 * Allow switching between WL_POSTMASTER_DEATH and WL_EXIT_ON_PM_DEATH.
+	 *
+	 * Note that because WL_EXIT_ON_PM_DEATH is mapped to WL_POSTMASTER_DEATH
+	 * in AddWaitEventToSet(), this needs to be checked before the fast-path
+	 * below that checks if &#x27;events&#x27; has changed.
+	 */
+	if (event-&gt;events == WL_POSTMASTER_DEATH)
+	{
+		if (events != WL_POSTMASTER_DEATH &amp;&amp; events != WL_EXIT_ON_PM_DEATH)
+			elog(ERROR, &quot;cannot remove postmaster death event&quot;);
+		set-&gt;exit_on_postmaster_death = ((events &amp; WL_EXIT_ON_PM_DEATH) != 0);
+		return;
+	}
+
+	/*
+	 * If neither the event mask nor the associated latch changes, return
+	 * early. That&#x27;s an important optimization for some sockets, where
+	 * ModifyWaitEvent is frequently used to switch from waiting for reads to
+	 * waiting on writes.
+	 */
+	if (events == event-&gt;events &amp;&amp;
+		(!(event-&gt;events &amp; WL_LATCH_SET) || set-&gt;latch == latch))
+		return;
+
+	if (event-&gt;events &amp; WL_LATCH_SET &amp;&amp; events != event-&gt;events)
+		elog(ERROR, &quot;cannot modify latch event&quot;);
+
+	/* FIXME: validate event mask */
+	event-&gt;events = events;
+
+	if (events == WL_LATCH_SET)
+	{
+		if (latch &amp;&amp; latch-&gt;owner_pid != MyProcPid)
+			elog(ERROR, &quot;cannot wait on a latch owned by another process&quot;);
+		set-&gt;latch = latch;
+
+		/*
+		 * On Unix, we don&#x27;t need to modify the kernel object because the
+		 * underlying pipe (if there is one) is the same for all latches so we
+		 * can return immediately.  On Windows, we need to update our array of
+		 * handles, but we leave the old one in place and tolerate spurious
+		 * wakeups if the latch is disabled.
+		 */
+#if defined(WAIT_USE_WIN32)</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__bin__pg_dump__pg_backup_archiver_c__CloneArchive.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_backup_archiver.c.html#L5203" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_archiver_c__CloneArchive.html&quot;}, '*');">CloneArchive</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/bin/pg_dump/pg_backup_archiver.c:5203</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__bin__pg_dump.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__bin__pg_dump.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_dump/common.c.html&quot;}, '*');"><code>module:src/bin/pg_dump</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>ArchiveHandle * CloneArchive(ArchiveHandle *AH)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>ArchiveHandle *AH</code></li>
+<li>戻り値: <code>ArchiveHandle *</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 18)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/bin/pg_dump/parallel.c.html#L830" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__parallel_c__RunWorker.html&quot;}, '*');"><code>RunWorker</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_backup_archiver.c.html#L3443" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_archiver_c___doSetFixedOutputState.html&quot;}, '*');"><code>_doSetFixedOutputState</code></a>, <a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_backup_db.c.html#L108" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_db_c__ConnectDatabaseAhx.html&quot;}, '*');"><code>ConnectDatabaseAhx</code></a>, <a class="wiki-source-link" href="../../source/src/common/fe_memutils.c.html#L90" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__fe_memutils_c__pg_strdup.html&quot;}, '*');"><code>pg_strdup</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/bin/pg_dump/parallel.c.html#L830" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__parallel_c__RunWorker.html&quot;}, '*');"><code>RunWorker</code></a> at <code>src/bin/pg_dump/parallel.c:848:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_dump__pg_backup_archiver_c__CloneArchive.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_archiver_c__CloneArchive.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_dump/pg_backup_archiver.c.html#L5203&quot;}, '*');"><code>symbol:src/bin/pg_dump/pg_backup_archiver.c#CloneArchive</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/common/fe_memutils.h.html#L61" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/common/fe_memutils.h.html&quot;}, '*');"><code>pg_malloc_object</code></a> at <code>src/bin/pg_dump/pg_backup_archiver.c:5209:10</code> (unresolved), <code>memcpy</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:5210:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/common/fe_memutils.h.html#L61" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/common/fe_memutils.h.html&quot;}, '*');"><code>pg_malloc_object</code></a> at <code>src/bin/pg_dump/pg_backup_archiver.c:5213:23</code> (unresolved), <code>memcpy</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:5214:2</code> (unresolved), <code>memset</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:5217:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/common/fe_memutils.c.html#L90" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__fe_memutils_c__pg_strdup.html&quot;}, '*');"><code>pg_strdup</code></a> at <code>src/bin/pg_dump/pg_backup_archiver.c:5229:26</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__common__fe_memutils_c__pg_strdup.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__fe_memutils_c__pg_strdup.html&quot;, &quot;source&quot;: &quot;source/src/common/fe_memutils.c.html#L90&quot;}, '*');"><code>symbol:src/common/fe_memutils.c#pg_strdup</code></a>), <a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_backup_db.c.html#L108" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_db_c__ConnectDatabaseAhx.html&quot;}, '*');"><code>ConnectDatabaseAhx</code></a> at <code>src/bin/pg_dump/pg_backup_archiver.c:5248:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_dump__pg_backup_db_c__ConnectDatabaseAhx.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_db_c__ConnectDatabaseAhx.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_dump/pg_backup_db.c.html#L108&quot;}, '*');"><code>symbol:src/bin/pg_dump/pg_backup_db.c#ConnectDatabaseAhx</code></a>), <a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_backup_archiver.c.html#L3443" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_archiver_c___doSetFixedOutputState.html&quot;}, '*');"><code>_doSetFixedOutputState</code></a> at <code>src/bin/pg_dump/pg_backup_archiver.c:5252:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_dump__pg_backup_archiver_c___doSetFixedOutputState.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_archiver_c___doSetFixedOutputState.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_dump/pg_backup_archiver.c.html#L3443&quot;}, '*');"><code>symbol:src/bin/pg_dump/pg_backup_archiver.c#_doSetFixedOutputState</code></a>), <code>clone-&gt;ClonePtr</code> at <code>src/bin/pg_dump/pg_backup_archiver.c:5256:2</code> (indirect), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/bin/pg_dump/pg_backup_archiver.c:5258:2</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>Archive</code>, <code>ArchiveHandle</code>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/ecpglib/ecpglib_extern.h.html#L101" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__ecpglib__ecpglib_extern_h__connection.html&quot;}, '*');"><code>connection</code></a>, <a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_backup.h.html#L97" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_h__RestoreOptions.html&quot;}, '*');"><code>RestoreOptions</code></a>, <code>state</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>ArchiveHandle *
+CloneArchive(ArchiveHandle *AH)
+{
+	ArchiveHandle *clone;
+
+	/* Make a &quot;flat&quot; copy */
+	clone = pg_malloc_object(ArchiveHandle);
+	memcpy(clone, AH, sizeof(ArchiveHandle));
+
+	/* Likewise flat-copy the RestoreOptions, so we can alter them locally */
+	clone-&gt;public.ropt = pg_malloc_object(RestoreOptions);
+	memcpy(clone-&gt;public.ropt, AH-&gt;public.ropt, sizeof(RestoreOptions));
+
+	/* Handle format-independent fields */
+	memset(&amp;(clone-&gt;sqlparse), 0, sizeof(clone-&gt;sqlparse));
+
+	/* The clone will have its own connection, so disregard connection state */
+	clone-&gt;connection = NULL;
+	clone-&gt;connCancel = NULL;
+	clone-&gt;currUser = NULL;
+	clone-&gt;currSchema = NULL;
+	clone-&gt;currTableAm = NULL;
+	clone-&gt;currTablespace = NULL;
+
+	/* savedPassword must be local in case we change it while connecting */
+	if (clone-&gt;savedPassword)
+		clone-&gt;savedPassword = pg_strdup(clone-&gt;savedPassword);
+
+	/* clone has its own error count, too */
+	clone-&gt;public.n_errors = 0;
+
+	/* clones should not share lo_buf */
+	clone-&gt;lo_buf = NULL;
+
+	/*
+	 * Clone connections disregard --transaction-size; they must commit after
+	 * each command so that the results are immediately visible to other
+	 * workers.
+	 */
+	clone-&gt;public.ropt-&gt;txn_size = 0;
+
+	/*
+	 * Connect our new clone object to the database, using the same connection
+	 * parameters used for the original connection.
+	 */
+	ConnectDatabaseAhx((Archive *) clone, &amp;clone-&gt;public.ropt-&gt;cparams, true);
+
+	/* re-establish fixed state */
+	if (AH-&gt;mode == archModeRead)
+		_doSetFixedOutputState(clone);
+	/* in write case, setupDumpWorker will fix up connection state */
+
+	/* Let the format-specific code have a chance too */
+	clone-&gt;ClonePtr(clone);
+
+	Assert(clone-&gt;connection != NULL);
+	return clone;
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

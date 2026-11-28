@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/contrib__postgres_fdw__connection_c__make_new_connection.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/contrib/postgres_fdw/connection.c.html#L392" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__make_new_connection.html&quot;}, '*');">make_new_connection</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>contrib/postgres_fdw/connection.c:392</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/contrib__postgres_fdw.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/contrib__postgres_fdw.html&quot;, &quot;source&quot;: &quot;source/contrib/postgres_fdw/connection.c.html&quot;}, '*');"><code>module:contrib/postgres_fdw</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static void make_new_connection(ConnCacheEntry *entry, UserMapping *user)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>ConnCacheEntry *entry</code>, <code>UserMapping *user</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 16)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <code>GetConnection</code></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/connection.c.html#L642" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__connect_pg_server.html&quot;}, '*');"><code>connect_pg_server</code></a>, <a class="wiki-source-link" href="../../source/src/backend/commands/define.c.html#L92" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__define_c__defGetBoolean.html&quot;}, '*');"><code>defGetBoolean</code></a>, <a class="wiki-source-link" href="../../source/src/backend/foreign/foreign.c.html#L113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__foreign__foreign_c__GetForeignServer.html&quot;}, '*');"><code>GetForeignServer</code></a></li>
+<li>呼び出し元サイト: <code>GetConnection</code> at <code>contrib/postgres_fdw/connection.c:304:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="contrib__postgres_fdw__connection_c__make_new_connection.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__make_new_connection.html&quot;, &quot;source&quot;: &quot;source/contrib/postgres_fdw/connection.c.html#L392&quot;}, '*');"><code>symbol:contrib/postgres_fdw/connection.c#make_new_connection</code></a>), <code>GetConnection</code> at <code>contrib/postgres_fdw/connection.c:373:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="contrib__postgres_fdw__connection_c__make_new_connection.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__make_new_connection.html&quot;, &quot;source&quot;: &quot;source/contrib/postgres_fdw/connection.c.html#L392&quot;}, '*');"><code>symbol:contrib/postgres_fdw/connection.c#make_new_connection</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/backend/foreign/foreign.c.html#L113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__foreign__foreign_c__GetForeignServer.html&quot;}, '*');"><code>GetForeignServer</code></a> at <code>contrib/postgres_fdw/connection.c:395:26</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__foreign__foreign_c__GetForeignServer.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__foreign__foreign_c__GetForeignServer.html&quot;, &quot;source&quot;: &quot;source/src/backend/foreign/foreign.c.html#L113&quot;}, '*');"><code>symbol:src/backend/foreign/foreign.c#GetForeignServer</code></a>), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>contrib/postgres_fdw/connection.c:398:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/syscache.h.html#L118" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/syscache.h.html&quot;}, '*');"><code>GetSysCacheHashValue1</code></a> at <code>contrib/postgres_fdw/connection.c:409:3</code> (macro), <a class="wiki-source-link" href="../../source/src/include/postgres.h.html#L251" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__postgres_h__ObjectIdGetDatum.html&quot;}, '*');"><code>ObjectIdGetDatum</code></a> at <code>contrib/postgres_fdw/connection.c:410:10</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/syscache.h.html#L118" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/syscache.h.html&quot;}, '*');"><code>GetSysCacheHashValue1</code></a> at <code>contrib/postgres_fdw/connection.c:412:3</code> (macro), <a class="wiki-source-link" href="../../source/src/include/postgres.h.html#L251" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__postgres_h__ObjectIdGetDatum.html&quot;}, '*');"><code>ObjectIdGetDatum</code></a> at <code>contrib/postgres_fdw/connection.c:413:10</code> (unresolved), <code>memset</code> at <code>contrib/postgres_fdw/connection.c:414:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L405" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/pg_list.h.html&quot;}, '*');"><code>foreach</code></a> at <code>contrib/postgres_fdw/connection.c:434:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L172" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/pg_list.h.html&quot;}, '*');"><code>lfirst</code></a> at <code>contrib/postgres_fdw/connection.c:436:33</code> (unresolved), <code>strcmp</code> at <code>contrib/postgres_fdw/connection.c:438:7</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/commands/define.c.html#L92" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__define_c__defGetBoolean.html&quot;}, '*');"><code>defGetBoolean</code></a> at <code>contrib/postgres_fdw/connection.c:439:30</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__commands__define_c__defGetBoolean.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__define_c__defGetBoolean.html&quot;, &quot;source&quot;: &quot;source/src/backend/commands/define.c.html#L92&quot;}, '*');"><code>symbol:src/backend/commands/define.c#defGetBoolean</code></a>), <code>strcmp</code> at <code>contrib/postgres_fdw/connection.c:440:12</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/commands/define.c.html#L92" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__define_c__defGetBoolean.html&quot;}, '*');"><code>defGetBoolean</code></a> at <code>contrib/postgres_fdw/connection.c:441:29</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__commands__define_c__defGetBoolean.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__define_c__defGetBoolean.html&quot;, &quot;source&quot;: &quot;source/src/backend/commands/define.c.html#L92&quot;}, '*');"><code>symbol:src/backend/commands/define.c#defGetBoolean</code></a>), <code>strcmp</code> at <code>contrib/postgres_fdw/connection.c:442:12</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/commands/define.c.html#L92" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__define_c__defGetBoolean.html&quot;}, '*');"><code>defGetBoolean</code></a> at <code>contrib/postgres_fdw/connection.c:443:28</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__commands__define_c__defGetBoolean.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__define_c__defGetBoolean.html&quot;, &quot;source&quot;: &quot;source/src/backend/commands/define.c.html#L92&quot;}, '*');"><code>symbol:src/backend/commands/define.c#defGetBoolean</code></a>), <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/connection.c.html#L642" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__connect_pg_server.html&quot;}, '*');"><code>connect_pg_server</code></a> at <code>contrib/postgres_fdw/connection.c:447:16</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="contrib__postgres_fdw__connection_c__connect_pg_server.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__connect_pg_server.html&quot;, &quot;source&quot;: &quot;source/contrib/postgres_fdw/connection.c.html#L642&quot;}, '*');"><code>symbol:contrib/postgres_fdw/connection.c#connect_pg_server</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>elog</code></a> at <code>contrib/postgres_fdw/connection.c:449:2</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/contrib/postgres_fdw/connection.c.html#L56" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__ConnCacheEntry.html&quot;}, '*');"><code>ConnCacheEntry</code></a>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/ecpglib/ecpglib_extern.h.html#L101" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__ecpglib__ecpglib_extern_h__connection.html&quot;}, '*');"><code>connection</code></a>, <a class="wiki-source-link" href="../../source/src/include/nodes/parsenodes.h.html#L841" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__parsenodes_h__DefElem.html&quot;}, '*');"><code>DefElem</code></a>, <a class="wiki-source-link" href="../../source/src/include/foreign/foreign.h.html#L35" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__foreign__foreign_h__ForeignServer.html&quot;}, '*');"><code>ForeignServer</code></a>, <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pg_list_h__ListCell.html&quot;}, '*');"><code>ListCell</code></a>, <code>options</code>, <code>state</code>, <a class="wiki-source-link" href="../../source/src/include/foreign/foreign.h.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__foreign__foreign_h__UserMapping.html&quot;}, '*');"><code>UserMapping</code></a>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__when.html&quot;}, '*');"><code>when</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static void
+make_new_connection(ConnCacheEntry *entry, UserMapping *user)
+{
+	ForeignServer *server = GetForeignServer(user-&gt;serverid);
+	ListCell   *lc;
+
+	Assert(entry-&gt;conn == NULL);
+
+	/* Reset all transient state fields, to be sure all are clean */
+	entry-&gt;xact_depth = 0;
+	entry-&gt;xact_read_only = false;
+	entry-&gt;have_prep_stmt = false;
+	entry-&gt;have_error = false;
+	entry-&gt;changing_xact_state = false;
+	entry-&gt;invalidated = false;
+	entry-&gt;serverid = server-&gt;serverid;
+	entry-&gt;server_hashvalue =
+		GetSysCacheHashValue1(FOREIGNSERVEROID,
+							  ObjectIdGetDatum(server-&gt;serverid));
+	entry-&gt;mapping_hashvalue =
+		GetSysCacheHashValue1(USERMAPPINGOID,
+							  ObjectIdGetDatum(user-&gt;umid));
+	memset(&amp;entry-&gt;state, 0, sizeof(entry-&gt;state));
+
+	/*
+	 * Determine whether to keep the connection that we&#x27;re about to make here
+	 * open even after the transaction using it ends, so that the subsequent
+	 * transactions can re-use it.
+	 *
+	 * By default, all the connections to any foreign servers are kept open.
+	 *
+	 * Also determine whether to commit/abort (sub)transactions opened on the
+	 * remote server in parallel at (sub)transaction end, which is disabled by
+	 * default.
+	 *
+	 * Note: it&#x27;s enough to determine these only when making a new connection
+	 * because if these settings for it are changed, it will be closed and
+	 * re-made later.
+	 */
+	entry-&gt;keep_connections = true;
+	entry-&gt;parallel_commit = false;
+	entry-&gt;parallel_abort = false;
+	foreach(lc, server-&gt;options)
+	{
+		DefElem    *def = (DefElem *) lfirst(lc);
+
+		if (strcmp(def-&gt;defname, &quot;keep_connections&quot;) == 0)
+			entry-&gt;keep_connections = defGetBoolean(def);
+		else if (strcmp(def-&gt;defname, &quot;parallel_commit&quot;) == 0)
+			entry-&gt;parallel_commit = defGetBoolean(def);
+		else if (strcmp(def-&gt;defname, &quot;parallel_abort&quot;) == 0)
+			entry-&gt;parallel_abort = defGetBoolean(def);
+	}
+
+	/* Now try to make the connection */
+	entry-&gt;conn = connect_pg_server(server, user);
+
+	elog(DEBUG3, &quot;new postgres_fdw connection %p for server \&quot;%s\&quot; (user mapping oid %u, userid %u)&quot;,
+		 entry-&gt;conn, server-&gt;servername, user-&gt;umid, user-&gt;userid);
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

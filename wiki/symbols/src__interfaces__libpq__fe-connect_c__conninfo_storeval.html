@@ -1,0 +1,111 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__interfaces__libpq__fe-connect_c__conninfo_storeval.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-connect.c.html#L7363" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-connect_c__conninfo_storeval.html&quot;}, '*');">conninfo_storeval</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/interfaces/libpq/fe-connect.c:7363</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__interfaces__libpq.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__interfaces__libpq.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-auth-oauth.c.html&quot;}, '*');"><code>module:src/interfaces/libpq</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static PQconninfoOption * conninfo_storeval(PQconninfoOption *connOptions, const char *keyword, const char *value, PQExpBuffer errorMessage, bool ignoreMissing, bool uri_decode)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>PQconninfoOption *connOptions</code>, <code>const char *keyword</code>, <code>const char *value</code>, <code>PQExpBuffer errorMessage</code>, <code>bool ignoreMissing</code>, <code>bool uri_decode</code></li>
+<li>戻り値: <code>PQconninfoOption *</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 27)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-connect.c.html#L6320" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-connect_c__conninfo_parse.html&quot;}, '*');"><code>conninfo_parse</code></a>, <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-connect.c.html#L6842" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-connect_c__conninfo_uri_parse_options.html&quot;}, '*');"><code>conninfo_uri_parse_options</code></a>, <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-connect.c.html#L7083" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-connect_c__conninfo_uri_parse_params.html&quot;}, '*');"><code>conninfo_uri_parse_params</code></a>, <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-connect.c.html#L7445" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-connect_c__PQconninfo.html&quot;}, '*');"><code>PQconninfo</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-connect.c.html#L7427" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-connect_c__conninfo_find.html&quot;}, '*');"><code>conninfo_find</code></a>, <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-connect.c.html#L7216" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-connect_c__conninfo_uri_decode.html&quot;}, '*');"><code>conninfo_uri_decode</code></a>, <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-misc.c.html#L1518" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-misc_c__libpq_append_error.html&quot;}, '*');"><code>libpq_append_error</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-connect.c.html#L6320" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-connect_c__conninfo_parse.html&quot;}, '*');"><code>conninfo_parse</code></a> at <code>src/interfaces/libpq/fe-connect.c:6451:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-connect_c__conninfo_storeval.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-connect_c__conninfo_storeval.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-connect.c.html#L7363&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-connect.c#conninfo_storeval</code></a>), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-connect.c.html#L6842" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-connect_c__conninfo_uri_parse_options.html&quot;}, '*');"><code>conninfo_uri_parse_options</code></a> at <code>src/interfaces/libpq/fe-connect.c:6907:5</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-connect_c__conninfo_storeval.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-connect_c__conninfo_storeval.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-connect.c.html#L7363&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-connect.c#conninfo_storeval</code></a>), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-connect.c.html#L6842" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-connect_c__conninfo_uri_parse_options.html&quot;}, '*');"><code>conninfo_uri_parse_options</code></a> at <code>src/interfaces/libpq/fe-connect.c:6920:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-connect_c__conninfo_storeval.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-connect_c__conninfo_storeval.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-connect.c.html#L7363&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-connect.c#conninfo_storeval</code></a>), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-connect.c.html#L6842" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-connect_c__conninfo_uri_parse_options.html&quot;}, '*');"><code>conninfo_uri_parse_options</code></a> at <code>src/interfaces/libpq/fe-connect.c:7027:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-connect_c__conninfo_storeval.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-connect_c__conninfo_storeval.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-connect.c.html#L7363&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-connect.c#conninfo_storeval</code></a>), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-connect.c.html#L6842" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-connect_c__conninfo_uri_parse_options.html&quot;}, '*');"><code>conninfo_uri_parse_options</code></a> at <code>src/interfaces/libpq/fe-connect.c:7031:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-connect_c__conninfo_storeval.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-connect_c__conninfo_storeval.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-connect.c.html#L7363&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-connect.c#conninfo_storeval</code></a>), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-connect.c.html#L6842" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-connect_c__conninfo_uri_parse_options.html&quot;}, '*');"><code>conninfo_uri_parse_options</code></a> at <code>src/interfaces/libpq/fe-connect.c:7052:5</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-connect_c__conninfo_storeval.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-connect_c__conninfo_storeval.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-connect.c.html#L7363&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-connect.c#conninfo_storeval</code></a>), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-connect.c.html#L7083" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-connect_c__conninfo_uri_parse_params.html&quot;}, '*');"><code>conninfo_uri_parse_params</code></a> at <code>src/interfaces/libpq/fe-connect.c:7174:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-connect_c__conninfo_storeval.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-connect_c__conninfo_storeval.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-connect.c.html#L7363&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-connect.c#conninfo_storeval</code></a>), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-connect.c.html#L7445" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-connect_c__PQconninfo.html&quot;}, '*');"><code>PQconninfo</code></a> at <code>src/interfaces/libpq/fe-connect.c:7478:5</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-connect_c__conninfo_storeval.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-connect_c__conninfo_storeval.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-connect.c.html#L7363&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-connect.c#conninfo_storeval</code></a>)</li>
+<li>呼び出しサイト: <code>strcmp</code> at <code>src/interfaces/libpq/fe-connect.c:7377:6</code> (unresolved), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-connect.c.html#L7427" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-connect_c__conninfo_find.html&quot;}, '*');"><code>conninfo_find</code></a> at <code>src/interfaces/libpq/fe-connect.c:7386:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-connect_c__conninfo_find.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-connect_c__conninfo_find.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-connect.c.html#L7427&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-connect.c#conninfo_find</code></a>), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-misc.c.html#L1518" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-misc_c__libpq_append_error.html&quot;}, '*');"><code>libpq_append_error</code></a> at <code>src/interfaces/libpq/fe-connect.c:7390:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-misc_c__libpq_append_error.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-misc_c__libpq_append_error.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-misc.c.html#L1518&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-misc.c#libpq_append_error</code></a>), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-connect.c.html#L7216" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-connect_c__conninfo_uri_decode.html&quot;}, '*');"><code>conninfo_uri_decode</code></a> at <code>src/interfaces/libpq/fe-connect.c:7398:16</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-connect_c__conninfo_uri_decode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-connect_c__conninfo_uri_decode.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-connect.c.html#L7216&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-connect.c#conninfo_uri_decode</code></a>), <code>strdup</code> at <code>src/interfaces/libpq/fe-connect.c:7405:16</code> (unresolved), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-misc.c.html#L1518" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-misc_c__libpq_append_error.html&quot;}, '*');"><code>libpq_append_error</code></a> at <code>src/interfaces/libpq/fe-connect.c:7408:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-misc_c__libpq_append_error.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-misc_c__libpq_append_error.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-misc.c.html#L1518&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-misc.c#libpq_append_error</code></a>), <a class="wiki-source-link" href="../../source/src/include/snowball/snowball_runtime.h.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/snowball/snowball_runtime.h.html&quot;}, '*');"><code>free</code></a> at <code>src/interfaces/libpq/fe-connect.c:7413:2</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/interfaces/ecpg/ecpglib/ecpglib_extern.h.html#L101" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__ecpglib__ecpglib_extern_h__connection.html&quot;}, '*');"><code>connection</code></a>, <a class="wiki-source-link" href="../../source/src/include/getopt_long.h.html#L17" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__getopt_long_h__option.html&quot;}, '*');"><code>option</code></a>, <a class="wiki-source-link" href="../../source/src/interfaces/libpq/libpq-fe.h.html#L284" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__libpq-fe_h__PQconninfoOption.html&quot;}, '*');"><code>PQconninfoOption</code></a>, <a class="wiki-source-link" href="../../source/src/interfaces/libpq/pqexpbuffer.h.html#L51" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__pqexpbuffer_h__PQExpBuffer.html&quot;}, '*');"><code>PQExpBuffer</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static PQconninfoOption *
+conninfo_storeval(PQconninfoOption *connOptions,
+				  const char *keyword, const char *value,
+				  PQExpBuffer errorMessage, bool ignoreMissing,
+				  bool uri_decode)
+{
+	PQconninfoOption *option;
+	char	   *value_copy;
+
+	/*
+	 * For backwards compatibility, requiressl=1 gets translated to
+	 * sslmode=require, and requiressl=0 gets translated to sslmode=prefer
+	 * (which is the default for sslmode).
+	 */
+	if (strcmp(keyword, &quot;requiressl&quot;) == 0)
+	{
+		keyword = &quot;sslmode&quot;;
+		if (value[0] == &#x27;1&#x27;)
+			value = &quot;require&quot;;
+		else
+			value = &quot;prefer&quot;;
+	}
+
+	option = conninfo_find(connOptions, keyword);
+	if (option == NULL)
+	{
+		if (!ignoreMissing)
+			libpq_append_error(errorMessage,
+							   &quot;invalid connection option \&quot;%s\&quot;&quot;,
+							   keyword);
+		return NULL;
+	}
+
+	if (uri_decode)
+	{
+		value_copy = conninfo_uri_decode(value, errorMessage);
+		if (value_copy == NULL)
+			/* conninfo_uri_decode already set an error message */
+			return NULL;
+	}
+	else
+	{
+		value_copy = strdup(value);
+		if (value_copy == NULL)
+		{
+			libpq_append_error(errorMessage, &quot;out of memory&quot;);
+			return NULL;
+		}
+	}
+
+	free(option-&gt;val);
+	option-&gt;val = value_copy;
+
+	return option;
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

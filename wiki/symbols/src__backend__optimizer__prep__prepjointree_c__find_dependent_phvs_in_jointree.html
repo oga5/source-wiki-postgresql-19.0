@@ -1,0 +1,112 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__optimizer__prep__prepjointree_c__find_dependent_phvs_in_jointree.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/optimizer/prep/prepjointree.c.html#L4579" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepjointree_c__find_dependent_phvs_in_jointree.html&quot;}, '*');">find_dependent_phvs_in_jointree</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/optimizer/prep/prepjointree.c:4579</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__optimizer__prep.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__optimizer__prep.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/prep/prepagg.c.html&quot;}, '*');"><code>module:src/backend/optimizer/prep</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static bool find_dependent_phvs_in_jointree(PlannerInfo *root, Node *node, int varno, Relids baserels)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>PlannerInfo *root</code>, <code>Node *node</code>, <code>int varno</code>, <code>Relids baserels</code></li>
+<li>戻り値: <code>bool</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 22)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/optimizer/prep/prepjointree.c.html#L4106" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepjointree_c__remove_useless_results_recurse.html&quot;}, '*');"><code>remove_useless_results_recurse</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/nodes/bitmapset.c.html#L851" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_del_member.html&quot;}, '*');"><code>bms_del_member</code></a>, <a class="wiki-source-link" href="../../source/src/backend/nodes/bitmapset.c.html#L215" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_make_singleton.html&quot;}, '*');"><code>bms_make_singleton</code></a>, <a class="wiki-source-link" href="../../source/src/backend/nodes/bitmapset.c.html#L1289" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_next_member.html&quot;}, '*');"><code>bms_next_member</code></a>, <a class="wiki-source-link" href="../../source/src/backend/optimizer/prep/prepjointree.c.html#L4466" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepjointree_c__find_dependent_phvs_walker.html&quot;}, '*');"><code>find_dependent_phvs_walker</code></a>, <a class="wiki-source-link" href="../../source/src/backend/optimizer/prep/prepjointree.c.html#L4771" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepjointree_c__get_relids_in_jointree.html&quot;}, '*');"><code>get_relids_in_jointree</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/optimizer/prep/prepjointree.c.html#L4106" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepjointree_c__remove_useless_results_recurse.html&quot;}, '*');"><code>remove_useless_results_recurse</code></a> at <code>src/backend/optimizer/prep/prepjointree.c:4153:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__prep__prepjointree_c__find_dependent_phvs_in_jointree.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepjointree_c__find_dependent_phvs_in_jointree.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/prep/prepjointree.c.html#L4579&quot;}, '*');"><code>symbol:src/backend/optimizer/prep/prepjointree.c#find_dependent_phvs_in_jointree</code></a>), <a class="wiki-source-link" href="../../source/src/backend/optimizer/prep/prepjointree.c.html#L4106" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepjointree_c__remove_useless_results_recurse.html&quot;}, '*');"><code>remove_useless_results_recurse</code></a> at <code>src/backend/optimizer/prep/prepjointree.c:4258:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__prep__prepjointree_c__find_dependent_phvs_in_jointree.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepjointree_c__find_dependent_phvs_in_jointree.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/prep/prepjointree.c.html#L4579&quot;}, '*');"><code>symbol:src/backend/optimizer/prep/prepjointree.c#find_dependent_phvs_in_jointree</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/backend/nodes/bitmapset.c.html#L215" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_make_singleton.html&quot;}, '*');"><code>bms_make_singleton</code></a> at <code>src/backend/optimizer/prep/prepjointree.c:4591:19</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__bitmapset_c__bms_make_singleton.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_make_singleton.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/bitmapset.c.html#L215&quot;}, '*');"><code>symbol:src/backend/nodes/bitmapset.c#bms_make_singleton</code></a>), <a class="wiki-source-link" href="../../source/src/backend/optimizer/prep/prepjointree.c.html#L4466" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepjointree_c__find_dependent_phvs_walker.html&quot;}, '*');"><code>find_dependent_phvs_walker</code></a> at <code>src/backend/optimizer/prep/prepjointree.c:4599:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__prep__prepjointree_c__find_dependent_phvs_walker.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepjointree_c__find_dependent_phvs_walker.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/prep/prepjointree.c.html#L4466&quot;}, '*');"><code>symbol:src/backend/optimizer/prep/prepjointree.c#find_dependent_phvs_walker</code></a>), <a class="wiki-source-link" href="../../source/src/backend/optimizer/prep/prepjointree.c.html#L4771" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepjointree_c__get_relids_in_jointree.html&quot;}, '*');"><code>get_relids_in_jointree</code></a> at <code>src/backend/optimizer/prep/prepjointree.c:4609:14</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__prep__prepjointree_c__get_relids_in_jointree.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepjointree_c__get_relids_in_jointree.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/prep/prepjointree.c.html#L4771&quot;}, '*');"><code>symbol:src/backend/optimizer/prep/prepjointree.c#get_relids_in_jointree</code></a>), <a class="wiki-source-link" href="../../source/src/backend/nodes/bitmapset.c.html#L1289" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_next_member.html&quot;}, '*');"><code>bms_next_member</code></a> at <code>src/backend/optimizer/prep/prepjointree.c:4611:18</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__bitmapset_c__bms_next_member.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_next_member.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/bitmapset.c.html#L1289&quot;}, '*');"><code>symbol:src/backend/nodes/bitmapset.c#bms_next_member</code></a>), <a class="wiki-source-link" href="../../source/src/include/parser/parsetree.h.html#L31" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/parser/parsetree.h.html&quot;}, '*');"><code>rt_fetch</code></a> at <code>src/backend/optimizer/prep/prepjointree.c:4613:24</code> (macro), <a class="wiki-source-link" href="../../source/src/include/nodes/nodeFuncs.h.html#L170" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/nodeFuncs.h.html&quot;}, '*');"><code>range_table_entry_walker</code></a> at <code>src/backend/optimizer/prep/prepjointree.c:4616:4</code> (macro), <a class="wiki-source-link" href="../../source/src/backend/nodes/bitmapset.c.html#L851" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_del_member.html&quot;}, '*');"><code>bms_del_member</code></a> at <code>src/backend/optimizer/prep/prepjointree.c:4628:24</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__bitmapset_c__bms_del_member.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_del_member.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/bitmapset.c.html#L851&quot;}, '*');"><code>symbol:src/backend/nodes/bitmapset.c#bms_del_member</code></a>), <a class="wiki-source-link" href="../../source/src/include/nodes/nodeFuncs.h.html#L160" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/nodeFuncs.h.html&quot;}, '*');"><code>query_tree_walker</code></a> at <code>src/backend/optimizer/prep/prepjointree.c:4629:6</code> (macro)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/interfaces/ecpg/test/expected/preproc-init.c.html#L82" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__test__expected__preproc-init_c__e.html&quot;}, '*');"><code>e</code></a>, <a class="wiki-source-link" href="../../source/src/backend/optimizer/prep/prepjointree.c.html#L4458" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepjointree_c__find_dependent_phvs_context.html&quot;}, '*');"><code>find_dependent_phvs_context</code></a>, <code>Node</code>, <code>PlannerInfo</code>, <code>RangeTblEntry</code>, <a class="wiki-source-link" href="../../source/src/include/nodes/pathnodes.h.html#L103" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/pathnodes.h.html&quot;}, '*');"><code>Relids</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static bool
+find_dependent_phvs_in_jointree(PlannerInfo *root, Node *node, int varno,
+								Relids baserels)
+{
+	find_dependent_phvs_context context;
+	Relids		subrelids;
+	int			relid;
+
+	/* If there are no PHVs anywhere, we needn&#x27;t work hard */
+	if (root-&gt;glob-&gt;lastPHId == 0)
+		return false;
+
+	context.relids = bms_make_singleton(varno);
+	context.baserels = baserels;
+	context.siblingrels = NULL;
+	context.sublevels_up = 0;
+
+	/*
+	 * See if the jointree fragment itself contains references (in join quals)
+	 */
+	if (find_dependent_phvs_walker(node, &amp;context))
+		return true;
+
+	/*
+	 * Otherwise, identify the set of referenced RTEs (we can ignore joins,
+	 * since they should be flattened already, so their join alias lists no
+	 * longer matter), and tediously check each RTE.  We can ignore RTEs that
+	 * are not marked LATERAL, though, since they couldn&#x27;t possibly contain
+	 * any cross-references to other RTEs.
+	 */
+	subrelids = get_relids_in_jointree(node, false, false);
+	relid = -1;
+	while ((relid = bms_next_member(subrelids, relid)) &gt;= 0)
+	{
+		RangeTblEntry *rte = rt_fetch(relid, root-&gt;parse-&gt;rtable);
+
+		if (rte-&gt;lateral &amp;&amp;
+			range_table_entry_walker(rte, find_dependent_phvs_walker, &amp;context, 0))
+			return true;
+	}
+
+	/*
+	 * Lastly, check for PHVs that are evaluated at some but not all of the
+	 * sibling rels and contain a dependent PHV.  Removing the RTE_RESULT
+	 * would move the dependent PHV up to the join of all the sibling rels, so
+	 * it would not yet be available where the outer PHV is evaluated.  The
+	 * outer PHV can appear anywhere in the query (e.g., in the targetlist),
+	 * so search the whole query.
+	 */
+	context.siblingrels = bms_del_member(subrelids, varno);
+	if (query_tree_walker(root-&gt;parse, find_nested_dependent_phvs_walker,
+						  &amp;context, 0))
+		return true;
+
+	return false;
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

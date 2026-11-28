@@ -1,0 +1,106 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__interfaces__ecpg__ecpglib__connect_c__ECPGnoticeReceiver.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/interfaces/ecpg/ecpglib/connect.c.html#L207" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__ecpglib__connect_c__ECPGnoticeReceiver.html&quot;}, '*');">ECPGnoticeReceiver</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/interfaces/ecpg/ecpglib/connect.c:207</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__interfaces__ecpg__ecpglib.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__interfaces__ecpg__ecpglib.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/ecpg/ecpglib/connect.c.html&quot;}, '*');"><code>module:src/interfaces/ecpg/ecpglib</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static void ECPGnoticeReceiver(void *arg, const PGresult *result)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>void *arg</code>, <code>const PGresult *result</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 24)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: なし</li>
+<li>呼び出し先: <code>ecpg_gettext</code>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/ecpglib/misc.c.html#L231" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__ecpglib__misc_c__ecpg_log.html&quot;}, '*');"><code>ecpg_log</code></a>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/ecpglib/misc.c.html#L107" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__ecpglib__misc_c__ECPGget_sqlca.html&quot;}, '*');"><code>ECPGget_sqlca</code></a>, <code>PQresultErrorField</code></li>
+<li>呼び出し元サイト: なし</li>
+<li>呼び出しサイト: <code>PQresultErrorField</code> at <code>src/interfaces/ecpg/ecpglib/connect.c:210:22</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-exec_c__PQresultErrorField.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-exec_c__PQresultErrorField.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-exec.c.html#L3496&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-exec.c#PQresultErrorField</code></a>), <code>PQresultErrorField</code> at <code>src/interfaces/ecpg/ecpglib/connect.c:211:21</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-exec_c__PQresultErrorField.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-exec_c__PQresultErrorField.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-exec.c.html#L3496&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-exec.c#PQresultErrorField</code></a>), <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/ecpglib/misc.c.html#L107" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__ecpglib__misc_c__ECPGget_sqlca.html&quot;}, '*');"><code>ECPGget_sqlca</code></a> at <code>src/interfaces/ecpg/ecpglib/connect.c:212:26</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__ecpg__ecpglib__misc_c__ECPGget_sqlca.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__ecpglib__misc_c__ECPGget_sqlca.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/ecpg/ecpglib/misc.c.html#L107&quot;}, '*');"><code>symbol:src/interfaces/ecpg/ecpglib/misc.c#ECPGget_sqlca</code></a>), <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/ecpglib/misc.c.html#L231" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__ecpglib__misc_c__ecpg_log.html&quot;}, '*');"><code>ecpg_log</code></a> at <code>src/interfaces/ecpg/ecpglib/connect.c:217:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__ecpg__ecpglib__misc_c__ecpg_log.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__ecpglib__misc_c__ecpg_log.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/ecpg/ecpglib/misc.c.html#L231&quot;}, '*');"><code>symbol:src/interfaces/ecpg/ecpglib/misc.c#ecpg_log</code></a>), <code>ecpg_gettext</code> at <code>src/interfaces/ecpg/ecpglib/connect.c:226:13</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__ecpg__ecpglib__misc_c__ecpg_gettext.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__ecpglib__misc_c__ecpg_gettext.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/ecpg/ecpglib/misc.c.html#L483&quot;}, '*');"><code>symbol:src/interfaces/ecpg/ecpglib/misc.c#ecpg_gettext</code></a>), <code>strncmp</code> at <code>src/interfaces/ecpg/ecpglib/connect.c:229:6</code> (unresolved), <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/ecpglib/misc.c.html#L231" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__ecpglib__misc_c__ecpg_log.html&quot;}, '*');"><code>ecpg_log</code></a> at <code>src/interfaces/ecpg/ecpglib/connect.c:232:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__ecpg__ecpglib__misc_c__ecpg_log.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__ecpglib__misc_c__ecpg_log.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/ecpg/ecpglib/misc.c.html#L231&quot;}, '*');"><code>symbol:src/interfaces/ecpg/ecpglib/misc.c#ecpg_log</code></a>), <code>strcmp</code> at <code>src/interfaces/ecpg/ecpglib/connect.c:235:6</code> (unresolved), <code>strcmp</code> at <code>src/interfaces/ecpg/ecpglib/connect.c:237:11</code> (unresolved), <code>strcmp</code> at <code>src/interfaces/ecpg/ecpglib/connect.c:239:11</code> (unresolved), <code>strcmp</code> at <code>src/interfaces/ecpg/ecpglib/connect.c:241:11</code> (unresolved), <code>strncpy</code> at <code>src/interfaces/ecpg/ecpglib/connect.c:246:2</code> (unresolved), <code>strncpy</code> at <code>src/interfaces/ecpg/ecpglib/connect.c:251:2</code> (unresolved), <code>strlen</code> at <code>src/interfaces/ecpg/ecpglib/connect.c:253:28</code> (unresolved), <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/ecpglib/misc.c.html#L231" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__ecpglib__misc_c__ecpg_log.html&quot;}, '*');"><code>ecpg_log</code></a> at <code>src/interfaces/ecpg/ecpglib/connect.c:255:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__ecpg__ecpglib__misc_c__ecpg_log.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__ecpglib__misc_c__ecpg_log.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/ecpg/ecpglib/misc.c.html#L231&quot;}, '*');"><code>symbol:src/interfaces/ecpg/ecpglib/misc.c#ecpg_log</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>PGresult</code>, <code>sqlca_t</code>, <a class="wiki-source-link" href="../../source/src/include/c.h.html#L795" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>text</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static void
+ECPGnoticeReceiver(void *arg, const PGresult *result)
+{
+	char	   *sqlstate = PQresultErrorField(result, PG_DIAG_SQLSTATE);
+	char	   *message = PQresultErrorField(result, PG_DIAG_MESSAGE_PRIMARY);
+	struct sqlca_t *sqlca = ECPGget_sqlca();
+	int			sqlcode;
+
+	if (sqlca == NULL)
+	{
+		ecpg_log(&quot;out of memory&quot;);
+		return;
+	}
+
+	(void) arg;					/* keep the compiler quiet */
+	if (sqlstate == NULL)
+		sqlstate = ECPG_SQLSTATE_ECPG_INTERNAL_ERROR;
+
+	if (message == NULL)		/* Shouldn&#x27;t happen, but need to be sure */
+		message = ecpg_gettext(&quot;empty message text&quot;);
+
+	/* these are not warnings */
+	if (strncmp(sqlstate, &quot;00&quot;, 2) == 0)
+		return;
+
+	ecpg_log(&quot;ECPGnoticeReceiver: %s\n&quot;, message);
+
+	/* map to SQLCODE for backward compatibility */
+	if (strcmp(sqlstate, ECPG_SQLSTATE_INVALID_CURSOR_NAME) == 0)
+		sqlcode = ECPG_WARNING_UNKNOWN_PORTAL;
+	else if (strcmp(sqlstate, ECPG_SQLSTATE_ACTIVE_SQL_TRANSACTION) == 0)
+		sqlcode = ECPG_WARNING_IN_TRANSACTION;
+	else if (strcmp(sqlstate, ECPG_SQLSTATE_NO_ACTIVE_SQL_TRANSACTION) == 0)
+		sqlcode = ECPG_WARNING_NO_TRANSACTION;
+	else if (strcmp(sqlstate, ECPG_SQLSTATE_DUPLICATE_CURSOR) == 0)
+		sqlcode = ECPG_WARNING_PORTAL_EXISTS;
+	else
+		sqlcode = 0;
+
+	strncpy(sqlca-&gt;sqlstate, sqlstate, sizeof(sqlca-&gt;sqlstate));
+	sqlca-&gt;sqlcode = sqlcode;
+	sqlca-&gt;sqlwarn[2] = &#x27;W&#x27;;
+	sqlca-&gt;sqlwarn[0] = &#x27;W&#x27;;
+
+	strncpy(sqlca-&gt;sqlerrm.sqlerrmc, message, sizeof(sqlca-&gt;sqlerrm.sqlerrmc));
+	sqlca-&gt;sqlerrm.sqlerrmc[sizeof(sqlca-&gt;sqlerrm.sqlerrmc) - 1] = 0;
+	sqlca-&gt;sqlerrm.sqlerrml = strlen(sqlca-&gt;sqlerrm.sqlerrmc);
+
+	ecpg_log(&quot;raising sqlcode %d\n&quot;, sqlcode);
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

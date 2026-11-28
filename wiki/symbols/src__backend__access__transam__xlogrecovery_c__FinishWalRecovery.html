@@ -1,0 +1,115 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__access__transam__xlogrecovery_c__FinishWalRecovery.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/access/transam/xlogrecovery.c.html#L1425" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogrecovery_c__FinishWalRecovery.html&quot;}, '*');">FinishWalRecovery</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/access/transam/xlogrecovery.c:1425</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__access__transam.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__access__transam.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/clog.c.html&quot;}, '*');"><code>module:src/backend/access/transam</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>EndOfWalRecoveryInfo * FinishWalRecovery(void)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>戻り値: <code>EndOfWalRecoveryInfo *</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 23)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/access/transam/xlog.c.html#L5539" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlog_c__StartupXLOG.html&quot;}, '*');"><code>StartupXLOG</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/access/transam/xlogrecovery.c.html#L2877" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogrecovery_c__getRecoveryStopReason.html&quot;}, '*');"><code>getRecoveryStopReason</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/transam/xlogrecovery.c.html#L3122" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogrecovery_c__ReadRecord.html&quot;}, '*');"><code>ReadRecord</code></a>, <a class="wiki-source-link" href="../../source/src/backend/replication/logical/slotsync.c.html#L1879" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__ShutDownSlotSync.html&quot;}, '*');"><code>ShutDownSlotSync</code></a>, <a class="wiki-source-link" href="../../source/src/backend/replication/walreceiverfuncs.c.html#L140" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walreceiverfuncs_c__WalRcvStreaming.html&quot;}, '*');"><code>WalRcvStreaming</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/transam/xlogprefetcher.c.html#L967" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogprefetcher_c__XLogPrefetcherBeginRead.html&quot;}, '*');"><code>XLogPrefetcherBeginRead</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/transam/xlog.c.html#L9710" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlog_c__XLogShutdownWalRcv.html&quot;}, '*');"><code>XLogShutdownWalRcv</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/access/transam/xlog.c.html#L5539" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlog_c__StartupXLOG.html&quot;}, '*');"><code>StartupXLOG</code></a> at <code>src/backend/access/transam/xlog.c:5979:22</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__transam__xlogrecovery_c__FinishWalRecovery.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogrecovery_c__FinishWalRecovery.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/xlogrecovery.c.html#L1425&quot;}, '*');"><code>symbol:src/backend/access/transam/xlogrecovery.c#FinishWalRecovery</code></a>)</li>
+<li>呼び出しサイト: <code>palloc_object</code> at <code>src/backend/access/transam/xlogrecovery.c:1428:33</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/access/transam/xlog.c.html#L9710" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlog_c__XLogShutdownWalRcv.html&quot;}, '*');"><code>XLogShutdownWalRcv</code></a> at <code>src/backend/access/transam/xlogrecovery.c:1439:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__transam__xlog_c__XLogShutdownWalRcv.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlog_c__XLogShutdownWalRcv.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/xlog.c.html#L9710&quot;}, '*');"><code>symbol:src/backend/access/transam/xlog.c#XLogShutdownWalRcv</code></a>), <a class="wiki-source-link" href="../../source/src/backend/replication/logical/slotsync.c.html#L1879" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__ShutDownSlotSync.html&quot;}, '*');"><code>ShutDownSlotSync</code></a> at <code>src/backend/access/transam/xlogrecovery.c:1454:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__replication__logical__slotsync_c__ShutDownSlotSync.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__ShutDownSlotSync.html&quot;, &quot;source&quot;: &quot;source/src/backend/replication/logical/slotsync.c.html#L1879&quot;}, '*');"><code>symbol:src/backend/replication/logical/slotsync.c#ShutDownSlotSync</code></a>), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/access/transam/xlogrecovery.c:1464:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/replication/walreceiverfuncs.c.html#L140" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walreceiverfuncs_c__WalRcvStreaming.html&quot;}, '*');"><code>WalRcvStreaming</code></a> at <code>src/backend/access/transam/xlogrecovery.c:1464:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__replication__walreceiverfuncs_c__WalRcvStreaming.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__walreceiverfuncs_c__WalRcvStreaming.html&quot;, &quot;source&quot;: &quot;source/src/backend/replication/walreceiverfuncs.c.html#L140&quot;}, '*');"><code>symbol:src/backend/replication/walreceiverfuncs.c#WalRcvStreaming</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/transam/xlogprefetcher.c.html#L967" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogprefetcher_c__XLogPrefetcherBeginRead.html&quot;}, '*');"><code>XLogPrefetcherBeginRead</code></a> at <code>src/backend/access/transam/xlogrecovery.c:1490:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__transam__xlogprefetcher_c__XLogPrefetcherBeginRead.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogprefetcher_c__XLogPrefetcherBeginRead.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/xlogprefetcher.c.html#L967&quot;}, '*');"><code>symbol:src/backend/access/transam/xlogprefetcher.c#XLogPrefetcherBeginRead</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/transam/xlogrecovery.c.html#L3122" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogrecovery_c__ReadRecord.html&quot;}, '*');"><code>ReadRecord</code></a> at <code>src/backend/access/transam/xlogrecovery.c:1491:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__transam__xlogrecovery_c__ReadRecord.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogrecovery_c__ReadRecord.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/xlogrecovery.c.html#L3122&quot;}, '*');"><code>symbol:src/backend/access/transam/xlogrecovery.c#ReadRecord</code></a>), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/access/transam/xlogrecovery.c:1511:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/win32.h.html#L12" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/interfaces/libpq/win32.h.html&quot;}, '*');"><code>close</code></a> at <code>src/backend/access/transam/xlogrecovery.c:1520:4</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/access/transam/xlogrecovery.c:1536:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/xlog_internal.h.html#L105" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/xlog_internal.h.html&quot;}, '*');"><code>XLogSegmentOffset</code></a> at <code>src/backend/access/transam/xlogrecovery.c:1536:21</code> (macro), <code>palloc</code> at <code>src/backend/access/transam/xlogrecovery.c:1540:10</code> (unresolved, confidence=low), <code>memcpy</code> at <code>src/backend/access/transam/xlogrecovery.c:1541:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/access/transam/xlogrecovery.c.html#L2877" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogrecovery_c__getRecoveryStopReason.html&quot;}, '*');"><code>getRecoveryStopReason</code></a> at <code>src/backend/access/transam/xlogrecovery.c:1557:31</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__transam__xlogrecovery_c__getRecoveryStopReason.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogrecovery_c__getRecoveryStopReason.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/xlogrecovery.c.html#L2877&quot;}, '*');"><code>symbol:src/backend/access/transam/xlogrecovery.c#getRecoveryStopReason</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/interfaces/ecpg/test/expected/preproc-init.c.html#L82" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__test__expected__preproc-init_c__e.html&quot;}, '*');"><code>e</code></a>, <a class="wiki-source-link" href="../../source/src/include/access/xlogrecovery.h.html#L171" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogrecovery_h__EndOfWalRecoveryInfo.html&quot;}, '*');"><code>EndOfWalRecoveryInfo</code></a>, <a class="wiki-source-link" href="../../source/src/include/getopt_long.h.html#L17" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__getopt_long_h__option.html&quot;}, '*');"><code>option</code></a>, <code>state</code>, <code>TimeLineID</code>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__when.html&quot;}, '*');"><code>when</code></a>, <code>XLogRecPtr</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>EndOfWalRecoveryInfo *
+FinishWalRecovery(void)
+{
+	EndOfWalRecoveryInfo *result = palloc_object(EndOfWalRecoveryInfo);
+	XLogRecPtr	lastRec;
+	TimeLineID	lastRecTLI;
+	XLogRecPtr	endOfLog;
+
+	/*
+	 * Kill WAL receiver, if it&#x27;s still running, before we continue to write
+	 * the startup checkpoint and aborted-contrecord records. It will trump
+	 * over these records and subsequent ones if it&#x27;s still alive when we
+	 * start writing WAL.
+	 */
+	XLogShutdownWalRcv();
+
+	/*
+	 * Shutdown the slot sync worker to drop any temporary slots acquired by
+	 * it and to prevent it from keep trying to fetch the failover slots.
+	 *
+	 * We do not update the &#x27;synced&#x27; column in &#x27;pg_replication_slots&#x27; system
+	 * view from true to false here, as any failed update could leave &#x27;synced&#x27;
+	 * column false for some slots. This could cause issues during slot sync
+	 * after restarting the server as a standby. While updating the &#x27;synced&#x27;
+	 * column after switching to the new timeline is an option, it does not
+	 * simplify the handling for the &#x27;synced&#x27; column. Therefore, we retain the
+	 * &#x27;synced&#x27; column as true after promotion as it may provide useful
+	 * information about the slot origin.
+	 */
+	ShutDownSlotSync();
+
+	/*
+	 * We are now done reading the xlog from stream. Turn off streaming
+	 * recovery to force fetching the files (which would be required at end of
+	 * recovery, e.g., timeline history file) from archive or pg_wal.
+	 *
+	 * Note that standby mode must be turned off after killing WAL receiver,
+	 * i.e., calling XLogShutdownWalRcv().
+	 */
+	Assert(!WalRcvStreaming());
+	StandbyMode = false;
+
+	/*
+	 * Determine where to start writing WAL next.
+	 *
+	 * Re-fetch the last valid or last applied record, so we can identify the
+	 * exact endpoint of what we consider the valid portion of WAL.  There may
+	 * be an incomplete continuation record after that, in which case
+	 * &#x27;abortedRecPtr&#x27; and &#x27;missingContrecPtr&#x27; are set and the caller will
+	 * write a special OVERWRITE_CONTRECORD message to mark that the rest of
+	 * it is intentionally missing.  See CreateOverwriteContrecordRecord().
+	 *
+	 * An important side-effect of this is to load the last page into
+	 * xlogreader. The caller uses it to initialize the WAL for writing.
+	 */
+	if (!InRecovery)
+	{
+		lastRec = CheckPointLoc;
+		lastRecTLI = CheckPointTLI;
+	}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

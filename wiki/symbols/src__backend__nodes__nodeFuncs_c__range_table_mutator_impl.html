@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__nodes__nodeFuncs_c__range_table_mutator_impl.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/nodes/nodeFuncs.c.html#L3877" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__range_table_mutator_impl.html&quot;}, '*');">range_table_mutator_impl</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/nodes/nodeFuncs.c:3877</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__nodes.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__nodes.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/bitmapset.c.html&quot;}, '*');"><code>module:src/backend/nodes</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>List * range_table_mutator_impl(List *rtable, tree_mutator_callback mutator, void *context, int flags)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>List *rtable</code>, <code>tree_mutator_callback mutator</code>, <code>void *context</code>, <code>int flags</code></li>
+<li>戻り値: <code>List *</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 21)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: なし</li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/nodes/list.c.html#L338" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__list_c__lappend.html&quot;}, '*');"><code>lappend</code></a></li>
+<li>呼び出し元サイト: なし</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L405" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/pg_list.h.html&quot;}, '*');"><code>foreach</code></a> at <code>src/backend/nodes/nodeFuncs.c:3886:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L172" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/pg_list.h.html&quot;}, '*');"><code>lfirst</code></a> at <code>src/backend/nodes/nodeFuncs.c:3888:42</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/nodes/nodeFuncs.c.html#L2969" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/nodes/nodeFuncs.c.html&quot;}, '*');"><code>FLATCOPY</code></a> at <code>src/backend/nodes/nodeFuncs.c:3891:3</code> (macro), <a class="wiki-source-link" href="../../source/src/backend/nodes/nodeFuncs.c.html#L2973" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/nodes/nodeFuncs.c.html&quot;}, '*');"><code>MUTATE</code></a> at <code>src/backend/nodes/nodeFuncs.c:3895:5</code> (macro), <a class="wiki-source-link" href="../../source/src/backend/nodes/nodeFuncs.c.html#L2973" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/nodes/nodeFuncs.c.html&quot;}, '*');"><code>MUTATE</code></a> at <code>src/backend/nodes/nodeFuncs.c:3901:6</code> (macro), <a class="wiki-source-link" href="../../source/src/include/nodes/nodes.h.html#L228" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/nodes.h.html&quot;}, '*');"><code>copyObject</code></a> at <code>src/backend/nodes/nodeFuncs.c:3905:25</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/nodes/nodeFuncs.c.html#L2973" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/nodes/nodeFuncs.c.html&quot;}, '*');"><code>MUTATE</code></a> at <code>src/backend/nodes/nodeFuncs.c:3910:6</code> (macro), <a class="wiki-source-link" href="../../source/src/include/nodes/nodes.h.html#L228" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/nodes.h.html&quot;}, '*');"><code>copyObject</code></a> at <code>src/backend/nodes/nodeFuncs.c:3914:30</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/nodes/nodeFuncs.c.html#L2973" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/nodes/nodeFuncs.c.html&quot;}, '*');"><code>MUTATE</code></a> at <code>src/backend/nodes/nodeFuncs.c:3918:5</code> (macro), <a class="wiki-source-link" href="../../source/src/backend/nodes/nodeFuncs.c.html#L2973" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/nodes/nodeFuncs.c.html&quot;}, '*');"><code>MUTATE</code></a> at <code>src/backend/nodes/nodeFuncs.c:3921:5</code> (macro), <a class="wiki-source-link" href="../../source/src/backend/nodes/nodeFuncs.c.html#L2973" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/nodes/nodeFuncs.c.html&quot;}, '*');"><code>MUTATE</code></a> at <code>src/backend/nodes/nodeFuncs.c:3924:5</code> (macro), <a class="wiki-source-link" href="../../source/src/backend/nodes/nodeFuncs.c.html#L2973" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/nodes/nodeFuncs.c.html&quot;}, '*');"><code>MUTATE</code></a> at <code>src/backend/nodes/nodeFuncs.c:3933:6</code> (macro), <a class="wiki-source-link" href="../../source/src/include/nodes/nodes.h.html#L228" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/nodes.h.html&quot;}, '*');"><code>copyObject</code></a> at <code>src/backend/nodes/nodeFuncs.c:3937:27</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/nodes/nodeFuncs.c.html#L2973" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/nodes/nodeFuncs.c.html&quot;}, '*');"><code>MUTATE</code></a> at <code>src/backend/nodes/nodeFuncs.c:3941:3</code> (macro), <a class="wiki-source-link" href="../../source/src/backend/nodes/list.c.html#L338" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__list_c__lappend.html&quot;}, '*');"><code>lappend</code></a> at <code>src/backend/nodes/nodeFuncs.c:3942:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__list_c__lappend.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__list_c__lappend.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/list.c.html#L338&quot;}, '*');"><code>symbol:src/backend/nodes/list.c#lappend</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>List</code>, <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pg_list_h__ListCell.html&quot;}, '*');"><code>ListCell</code></a>, <code>Query</code>, <code>RangeTblEntry</code>, <a class="wiki-source-link" href="../../source/src/include/nodes/primnodes.h.html#L111" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__TableFunc.html&quot;}, '*');"><code>TableFunc</code></a>, <a class="wiki-source-link" href="../../source/src/include/nodes/parsenodes.h.html#L1374" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__parsenodes_h__TableSampleClause.html&quot;}, '*');"><code>TableSampleClause</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>List *
+range_table_mutator_impl(List *rtable,
+						 tree_mutator_callback mutator,
+						 void *context,
+						 int flags)
+{
+	List	   *newrt = NIL;
+	ListCell   *rt;
+
+	foreach(rt, rtable)
+	{
+		RangeTblEntry *rte = (RangeTblEntry *) lfirst(rt);
+		RangeTblEntry *newrte;
+
+		FLATCOPY(newrte, rte, RangeTblEntry);
+		switch (rte-&gt;rtekind)
+		{
+			case RTE_RELATION:
+				MUTATE(newrte-&gt;tablesample, rte-&gt;tablesample,
+					   TableSampleClause *);
+				/* we don&#x27;t bother to copy eref, aliases, etc; OK? */
+				break;
+			case RTE_SUBQUERY:
+				if (!(flags &amp; QTW_IGNORE_RT_SUBQUERIES))
+					MUTATE(newrte-&gt;subquery, rte-&gt;subquery, Query *);
+				else
+				{
+					/* else, copy RT subqueries as-is */
+					newrte-&gt;subquery = copyObject(rte-&gt;subquery);
+				}
+				break;
+			case RTE_JOIN:
+				if (!(flags &amp; QTW_IGNORE_JOINALIASES))
+					MUTATE(newrte-&gt;joinaliasvars, rte-&gt;joinaliasvars, List *);
+				else
+				{
+					/* else, copy join aliases as-is */
+					newrte-&gt;joinaliasvars = copyObject(rte-&gt;joinaliasvars);
+				}
+				break;
+			case RTE_FUNCTION:
+				MUTATE(newrte-&gt;functions, rte-&gt;functions, List *);
+				break;
+			case RTE_TABLEFUNC:
+				MUTATE(newrte-&gt;tablefunc, rte-&gt;tablefunc, TableFunc *);
+				break;
+			case RTE_VALUES:
+				MUTATE(newrte-&gt;values_lists, rte-&gt;values_lists, List *);
+				break;
+			case RTE_CTE:
+			case RTE_NAMEDTUPLESTORE:
+			case RTE_RESULT:
+				/* nothing to do */
+				break;
+			case RTE_GROUP:
+				if (!(flags &amp; QTW_IGNORE_GROUPEXPRS))
+					MUTATE(newrte-&gt;groupexprs, rte-&gt;groupexprs, List *);
+				else
+				{
+					/* else, copy grouping exprs as-is */</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

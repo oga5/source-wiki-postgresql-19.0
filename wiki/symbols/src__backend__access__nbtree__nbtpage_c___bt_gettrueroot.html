@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__access__nbtree__nbtpage_c___bt_gettrueroot.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/access/nbtree/nbtpage.c.html#L584" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtpage_c___bt_gettrueroot.html&quot;}, '*');">_bt_gettrueroot</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/access/nbtree/nbtpage.c:584</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__access__nbtree.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__access__nbtree.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/nbtree/nbtcompare.c.html&quot;}, '*');"><code>module:src/backend/access/nbtree</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>Buffer _bt_gettrueroot(Relation rel)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>Relation rel</code></li>
+<li>戻り値: <a class="wiki-source-link" href="../../source/src/include/storage/buf.h.html#L23" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__buf_h__Buffer.html&quot;}, '*');"><code>Buffer</code></a></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 28)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/access/nbtree/nbtsearch.c.html#L2096" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtsearch_c___bt_get_endpoint.html&quot;}, '*');"><code>_bt_get_endpoint</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/access/nbtree/nbtpage.c.html#L849" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtpage_c___bt_getbuf.html&quot;}, '*');"><code>_bt_getbuf</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/nbtree/nbtpage.c.html#L1007" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtpage_c___bt_relandgetbuf.html&quot;}, '*');"><code>_bt_relandgetbuf</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/nbtree/nbtpage.c.html#L1043" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtpage_c___bt_relbuf.html&quot;}, '*');"><code>_bt_relbuf</code></a>, <code>errcode</code>, <code>errmsg</code></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/access/nbtree/nbtsearch.c.html#L2096" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtsearch_c___bt_get_endpoint.html&quot;}, '*');"><code>_bt_get_endpoint</code></a> at <code>src/backend/access/nbtree/nbtsearch.c:2114:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__nbtree__nbtpage_c___bt_gettrueroot.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtpage_c___bt_gettrueroot.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/nbtree/nbtpage.c.html#L584&quot;}, '*');"><code>symbol:src/backend/access/nbtree/nbtpage.c#_bt_gettrueroot</code></a>)</li>
+<li>呼び出しサイト: <code>pfree</code> at <code>src/backend/access/nbtree/nbtpage.c:604:3</code> (unresolved, confidence=low), <a class="wiki-source-link" href="../../source/src/backend/access/nbtree/nbtpage.c.html#L849" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtpage_c___bt_getbuf.html&quot;}, '*');"><code>_bt_getbuf</code></a> at <code>src/backend/access/nbtree/nbtpage.c:607:12</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__nbtree__nbtpage_c___bt_getbuf.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtpage_c___bt_getbuf.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/nbtree/nbtpage.c.html#L849&quot;}, '*');"><code>symbol:src/backend/access/nbtree/nbtpage.c#_bt_getbuf</code></a>), <a class="wiki-source-link" href="../../source/src/include/storage/bufmgr.h.html#L467" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__bufmgr_h__BufferGetPage.html&quot;}, '*');"><code>BufferGetPage</code></a> at <code>src/backend/access/nbtree/nbtpage.c:608:11</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/nbtree.h.html#L74" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/nbtree.h.html&quot;}, '*');"><code>BTPageGetOpaque</code></a> at <code>src/backend/access/nbtree/nbtpage.c:609:15</code> (macro), <a class="wiki-source-link" href="../../source/src/include/access/nbtree.h.html#L122" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/nbtree.h.html&quot;}, '*');"><code>BTPageGetMeta</code></a> at <code>src/backend/access/nbtree/nbtpage.c:610:10</code> (macro), <a class="wiki-source-link" href="../../source/src/include/access/nbtree.h.html#L224" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/nbtree.h.html&quot;}, '*');"><code>P_ISMETA</code></a> at <code>src/backend/access/nbtree/nbtpage.c:612:7</code> (macro), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/access/nbtree/nbtpage.c:614:3</code> (unresolved), <code>errcode</code> at <code>src/backend/access/nbtree/nbtpage.c:615:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/backend/access/nbtree/nbtpage.c:616:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/rel.h.html#L550" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/rel.h.html&quot;}, '*');"><code>RelationGetRelationName</code></a> at <code>src/backend/access/nbtree/nbtpage.c:617:7</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/access/nbtree/nbtpage.c:621:3</code> (unresolved), <code>errcode</code> at <code>src/backend/access/nbtree/nbtpage.c:622:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/backend/access/nbtree/nbtpage.c:623:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/rel.h.html#L550" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/rel.h.html&quot;}, '*');"><code>RelationGetRelationName</code></a> at <code>src/backend/access/nbtree/nbtpage.c:625:7</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/access/nbtree/nbtpage.c.html#L1043" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtpage_c___bt_relbuf.html&quot;}, '*');"><code>_bt_relbuf</code></a> at <code>src/backend/access/nbtree/nbtpage.c:631:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__nbtree__nbtpage_c___bt_relbuf.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtpage_c___bt_relbuf.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/nbtree/nbtpage.c.html#L1043&quot;}, '*');"><code>symbol:src/backend/access/nbtree/nbtpage.c#_bt_relbuf</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/nbtree/nbtpage.c.html#L1007" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtpage_c___bt_relandgetbuf.html&quot;}, '*');"><code>_bt_relandgetbuf</code></a> at <code>src/backend/access/nbtree/nbtpage.c:646:13</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__nbtree__nbtpage_c___bt_relandgetbuf.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtpage_c___bt_relandgetbuf.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/nbtree/nbtpage.c.html#L1007&quot;}, '*');"><code>symbol:src/backend/access/nbtree/nbtpage.c#_bt_relandgetbuf</code></a>), <a class="wiki-source-link" href="../../source/src/include/storage/bufmgr.h.html#L467" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__bufmgr_h__BufferGetPage.html&quot;}, '*');"><code>BufferGetPage</code></a> at <code>src/backend/access/nbtree/nbtpage.c:647:14</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/nbtree.h.html#L74" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/nbtree.h.html&quot;}, '*');"><code>BTPageGetOpaque</code></a> at <code>src/backend/access/nbtree/nbtpage.c:648:16</code> (macro), <a class="wiki-source-link" href="../../source/src/include/access/nbtree.h.html#L226" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/nbtree.h.html&quot;}, '*');"><code>P_IGNORE</code></a> at <code>src/backend/access/nbtree/nbtpage.c:650:8</code> (macro), <a class="wiki-source-link" href="../../source/src/include/access/nbtree.h.html#L220" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/nbtree.h.html&quot;}, '*');"><code>P_RIGHTMOST</code></a> at <code>src/backend/access/nbtree/nbtpage.c:654:7</code> (macro), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>elog</code></a> at <code>src/backend/access/nbtree/nbtpage.c:655:4</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/rel.h.html#L550" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/rel.h.html&quot;}, '*');"><code>RelationGetRelationName</code></a> at <code>src/backend/access/nbtree/nbtpage.c:656:6</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>elog</code></a> at <code>src/backend/access/nbtree/nbtpage.c:661:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/rel.h.html#L550" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/rel.h.html&quot;}, '*');"><code>RelationGetRelationName</code></a> at <code>src/backend/access/nbtree/nbtpage.c:662:16</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>BlockNumber</code>, <a class="wiki-source-link" href="../../source/src/include/access/nbtree.h.html#L104" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__nbtree_h__BTMetaPageData.html&quot;}, '*');"><code>BTMetaPageData</code></a>, <a class="wiki-source-link" href="../../source/src/include/access/nbtree.h.html#L72" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/nbtree.h.html&quot;}, '*');"><code>BTPageOpaque</code></a>, <a class="wiki-source-link" href="../../source/src/include/storage/buf.h.html#L23" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__buf_h__Buffer.html&quot;}, '*');"><code>Buffer</code></a>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/include/pgtypes_date.h.html#L9" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__include__pgtypes_date_h__date.html&quot;}, '*');"><code>date</code></a>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__index.html&quot;}, '*');"><code>index</code></a>, <a class="wiki-source-link" href="../../source/src/include/storage/bufpage.h.html#L81" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__bufpage_h__Page.html&quot;}, '*');"><code>Page</code></a>, <code>Relation</code>, <code>uint32</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>Buffer
+_bt_gettrueroot(Relation rel)
+{
+	Buffer		metabuf;
+	Page		metapg;
+	BTPageOpaque metaopaque;
+	Buffer		rootbuf;
+	Page		rootpage;
+	BTPageOpaque rootopaque;
+	BlockNumber rootblkno;
+	uint32		rootlevel;
+	BTMetaPageData *metad;
+
+	/*
+	 * We don&#x27;t try to use cached metapage data here, since (a) this path is
+	 * not performance-critical, and (b) if we are here it suggests our cache
+	 * is out-of-date anyway.  In light of point (b), it&#x27;s probably safest to
+	 * actively flush any cached metapage info.
+	 */
+	if (rel-&gt;rd_amcache)
+		pfree(rel-&gt;rd_amcache);
+	rel-&gt;rd_amcache = NULL;
+
+	metabuf = _bt_getbuf(rel, BTREE_METAPAGE, BT_READ);
+	metapg = BufferGetPage(metabuf);
+	metaopaque = BTPageGetOpaque(metapg);
+	metad = BTPageGetMeta(metapg);
+
+	if (!P_ISMETA(metaopaque) ||
+		metad-&gt;btm_magic != BTREE_MAGIC)
+		ereport(ERROR,
+				(errcode(ERRCODE_INDEX_CORRUPTED),
+				 errmsg(&quot;index \&quot;%s\&quot; is not a btree&quot;,
+						RelationGetRelationName(rel))));
+
+	if (metad-&gt;btm_version &lt; BTREE_MIN_VERSION ||
+		metad-&gt;btm_version &gt; BTREE_VERSION)
+		ereport(ERROR,
+				(errcode(ERRCODE_INDEX_CORRUPTED),
+				 errmsg(&quot;version mismatch in index \&quot;%s\&quot;: file version %d, &quot;
+						&quot;current version %d, minimal supported version %d&quot;,
+						RelationGetRelationName(rel),
+						metad-&gt;btm_version, BTREE_VERSION, BTREE_MIN_VERSION)));
+
+	/* if no root page initialized yet, fail */
+	if (metad-&gt;btm_root == P_NONE)
+	{
+		_bt_relbuf(rel, metabuf);
+		return InvalidBuffer;
+	}
+
+	rootblkno = metad-&gt;btm_root;
+	rootlevel = metad-&gt;btm_level;
+
+	/*
+	 * We are done with the metapage; arrange to release it via first
+	 * _bt_relandgetbuf call
+	 */
+	rootbuf = metabuf;
+</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

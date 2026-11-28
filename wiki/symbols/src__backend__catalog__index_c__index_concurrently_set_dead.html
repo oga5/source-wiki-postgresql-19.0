@@ -1,0 +1,92 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__catalog__index_c__index_concurrently_set_dead.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/catalog/index.c.html#L1855" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__index_concurrently_set_dead.html&quot;}, '*');">index_concurrently_set_dead</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/catalog/index.c:1855</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__catalog.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__catalog.html&quot;, &quot;source&quot;: &quot;source/src/backend/catalog/aclchk.c.html&quot;}, '*');"><code>module:src/backend/catalog</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>void index_concurrently_set_dead(Oid heapId, Oid indexId)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>Oid heapId</code>, <code>Oid indexId</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>low</code> (score 4)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/catalog/index.c.html#L2154" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__index_drop.html&quot;}, '*');"><code>index_drop</code></a>, <a class="wiki-source-link" href="../../source/src/backend/commands/indexcmds.c.html#L3655" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__indexcmds_c__ReindexRelationConcurrently.html&quot;}, '*');"><code>ReindexRelationConcurrently</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/utils/cache/inval.c.html#L1631" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__inval_c__CacheInvalidateRelcache.html&quot;}, '*');"><code>CacheInvalidateRelcache</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/index/indexam.c.html#L177" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__index__indexam_c__index_close.html&quot;}, '*');"><code>index_close</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/index/indexam.c.html#L133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__index__indexam_c__index_open.html&quot;}, '*');"><code>index_open</code></a>, <a class="wiki-source-link" href="../../source/src/backend/catalog/index.c.html#L3625" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__index_set_state_flags.html&quot;}, '*');"><code>index_set_state_flags</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/table/table.c.html#L125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__table__table_c__table_close.html&quot;}, '*');"><code>table_close</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/table/table.c.html#L39" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__table__table_c__table_open.html&quot;}, '*');"><code>table_open</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/predicate.c.html#L3051" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__predicate_c__TransferPredicateLocksToHeapRelation.html&quot;}, '*');"><code>TransferPredicateLocksToHeapRelation</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/catalog/index.c.html#L2154" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__index_drop.html&quot;}, '*');"><code>index_drop</code></a> at <code>src/backend/catalog/index.c:2322:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__catalog__index_c__index_concurrently_set_dead.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__index_concurrently_set_dead.html&quot;, &quot;source&quot;: &quot;source/src/backend/catalog/index.c.html#L1855&quot;}, '*');"><code>symbol:src/backend/catalog/index.c#index_concurrently_set_dead</code></a>), <a class="wiki-source-link" href="../../source/src/backend/commands/indexcmds.c.html#L3655" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__indexcmds_c__ReindexRelationConcurrently.html&quot;}, '*');"><code>ReindexRelationConcurrently</code></a> at <code>src/backend/commands/indexcmds.c:4445:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__catalog__index_c__index_concurrently_set_dead.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__index_concurrently_set_dead.html&quot;, &quot;source&quot;: &quot;source/src/backend/catalog/index.c.html#L1855&quot;}, '*');"><code>symbol:src/backend/catalog/index.c#index_concurrently_set_dead</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/backend/access/table/table.c.html#L39" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__table__table_c__table_open.html&quot;}, '*');"><code>table_open</code></a> at <code>src/backend/catalog/index.c:1867:21</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__table__table_c__table_open.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__table__table_c__table_open.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/table/table.c.html#L39&quot;}, '*');"><code>symbol:src/backend/access/table/table.c#table_open</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/index/indexam.c.html#L133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__index__indexam_c__index_open.html&quot;}, '*');"><code>index_open</code></a> at <code>src/backend/catalog/index.c:1868:22</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__index__indexam_c__index_open.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__index__indexam_c__index_open.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/index/indexam.c.html#L133&quot;}, '*');"><code>symbol:src/backend/access/index/indexam.c#index_open</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/predicate.c.html#L3051" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__predicate_c__TransferPredicateLocksToHeapRelation.html&quot;}, '*');"><code>TransferPredicateLocksToHeapRelation</code></a> at <code>src/backend/catalog/index.c:1869:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__lmgr__predicate_c__TransferPredicateLocksToHeapRelation.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__predicate_c__TransferPredicateLocksToHeapRelation.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/predicate.c.html#L3051&quot;}, '*');"><code>symbol:src/backend/storage/lmgr/predicate.c#TransferPredicateLocksToHeapRelation</code></a>), <a class="wiki-source-link" href="../../source/src/backend/catalog/index.c.html#L3625" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__index_set_state_flags.html&quot;}, '*');"><code>index_set_state_flags</code></a> at <code>src/backend/catalog/index.c:1876:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__catalog__index_c__index_set_state_flags.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__index_set_state_flags.html&quot;, &quot;source&quot;: &quot;source/src/backend/catalog/index.c.html#L3625&quot;}, '*');"><code>symbol:src/backend/catalog/index.c#index_set_state_flags</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/cache/inval.c.html#L1631" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__inval_c__CacheInvalidateRelcache.html&quot;}, '*');"><code>CacheInvalidateRelcache</code></a> at <code>src/backend/catalog/index.c:1883:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__cache__inval_c__CacheInvalidateRelcache.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__inval_c__CacheInvalidateRelcache.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/cache/inval.c.html#L1631&quot;}, '*');"><code>symbol:src/backend/utils/cache/inval.c#CacheInvalidateRelcache</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/table/table.c.html#L125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__table__table_c__table_close.html&quot;}, '*');"><code>table_close</code></a> at <code>src/backend/catalog/index.c:1888:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__table__table_c__table_close.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__table__table_c__table_close.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/table/table.c.html#L125&quot;}, '*');"><code>symbol:src/backend/access/table/table.c#table_close</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/index/indexam.c.html#L177" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__index__indexam_c__index_close.html&quot;}, '*');"><code>index_close</code></a> at <code>src/backend/catalog/index.c:1889:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__index__indexam_c__index_close.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__index__indexam_c__index_close.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/index/indexam.c.html#L177&quot;}, '*');"><code>symbol:src/backend/access/index/indexam.c#index_close</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__index.html&quot;}, '*');"><code>index</code></a>, <code>Oid</code>, <code>Relation</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>void
+index_concurrently_set_dead(Oid heapId, Oid indexId)
+{
+	Relation	userHeapRelation;
+	Relation	userIndexRelation;
+
+	/*
+	 * No more predicate locks will be acquired on this index, and we&#x27;re about
+	 * to stop doing inserts into the index which could show conflicts with
+	 * existing predicate locks, so now is the time to move them to the heap
+	 * relation.
+	 */
+	userHeapRelation = table_open(heapId, ShareUpdateExclusiveLock);
+	userIndexRelation = index_open(indexId, ShareUpdateExclusiveLock);
+	TransferPredicateLocksToHeapRelation(userIndexRelation);
+
+	/*
+	 * Now we are sure that nobody uses the index for queries; they just might
+	 * have it open for updating it.  So now we can unset indisready and
+	 * indislive, then wait till nobody could be using it at all anymore.
+	 */
+	index_set_state_flags(indexId, INDEX_DROP_SET_DEAD);
+
+	/*
+	 * Invalidate the relcache for the table, so that after this commit all
+	 * sessions will refresh the table&#x27;s index list.  Forgetting just the
+	 * index&#x27;s relcache entry is not enough.
+	 */
+	CacheInvalidateRelcache(userHeapRelation);
+
+	/*
+	 * Close the relations again, though still holding session lock.
+	 */
+	table_close(userHeapRelation, NoLock);
+	index_close(userIndexRelation, NoLock);
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

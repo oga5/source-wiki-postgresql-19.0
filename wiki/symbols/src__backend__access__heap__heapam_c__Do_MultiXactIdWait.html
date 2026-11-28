@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__access__heap__heapam_c__Do_MultiXactIdWait.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/access/heap/heapam.c.html#L7936" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_c__Do_MultiXactIdWait.html&quot;}, '*');">Do_MultiXactIdWait</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/access/heap/heapam.c:7936</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__access__heap.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__access__heap.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/heap/heapam.c.html&quot;}, '*');"><code>module:src/backend/access/heap</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static bool Do_MultiXactIdWait(MultiXactId multi, MultiXactStatus status, uint16 infomask, bool nowait, Relation rel, const ItemPointerData *ctid, XLTW_Oper oper, int *remaining, bool logLockFailure)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>MultiXactId multi</code>, <code>MultiXactStatus status</code>, <code>uint16 infomask</code>, <code>bool nowait</code>, <code>Relation rel</code>, <code>const ItemPointerData *ctid</code>, <code>XLTW_Oper oper</code>, <code>int *remaining</code>, <code>bool logLockFailure</code></li>
+<li>戻り値: <code>bool</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 28)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/access/heap/heapam.c.html#L8036" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_c__ConditionalMultiXactIdWait.html&quot;}, '*');"><code>ConditionalMultiXactIdWait</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/heap/heapam.c.html#L8014" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_c__MultiXactIdWait.html&quot;}, '*');"><code>MultiXactIdWait</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/lmgr.c.html#L738" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lmgr_c__ConditionalXactLockTableWait.html&quot;}, '*');"><code>ConditionalXactLockTableWait</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/lock.c.html#L619" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lock_c__DoLockModesConflict.html&quot;}, '*');"><code>DoLockModesConflict</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/transam/multixact.c.html#L1181" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__multixact_c__GetMultiXactIdMembers.html&quot;}, '*');"><code>GetMultiXactIdMembers</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/transam/xact.c.html#L943" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xact_c__TransactionIdIsCurrentTransactionId.html&quot;}, '*');"><code>TransactionIdIsCurrentTransactionId</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/procarray.c.html#L1392" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__procarray_c__TransactionIdIsInProgress.html&quot;}, '*');"><code>TransactionIdIsInProgress</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/lmgr.c.html#L662" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lmgr_c__XactLockTableWait.html&quot;}, '*');"><code>XactLockTableWait</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/access/heap/heapam.c.html#L8014" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_c__MultiXactIdWait.html&quot;}, '*');"><code>MultiXactIdWait</code></a> at <code>src/backend/access/heap/heapam.c:8019:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__heap__heapam_c__Do_MultiXactIdWait.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_c__Do_MultiXactIdWait.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/heap/heapam.c.html#L7936&quot;}, '*');"><code>symbol:src/backend/access/heap/heapam.c#Do_MultiXactIdWait</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/heap/heapam.c.html#L8036" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_c__ConditionalMultiXactIdWait.html&quot;}, '*');"><code>ConditionalMultiXactIdWait</code></a> at <code>src/backend/access/heap/heapam.c:8041:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__heap__heapam_c__Do_MultiXactIdWait.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_c__Do_MultiXactIdWait.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/heap/heapam.c.html#L7936&quot;}, '*');"><code>symbol:src/backend/access/heap/heapam.c#Do_MultiXactIdWait</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/access/htup_details.h.html#L286" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__htup_details_h__HEAP_LOCKED_UPGRADED.html&quot;}, '*');"><code>HEAP_LOCKED_UPGRADED</code></a> at <code>src/backend/access/heap/heapam.c:7948:13</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/access/transam/multixact.c.html#L1181" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__multixact_c__GetMultiXactIdMembers.html&quot;}, '*');"><code>GetMultiXactIdMembers</code></a> at <code>src/backend/access/heap/heapam.c:7949:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__transam__multixact_c__GetMultiXactIdMembers.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__multixact_c__GetMultiXactIdMembers.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/multixact.c.html#L1181&quot;}, '*');"><code>symbol:src/backend/access/transam/multixact.c#GetMultiXactIdMembers</code></a>), <a class="wiki-source-link" href="../../source/src/include/access/htup_details.h.html#L261" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__htup_details_h__HEAP_XMAX_IS_LOCKED_ONLY.html&quot;}, '*');"><code>HEAP_XMAX_IS_LOCKED_ONLY</code></a> at <code>src/backend/access/heap/heapam.c:7950:10</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/access/transam/xact.c.html#L943" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xact_c__TransactionIdIsCurrentTransactionId.html&quot;}, '*');"><code>TransactionIdIsCurrentTransactionId</code></a> at <code>src/backend/access/heap/heapam.c:7961:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__transam__xact_c__TransactionIdIsCurrentTransactionId.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xact_c__TransactionIdIsCurrentTransactionId.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/xact.c.html#L943&quot;}, '*');"><code>symbol:src/backend/access/transam/xact.c#TransactionIdIsCurrentTransactionId</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/lock.c.html#L619" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lock_c__DoLockModesConflict.html&quot;}, '*');"><code>DoLockModesConflict</code></a> at <code>src/backend/access/heap/heapam.c:7967:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__lmgr__lock_c__DoLockModesConflict.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lock_c__DoLockModesConflict.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/lock.c.html#L619&quot;}, '*');"><code>symbol:src/backend/storage/lmgr/lock.c#DoLockModesConflict</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/heap/heapam.c.html#L162" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/access/heap/heapam.c.html&quot;}, '*');"><code>LOCKMODE_from_mxstatus</code></a> at <code>src/backend/access/heap/heapam.c:7967:29</code> (macro), <a class="wiki-source-link" href="../../source/src/backend/access/heap/heapam.c.html#L162" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/access/heap/heapam.c.html&quot;}, '*');"><code>LOCKMODE_from_mxstatus</code></a> at <code>src/backend/access/heap/heapam.c:7968:11</code> (macro), <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/procarray.c.html#L1392" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__procarray_c__TransactionIdIsInProgress.html&quot;}, '*');"><code>TransactionIdIsInProgress</code></a> at <code>src/backend/access/heap/heapam.c:7970:22</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__ipc__procarray_c__TransactionIdIsInProgress.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__procarray_c__TransactionIdIsInProgress.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/procarray.c.html#L1392&quot;}, '*');"><code>symbol:src/backend/storage/ipc/procarray.c#TransactionIdIsInProgress</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/lmgr.c.html#L738" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lmgr_c__ConditionalXactLockTableWait.html&quot;}, '*');"><code>ConditionalXactLockTableWait</code></a> at <code>src/backend/access/heap/heapam.c:7987:14</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__lmgr__lmgr_c__ConditionalXactLockTableWait.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lmgr_c__ConditionalXactLockTableWait.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/lmgr.c.html#L738&quot;}, '*');"><code>symbol:src/backend/storage/lmgr/lmgr.c#ConditionalXactLockTableWait</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/lmgr.c.html#L662" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lmgr_c__XactLockTableWait.html&quot;}, '*');"><code>XactLockTableWait</code></a> at <code>src/backend/access/heap/heapam.c:7992:5</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__lmgr__lmgr_c__XactLockTableWait.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lmgr_c__XactLockTableWait.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/lmgr.c.html#L662&quot;}, '*');"><code>symbol:src/backend/storage/lmgr/lmgr.c#XactLockTableWait</code></a>), <code>pfree</code> at <code>src/backend/access/heap/heapam.c:7995:3</code> (unresolved, confidence=low)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>ItemPointerData</code>, <a class="wiki-source-link" href="../../source/src/include/c.h.html#L752" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>MultiXactId</code></a>, <a class="wiki-source-link" href="../../source/src/include/access/multixact.h.html#L83" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__multixact_h__MultiXactMember.html&quot;}, '*');"><code>MultiXactMember</code></a>, <a class="wiki-source-link" href="../../source/src/include/access/multixact.h.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__multixact_h__MultiXactStatus.html&quot;}, '*');"><code>MultiXactStatus</code></a>, <code>Relation</code>, <code>TransactionId</code>, <code>uint16</code>, <a class="wiki-source-link" href="../../source/src/include/storage/lmgr.h.html#L24" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__lmgr_h__XLTW_Oper.html&quot;}, '*');"><code>XLTW_Oper</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static bool
+Do_MultiXactIdWait(MultiXactId multi, MultiXactStatus status,
+				   uint16 infomask, bool nowait,
+				   Relation rel, const ItemPointerData *ctid, XLTW_Oper oper,
+				   int *remaining, bool logLockFailure)
+{
+	bool		result = true;
+	MultiXactMember *members;
+	int			nmembers;
+	int			remain = 0;
+
+	/* for pre-pg_upgrade tuples, no need to sleep at all */
+	nmembers = HEAP_LOCKED_UPGRADED(infomask) ? -1 :
+		GetMultiXactIdMembers(multi, &amp;members, false,
+							  HEAP_XMAX_IS_LOCKED_ONLY(infomask));
+
+	if (nmembers &gt;= 0)
+	{
+		int			i;
+
+		for (i = 0; i &lt; nmembers; i++)
+		{
+			TransactionId memxid = members[i].xid;
+			MultiXactStatus memstatus = members[i].status;
+
+			if (TransactionIdIsCurrentTransactionId(memxid))
+			{
+				remain++;
+				continue;
+			}
+
+			if (!DoLockModesConflict(LOCKMODE_from_mxstatus(memstatus),
+									 LOCKMODE_from_mxstatus(status)))
+			{
+				if (remaining &amp;&amp; TransactionIdIsInProgress(memxid))
+					remain++;
+				continue;
+			}
+
+			/*
+			 * This member conflicts with our multi, so we have to sleep (or
+			 * return failure, if asked to avoid waiting.)
+			 *
+			 * Note that we don&#x27;t set up an error context callback ourselves,
+			 * but instead we pass the info down to XactLockTableWait.  This
+			 * might seem a bit wasteful because the context is set up and
+			 * tore down for each member of the multixact, but in reality it
+			 * should be barely noticeable, and it avoids duplicate code.
+			 */
+			if (nowait)
+			{
+				result = ConditionalXactLockTableWait(memxid, logLockFailure);
+				if (!result)
+					break;
+			}
+			else
+				XactLockTableWait(memxid, rel, ctid, oper);
+		}
+
+		pfree(members);</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

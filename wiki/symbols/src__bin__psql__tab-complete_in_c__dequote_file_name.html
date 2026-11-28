@@ -1,0 +1,90 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__bin__psql__tab-complete_in_c__dequote_file_name.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/bin/psql/tab-complete.in.c.html#L7202" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__tab-complete_in_c__dequote_file_name.html&quot;}, '*');">dequote_file_name</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/bin/psql/tab-complete.in.c:7202</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__bin__psql.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__bin__psql.html&quot;, &quot;source&quot;: &quot;source/src/bin/psql/command.c.html&quot;}, '*');"><code>module:src/bin/psql</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static char * dequote_file_name(char *fname, int quote_char)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>char *fname</code>, <code>int quote_char</code></li>
+<li>戻り値: <code>char *</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 16)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: なし</li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/common/fe_memutils.c.html#L52" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__fe_memutils_c__pg_malloc.html&quot;}, '*');"><code>pg_malloc</code></a>, <a class="wiki-source-link" href="../../source/src/common/fe_memutils.c.html#L90" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__fe_memutils_c__pg_strdup.html&quot;}, '*');"><code>pg_strdup</code></a>, <a class="wiki-source-link" href="../../source/src/bin/psql/stringutils.c.html#L51" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__stringutils_c__strtokx.html&quot;}, '*');"><code>strtokx</code></a></li>
+<li>呼び出し元サイト: なし</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/common/fe_memutils.c.html#L52" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__fe_memutils_c__pg_malloc.html&quot;}, '*');"><code>pg_malloc</code></a> at <code>src/bin/psql/tab-complete.in.c:7214:33</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__common__fe_memutils_c__pg_malloc.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__fe_memutils_c__pg_malloc.html&quot;, &quot;source&quot;: &quot;source/src/common/fe_memutils.c.html#L52&quot;}, '*');"><code>symbol:src/common/fe_memutils.c#pg_malloc</code></a>), <code>strlen</code> at <code>src/bin/psql/tab-complete.in.c:7214:43</code> (unresolved), <code>strcpy</code> at <code>src/bin/psql/tab-complete.in.c:7217:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/bin/psql/stringutils.c.html#L51" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__stringutils_c__strtokx.html&quot;}, '*');"><code>strtokx</code></a> at <code>src/bin/psql/tab-complete.in.c:7218:20</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__psql__stringutils_c__strtokx.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__stringutils_c__strtokx.html&quot;, &quot;source&quot;: &quot;source/src/bin/psql/stringutils.c.html#L51&quot;}, '*');"><code>symbol:src/bin/psql/stringutils.c#strtokx</code></a>), <a class="wiki-source-link" href="../../source/src/include/snowball/snowball_runtime.h.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/snowball/snowball_runtime.h.html&quot;}, '*');"><code>free</code></a> at <code>src/bin/psql/tab-complete.in.c:7220:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/bin/psql/stringutils.c.html#L51" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__stringutils_c__strtokx.html&quot;}, '*');"><code>strtokx</code></a> at <code>src/bin/psql/tab-complete.in.c:7223:20</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__psql__stringutils_c__strtokx.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__stringutils_c__strtokx.html&quot;, &quot;source&quot;: &quot;source/src/bin/psql/stringutils.c.html#L51&quot;}, '*');"><code>symbol:src/bin/psql/stringutils.c#strtokx</code></a>), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/bin/psql/tab-complete.in.c:7229:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/common/fe_memutils.c.html#L90" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__fe_memutils_c__pg_strdup.html&quot;}, '*');"><code>pg_strdup</code></a> at <code>src/bin/psql/tab-complete.in.c:7234:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__common__fe_memutils_c__pg_strdup.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__fe_memutils_c__pg_strdup.html&quot;, &quot;source&quot;: &quot;source/src/common/fe_memutils.c.html#L90&quot;}, '*');"><code>symbol:src/common/fe_memutils.c#pg_strdup</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>string</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>static char *
+dequote_file_name(char *fname, int quote_char)
+{
+	char	   *unquoted_fname;
+
+	/*
+	 * If quote_char is set, it&#x27;s not included in &quot;fname&quot;.  We have to add it
+	 * or strtokx will not interpret the string correctly (notably, it won&#x27;t
+	 * recognize escapes).
+	 */
+	if (quote_char == &#x27;\&#x27;&#x27;)
+	{
+		char	   *workspace = (char *) pg_malloc(strlen(fname) + 2);
+
+		workspace[0] = quote_char;
+		strcpy(workspace + 1, fname);
+		unquoted_fname = strtokx(workspace, &quot;&quot;, NULL, &quot;&#x27;&quot;, *completion_charp,
+								 false, true, pset.encoding);
+		free(workspace);
+	}
+	else
+		unquoted_fname = strtokx(fname, &quot;&quot;, NULL, &quot;&#x27;&quot;, *completion_charp,
+								 false, true, pset.encoding);
+
+	/* expect a NULL return for the empty string only */
+	if (!unquoted_fname)
+	{
+		Assert(*fname == &#x27;\0&#x27;);
+		unquoted_fname = fname;
+	}
+
+	/* readline expects a malloc&#x27;d result that it is to free */
+	return pg_strdup(unquoted_fname);
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

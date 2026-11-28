@@ -1,0 +1,114 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__utils__adt__date_c__timetz_zone.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/utils/adt/date.c.html#L3187" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__date_c__timetz_zone.html&quot;}, '*');">timetz_zone</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/utils/adt/date.c:3187</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__utils__adt.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__utils__adt.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/acl.c.html&quot;}, '*');"><code>module:src/backend/utils/adt</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>Datum timetz_zone(PG_FUNCTION_ARGS)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>PG_FUNCTION_ARGS</code></li>
+<li>戻り値: <code>Datum</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 22)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: なし</li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/utils/adt/datetime.c.html#L3308" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__DecodeTimezoneName.html&quot;}, '*');"><code>DecodeTimezoneName</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/datetime.c.html#L1809" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__DetermineTimeZoneAbbrevOffsetTS.html&quot;}, '*');"><code>DetermineTimeZoneAbbrevOffsetTS</code></a>, <code>errcode</code>, <code>errmsg</code>, <a class="wiki-source-link" href="../../source/src/backend/access/transam/xact.c.html#L872" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xact_c__GetCurrentTransactionStartTimestamp.html&quot;}, '*');"><code>GetCurrentTransactionStartTimestamp</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/varlena.c.html#L247" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varlena_c__text_to_cstring_buffer.html&quot;}, '*');"><code>text_to_cstring_buffer</code></a>, <code>timestamp2tm</code></li>
+<li>呼び出し元サイト: なし</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/fmgr.h.html#L318" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/fmgr.h.html&quot;}, '*');"><code>PG_GETARG_TEXT_PP</code></a> at <code>src/backend/utils/adt/date.c:3190:18</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/date.h.html#L97" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/date.h.html&quot;}, '*');"><code>PG_GETARG_TIMETZADT_P</code></a> at <code>src/backend/utils/adt/date.c:3191:18</code> (macro), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/varlena.c.html#L247" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varlena_c__text_to_cstring_buffer.html&quot;}, '*');"><code>text_to_cstring_buffer</code></a> at <code>src/backend/utils/adt/date.c:3202:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__varlena_c__text_to_cstring_buffer.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varlena_c__text_to_cstring_buffer.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/varlena.c.html#L247&quot;}, '*');"><code>symbol:src/backend/utils/adt/varlena.c#text_to_cstring_buffer</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/datetime.c.html#L3308" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__DecodeTimezoneName.html&quot;}, '*');"><code>DecodeTimezoneName</code></a> at <code>src/backend/utils/adt/date.c:3204:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__datetime_c__DecodeTimezoneName.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__DecodeTimezoneName.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/datetime.c.html#L3308&quot;}, '*');"><code>symbol:src/backend/utils/adt/datetime.c#DecodeTimezoneName</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/transam/xact.c.html#L872" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xact_c__GetCurrentTransactionStartTimestamp.html&quot;}, '*');"><code>GetCurrentTransactionStartTimestamp</code></a> at <code>src/backend/utils/adt/date.c:3214:21</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__transam__xact_c__GetCurrentTransactionStartTimestamp.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xact_c__GetCurrentTransactionStartTimestamp.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/xact.c.html#L872&quot;}, '*');"><code>symbol:src/backend/access/transam/xact.c#GetCurrentTransactionStartTimestamp</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/datetime.c.html#L1809" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__DetermineTimeZoneAbbrevOffsetTS.html&quot;}, '*');"><code>DetermineTimeZoneAbbrevOffsetTS</code></a> at <code>src/backend/utils/adt/date.c:3217:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__datetime_c__DetermineTimeZoneAbbrevOffsetTS.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datetime_c__DetermineTimeZoneAbbrevOffsetTS.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/datetime.c.html#L1809&quot;}, '*');"><code>symbol:src/backend/utils/adt/datetime.c#DetermineTimeZoneAbbrevOffsetTS</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/transam/xact.c.html#L872" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xact_c__GetCurrentTransactionStartTimestamp.html&quot;}, '*');"><code>GetCurrentTransactionStartTimestamp</code></a> at <code>src/backend/utils/adt/date.c:3222:21</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__transam__xact_c__GetCurrentTransactionStartTimestamp.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xact_c__GetCurrentTransactionStartTimestamp.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/xact.c.html#L872&quot;}, '*');"><code>symbol:src/backend/access/transam/xact.c#GetCurrentTransactionStartTimestamp</code></a>), <code>timestamp2tm</code> at <code>src/backend/utils/adt/date.c:3226:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__timestamp_c__timestamp2tm.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__timestamp_c__timestamp2tm.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/timestamp.c.html#L1917&quot;}, '*');"><code>symbol:src/backend/utils/adt/timestamp.c#timestamp2tm</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/utils/adt/date.c:3227:4</code> (unresolved), <code>errcode</code> at <code>src/backend/utils/adt/date.c:3228:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/backend/utils/adt/date.c:3229:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <code>palloc_object</code> at <code>src/backend/utils/adt/date.c:3232:11</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L637" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>INT64CONST</code></a> at <code>src/backend/utils/adt/date.c:3236:24</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/date.h.html#L101" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/date.h.html&quot;}, '*');"><code>PG_RETURN_TIMETZADT_P</code></a> at <code>src/backend/utils/adt/date.c:3243:2</code> (macro)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>Datum</code>, <code>fsec_t</code>, <code>PG_FUNCTION_ARGS</code>, <a class="wiki-source-link" href="../../source/src/include/pgtime.h.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__pgtime_h__pg_tm.html&quot;}, '*');"><code>pg_tm</code></a>, <code>pg_tz</code>, <a class="wiki-source-link" href="../../source/src/include/c.h.html#L795" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>text</code></a>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/include/pgtypes_timestamp.h.html#L10" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__include__pgtypes_timestamp_h__timestamp.html&quot;}, '*');"><code>timestamp</code></a>, <code>TimestampTz</code>, <a class="wiki-source-link" href="../../source/src/include/utils/date.h.html#L25" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__date_h__TimeTzADT.html&quot;}, '*');"><code>TimeTzADT</code></a>, <a class="wiki-source-link" href="../../source/src/timezone/zic.c.html#L100" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__zic_c__zone.html&quot;}, '*');"><code>zone</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>Datum
+timetz_zone(PG_FUNCTION_ARGS)
+{
+	text	   *zone = PG_GETARG_TEXT_PP(0);
+	TimeTzADT  *t = PG_GETARG_TIMETZADT_P(1);
+	TimeTzADT  *result;
+	int			tz;
+	char		tzname[TZ_STRLEN_MAX + 1];
+	int			type,
+				val;
+	pg_tz	   *tzp;
+
+	/*
+	 * Look up the requested timezone.
+	 */
+	text_to_cstring_buffer(zone, tzname, sizeof(tzname));
+
+	type = DecodeTimezoneName(tzname, &amp;val, &amp;tzp);
+
+	if (type == TZNAME_FIXED_OFFSET)
+	{
+		/* fixed-offset abbreviation */
+		tz = -val;
+	}
+	else if (type == TZNAME_DYNTZ)
+	{
+		/* dynamic-offset abbreviation, resolve using transaction start time */
+		TimestampTz now = GetCurrentTransactionStartTimestamp();
+		int			isdst;
+
+		tz = DetermineTimeZoneAbbrevOffsetTS(now, tzname, tzp, &amp;isdst);
+	}
+	else
+	{
+		/* Get the offset-from-GMT that is valid now for the zone name */
+		TimestampTz now = GetCurrentTransactionStartTimestamp();
+		struct pg_tm tm;
+		fsec_t		fsec;
+
+		if (timestamp2tm(now, &amp;tz, &amp;tm, &amp;fsec, NULL, tzp) != 0)
+			ereport(ERROR,
+					(errcode(ERRCODE_DATETIME_VALUE_OUT_OF_RANGE),
+					 errmsg(&quot;timestamp out of range&quot;)));
+	}
+
+	result = palloc_object(TimeTzADT);
+
+	result-&gt;time = t-&gt;time + (t-&gt;zone - tz) * USECS_PER_SEC;
+	/* C99 modulo has the wrong sign convention for negative input */
+	while (result-&gt;time &lt; INT64CONST(0))
+		result-&gt;time += USECS_PER_DAY;
+	if (result-&gt;time &gt;= USECS_PER_DAY)
+		result-&gt;time %= USECS_PER_DAY;
+
+	result-&gt;zone = tz;
+
+	PG_RETURN_TIMETZADT_P(result);
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

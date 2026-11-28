@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__utils__adt__jsonfuncs_c__jsonb_object_keys.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonfuncs.c.html#L568" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonfuncs_c__jsonb_object_keys.html&quot;}, '*');">jsonb_object_keys</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/utils/adt/jsonfuncs.c:568</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__utils__adt.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__utils__adt.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/acl.c.html&quot;}, '*');"><code>module:src/backend/utils/adt</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>Datum jsonb_object_keys(PG_FUNCTION_ARGS)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>PG_FUNCTION_ARGS</code></li>
+<li>戻り値: <code>Datum</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 23)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: なし</li>
+<li>呼び出し先: <code>errcode</code>, <code>errmsg</code>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonb_util.c.html#L934" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__JsonbIteratorInit.html&quot;}, '*');"><code>JsonbIteratorInit</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonb_util.c.html#L972" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__JsonbIteratorNext.html&quot;}, '*');"><code>JsonbIteratorNext</code></a></li>
+<li>呼び出し元サイト: なし</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/funcapi.h.html#L305" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/funcapi.h.html&quot;}, '*');"><code>SRF_IS_FIRSTCALL</code></a> at <code>src/backend/utils/adt/jsonfuncs.c:574:6</code> (macro), <a class="wiki-source-link" href="../../source/src/include/utils/jsonb.h.html#L418" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/jsonb.h.html&quot;}, '*');"><code>PG_GETARG_JSONB_P</code></a> at <code>src/backend/utils/adt/jsonfuncs.c:577:18</code> (macro), <a class="wiki-source-link" href="../../source/src/include/utils/jsonb.h.html#L222" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/jsonb.h.html&quot;}, '*');"><code>JB_ROOT_IS_SCALAR</code></a> at <code>src/backend/utils/adt/jsonfuncs.c:583:7</code> (macro), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/utils/adt/jsonfuncs.c:584:4</code> (unresolved), <code>errcode</code> at <code>src/backend/utils/adt/jsonfuncs.c:585:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/backend/utils/adt/jsonfuncs.c:586:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/jsonb.h.html#L224" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/jsonb.h.html&quot;}, '*');"><code>JB_ROOT_IS_ARRAY</code></a> at <code>src/backend/utils/adt/jsonfuncs.c:588:12</code> (macro), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/utils/adt/jsonfuncs.c:589:4</code> (unresolved), <code>errcode</code> at <code>src/backend/utils/adt/jsonfuncs.c:590:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/backend/utils/adt/jsonfuncs.c:591:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/include/funcapi.h.html#L307" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/funcapi.h.html&quot;}, '*');"><code>SRF_FIRSTCALL_INIT</code></a> at <code>src/backend/utils/adt/jsonfuncs.c:594:13</code> (macro), <a class="wiki-source-link" href="../../source/src/include/utils/palloc.h.html#L137" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__palloc_h__MemoryContextSwitchTo.html&quot;}, '*');"><code>MemoryContextSwitchTo</code></a> at <code>src/backend/utils/adt/jsonfuncs.c:595:16</code> (unresolved), <code>palloc_object</code> at <code>src/backend/utils/adt/jsonfuncs.c:597:11</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/jsonb.h.html#L221" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/jsonb.h.html&quot;}, '*');"><code>JB_ROOT_COUNT</code></a> at <code>src/backend/utils/adt/jsonfuncs.c:599:24</code> (macro), <code>palloc_array</code> at <code>src/backend/utils/adt/jsonfuncs.c:602:19</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonb_util.c.html#L934" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__JsonbIteratorInit.html&quot;}, '*');"><code>JsonbIteratorInit</code></a> at <code>src/backend/utils/adt/jsonfuncs.c:604:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__jsonb_util_c__JsonbIteratorInit.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__JsonbIteratorInit.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/jsonb_util.c.html#L934&quot;}, '*');"><code>symbol:src/backend/utils/adt/jsonb_util.c#JsonbIteratorInit</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonb_util.c.html#L972" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__JsonbIteratorNext.html&quot;}, '*');"><code>JsonbIteratorNext</code></a> at <code>src/backend/utils/adt/jsonfuncs.c:606:15</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__jsonb_util_c__JsonbIteratorNext.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonb_util_c__JsonbIteratorNext.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/jsonb_util.c.html#L972&quot;}, '*');"><code>symbol:src/backend/utils/adt/jsonb_util.c#JsonbIteratorNext</code></a>), <code>palloc</code> at <code>src/backend/utils/adt/jsonfuncs.c:614:12</code> (unresolved, confidence=low), <code>memcpy</code> at <code>src/backend/utils/adt/jsonfuncs.c:615:5</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/palloc.h.html#L137" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__palloc_h__MemoryContextSwitchTo.html&quot;}, '*');"><code>MemoryContextSwitchTo</code></a> at <code>src/backend/utils/adt/jsonfuncs.c:621:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/funcapi.h.html#L309" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/funcapi.h.html&quot;}, '*');"><code>SRF_PERCALL_SETUP</code></a> at <code>src/backend/utils/adt/jsonfuncs.c:625:12</code> (macro), <a class="wiki-source-link" href="../../source/src/include/funcapi.h.html#L311" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/funcapi.h.html&quot;}, '*');"><code>SRF_RETURN_NEXT</code></a> at <code>src/backend/utils/adt/jsonfuncs.c:632:3</code> (macro), <a class="wiki-source-link" href="../../source/src/include/utils/builtins.h.html#L98" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/builtins.h.html&quot;}, '*');"><code>CStringGetTextDatum</code></a> at <code>src/backend/utils/adt/jsonfuncs.c:632:28</code> (macro), <a class="wiki-source-link" href="../../source/src/include/funcapi.h.html#L329" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/funcapi.h.html&quot;}, '*');"><code>SRF_RETURN_DONE</code></a> at <code>src/backend/utils/adt/jsonfuncs.c:635:2</code> (macro)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>Datum</code>, <a class="wiki-source-link" href="../../source/src/include/funcapi.h.html#L57" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__funcapi_h__FuncCallContext.html&quot;}, '*');"><code>FuncCallContext</code></a>, <a class="wiki-source-link" href="../../source/src/include/utils/jsonb.h.html#L214" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__jsonb_h__Jsonb.html&quot;}, '*');"><code>Jsonb</code></a>, <a class="wiki-source-link" href="../../source/src/include/utils/jsonb.h.html#L368" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__jsonb_h__JsonbIterator.html&quot;}, '*');"><code>JsonbIterator</code></a>, <a class="wiki-source-link" href="../../source/src/include/utils/jsonb.h.html#L20" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__jsonb_h__JsonbIteratorToken.html&quot;}, '*');"><code>JsonbIteratorToken</code></a>, <code>JsonbValue</code>, <code>MemoryContext</code>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/jsonfuncs.c.html#L56" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonfuncs_c__OkeysState.html&quot;}, '*');"><code>OkeysState</code></a>, <code>PG_FUNCTION_ARGS</code>, <code>state</code>, <code>string</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>Datum
+jsonb_object_keys(PG_FUNCTION_ARGS)
+{
+	FuncCallContext *funcctx;
+	OkeysState *state;
+
+	if (SRF_IS_FIRSTCALL())
+	{
+		MemoryContext oldcontext;
+		Jsonb	   *jb = PG_GETARG_JSONB_P(0);
+		bool		skipNested = false;
+		JsonbIterator *it;
+		JsonbValue	v;
+		JsonbIteratorToken r;
+
+		if (JB_ROOT_IS_SCALAR(jb))
+			ereport(ERROR,
+					(errcode(ERRCODE_INVALID_PARAMETER_VALUE),
+					 errmsg(&quot;cannot call %s on a scalar&quot;,
+							&quot;jsonb_object_keys&quot;)));
+		else if (JB_ROOT_IS_ARRAY(jb))
+			ereport(ERROR,
+					(errcode(ERRCODE_INVALID_PARAMETER_VALUE),
+					 errmsg(&quot;cannot call %s on an array&quot;,
+							&quot;jsonb_object_keys&quot;)));
+
+		funcctx = SRF_FIRSTCALL_INIT();
+		oldcontext = MemoryContextSwitchTo(funcctx-&gt;multi_call_memory_ctx);
+
+		state = palloc_object(OkeysState);
+
+		state-&gt;result_size = JB_ROOT_COUNT(jb);
+		state-&gt;result_count = 0;
+		state-&gt;sent_count = 0;
+		state-&gt;result = palloc_array(char *, state-&gt;result_size);
+
+		it = JsonbIteratorInit(&amp;jb-&gt;root);
+
+		while ((r = JsonbIteratorNext(&amp;it, &amp;v, skipNested)) != WJB_DONE)
+		{
+			skipNested = true;
+
+			if (r == WJB_KEY)
+			{
+				char	   *cstr;
+
+				cstr = palloc(v.val.string.len + 1 * sizeof(char));
+				memcpy(cstr, v.val.string.val, v.val.string.len);
+				cstr[v.val.string.len] = &#x27;\0&#x27;;
+				state-&gt;result[state-&gt;result_count++] = cstr;
+			}
+		}
+
+		MemoryContextSwitchTo(oldcontext);
+		funcctx-&gt;user_fctx = state;
+	}
+
+	funcctx = SRF_PERCALL_SETUP();
+	state = (OkeysState *) funcctx-&gt;user_fctx;
+</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

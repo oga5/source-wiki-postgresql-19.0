@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__bin__pg_test_fsync__pg_test_fsync_c__test_sync.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/bin/pg_test_fsync/pg_test_fsync.c.html#L283" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_test_fsync__pg_test_fsync_c__test_sync.html&quot;}, '*');">test_sync</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/bin/pg_test_fsync/pg_test_fsync.c:283</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__bin__pg_test_fsync.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__bin__pg_test_fsync.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_test_fsync/pg_test_fsync.c.html&quot;}, '*');"><code>module:src/bin/pg_test_fsync</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static void test_sync(int writes_per_op)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>int writes_per_op</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 31)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <code>main</code></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/port/win32fdatasync.c.html#L22" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__win32fdatasync_c__fdatasync.html&quot;}, '*');"><code>fdatasync</code></a>, <a class="wiki-source-link" href="../../source/src/bin/pg_test_fsync/pg_test_fsync.c.html#L258" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_test_fsync__pg_test_fsync_c__open_direct.html&quot;}, '*');"><code>open_direct</code></a>, <code>pg_fsync_writethrough</code>, <code>pg_pwrite</code></li>
+<li>呼び出し元サイト: <code>main</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:127:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_test_fsync__pg_test_fsync_c__test_sync.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_test_fsync__pg_test_fsync_c__test_sync.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_test_fsync/pg_test_fsync.c.html#L283&quot;}, '*');"><code>symbol:src/bin/pg_test_fsync/pg_test_fsync.c#test_sync</code></a>), <code>main</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:130:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_test_fsync__pg_test_fsync_c__test_sync.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_test_fsync__pg_test_fsync_c__test_sync.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_test_fsync/pg_test_fsync.c.html#L283&quot;}, '*');"><code>symbol:src/bin/pg_test_fsync/pg_test_fsync.c#test_sync</code></a>)</li>
+<li>呼び出しサイト: <code>printf</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:292:3</code> (unresolved), <code>_</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:292:10</code> (unresolved), <code>printf</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:294:3</code> (unresolved), <code>_</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:294:10</code> (unresolved), <code>printf</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:295:2</code> (unresolved), <code>_</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:295:9</code> (unresolved), <code>printf</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:300:2</code> (unresolved), <code>fflush</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:301:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/bin/pg_test_fsync/pg_test_fsync.c.html#L258" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_test_fsync__pg_test_fsync_c__open_direct.html&quot;}, '*');"><code>open_direct</code></a> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:304:17</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_test_fsync__pg_test_fsync_c__open_direct.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_test_fsync__pg_test_fsync_c__open_direct.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_test_fsync/pg_test_fsync.c.html#L258&quot;}, '*');"><code>symbol:src/bin/pg_test_fsync/pg_test_fsync.c#open_direct</code></a>), <code>printf</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:306:3</code> (unresolved), <code>_</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:306:21</code> (unresolved), <code>pg_pwrite</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:315:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__port__win32pwrite_c__pg_pwrite.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__win32pwrite_c__pg_pwrite.html&quot;, &quot;source&quot;: &quot;source/src/port/win32pwrite.c.html#L19&quot;}, '*');"><code>symbol:src/port/win32pwrite.c#pg_pwrite</code></a>), <code>die</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:319:6</code> (macro), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/win32.h.html#L12" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/interfaces/libpq/win32.h.html&quot;}, '*');"><code>close</code></a> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:322:3</code> (unresolved), <code>printf</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:325:2</code> (unresolved), <code>_</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:325:20</code> (unresolved), <code>printf</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:331:2</code> (unresolved), <code>fflush</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:332:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/port.h.html#L366" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/port.h.html&quot;}, '*');"><code>open</code></a> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:334:17</code> (unresolved), <code>die</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:335:3</code> (macro), <code>pg_pwrite</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:340:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__port__win32pwrite_c__pg_pwrite.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__win32pwrite_c__pg_pwrite.html&quot;, &quot;source&quot;: &quot;source/src/port/win32pwrite.c.html#L19&quot;}, '*');"><code>symbol:src/port/win32pwrite.c#pg_pwrite</code></a>), <code>die</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:344:5</code> (macro), <a class="wiki-source-link" href="../../source/src/port/win32fdatasync.c.html#L22" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__win32fdatasync_c__fdatasync.html&quot;}, '*');"><code>fdatasync</code></a> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:345:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__port__win32fdatasync_c__fdatasync.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__win32fdatasync_c__fdatasync.html&quot;, &quot;source&quot;: &quot;source/src/port/win32fdatasync.c.html#L22&quot;}, '*');"><code>symbol:src/port/win32fdatasync.c#fdatasync</code></a>), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/win32.h.html#L12" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/interfaces/libpq/win32.h.html&quot;}, '*');"><code>close</code></a> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:348:2</code> (unresolved), <code>printf</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:353:2</code> (unresolved), <code>fflush</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:354:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/port.h.html#L366" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/port.h.html&quot;}, '*');"><code>open</code></a> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:356:17</code> (unresolved), <code>die</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:357:3</code> (macro), <code>pg_pwrite</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:362:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__port__win32pwrite_c__pg_pwrite.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__win32pwrite_c__pg_pwrite.html&quot;, &quot;source&quot;: &quot;source/src/port/win32pwrite.c.html#L19&quot;}, '*');"><code>symbol:src/port/win32pwrite.c#pg_pwrite</code></a>), <code>die</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:366:5</code> (macro), <a class="wiki-source-link" href="../../source/src/include/port/win32_port.h.html#L83" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/port/win32_port.h.html&quot;}, '*');"><code>fsync</code></a> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:367:7</code> (unresolved), <code>die</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:368:4</code> (macro), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/win32.h.html#L12" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/interfaces/libpq/win32.h.html&quot;}, '*');"><code>close</code></a> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:371:2</code> (unresolved), <code>printf</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:376:2</code> (unresolved), <code>fflush</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:377:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/port.h.html#L366" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/port.h.html&quot;}, '*');"><code>open</code></a> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:380:17</code> (unresolved), <code>die</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:381:3</code> (macro), <code>pg_pwrite</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:386:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__port__win32pwrite_c__pg_pwrite.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__win32pwrite_c__pg_pwrite.html&quot;, &quot;source&quot;: &quot;source/src/port/win32pwrite.c.html#L19&quot;}, '*');"><code>symbol:src/port/win32pwrite.c#pg_pwrite</code></a>), <code>die</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:390:5</code> (macro), <code>pg_fsync_writethrough</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:391:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_test_fsync__pg_test_fsync_c__pg_fsync_writethrough.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_test_fsync__pg_test_fsync_c__pg_fsync_writethrough.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_test_fsync/pg_test_fsync.c.html#L608&quot;}, '*');"><code>symbol:src/bin/pg_test_fsync/pg_test_fsync.c#pg_fsync_writethrough</code></a>), <code>die</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:392:4</code> (macro), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/win32.h.html#L12" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/interfaces/libpq/win32.h.html&quot;}, '*');"><code>close</code></a> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:395:2</code> (unresolved), <code>printf</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:397:2</code> (unresolved), <code>_</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:397:20</code> (unresolved), <code>printf</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:403:2</code> (unresolved), <code>fflush</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:404:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/bin/pg_test_fsync/pg_test_fsync.c.html#L258" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_test_fsync__pg_test_fsync_c__open_direct.html&quot;}, '*');"><code>open_direct</code></a> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:407:17</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_test_fsync__pg_test_fsync_c__open_direct.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_test_fsync__pg_test_fsync_c__open_direct.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_test_fsync/pg_test_fsync.c.html#L258&quot;}, '*');"><code>symbol:src/bin/pg_test_fsync/pg_test_fsync.c#open_direct</code></a>), <code>printf</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:409:3</code> (unresolved), <code>_</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:409:21</code> (unresolved), <code>pg_pwrite</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:418:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__port__win32pwrite_c__pg_pwrite.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__win32pwrite_c__pg_pwrite.html&quot;, &quot;source&quot;: &quot;source/src/port/win32pwrite.c.html#L19&quot;}, '*');"><code>symbol:src/port/win32pwrite.c#pg_pwrite</code></a>), <code>die</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:429:6</code> (macro), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/win32.h.html#L12" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/interfaces/libpq/win32.h.html&quot;}, '*');"><code>close</code></a> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:432:3</code> (unresolved), <code>printf</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:435:2</code> (unresolved), <code>_</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:435:20</code> (unresolved), <code>printf</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:440:3</code> (unresolved), <code>_</code> at <code>src/bin/pg_test_fsync/pg_test_fsync.c:440:10</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/interfaces/ecpg/test/expected/preproc-init.c.html#L82" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__test__expected__preproc-init_c__e.html&quot;}, '*');"><code>e</code></a>, <code>options</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>static void
+test_sync(int writes_per_op)
+{
+	int			tmpfile,
+				ops,
+				writes;
+	bool		fs_warning = false;
+
+	if (writes_per_op == 1)
+		printf(_(&quot;\nCompare file sync methods using one %dkB write:\n&quot;), XLOG_BLCKSZ_K);
+	else
+		printf(_(&quot;\nCompare file sync methods using two %dkB writes:\n&quot;), XLOG_BLCKSZ_K);
+	printf(_(&quot;(in \&quot;wal_sync_method\&quot; preference order, except fdatasync is Linux&#x27;s default)\n&quot;));
+
+	/*
+	 * Test open_datasync if available
+	 */
+	printf(LABEL_FORMAT, &quot;open_datasync&quot;);
+	fflush(stdout);
+
+#ifdef O_DSYNC
+	if ((tmpfile = open_direct(filename, O_RDWR | O_DSYNC | PG_BINARY, 0)) == -1)
+	{
+		printf(NA_FORMAT, _(&quot;n/a*&quot;));
+		fs_warning = true;
+	}
+	else
+	{
+		START_TIMER;
+		for (ops = 0; alarm_triggered == false; ops++)
+		{
+			for (writes = 0; writes &lt; writes_per_op; writes++)
+				if (pg_pwrite(tmpfile,
+							  buf,
+							  XLOG_BLCKSZ,
+							  writes * XLOG_BLCKSZ) != XLOG_BLCKSZ)
+					die(&quot;write failed&quot;);
+		}
+		STOP_TIMER;
+		close(tmpfile);
+	}
+#else
+	printf(NA_FORMAT, _(&quot;n/a&quot;));
+#endif
+
+/*
+ * Test fdatasync if available
+ */
+	printf(LABEL_FORMAT, &quot;fdatasync&quot;);
+	fflush(stdout);
+
+	if ((tmpfile = open(filename, O_RDWR | PG_BINARY, 0)) == -1)
+		die(&quot;could not open output file&quot;);
+	START_TIMER;
+	for (ops = 0; alarm_triggered == false; ops++)
+	{
+		for (writes = 0; writes &lt; writes_per_op; writes++)
+			if (pg_pwrite(tmpfile,
+						  buf,
+						  XLOG_BLCKSZ,</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

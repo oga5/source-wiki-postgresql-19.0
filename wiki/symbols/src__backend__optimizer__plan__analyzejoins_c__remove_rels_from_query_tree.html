@@ -1,0 +1,78 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__optimizer__plan__analyzejoins_c__remove_rels_from_query_tree.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/analyzejoins.c.html#L429" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__analyzejoins_c__remove_rels_from_query_tree.html&quot;}, '*');">remove_rels_from_query_tree</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/optimizer/plan/analyzejoins.c:429</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__optimizer__plan.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__optimizer__plan.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/plan/analyzejoins.c.html&quot;}, '*');"><code>module:src/backend/optimizer/plan</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static void remove_rels_from_query_tree(PlannerInfo *root, Relids removed_relids)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>PlannerInfo *root</code>, <code>Relids removed_relids</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>medium</code> (score 7)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/analyzejoins.c.html#L110" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__analyzejoins_c__remove_useless_outer_joins.html&quot;}, '*');"><code>remove_useless_outer_joins</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/nodes/bitmapset.c.html#L1289" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_next_member.html&quot;}, '*');"><code>bms_next_member</code></a>, <a class="wiki-source-link" href="../../source/src/backend/rewrite/rewriteManip.c.html#L703" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__ChangeVarNodes.html&quot;}, '*');"><code>ChangeVarNodes</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/analyzejoins.c.html#L110" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__analyzejoins_c__remove_useless_outer_joins.html&quot;}, '*');"><code>remove_useless_outer_joins</code></a> at <code>src/backend/optimizer/plan/analyzejoins.c:184:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__plan__analyzejoins_c__remove_rels_from_query_tree.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__analyzejoins_c__remove_rels_from_query_tree.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/plan/analyzejoins.c.html#L429&quot;}, '*');"><code>symbol:src/backend/optimizer/plan/analyzejoins.c#remove_rels_from_query_tree</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/backend/nodes/bitmapset.c.html#L1289" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_next_member.html&quot;}, '*');"><code>bms_next_member</code></a> at <code>src/backend/optimizer/plan/analyzejoins.c:434:18</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__bitmapset_c__bms_next_member.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_next_member.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/bitmapset.c.html#L1289&quot;}, '*');"><code>symbol:src/backend/nodes/bitmapset.c#bms_next_member</code></a>), <a class="wiki-source-link" href="../../source/src/backend/rewrite/rewriteManip.c.html#L703" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__ChangeVarNodes.html&quot;}, '*');"><code>ChangeVarNodes</code></a> at <code>src/backend/optimizer/plan/analyzejoins.c:436:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__rewrite__rewriteManip_c__ChangeVarNodes.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__ChangeVarNodes.html&quot;, &quot;source&quot;: &quot;source/src/backend/rewrite/rewriteManip.c.html#L703&quot;}, '*');"><code>symbol:src/backend/rewrite/rewriteManip.c#ChangeVarNodes</code></a>), <a class="wiki-source-link" href="../../source/src/backend/rewrite/rewriteManip.c.html#L703" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__ChangeVarNodes.html&quot;}, '*');"><code>ChangeVarNodes</code></a> at <code>src/backend/optimizer/plan/analyzejoins.c:444:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__rewrite__rewriteManip_c__ChangeVarNodes.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__ChangeVarNodes.html&quot;, &quot;source&quot;: &quot;source/src/backend/rewrite/rewriteManip.c.html#L703&quot;}, '*');"><code>symbol:src/backend/rewrite/rewriteManip.c#ChangeVarNodes</code></a>), <a class="wiki-source-link" href="../../source/src/backend/rewrite/rewriteManip.c.html#L703" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__ChangeVarNodes.html&quot;}, '*');"><code>ChangeVarNodes</code></a> at <code>src/backend/optimizer/plan/analyzejoins.c:448:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__rewrite__rewriteManip_c__ChangeVarNodes.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteManip_c__ChangeVarNodes.html&quot;, &quot;source&quot;: &quot;source/src/backend/rewrite/rewriteManip.c.html#L703&quot;}, '*');"><code>symbol:src/backend/rewrite/rewriteManip.c#ChangeVarNodes</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>Node</code>, <code>PlannerInfo</code>, <a class="wiki-source-link" href="../../source/src/include/nodes/pathnodes.h.html#L103" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/pathnodes.h.html&quot;}, '*');"><code>Relids</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static void
+remove_rels_from_query_tree(PlannerInfo *root, Relids removed_relids)
+{
+	int			relid = -1;
+
+	while ((relid = bms_next_member(removed_relids, relid)) &gt;= 0)
+	{
+		ChangeVarNodes((Node *) root-&gt;parse, relid, INVALID_VAR, 0);
+
+		/*
+		 * processed_tlist shares some but not all of its nodes with
+		 * parse-&gt;targetList, so it has to be processed separately.  (That&#x27;s
+		 * harmless: ChangeVarNodes works in-place, and removing a relid that
+		 * isn&#x27;t there is idempotent.)
+		 */
+		ChangeVarNodes((Node *) root-&gt;processed_tlist, relid, INVALID_VAR, 0);
+
+		/* There could be references in the append_rel_list, too */
+		if (root-&gt;append_rel_list != NIL)
+			ChangeVarNodes((Node *) root-&gt;append_rel_list, relid, INVALID_VAR, 0);
+	}
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

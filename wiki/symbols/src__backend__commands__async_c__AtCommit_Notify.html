@@ -1,0 +1,101 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__commands__async_c__AtCommit_Notify.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/commands/async.c.html#L1363" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__async_c__AtCommit_Notify.html&quot;}, '*');">AtCommit_Notify</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/commands/async.c:1363</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__commands.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__commands.html&quot;, &quot;source&quot;: &quot;source/src/backend/commands/aggregatecmds.c.html&quot;}, '*');"><code>module:src/backend/commands</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>void AtCommit_Notify(void)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>medium</code> (score 10)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <code>CommitTransaction</code></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/commands/async.c.html#L1704" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__async_c__ApplyPendingListenActions.html&quot;}, '*');"><code>ApplyPendingListenActions</code></a>, <a class="wiki-source-link" href="../../source/src/backend/commands/async.c.html#L2866" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__async_c__asyncQueueAdvanceTail.html&quot;}, '*');"><code>asyncQueueAdvanceTail</code></a>, <a class="wiki-source-link" href="../../source/src/backend/commands/async.c.html#L1898" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__async_c__asyncQueueUnregister.html&quot;}, '*');"><code>asyncQueueUnregister</code></a>, <a class="wiki-source-link" href="../../source/src/backend/commands/async.c.html#L3274" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__async_c__ClearPendingActionsAndNotifies.html&quot;}, '*');"><code>ClearPendingActionsAndNotifies</code></a>, <a class="wiki-source-link" href="../../source/src/backend/commands/async.c.html#L2248" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__async_c__SignalBackends.html&quot;}, '*');"><code>SignalBackends</code></a></li>
+<li>呼び出し元サイト: <code>CommitTransaction</code> at <code>src/backend/access/transam/xact.c:2518:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__commands__async_c__AtCommit_Notify.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__async_c__AtCommit_Notify.html&quot;, &quot;source&quot;: &quot;source/src/backend/commands/async.c.html#L1363&quot;}, '*');"><code>symbol:src/backend/commands/async.c#AtCommit_Notify</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>elog</code></a> at <code>src/backend/commands/async.c:1374:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/commands/async.c.html#L1704" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__async_c__ApplyPendingListenActions.html&quot;}, '*');"><code>ApplyPendingListenActions</code></a> at <code>src/backend/commands/async.c:1377:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__commands__async_c__ApplyPendingListenActions.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__async_c__ApplyPendingListenActions.html&quot;, &quot;source&quot;: &quot;source/src/backend/commands/async.c.html#L1704&quot;}, '*');"><code>symbol:src/backend/commands/async.c#ApplyPendingListenActions</code></a>), <a class="wiki-source-link" href="../../source/src/backend/commands/async.c.html#L426" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/commands/async.c.html&quot;}, '*');"><code>LocalChannelTableIsEmpty</code></a> at <code>src/backend/commands/async.c:1380:30</code> (macro), <a class="wiki-source-link" href="../../source/src/backend/commands/async.c.html#L1898" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__async_c__asyncQueueUnregister.html&quot;}, '*');"><code>asyncQueueUnregister</code></a> at <code>src/backend/commands/async.c:1381:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__commands__async_c__asyncQueueUnregister.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__async_c__asyncQueueUnregister.html&quot;, &quot;source&quot;: &quot;source/src/backend/commands/async.c.html#L1898&quot;}, '*');"><code>symbol:src/backend/commands/async.c#asyncQueueUnregister</code></a>), <a class="wiki-source-link" href="../../source/src/backend/commands/async.c.html#L2248" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__async_c__SignalBackends.html&quot;}, '*');"><code>SignalBackends</code></a> at <code>src/backend/commands/async.c:1389:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__commands__async_c__SignalBackends.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__async_c__SignalBackends.html&quot;, &quot;source&quot;: &quot;source/src/backend/commands/async.c.html#L2248&quot;}, '*');"><code>symbol:src/backend/commands/async.c#SignalBackends</code></a>), <a class="wiki-source-link" href="../../source/src/backend/commands/async.c.html#L2866" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__async_c__asyncQueueAdvanceTail.html&quot;}, '*');"><code>asyncQueueAdvanceTail</code></a> at <code>src/backend/commands/async.c:1403:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__commands__async_c__asyncQueueAdvanceTail.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__async_c__asyncQueueAdvanceTail.html&quot;, &quot;source&quot;: &quot;source/src/backend/commands/async.c.html#L2866&quot;}, '*');"><code>symbol:src/backend/commands/async.c#asyncQueueAdvanceTail</code></a>), <a class="wiki-source-link" href="../../source/src/backend/commands/async.c.html#L3274" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__async_c__ClearPendingActionsAndNotifies.html&quot;}, '*');"><code>ClearPendingActionsAndNotifies</code></a> at <code>src/backend/commands/async.c:1407:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__commands__async_c__ClearPendingActionsAndNotifies.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__async_c__ClearPendingActionsAndNotifies.html&quot;, &quot;source&quot;: &quot;source/src/backend/commands/async.c.html#L3274&quot;}, '*');"><code>symbol:src/backend/commands/async.c#ClearPendingActionsAndNotifies</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__when.html&quot;}, '*');"><code>when</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>void
+AtCommit_Notify(void)
+{
+	/*
+	 * Allow transactions that have not executed LISTEN/UNLISTEN/NOTIFY to
+	 * return as soon as possible
+	 */
+	if (!pendingActions &amp;&amp; !pendingNotifies)
+		return;
+
+	if (Trace_notify)
+		elog(DEBUG1, &quot;AtCommit_Notify&quot;);
+
+	/* Apply staged listen/unlisten changes */
+	ApplyPendingListenActions(true);
+
+	/* If no longer listening to anything, get out of listener array */
+	if (amRegisteredListener &amp;&amp; LocalChannelTableIsEmpty())
+		asyncQueueUnregister();
+
+	/*
+	 * Send signals to listening backends.  We need do this only if there are
+	 * pending notifies, which were previously added to the shared queue by
+	 * PreCommit_Notify().
+	 */
+	if (pendingNotifies != NULL)
+		SignalBackends();
+
+	/*
+	 * If it&#x27;s time to try to advance the global tail pointer, do that.
+	 *
+	 * (It might seem odd to do this in the sender, when more than likely the
+	 * listeners won&#x27;t yet have read the messages we just sent.  However,
+	 * there&#x27;s less contention if only the sender does it, and there is little
+	 * need for urgency in advancing the global tail.  So this typically will
+	 * be clearing out messages that were sent some time ago.)
+	 */
+	if (tryAdvanceTail)
+	{
+		tryAdvanceTail = false;
+		asyncQueueAdvanceTail();
+	}
+
+	/* And clean up */
+	ClearPendingActionsAndNotifies();
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

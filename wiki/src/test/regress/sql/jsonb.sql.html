@@ -1,0 +1,44 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>src/test/regress/sql/jsonb.sql.md</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/test/regress/sql/jsonb.sql.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/test/regress/sql/jsonb.sql.html&quot;}, '*');">src/test/regress/sql/jsonb.sql</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLの <code>jsonb</code> データ型および関連する演算子、関数、集約、インデックス、およびレコード変換機能に関する総合的なリグレッションテストスイート。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/test/regress/sql/</code> ディレクトリに位置し、<code>jsonb</code> 型の実装（C言語によるバックエンド処理）に対する回帰テストをSQLスクリプト形式で提供する。パース、操作、クエリ、変更、インデックス利用の正確性を検証する。</p>
+<h2>責務</h2>
+<ul>
+<li>JSONBの基本パース（文字列、数値、配列、オブジェクト、論理値、null）とエラーレポートの検証。</li>
+<li>抽出・検索演算子（<code>-&gt;</code>, <code>-&gt;&gt;</code>, <code>#&gt;</code>, <code>#&gt;&gt;</code>, <code>?</code>, <code>?|</code>, <code>?&amp;</code>, <code>@&gt;</code>, <code>&lt;@</code>）の動作検証。</li>
+<li>データ構造の変更・操作関数（<a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonfuncs.c.html#L4882" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonfuncs_c__jsonb_set.html&quot;}, '*');"><code>jsonb_set</code></a>, <a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonfuncs.c.html#L5033" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonfuncs_c__jsonb_insert.html&quot;}, '*');"><code>jsonb_insert</code></a>, <a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonfuncs.c.html#L4687" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonfuncs_c__jsonb_delete.html&quot;}, '*');"><code>jsonb_delete</code></a>, <a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonfuncs.c.html#L4568" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonfuncs_c__jsonb_strip_nulls.html&quot;}, '*');"><code>jsonb_strip_nulls</code></a>, <a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonfuncs.c.html#L4649" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonfuncs_c__jsonb_concat.html&quot;}, '*');"><code>jsonb_concat</code></a> 等）およびサブスクリプションの検証。</li>
+<li>集約関数、型キャスト、および <a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonfuncs.c.html#L2461" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonfuncs_c__jsonb_populate_record.html&quot;}, '*');"><code>jsonb_populate_record</code></a> によるレコード/配列変換の検証。</li>
+<li>GINインデックス（標準および <code>jsonb_path_ops</code>）およびBツリーインデックスを用いた検索の正確性と挙動の検証。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>本ファイルは純粋なSQLとPSQLのテストコマンド列であり、プログラム上の制御フローは持たない。データフローは以下の順序で進行する： 1. <strong>初期データ準備</strong>: <code>COPY</code> による外部ファイルからのテスト用テーブル投入。 2. <strong>基本構文・型パース検証</strong>: 各種リテラルの正常系・異常系パース。 3. <strong>関数・演算子テスト</strong>: スカラー値やコンテナに対する抽出、集約、変更処理。 4. <strong>インデックス・クエリ検証</strong>: GIN/Bツリーインデックス作成と、プランナ切り替え（<code>enable_seqscan = off</code> 等）下での検索結果・計画の検証。 5. <strong>複雑な再構築・変換</strong>: <a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonfuncs.c.html#L2461" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonfuncs_c__jsonb_populate_record.html&quot;}, '*');"><code>jsonb_populate_record</code></a> や全文検索連携（<a class="wiki-source-link" href="../../../../../source/src/backend/tsearch/to_tsany.c.html#L282" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tsearch__to_tsany_c__to_tsvector.html&quot;}, '*');"><code>to_tsvector</code></a>）の検証。</p>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/test/regress/data/jsonb.data.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/test/regress/data/jsonb.data.html&quot;}, '*');"><code>src/test/regress/data/jsonb.data</code></a>: テスト用の入力データファイル（<code>COPY testjsonb FROM</code> で参照）。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><code>src/backend/utils/adt/jsonb*.c</code>: PostgreSQL本体側のJSONB実装ファイル群。</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/test/regress/expected/jsonb.out.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/test/regress/expected/jsonb.out.html&quot;}, '*');"><code>src/test/regress/expected/jsonb.out</code></a>: 本テストスクリプトの期待される実行結果出力。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/stack_depth.c.html#L26" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/misc/stack_depth.c.html&quot;}, '*');"><code>max_stack_depth</code></a> の一時的な絞り込み（<code>100kB</code>）による再帰深さ制限のテストが含まれているため、環境依存のスタックサイズによる挙動に注意が必要。</li>
+<li>インデックスのテストではオプティマイザの動作を制御するため <a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/costsize.c.html#L146" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/optimizer/path/costsize.c.html&quot;}, '*');"><code>enable_seqscan</code></a> や <a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/costsize.c.html#L153" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/optimizer/path/costsize.c.html&quot;}, '*');"><code>enable_hashagg</code></a> を動的に変更している。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

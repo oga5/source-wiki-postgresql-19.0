@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__bin__pg_dump__pg_backup_db_c__IssueACLPerBlob.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_backup_db.c.html#L537" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_db_c__IssueACLPerBlob.html&quot;}, '*');">IssueACLPerBlob</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/bin/pg_dump/pg_backup_db.c:537</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__bin__pg_dump.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__bin__pg_dump.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_dump/common.c.html&quot;}, '*');"><code>module:src/bin/pg_dump</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>void IssueACLPerBlob(ArchiveHandle *AH, TocEntry *te)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>ArchiveHandle *AH</code>, <code>TocEntry *te</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 30)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_backup_archiver.c.html#L3952" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_archiver_c___printTocEntry.html&quot;}, '*');"><code>_printTocEntry</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_backup_archiver.c.html#L2029" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_archiver_c__getTocEntryByDumpId.html&quot;}, '*');"><code>getTocEntryByDumpId</code></a>, <a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_backup_db.c.html#L490" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_db_c__IssueCommandPerBlob.html&quot;}, '*');"><code>IssueCommandPerBlob</code></a>, <code>pg_fatal</code>, <a class="wiki-source-link" href="../../source/src/common/fe_memutils.c.html#L110" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__fe_memutils_c__pg_free.html&quot;}, '*');"><code>pg_free</code></a>, <a class="wiki-source-link" href="../../source/src/common/fe_memutils.c.html#L90" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__fe_memutils_c__pg_strdup.html&quot;}, '*');"><code>pg_strdup</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_backup_archiver.c.html#L3952" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_archiver_c___printTocEntry.html&quot;}, '*');"><code>_printTocEntry</code></a> at <code>src/bin/pg_dump/pg_backup_archiver.c:4052:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_dump__pg_backup_db_c__IssueACLPerBlob.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_db_c__IssueACLPerBlob.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_dump/pg_backup_db.c.html#L537&quot;}, '*');"><code>symbol:src/bin/pg_dump/pg_backup_db.c#IssueACLPerBlob</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_backup_archiver.c.html#L2029" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_archiver_c__getTocEntryByDumpId.html&quot;}, '*');"><code>getTocEntryByDumpId</code></a> at <code>src/bin/pg_dump/pg_backup_db.c:540:23</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_dump__pg_backup_archiver_c__getTocEntryByDumpId.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_archiver_c__getTocEntryByDumpId.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_dump/pg_backup_archiver.c.html#L2029&quot;}, '*');"><code>symbol:src/bin/pg_dump/pg_backup_archiver.c#getTocEntryByDumpId</code></a>), <code>pg_fatal</code> at <code>src/bin/pg_dump/pg_backup_db.c:548:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_upgrade__util_c__pg_fatal.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_upgrade__util_c__pg_fatal.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_upgrade/util.c.html#L269&quot;}, '*');"><code>symbol:src/bin/pg_upgrade/util.c#pg_fatal</code></a>), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/bin/pg_dump/pg_backup_db.c:549:2</code> (unresolved), <code>strcmp</code> at <code>src/bin/pg_dump/pg_backup_db.c:549:9</code> (unresolved), <a class="wiki-source-link" href="../../source/src/common/fe_memutils.c.html#L90" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__fe_memutils_c__pg_strdup.html&quot;}, '*');"><code>pg_strdup</code></a> at <code>src/bin/pg_dump/pg_backup_db.c:552:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__common__fe_memutils_c__pg_strdup.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__fe_memutils_c__pg_strdup.html&quot;, &quot;source&quot;: &quot;source/src/common/fe_memutils.c.html#L90&quot;}, '*');"><code>symbol:src/common/fe_memutils.c#pg_strdup</code></a>), <code>strncmp</code> at <code>src/bin/pg_dump/pg_backup_db.c:577:7</code> (unresolved), <code>isdigit</code> at <code>src/bin/pg_dump/pg_backup_db.c:586:9</code> (unresolved), <code>pg_fatal</code> at <code>src/bin/pg_dump/pg_backup_db.c:587:5</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_upgrade__util_c__pg_fatal.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_upgrade__util_c__pg_fatal.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_upgrade/util.c.html#L269&quot;}, '*');"><code>symbol:src/bin/pg_upgrade/util.c#pg_fatal</code></a>), <code>isdigit</code> at <code>src/bin/pg_dump/pg_backup_db.c:590:11</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/bin/pg_dump/pg_backup_db.c:593:4</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/bin/pg_dump/pg_backup_db.c:601:4</code> (unresolved), <a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_backup_db.c.html#L490" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_db_c__IssueCommandPerBlob.html&quot;}, '*');"><code>IssueCommandPerBlob</code></a> at <code>src/bin/pg_dump/pg_backup_db.c:603:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_dump__pg_backup_db_c__IssueCommandPerBlob.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_backup_db_c__IssueCommandPerBlob.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_dump/pg_backup_db.c.html#L490&quot;}, '*');"><code>symbol:src/bin/pg_dump/pg_backup_db.c#IssueCommandPerBlob</code></a>), <code>isspace</code> at <code>src/bin/pg_dump/pg_backup_db.c:605:11</code> (unresolved), <a class="wiki-source-link" href="../../source/src/common/fe_memutils.c.html#L110" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__fe_memutils_c__pg_free.html&quot;}, '*');"><code>pg_free</code></a> at <code>src/bin/pg_dump/pg_backup_db.c:614:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__common__fe_memutils_c__pg_free.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__fe_memutils_c__pg_free.html&quot;, &quot;source&quot;: &quot;source/src/common/fe_memutils.c.html#L110&quot;}, '*');"><code>symbol:src/common/fe_memutils.c#pg_free</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>ArchiveHandle</code>, <code>string</code>, <code>TocEntry</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>void
+IssueACLPerBlob(ArchiveHandle *AH, TocEntry *te)
+{
+	TocEntry   *blobte = getTocEntryByDumpId(AH, te-&gt;dependencies[0]);
+	char	   *buf;
+	char	   *st;
+	char	   *st2;
+	char	   *en;
+	bool		inquotes;
+
+	if (!blobte)
+		pg_fatal(&quot;could not find entry for ID %d&quot;, te-&gt;dependencies[0]);
+	Assert(strcmp(blobte-&gt;desc, &quot;BLOB METADATA&quot;) == 0);
+
+	/* Make a writable copy of the ACL commands string */
+	buf = pg_strdup(te-&gt;defn);
+
+	/*
+	 * We have to parse out the commands sufficiently to locate the blob OIDs
+	 * and find the command-ending semicolons.  The commands should not
+	 * contain anything hard to parse except for double-quoted role names,
+	 * which are easy to ignore.  Once we&#x27;ve split apart the first and second
+	 * halves of a command, apply IssueCommandPerBlob.  (This means the
+	 * updates on the blobs are interleaved if there&#x27;s multiple commands, but
+	 * that should cause no trouble.)
+	 */
+	inquotes = false;
+	st = en = buf;
+	st2 = NULL;
+	while (*en)
+	{
+		/* Ignore double-quoted material */
+		if (*en == &#x27;&quot;&#x27;)
+			inquotes = !inquotes;
+		if (inquotes)
+		{
+			en++;
+			continue;
+		}
+		/* If we found &quot;LARGE OBJECT&quot;, that&#x27;s the end of the first half */
+		if (strncmp(en, &quot;LARGE OBJECT &quot;, 13) == 0)
+		{
+			/* Terminate the first-half string */
+			en += 13;
+
+			/*
+			 * An OID must follow.  Otherwise, we would step over the string&#x27;s
+			 * terminating zero byte and scan off the end of the buffer.
+			 */
+			if (!isdigit((unsigned char) *en))
+				pg_fatal(&quot;missing large object OID in ACL entry -- perhaps a corrupt TOC&quot;);
+			*en++ = &#x27;\0&#x27;;
+			/* Skip the rest of the blob OID */
+			while (isdigit((unsigned char) *en))
+				en++;
+			/* Second half starts here */
+			Assert(st2 == NULL);
+			st2 = en;
+		}
+		/* If we found semicolon, that&#x27;s the end of the second half */</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

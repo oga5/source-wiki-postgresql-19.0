@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__utils__adt__multirangetypes_c__multirange_unnest.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/utils/adt/multirangetypes.c.html#L2795" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__multirangetypes_c__multirange_unnest.html&quot;}, '*');">multirange_unnest</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/utils/adt/multirangetypes.c:2795</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__utils__adt.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__utils__adt.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/acl.c.html&quot;}, '*');"><code>module:src/backend/utils/adt</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>Datum multirange_unnest(PG_FUNCTION_ARGS)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>PG_FUNCTION_ARGS</code></li>
+<li>戻り値: <code>Datum</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 16)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: なし</li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/utils/cache/typcache.c.html#L384" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__typcache_c__lookup_type_cache.html&quot;}, '*');"><code>lookup_type_cache</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/multirangetypes.c.html#L707" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__multirangetypes_c__multirange_get_range.html&quot;}, '*');"><code>multirange_get_range</code></a></li>
+<li>呼び出し元サイト: なし</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/funcapi.h.html#L305" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/funcapi.h.html&quot;}, '*');"><code>SRF_IS_FIRSTCALL</code></a> at <code>src/backend/utils/adt/multirangetypes.c:2810:6</code> (macro), <a class="wiki-source-link" href="../../source/src/include/funcapi.h.html#L307" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/funcapi.h.html&quot;}, '*');"><code>SRF_FIRSTCALL_INIT</code></a> at <code>src/backend/utils/adt/multirangetypes.c:2815:13</code> (macro), <a class="wiki-source-link" href="../../source/src/include/utils/palloc.h.html#L137" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__palloc_h__MemoryContextSwitchTo.html&quot;}, '*');"><code>MemoryContextSwitchTo</code></a> at <code>src/backend/utils/adt/multirangetypes.c:2820:16</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/multirangetypes.h.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/multirangetypes.h.html&quot;}, '*');"><code>PG_GETARG_MULTIRANGE_P</code></a> at <code>src/backend/utils/adt/multirangetypes.c:2829:8</code> (macro), <code>palloc_object</code> at <code>src/backend/utils/adt/multirangetypes.c:2832:10</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/utils/cache/typcache.c.html#L384" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__typcache_c__lookup_type_cache.html&quot;}, '*');"><code>lookup_type_cache</code></a> at <code>src/backend/utils/adt/multirangetypes.c:2837:20</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__cache__typcache_c__lookup_type_cache.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__typcache_c__lookup_type_cache.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/cache/typcache.c.html#L384&quot;}, '*');"><code>symbol:src/backend/utils/cache/typcache.c#lookup_type_cache</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/multirangetypes.h.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/multirangetypes.h.html&quot;}, '*');"><code>MultirangeTypeGetOid</code></a> at <code>src/backend/utils/adt/multirangetypes.c:2837:38</code> (macro), <a class="wiki-source-link" href="../../source/src/include/utils/palloc.h.html#L137" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__palloc_h__MemoryContextSwitchTo.html&quot;}, '*');"><code>MemoryContextSwitchTo</code></a> at <code>src/backend/utils/adt/multirangetypes.c:2841:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/funcapi.h.html#L309" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/funcapi.h.html&quot;}, '*');"><code>SRF_PERCALL_SETUP</code></a> at <code>src/backend/utils/adt/multirangetypes.c:2845:12</code> (macro), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/multirangetypes.c.html#L707" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__multirangetypes_c__multirange_get_range.html&quot;}, '*');"><code>multirange_get_range</code></a> at <code>src/backend/utils/adt/multirangetypes.c:2852:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__multirangetypes_c__multirange_get_range.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__multirangetypes_c__multirange_get_range.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/multirangetypes.c.html#L707&quot;}, '*');"><code>symbol:src/backend/utils/adt/multirangetypes.c#multirange_get_range</code></a>), <a class="wiki-source-link" href="../../source/src/include/funcapi.h.html#L311" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/funcapi.h.html&quot;}, '*');"><code>SRF_RETURN_NEXT</code></a> at <code>src/backend/utils/adt/multirangetypes.c:2857:3</code> (macro), <a class="wiki-source-link" href="../../source/src/include/utils/rangetypes.h.html#L85" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__rangetypes_h__RangeTypePGetDatum.html&quot;}, '*');"><code>RangeTypePGetDatum</code></a> at <code>src/backend/utils/adt/multirangetypes.c:2857:28</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/funcapi.h.html#L329" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/funcapi.h.html&quot;}, '*');"><code>SRF_RETURN_DONE</code></a> at <code>src/backend/utils/adt/multirangetypes.c:2862:3</code> (macro)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>Datum</code>, <a class="wiki-source-link" href="../../source/src/include/funcapi.h.html#L57" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__funcapi_h__FuncCallContext.html&quot;}, '*');"><code>FuncCallContext</code></a>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__index.html&quot;}, '*');"><code>index</code></a>, <code>MemoryContext</code>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/multirangetypes.c.html#L2798" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__multirangetypes_c__multirange_unnest_fctx.html&quot;}, '*');"><code>multirange_unnest_fctx</code></a>, <a class="wiki-source-link" href="../../source/src/include/utils/multirangetypes.h.html#L26" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__multirangetypes_h__MultirangeType.html&quot;}, '*');"><code>MultirangeType</code></a>, <code>PG_FUNCTION_ARGS</code>, <a class="wiki-source-link" href="../../source/src/include/utils/rangetypes.h.html#L25" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__rangetypes_h__RangeType.html&quot;}, '*');"><code>RangeType</code></a>, <code>state</code>, <code>TypeCacheEntry</code>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__when.html&quot;}, '*');"><code>when</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>Datum
+multirange_unnest(PG_FUNCTION_ARGS)
+{
+	typedef struct
+	{
+		MultirangeType *mr;
+		TypeCacheEntry *typcache;
+		int			index;
+	} multirange_unnest_fctx;
+
+	FuncCallContext *funcctx;
+	multirange_unnest_fctx *fctx;
+	MemoryContext oldcontext;
+
+	/* stuff done only on the first call of the function */
+	if (SRF_IS_FIRSTCALL())
+	{
+		MultirangeType *mr;
+
+		/* create a function context for cross-call persistence */
+		funcctx = SRF_FIRSTCALL_INIT();
+
+		/*
+		 * switch to memory context appropriate for multiple function calls
+		 */
+		oldcontext = MemoryContextSwitchTo(funcctx-&gt;multi_call_memory_ctx);
+
+		/*
+		 * Get the multirange value and detoast if needed.  We can&#x27;t do this
+		 * earlier because if we have to detoast, we want the detoasted copy
+		 * to be in multi_call_memory_ctx, so it will go away when we&#x27;re done
+		 * and not before.  (If no detoast happens, we assume the originally
+		 * passed multirange will stick around till then.)
+		 */
+		mr = PG_GETARG_MULTIRANGE_P(0);
+
+		/* allocate memory for user context */
+		fctx = palloc_object(multirange_unnest_fctx);
+
+		/* initialize state */
+		fctx-&gt;mr = mr;
+		fctx-&gt;index = 0;
+		fctx-&gt;typcache = lookup_type_cache(MultirangeTypeGetOid(mr),
+										   TYPECACHE_MULTIRANGE_INFO);
+
+		funcctx-&gt;user_fctx = fctx;
+		MemoryContextSwitchTo(oldcontext);
+	}
+
+	/* stuff done on every call of the function */
+	funcctx = SRF_PERCALL_SETUP();
+	fctx = funcctx-&gt;user_fctx;
+
+	if (fctx-&gt;index &lt; fctx-&gt;mr-&gt;rangeCount)
+	{
+		RangeType  *range;
+
+		range = multirange_get_range(fctx-&gt;typcache-&gt;rngtype,
+									 fctx-&gt;mr,
+									 fctx-&gt;index);</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

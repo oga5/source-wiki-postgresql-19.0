@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__bin__psql__copy_c__handleCopyIn.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/bin/psql/copy.c.html#L512" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__copy_c__handleCopyIn.html&quot;}, '*');">handleCopyIn</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/bin/psql/copy.c:512</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__bin__psql.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__bin__psql.html&quot;, &quot;source&quot;: &quot;source/src/bin/psql/command.c.html&quot;}, '*');"><code>module:src/bin/psql</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>bool handleCopyIn(PGconn *conn, FILE *copystream, bool isbinary, PGresult **res)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>PGconn *conn</code>, <code>FILE *copystream</code>, <code>bool isbinary</code>, <code>PGresult **res</code></li>
+<li>戻り値: <code>bool</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 35)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/bin/psql/common.c.html#L1583" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__common_c__ExecQueryAndProcessResults.html&quot;}, '*');"><code>ExecQueryAndProcessResults</code></a>, <a class="wiki-source-link" href="../../source/src/bin/psql/common.c.html#L944" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__common_c__HandleCopyResult.html&quot;}, '*');"><code>HandleCopyResult</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/bin/psql/prompt.c.html#L70" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__prompt_c__get_prompt.html&quot;}, '*');"><code>get_prompt</code></a>, <code>PQclear</code>, <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-connect.c.html#L7668" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-connect_c__PQerrorMessage.html&quot;}, '*');"><code>PQerrorMessage</code></a>, <code>PQgetResult</code>, <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-connect.c.html#L7638" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-connect_c__PQprotocolVersion.html&quot;}, '*');"><code>PQprotocolVersion</code></a>, <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-exec.c.html#L2711" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-exec_c__PQputCopyData.html&quot;}, '*');"><code>PQputCopyData</code></a>, <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-exec.c.html#L2765" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-exec_c__PQputCopyEnd.html&quot;}, '*');"><code>PQputCopyEnd</code></a>, <code>PQresultStatus</code></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/bin/psql/common.c.html#L944" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__common_c__HandleCopyResult.html&quot;}, '*');"><code>HandleCopyResult</code></a> at <code>src/bin/psql/common.c:978:13</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__psql__copy_c__handleCopyIn.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__copy_c__handleCopyIn.html&quot;, &quot;source&quot;: &quot;source/src/bin/psql/copy.c.html#L512&quot;}, '*');"><code>symbol:src/bin/psql/copy.c#handleCopyIn</code></a>), <a class="wiki-source-link" href="../../source/src/bin/psql/common.c.html#L1583" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__common_c__ExecQueryAndProcessResults.html&quot;}, '*');"><code>ExecQueryAndProcessResults</code></a> at <code>src/bin/psql/common.c:2328:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__psql__copy_c__handleCopyIn.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__copy_c__handleCopyIn.html&quot;, &quot;source&quot;: &quot;source/src/bin/psql/copy.c.html#L512&quot;}, '*');"><code>symbol:src/bin/psql/copy.c#handleCopyIn</code></a>)</li>
+<li>呼び出しサイト: <code>isatty</code> at <code>src/bin/psql/copy.c:520:15</code> (unresolved), <code>fileno</code> at <code>src/bin/psql/copy.c:520:22</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L1495" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>sigsetjmp</code></a> at <code>src/bin/psql/copy.c:529:6</code> (unresolved), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-exec.c.html#L2765" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-exec_c__PQputCopyEnd.html&quot;}, '*');"><code>PQputCopyEnd</code></a> at <code>src/bin/psql/copy.c:535:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-exec_c__PQputCopyEnd.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-exec_c__PQputCopyEnd.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-exec.c.html#L2765&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-exec.c#PQputCopyEnd</code></a>), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-connect.c.html#L7638" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-connect_c__PQprotocolVersion.html&quot;}, '*');"><code>PQprotocolVersion</code></a> at <code>src/bin/psql/copy.c:536:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-connect_c__PQprotocolVersion.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-connect_c__PQprotocolVersion.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-connect.c.html#L7638&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-connect.c#PQprotocolVersion</code></a>), <code>_</code> at <code>src/bin/psql/copy.c:537:8</code> (unresolved), <code>puts</code> at <code>src/bin/psql/copy.c:545:3</code> (unresolved), <code>_</code> at <code>src/bin/psql/copy.c:545:8</code> (unresolved), <a class="wiki-source-link" href="../../source/src/bin/psql/prompt.c.html#L70" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__prompt_c__get_prompt.html&quot;}, '*');"><code>get_prompt</code></a> at <code>src/bin/psql/copy.c:555:25</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__psql__prompt_c__get_prompt.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__prompt_c__get_prompt.html&quot;, &quot;source&quot;: &quot;source/src/bin/psql/prompt.c.html#L70&quot;}, '*');"><code>symbol:src/bin/psql/prompt.c#get_prompt</code></a>), <code>fputs</code> at <code>src/bin/psql/copy.c:557:4</code> (unresolved), <code>fflush</code> at <code>src/bin/psql/copy.c:558:4</code> (unresolved), <code>fread</code> at <code>src/bin/psql/copy.c:568:13</code> (unresolved), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-exec.c.html#L2711" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-exec_c__PQputCopyData.html&quot;}, '*');"><code>PQputCopyData</code></a> at <code>src/bin/psql/copy.c:575:16</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-exec_c__PQputCopyData.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-exec_c__PQputCopyData.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-exec.c.html#L2711&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-exec.c#PQputCopyData</code></a>), <a class="wiki-source-link" href="../../source/src/bin/psql/prompt.c.html#L70" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__prompt_c__get_prompt.html&quot;}, '*');"><code>get_prompt</code></a> at <code>src/bin/psql/copy.c:601:26</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__psql__prompt_c__get_prompt.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__psql__prompt_c__get_prompt.html&quot;, &quot;source&quot;: &quot;source/src/bin/psql/prompt.c.html#L70&quot;}, '*');"><code>symbol:src/bin/psql/prompt.c#get_prompt</code></a>), <code>fputs</code> at <code>src/bin/psql/copy.c:603:5</code> (unresolved), <code>fflush</code> at <code>src/bin/psql/copy.c:604:5</code> (unresolved), <code>fgets</code> at <code>src/bin/psql/copy.c:610:15</code> (unresolved), <code>strlen</code> at <code>src/bin/psql/copy.c:620:15</code> (unresolved), <code>memcmp</code> at <code>src/bin/psql/copy.c:636:28</code> (unresolved), <code>memcmp</code> at <code>src/bin/psql/copy.c:637:25</code> (unresolved), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-exec.c.html#L2711" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-exec_c__PQputCopyData.html&quot;}, '*');"><code>PQputCopyData</code></a> at <code>src/bin/psql/copy.c:673:17</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-exec_c__PQputCopyData.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-exec_c__PQputCopyData.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-exec.c.html#L2711&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-exec.c#PQputCopyData</code></a>), <code>ferror</code> at <code>src/bin/psql/copy.c:685:6</code> (unresolved), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-exec.c.html#L2765" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-exec_c__PQputCopyEnd.html&quot;}, '*');"><code>PQputCopyEnd</code></a> at <code>src/bin/psql/copy.c:695:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-exec_c__PQputCopyEnd.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-exec_c__PQputCopyEnd.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-exec.c.html#L2765&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-exec.c#PQputCopyEnd</code></a>), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-connect.c.html#L7638" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-connect_c__PQprotocolVersion.html&quot;}, '*');"><code>PQprotocolVersion</code></a> at <code>src/bin/psql/copy.c:696:14</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-connect_c__PQprotocolVersion.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-connect_c__PQprotocolVersion.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-connect.c.html#L7638&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-connect.c#PQprotocolVersion</code></a>), <code>_</code> at <code>src/bin/psql/copy.c:697:7</code> (unresolved), <code>clearerr</code> at <code>src/bin/psql/copy.c:710:2</code> (unresolved), <code>PQgetResult</code> at <code>src/bin/psql/copy.c:728:16</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-exec_c__PQgetResult.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-exec_c__PQgetResult.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-exec.c.html#L2078&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-exec.c#PQgetResult</code></a>), <code>PQresultStatus</code> at <code>src/bin/psql/copy.c:728:35</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-exec_c__PQresultStatus.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-exec_c__PQresultStatus.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-exec.c.html#L3441&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-exec.c#PQresultStatus</code></a>), <code>PQclear</code> at <code>src/bin/psql/copy.c:731:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-exec_c__PQclear.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-exec_c__PQclear.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-exec.c.html#L726&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-exec.c#PQclear</code></a>), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-exec.c.html#L2765" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-exec_c__PQputCopyEnd.html&quot;}, '*');"><code>PQputCopyEnd</code></a> at <code>src/bin/psql/copy.c:733:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-exec_c__PQputCopyEnd.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-exec_c__PQputCopyEnd.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-exec.c.html#L2765&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-exec.c#PQputCopyEnd</code></a>), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-connect.c.html#L7638" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-connect_c__PQprotocolVersion.html&quot;}, '*');"><code>PQprotocolVersion</code></a> at <code>src/bin/psql/copy.c:734:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-connect_c__PQprotocolVersion.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-connect_c__PQprotocolVersion.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-connect.c.html#L7638&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-connect.c#PQprotocolVersion</code></a>), <code>_</code> at <code>src/bin/psql/copy.c:735:7</code> (unresolved), <code>PQresultStatus</code> at <code>src/bin/psql/copy.c:737:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-exec_c__PQresultStatus.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-exec_c__PQresultStatus.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-exec.c.html#L3441&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-exec.c#PQresultStatus</code></a>), <a class="wiki-source-link" href="../../source/src/include/common/logging.h.html#L126" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/common/logging.h.html&quot;}, '*');"><code>pg_log_info</code></a> at <code>src/bin/psql/copy.c:739:3</code> (macro), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-connect.c.html#L7668" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-connect_c__PQerrorMessage.html&quot;}, '*');"><code>PQerrorMessage</code></a> at <code>src/bin/psql/copy.c:739:21</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-connect_c__PQerrorMessage.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-connect_c__PQerrorMessage.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-connect.c.html#L7668&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-connect.c#PQerrorMessage</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/interfaces/ecpg/ecpglib/ecpglib_extern.h.html#L101" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__ecpglib__ecpglib_extern_h__connection.html&quot;}, '*');"><code>connection</code></a>, <code>PGconn</code>, <code>PGresult</code>, <code>state</code>, <code>string</code>, <a class="wiki-source-link" href="../../source/src/include/c.h.html#L795" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>text</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>bool
+handleCopyIn(PGconn *conn, FILE *copystream, bool isbinary, PGresult **res)
+{
+	bool		OK;
+	char		buf[COPYBUFSIZ];
+	bool		showprompt;
+
+	/* We want to prompt if interactive input ... */
+	showprompt = isatty(fileno(copystream));
+	/* ... but if we&#x27;re just discarding data, don&#x27;t bother the user at all */
+	if (showprompt &amp;&amp; !conn)
+		return true;
+
+	/*
+	 * Establish longjmp destination for exiting from wait-for-input. (This is
+	 * only effective while sigint_interrupt_enabled is TRUE.)
+	 */
+	if (sigsetjmp(sigint_interrupt_jmp, 1) != 0)
+	{
+		/* got here with longjmp */
+
+		/* Terminate data transfer */
+		if (conn)
+			PQputCopyEnd(conn,
+						 (PQprotocolVersion(conn) &lt; 3) ? NULL :
+						 _(&quot;canceled by user&quot;));
+
+		OK = false;
+		goto copyin_cleanup;
+	}
+
+	/* Issue initial prompt if interactive input */
+	if (showprompt &amp;&amp; !pset.quiet)
+		puts(_(&quot;Enter data to be copied followed by a newline.\n&quot;
+			   &quot;End with a backslash and a period on a line by itself, or an EOF signal.&quot;));
+
+	OK = true;
+
+	if (isbinary)
+	{
+		/* interactive input probably silly, but give one prompt anyway */
+		if (showprompt)
+		{
+			const char *prompt = get_prompt(PROMPT_COPY, NULL);
+
+			fputs(prompt, stdout);
+			fflush(stdout);
+		}
+
+		for (;;)
+		{
+			int			buflen;
+
+			/* enable longjmp while waiting for input */
+			sigint_interrupt_enabled = true;
+
+			buflen = fread(buf, 1, COPYBUFSIZ, copystream);
+
+			sigint_interrupt_enabled = false;
+</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

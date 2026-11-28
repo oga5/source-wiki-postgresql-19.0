@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__utils__sort__tuplesortvariants_c__tuplesort_begin_datum.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/utils/sort/tuplesortvariants.c.html#L668" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesortvariants_c__tuplesort_begin_datum.html&quot;}, '*');">tuplesort_begin_datum</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/utils/sort/tuplesortvariants.c:668</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__utils__sort.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__utils__sort.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/sort/logtape.c.html&quot;}, '*');"><code>module:src/backend/utils/sort</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>Tuplesortstate * tuplesort_begin_datum(Oid datumType, Oid sortOperator, Oid sortCollation, bool nullsFirstFlag, int workMem, SortCoordinate coordinate, int sortopt)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>Oid datumType</code>, <code>Oid sortOperator</code>, <code>Oid sortCollation</code>, <code>bool nullsFirstFlag</code>, <code>int workMem</code>, <code>SortCoordinate coordinate</code>, <code>int sortopt</code></li>
+<li>戻り値: <code>Tuplesortstate *</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 17)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/utils/adt/array_userfuncs.c.html#L1898" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__array_userfuncs_c__array_sort_internal.html&quot;}, '*');"><code>array_sort_internal</code></a>, <a class="wiki-source-link" href="../../source/src/backend/executor/nodeSort.c.html#L49" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeSort_c__ExecSort.html&quot;}, '*');"><code>ExecSort</code></a>, <a class="wiki-source-link" href="../../source/src/backend/executor/nodeAgg.c.html#L580" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__initialize_aggregate.html&quot;}, '*');"><code>initialize_aggregate</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/orderedsetaggs.c.html#L112" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__orderedsetaggs_c__ordered_set_startup.html&quot;}, '*');"><code>ordered_set_startup</code></a>, <a class="wiki-source-link" href="../../source/src/backend/catalog/index.c.html#L3471" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__validate_index.html&quot;}, '*');"><code>validate_index</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/utils/cache/lsyscache.c.html#L2562" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__get_typlenbyval.html&quot;}, '*');"><code>get_typlenbyval</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/sort/sortsupport.c.html#L133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__sortsupport_c__PrepareSortSupportFromOrderingOp.html&quot;}, '*');"><code>PrepareSortSupportFromOrderingOp</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/sort/tuplesort.c.html#L546" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__tuplesort_begin_common.html&quot;}, '*');"><code>tuplesort_begin_common</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/catalog/index.c.html#L3471" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__index_c__validate_index.html&quot;}, '*');"><code>validate_index</code></a> at <code>src/backend/catalog/index.c:3544:20</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__sort__tuplesortvariants_c__tuplesort_begin_datum.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesortvariants_c__tuplesort_begin_datum.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/sort/tuplesortvariants.c.html#L668&quot;}, '*');"><code>symbol:src/backend/utils/sort/tuplesortvariants.c#tuplesort_begin_datum</code></a>), <a class="wiki-source-link" href="../../source/src/backend/executor/nodeAgg.c.html#L580" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__initialize_aggregate.html&quot;}, '*');"><code>initialize_aggregate</code></a> at <code>src/backend/executor/nodeAgg.c:607:5</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__sort__tuplesortvariants_c__tuplesort_begin_datum.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesortvariants_c__tuplesort_begin_datum.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/sort/tuplesortvariants.c.html#L668&quot;}, '*');"><code>symbol:src/backend/utils/sort/tuplesortvariants.c#tuplesort_begin_datum</code></a>), <a class="wiki-source-link" href="../../source/src/backend/executor/nodeSort.c.html#L49" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeSort_c__ExecSort.html&quot;}, '*');"><code>ExecSort</code></a> at <code>src/backend/executor/nodeSort.c:106:21</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__sort__tuplesortvariants_c__tuplesort_begin_datum.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesortvariants_c__tuplesort_begin_datum.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/sort/tuplesortvariants.c.html#L668&quot;}, '*');"><code>symbol:src/backend/utils/sort/tuplesortvariants.c#tuplesort_begin_datum</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/array_userfuncs.c.html#L1898" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__array_userfuncs_c__array_sort_internal.html&quot;}, '*');"><code>array_sort_internal</code></a> at <code>src/backend/utils/adt/array_userfuncs.c:1983:19</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__sort__tuplesortvariants_c__tuplesort_begin_datum.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesortvariants_c__tuplesort_begin_datum.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/sort/tuplesortvariants.c.html#L668&quot;}, '*');"><code>symbol:src/backend/utils/sort/tuplesortvariants.c#tuplesort_begin_datum</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/orderedsetaggs.c.html#L112" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__orderedsetaggs_c__ordered_set_startup.html&quot;}, '*');"><code>ordered_set_startup</code></a> at <code>src/backend/utils/adt/orderedsetaggs.c:305:25</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__sort__tuplesortvariants_c__tuplesort_begin_datum.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesortvariants_c__tuplesort_begin_datum.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/sort/tuplesortvariants.c.html#L668&quot;}, '*');"><code>symbol:src/backend/utils/sort/tuplesortvariants.c#tuplesort_begin_datum</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/backend/utils/sort/tuplesort.c.html#L546" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__tuplesort_begin_common.html&quot;}, '*');"><code>tuplesort_begin_common</code></a> at <code>src/backend/utils/sort/tuplesortvariants.c:673:26</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__sort__tuplesort_c__tuplesort_begin_common.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesort_c__tuplesort_begin_common.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/sort/tuplesort.c.html#L546&quot;}, '*');"><code>symbol:src/backend/utils/sort/tuplesort.c#tuplesort_begin_common</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/tuplesort.h.html#L227" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/tuplesort.h.html&quot;}, '*');"><code>TuplesortstateGetPublic</code></a> at <code>src/backend/utils/sort/tuplesortvariants.c:675:26</code> (macro), <a class="wiki-source-link" href="../../source/src/include/utils/palloc.h.html#L137" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__palloc_h__MemoryContextSwitchTo.html&quot;}, '*');"><code>MemoryContextSwitchTo</code></a> at <code>src/backend/utils/sort/tuplesortvariants.c:681:15</code> (unresolved), <code>palloc_object</code> at <code>src/backend/utils/sort/tuplesortvariants.c:682:8</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>elog</code></a> at <code>src/backend/utils/sort/tuplesortvariants.c:685:3</code> (unresolved), <code>TRACE_POSTGRESQL_SORT_START</code> at <code>src/backend/utils/sort/tuplesortvariants.c:691:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/tuplesort.h.html#L223" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/tuplesort.h.html&quot;}, '*');"><code>PARALLEL_SORT</code></a> at <code>src/backend/utils/sort/tuplesortvariants.c:696:9</code> (macro), <a class="wiki-source-link" href="../../source/src/backend/utils/cache/lsyscache.c.html#L2562" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__get_typlenbyval.html&quot;}, '*');"><code>get_typlenbyval</code></a> at <code>src/backend/utils/sort/tuplesortvariants.c:709:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__cache__lsyscache_c__get_typlenbyval.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__get_typlenbyval.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/cache/lsyscache.c.html#L2562&quot;}, '*');"><code>symbol:src/backend/utils/cache/lsyscache.c#get_typlenbyval</code></a>), <code>palloc0_object</code> at <code>src/backend/utils/sort/tuplesortvariants.c:714:19</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/utils/sort/sortsupport.c.html#L133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__sortsupport_c__PrepareSortSupportFromOrderingOp.html&quot;}, '*');"><code>PrepareSortSupportFromOrderingOp</code></a> at <code>src/backend/utils/sort/tuplesortvariants.c:730:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__sort__sortsupport_c__PrepareSortSupportFromOrderingOp.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__sortsupport_c__PrepareSortSupportFromOrderingOp.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/sort/sortsupport.c.html#L133&quot;}, '*');"><code>symbol:src/backend/utils/sort/sortsupport.c#PrepareSortSupportFromOrderingOp</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/palloc.h.html#L137" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__palloc_h__MemoryContextSwitchTo.html&quot;}, '*');"><code>MemoryContextSwitchTo</code></a> at <code>src/backend/utils/sort/tuplesortvariants.c:741:2</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>c</code>, <code>int16</code>, <a class="wiki-source-link" href="../../source/src/timezone/zic.c.html#L310" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__zic_c__lookup.html&quot;}, '*');"><code>lookup</code></a>, <code>MemoryContext</code>, <code>Oid</code>, <a class="wiki-source-link" href="../../source/src/include/utils/tuplesort.h.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__tuplesort_h__SortCoordinate.html&quot;}, '*');"><code>SortCoordinate</code></a>, <code>SortSupport</code>, <a class="wiki-source-link" href="../../source/src/include/utils/sortsupport.h.html#L60" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__sortsupport_h__SortSupportData.html&quot;}, '*');"><code>SortSupportData</code></a>, <a class="wiki-source-link" href="../../source/src/include/utils/tuplesort.h.html#L114" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__tuplesort_h__SortTuple.html&quot;}, '*');"><code>SortTuple</code></a>, <code>state</code>, <a class="wiki-source-link" href="../../source/src/backend/utils/sort/tuplesortvariants.c.html#L157" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__tuplesortvariants_c__TuplesortDatumArg.html&quot;}, '*');"><code>TuplesortDatumArg</code></a>, <a class="wiki-source-link" href="../../source/src/include/utils/tuplesort.h.html#L131" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__tuplesort_h__TuplesortPublic.html&quot;}, '*');"><code>TuplesortPublic</code></a>, <code>Tuplesortstate</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>Tuplesortstate *
+tuplesort_begin_datum(Oid datumType, Oid sortOperator, Oid sortCollation,
+					  bool nullsFirstFlag, int workMem,
+					  SortCoordinate coordinate, int sortopt)
+{
+	Tuplesortstate *state = tuplesort_begin_common(workMem, coordinate,
+												   sortopt);
+	TuplesortPublic *base = TuplesortstateGetPublic(state);
+	TuplesortDatumArg *arg;
+	MemoryContext oldcontext;
+	int16		typlen;
+	bool		typbyval;
+
+	oldcontext = MemoryContextSwitchTo(base-&gt;maincontext);
+	arg = palloc_object(TuplesortDatumArg);
+
+	if (trace_sort)
+		elog(LOG,
+			 &quot;begin datum sort: workMem = %d, randomAccess = %c&quot;,
+			 workMem, sortopt &amp; TUPLESORT_RANDOMACCESS ? &#x27;t&#x27; : &#x27;f&#x27;);
+
+	base-&gt;nKeys = 1;			/* always a one-column sort */
+
+	TRACE_POSTGRESQL_SORT_START(DATUM_SORT,
+								false,	/* no unique check */
+								1,
+								workMem,
+								sortopt &amp; TUPLESORT_RANDOMACCESS,
+								PARALLEL_SORT(coordinate));
+
+	base-&gt;removeabbrev = removeabbrev_datum;
+	base-&gt;comparetup = comparetup_datum;
+	base-&gt;comparetup_tiebreak = comparetup_datum_tiebreak;
+	base-&gt;writetup = writetup_datum;
+	base-&gt;readtup = readtup_datum;
+	base-&gt;haveDatum1 = true;
+	base-&gt;arg = arg;
+
+	arg-&gt;datumType = datumType;
+
+	/* lookup necessary attributes of the datum type */
+	get_typlenbyval(datumType, &amp;typlen, &amp;typbyval);
+	arg-&gt;datumTypeLen = typlen;
+	base-&gt;tuples = !typbyval;
+
+	/* Prepare SortSupport data */
+	base-&gt;sortKeys = palloc0_object(SortSupportData);
+
+	base-&gt;sortKeys-&gt;ssup_cxt = CurrentMemoryContext;
+	base-&gt;sortKeys-&gt;ssup_collation = sortCollation;
+	base-&gt;sortKeys-&gt;ssup_nulls_first = nullsFirstFlag;
+
+	/*
+	 * Abbreviation is possible here only for by-reference types.  In theory,
+	 * a pass-by-value datatype could have an abbreviated form that is cheaper
+	 * to compare.  In a tuple sort, we could support that, because we can
+	 * always extract the original datum from the tuple as needed.  Here, we
+	 * can&#x27;t, because a datum sort only stores a single copy of the datum; the
+	 * &quot;tuple&quot; field of each SortTuple is NULL.
+	 */</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

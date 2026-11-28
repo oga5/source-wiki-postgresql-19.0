@@ -1,0 +1,103 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__access__common__heaptuple_c__heap_modify_tuple_by_cols.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/access/common/heaptuple.c.html#L1258" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_modify_tuple_by_cols.html&quot;}, '*');">heap_modify_tuple_by_cols</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/access/common/heaptuple.c:1258</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__access__common.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__access__common.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/common/attmap.c.html&quot;}, '*');"><code>module:src/backend/access/common</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>HeapTuple heap_modify_tuple_by_cols(HeapTuple tuple, TupleDesc tupleDesc, int nCols, const int *replCols, const Datum *replValues, const bool *replIsnull)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>HeapTuple tuple</code>, <code>TupleDesc tupleDesc</code>, <code>int nCols</code>, <code>const int *replCols</code>, <code>const Datum *replValues</code>, <code>const bool *replIsnull</code></li>
+<li>戻り値: <code>HeapTuple</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 15)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/contrib/spi/autoinc.c.html#L21" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__spi__autoinc_c__autoinc.html&quot;}, '*');"><code>autoinc</code></a>, <a class="wiki-source-link" href="../../source/src/backend/commands/trigger.c.html#L6749" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__trigger_c__check_modified_virtual_generated.html&quot;}, '*');"><code>check_modified_virtual_generated</code></a>, <a class="wiki-source-link" href="../../source/contrib/spi/insert_username.c.html#L24" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__spi__insert_username_c__insert_username.html&quot;}, '*');"><code>insert_username</code></a>, <a class="wiki-source-link" href="../../source/contrib/spi/moddatetime.c.html#L32" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__spi__moddatetime_c__moddatetime.html&quot;}, '*');"><code>moddatetime</code></a>, <a class="wiki-source-link" href="../../source/src/backend/statistics/relation_stats.c.html#L99" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__relation_stats_c__relation_statistics_update_internal.html&quot;}, '*');"><code>relation_statistics_update_internal</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/tsvector_op.c.html#L2764" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsvector_op_c__tsvector_update_trigger.html&quot;}, '*');"><code>tsvector_update_trigger</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/access/common/heaptuple.c.html#L1977" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_deform_tuple.html&quot;}, '*');"><code>heap_deform_tuple</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/common/heaptuple.c.html#L1088" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_form_tuple.html&quot;}, '*');"><code>heap_form_tuple</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/contrib/spi/autoinc.c.html#L21" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__spi__autoinc_c__autoinc.html&quot;}, '*');"><code>autoinc</code></a> at <code>contrib/spi/autoinc.c:119:14</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__common__heaptuple_c__heap_modify_tuple_by_cols.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_modify_tuple_by_cols.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/common/heaptuple.c.html#L1258&quot;}, '*');"><code>symbol:src/backend/access/common/heaptuple.c#heap_modify_tuple_by_cols</code></a>), <a class="wiki-source-link" href="../../source/contrib/spi/insert_username.c.html#L24" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__spi__insert_username_c__insert_username.html&quot;}, '*');"><code>insert_username</code></a> at <code>contrib/spi/insert_username.c:89:13</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__common__heaptuple_c__heap_modify_tuple_by_cols.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_modify_tuple_by_cols.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/common/heaptuple.c.html#L1258&quot;}, '*');"><code>symbol:src/backend/access/common/heaptuple.c#heap_modify_tuple_by_cols</code></a>), <a class="wiki-source-link" href="../../source/contrib/spi/moddatetime.c.html#L32" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__spi__moddatetime_c__moddatetime.html&quot;}, '*');"><code>moddatetime</code></a> at <code>contrib/spi/moddatetime.c:126:13</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__common__heaptuple_c__heap_modify_tuple_by_cols.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_modify_tuple_by_cols.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/common/heaptuple.c.html#L1258&quot;}, '*');"><code>symbol:src/backend/access/common/heaptuple.c#heap_modify_tuple_by_cols</code></a>), <a class="wiki-source-link" href="../../source/src/backend/commands/trigger.c.html#L6749" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__trigger_c__check_modified_virtual_generated.html&quot;}, '*');"><code>check_modified_virtual_generated</code></a> at <code>src/backend/commands/trigger.c:6765:13</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__common__heaptuple_c__heap_modify_tuple_by_cols.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_modify_tuple_by_cols.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/common/heaptuple.c.html#L1258&quot;}, '*');"><code>symbol:src/backend/access/common/heaptuple.c#heap_modify_tuple_by_cols</code></a>), <a class="wiki-source-link" href="../../source/src/backend/statistics/relation_stats.c.html#L99" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__relation_stats_c__relation_statistics_update_internal.html&quot;}, '*');"><code>relation_statistics_update_internal</code></a> at <code>src/backend/statistics/relation_stats.c:203:12</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__common__heaptuple_c__heap_modify_tuple_by_cols.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_modify_tuple_by_cols.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/common/heaptuple.c.html#L1258&quot;}, '*');"><code>symbol:src/backend/access/common/heaptuple.c#heap_modify_tuple_by_cols</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/tsvector_op.c.html#L2764" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__tsvector_op_c__tsvector_update_trigger.html&quot;}, '*');"><code>tsvector_update_trigger</code></a> at <code>src/backend/utils/adt/tsvector_op.c:2909:14</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__common__heaptuple_c__heap_modify_tuple_by_cols.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_modify_tuple_by_cols.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/common/heaptuple.c.html#L1258&quot;}, '*');"><code>symbol:src/backend/access/common/heaptuple.c#heap_modify_tuple_by_cols</code></a>)</li>
+<li>呼び出しサイト: <code>palloc_array</code> at <code>src/backend/access/common/heaptuple.c:1276:11</code> (unresolved), <code>palloc_array</code> at <code>src/backend/access/common/heaptuple.c:1277:11</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/access/common/heaptuple.c.html#L1977" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_deform_tuple.html&quot;}, '*');"><code>heap_deform_tuple</code></a> at <code>src/backend/access/common/heaptuple.c:1279:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__common__heaptuple_c__heap_deform_tuple.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_deform_tuple.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/common/heaptuple.c.html#L1977&quot;}, '*');"><code>symbol:src/backend/access/common/heaptuple.c#heap_deform_tuple</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>elog</code></a> at <code>src/backend/access/common/heaptuple.c:1286:4</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/access/common/heaptuple.c.html#L1088" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_form_tuple.html&quot;}, '*');"><code>heap_form_tuple</code></a> at <code>src/backend/access/common/heaptuple.c:1294:13</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__common__heaptuple_c__heap_form_tuple.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_form_tuple.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/common/heaptuple.c.html#L1088&quot;}, '*');"><code>symbol:src/backend/access/common/heaptuple.c#heap_form_tuple</code></a>), <code>pfree</code> at <code>src/backend/access/common/heaptuple.c:1296:2</code> (unresolved, confidence=low), <code>pfree</code> at <code>src/backend/access/common/heaptuple.c:1297:2</code> (unresolved, confidence=low)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>Datum</code>, <code>HeapTuple</code>, <code>TupleDesc</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>HeapTuple
+heap_modify_tuple_by_cols(HeapTuple tuple,
+						  TupleDesc tupleDesc,
+						  int nCols,
+						  const int *replCols,
+						  const Datum *replValues,
+						  const bool *replIsnull)
+{
+	int			numberOfAttributes = tupleDesc-&gt;natts;
+	Datum	   *values;
+	bool	   *isnull;
+	HeapTuple	newTuple;
+	int			i;
+
+	/*
+	 * allocate and fill values and isnull arrays from the tuple, then replace
+	 * selected columns from the input arrays.
+	 */
+	values = palloc_array(Datum, numberOfAttributes);
+	isnull = palloc_array(bool, numberOfAttributes);
+
+	heap_deform_tuple(tuple, tupleDesc, values, isnull);
+
+	for (i = 0; i &lt; nCols; i++)
+	{
+		int			attnum = replCols[i];
+
+		if (attnum &lt;= 0 || attnum &gt; numberOfAttributes)
+			elog(ERROR, &quot;invalid column number %d&quot;, attnum);
+		values[attnum - 1] = replValues[i];
+		isnull[attnum - 1] = replIsnull[i];
+	}
+
+	/*
+	 * create a new tuple from the values and isnull arrays
+	 */
+	newTuple = heap_form_tuple(tupleDesc, values, isnull);
+
+	pfree(values);
+	pfree(isnull);
+
+	/* see equivalent code in heap_modify_tuple() */
+	newTuple-&gt;t_self = tuple-&gt;t_self;
+	newTuple-&gt;t_tableOid = tuple-&gt;t_tableOid;
+
+	return newTuple;
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

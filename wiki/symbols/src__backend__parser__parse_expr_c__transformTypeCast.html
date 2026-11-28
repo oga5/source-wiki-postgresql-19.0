@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__parser__parse_expr_c__transformTypeCast.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/parser/parse_expr.c.html#L2714" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_expr_c__transformTypeCast.html&quot;}, '*');">transformTypeCast</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/parser/parse_expr.c:2714</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__parser.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__parser.html&quot;, &quot;source&quot;: &quot;source/src/backend/parser/analyze.c.html&quot;}, '*');"><code>module:src/backend/parser</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static Node * transformTypeCast(ParseState *pstate, TypeCast *tc)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>ParseState *pstate</code>, <code>TypeCast *tc</code></li>
+<li>戻り値: <code>Node *</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 22)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/parser/parse_expr.c.html#L137" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_expr_c__transformExprRecurse.html&quot;}, '*');"><code>transformExprRecurse</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/parser/parse_coerce.c.html#L78" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__coerce_to_target_type.html&quot;}, '*');"><code>coerce_to_target_type</code></a>, <code>errcode</code>, <code>errmsg</code>, <a class="wiki-source-link" href="../../source/src/backend/nodes/nodeFuncs.c.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__exprType.html&quot;}, '*');"><code>exprType</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/format_type.c.html#L342" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__format_type_c__format_type_be.html&quot;}, '*');"><code>format_type_be</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/cache/lsyscache.c.html#L3072" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__get_element_type.html&quot;}, '*');"><code>get_element_type</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/cache/lsyscache.c.html#L2851" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__getBaseTypeAndTypmod.html&quot;}, '*');"><code>getBaseTypeAndTypmod</code></a>, <a class="wiki-source-link" href="../../source/src/backend/parser/parse_coerce.c.html#L1315" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__parser_coercion_errposition.html&quot;}, '*');"><code>parser_coercion_errposition</code></a>, <a class="wiki-source-link" href="../../source/src/backend/parser/parse_expr.c.html#L2025" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_expr_c__transformArrayExpr.html&quot;}, '*');"><code>transformArrayExpr</code></a>, <a class="wiki-source-link" href="../../source/src/backend/parser/parse_expr.c.html#L137" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_expr_c__transformExprRecurse.html&quot;}, '*');"><code>transformExprRecurse</code></a>, <a class="wiki-source-link" href="../../source/src/backend/parser/parse_type.c.html#L309" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_type_c__typenameTypeIdAndMod.html&quot;}, '*');"><code>typenameTypeIdAndMod</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/parser/parse_expr.c.html#L137" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_expr_c__transformExprRecurse.html&quot;}, '*');"><code>transformExprRecurse</code></a> at <code>src/backend/parser/parse_expr.c:172:13</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__parser__parse_expr_c__transformTypeCast.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_expr_c__transformTypeCast.html&quot;, &quot;source&quot;: &quot;source/src/backend/parser/parse_expr.c.html#L2714&quot;}, '*');"><code>symbol:src/backend/parser/parse_expr.c#transformTypeCast</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/backend/parser/parse_type.c.html#L309" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_type_c__typenameTypeIdAndMod.html&quot;}, '*');"><code>typenameTypeIdAndMod</code></a> at <code>src/backend/parser/parse_expr.c:2726:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__parser__parse_type_c__typenameTypeIdAndMod.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_type_c__typenameTypeIdAndMod.html&quot;, &quot;source&quot;: &quot;source/src/backend/parser/parse_type.c.html#L309&quot;}, '*');"><code>symbol:src/backend/parser/parse_type.c#typenameTypeIdAndMod</code></a>), <a class="wiki-source-link" href="../../source/src/include/nodes/nodes.h.html#L162" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/nodes.h.html&quot;}, '*');"><code>IsA</code></a> at <code>src/backend/parser/parse_expr.c:2735:6</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/utils/cache/lsyscache.c.html#L2851" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__getBaseTypeAndTypmod.html&quot;}, '*');"><code>getBaseTypeAndTypmod</code></a> at <code>src/backend/parser/parse_expr.c:2748:20</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__cache__lsyscache_c__getBaseTypeAndTypmod.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__getBaseTypeAndTypmod.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/cache/lsyscache.c.html#L2851&quot;}, '*');"><code>symbol:src/backend/utils/cache/lsyscache.c#getBaseTypeAndTypmod</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/cache/lsyscache.c.html#L3072" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__get_element_type.html&quot;}, '*');"><code>get_element_type</code></a> at <code>src/backend/parser/parse_expr.c:2749:17</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__cache__lsyscache_c__get_element_type.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__get_element_type.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/cache/lsyscache.c.html#L3072&quot;}, '*');"><code>symbol:src/backend/utils/cache/lsyscache.c#get_element_type</code></a>), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L864" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>OidIsValid</code></a> at <code>src/backend/parser/parse_expr.c:2750:7</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/parser/parse_expr.c.html#L2025" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_expr_c__transformArrayExpr.html&quot;}, '*');"><code>transformArrayExpr</code></a> at <code>src/backend/parser/parse_expr.c:2752:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__parser__parse_expr_c__transformArrayExpr.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_expr_c__transformArrayExpr.html&quot;, &quot;source&quot;: &quot;source/src/backend/parser/parse_expr.c.html#L2025&quot;}, '*');"><code>symbol:src/backend/parser/parse_expr.c#transformArrayExpr</code></a>), <a class="wiki-source-link" href="../../source/src/backend/parser/parse_expr.c.html#L137" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_expr_c__transformExprRecurse.html&quot;}, '*');"><code>transformExprRecurse</code></a> at <code>src/backend/parser/parse_expr.c:2759:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__parser__parse_expr_c__transformExprRecurse.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_expr_c__transformExprRecurse.html&quot;, &quot;source&quot;: &quot;source/src/backend/parser/parse_expr.c.html#L137&quot;}, '*');"><code>symbol:src/backend/parser/parse_expr.c#transformExprRecurse</code></a>), <a class="wiki-source-link" href="../../source/src/backend/parser/parse_expr.c.html#L137" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_expr_c__transformExprRecurse.html&quot;}, '*');"><code>transformExprRecurse</code></a> at <code>src/backend/parser/parse_expr.c:2762:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__parser__parse_expr_c__transformExprRecurse.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_expr_c__transformExprRecurse.html&quot;, &quot;source&quot;: &quot;source/src/backend/parser/parse_expr.c.html#L137&quot;}, '*');"><code>symbol:src/backend/parser/parse_expr.c#transformExprRecurse</code></a>), <a class="wiki-source-link" href="../../source/src/backend/nodes/nodeFuncs.c.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__exprType.html&quot;}, '*');"><code>exprType</code></a> at <code>src/backend/parser/parse_expr.c:2764:14</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__nodeFuncs_c__exprType.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__exprType.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/nodeFuncs.c.html#L41&quot;}, '*');"><code>symbol:src/backend/nodes/nodeFuncs.c#exprType</code></a>), <a class="wiki-source-link" href="../../source/src/backend/parser/parse_coerce.c.html#L78" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__coerce_to_target_type.html&quot;}, '*');"><code>coerce_to_target_type</code></a> at <code>src/backend/parser/parse_expr.c:2777:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__parser__parse_coerce_c__coerce_to_target_type.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__coerce_to_target_type.html&quot;, &quot;source&quot;: &quot;source/src/backend/parser/parse_coerce.c.html#L78&quot;}, '*');"><code>symbol:src/backend/parser/parse_coerce.c#coerce_to_target_type</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/parser/parse_expr.c:2783:3</code> (unresolved), <code>errcode</code> at <code>src/backend/parser/parse_expr.c:2784:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/backend/parser/parse_expr.c:2785:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/format_type.c.html#L342" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__format_type_c__format_type_be.html&quot;}, '*');"><code>format_type_be</code></a> at <code>src/backend/parser/parse_expr.c:2786:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__format_type_c__format_type_be.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__format_type_c__format_type_be.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/format_type.c.html#L342&quot;}, '*');"><code>symbol:src/backend/utils/adt/format_type.c#format_type_be</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/format_type.c.html#L342" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__format_type_c__format_type_be.html&quot;}, '*');"><code>format_type_be</code></a> at <code>src/backend/parser/parse_expr.c:2787:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__format_type_c__format_type_be.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__format_type_c__format_type_be.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/format_type.c.html#L342&quot;}, '*');"><code>symbol:src/backend/utils/adt/format_type.c#format_type_be</code></a>), <a class="wiki-source-link" href="../../source/src/backend/parser/parse_coerce.c.html#L1315" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__parser_coercion_errposition.html&quot;}, '*');"><code>parser_coercion_errposition</code></a> at <code>src/backend/parser/parse_expr.c:2788:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__parser__parse_coerce_c__parser_coercion_errposition.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__parser_coercion_errposition.html&quot;, &quot;source&quot;: &quot;source/src/backend/parser/parse_coerce.c.html#L1315&quot;}, '*');"><code>symbol:src/backend/parser/parse_coerce.c#parser_coercion_errposition</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/include/nodes/parsenodes.h.html#L516" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__parsenodes_h__A_ArrayExpr.html&quot;}, '*');"><code>A_ArrayExpr</code></a>, <code>int32</code>, <code>Node</code>, <code>Oid</code>, <code>ParseState</code>, <code>string</code>, <a class="wiki-source-link" href="../../source/src/include/snowball/libstemmer/api.h.html#L4" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__snowball__libstemmer__api_h__symbol.html&quot;}, '*');"><code>symbol</code></a>, <a class="wiki-source-link" href="../../source/src/include/nodes/parsenodes.h.html#L396" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__parsenodes_h__TypeCast.html&quot;}, '*');"><code>TypeCast</code></a>, <a class="wiki-source-link" href="../../source/src/include/nodes/parsenodes.h.html#L283" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__parsenodes_h__TypeName.html&quot;}, '*');"><code>TypeName</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static Node *
+transformTypeCast(ParseState *pstate, TypeCast *tc)
+{
+	Node	   *result;
+	Node	   *arg = tc-&gt;arg;
+	Node	   *expr;
+	Oid			inputType;
+	Oid			targetType;
+	int32		targetTypmod;
+	int			location;
+
+	/* Look up the type name first */
+	typenameTypeIdAndMod(pstate, tc-&gt;typeName, &amp;targetType, &amp;targetTypmod);
+
+	/*
+	 * If the subject of the typecast is an ARRAY[] construct and the target
+	 * type is an array type, we invoke transformArrayExpr() directly so that
+	 * we can pass down the type information.  This avoids some cases where
+	 * transformArrayExpr() might not infer the correct type.  Otherwise, just
+	 * transform the argument normally.
+	 */
+	if (IsA(arg, A_ArrayExpr))
+	{
+		Oid			targetBaseType;
+		int32		targetBaseTypmod;
+		Oid			elementType;
+
+		/*
+		 * If target is a domain over array, work with the base array type
+		 * here.  Below, we&#x27;ll cast the array type to the domain.  In the
+		 * usual case that the target is not a domain, the remaining steps
+		 * will be a no-op.
+		 */
+		targetBaseTypmod = targetTypmod;
+		targetBaseType = getBaseTypeAndTypmod(targetType, &amp;targetBaseTypmod);
+		elementType = get_element_type(targetBaseType);
+		if (OidIsValid(elementType))
+		{
+			expr = transformArrayExpr(pstate,
+									  (A_ArrayExpr *) arg,
+									  targetBaseType,
+									  elementType,
+									  targetBaseTypmod);
+		}
+		else
+			expr = transformExprRecurse(pstate, arg);
+	}
+	else
+		expr = transformExprRecurse(pstate, arg);
+
+	inputType = exprType(expr);
+	if (inputType == InvalidOid)
+		return expr;			/* do nothing if NULL input */
+
+	/*
+	 * Location of the coercion is preferentially the location of the :: or
+	 * CAST symbol, but if there is none then use the location of the type
+	 * name (this can happen in TypeName &#x27;string&#x27; syntax, for instance).
+	 */
+	location = tc-&gt;location;</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_planner_apply_joinrel_advice.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/contrib/pg_plan_advice/pgpa_planner.c.html#L782" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_planner_apply_joinrel_advice.html&quot;}, '*');">pgpa_planner_apply_joinrel_advice</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>contrib/pg_plan_advice/pgpa_planner.c:782</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/contrib__pg_plan_advice.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/contrib__pg_plan_advice.html&quot;, &quot;source&quot;: &quot;source/contrib/pg_plan_advice/pg_plan_advice.c.html&quot;}, '*');"><code>module:contrib/pg_plan_advice</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static void pgpa_planner_apply_joinrel_advice(uint64 *pgs_mask_p, char *plan_name, pgpa_join_state *pjs)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>uint64 *pgs_mask_p</code>, <code>char *plan_name</code>, <code>pgpa_join_state *pjs</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 30)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/contrib/pg_plan_advice/pgpa_planner.c.html#L515" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_joinrel_setup.html&quot;}, '*');"><code>pgpa_joinrel_setup</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/nodes/bitmapset.c.html#L798" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_add_member.html&quot;}, '*');"><code>bms_add_member</code></a>, <a class="wiki-source-link" href="../../source/src/backend/nodes/bitmapset.c.html#L1289" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_next_member.html&quot;}, '*');"><code>bms_next_member</code></a>, <a class="wiki-source-link" href="../../source/contrib/pg_plan_advice/pgpa_ast.c.html#L285" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_ast_c__pgpa_identifiers_match_target.html&quot;}, '*');"><code>pgpa_identifiers_match_target</code></a>, <a class="wiki-source-link" href="../../source/contrib/pg_plan_advice/pgpa_trove.c.html#L322" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_trove_c__pgpa_trove_set_flags.html&quot;}, '*');"><code>pgpa_trove_set_flags</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/contrib/pg_plan_advice/pgpa_planner.c.html#L515" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_joinrel_setup.html&quot;}, '*');"><code>pgpa_joinrel_setup</code></a> at <code>contrib/pg_plan_advice/pgpa_planner.c:532:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="contrib__pg_plan_advice__pgpa_planner_c__pgpa_planner_apply_joinrel_advice.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_planner_apply_joinrel_advice.html&quot;, &quot;source&quot;: &quot;source/contrib/pg_plan_advice/pgpa_planner.c.html#L782&quot;}, '*');"><code>symbol:contrib/pg_plan_advice/pgpa_planner.c#pgpa_planner_apply_joinrel_advice</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/backend/nodes/bitmapset.c.html#L1289" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_next_member.html&quot;}, '*');"><code>bms_next_member</code></a> at <code>contrib/pg_plan_advice/pgpa_planner.c:798:14</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__bitmapset_c__bms_next_member.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_next_member.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/bitmapset.c.html#L1289&quot;}, '*');"><code>symbol:src/backend/nodes/bitmapset.c#bms_next_member</code></a>), <a class="wiki-source-link" href="../../source/contrib/pg_plan_advice/pgpa_ast.c.html#L285" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_ast_c__pgpa_identifiers_match_target.html&quot;}, '*');"><code>pgpa_identifiers_match_target</code></a> at <code>contrib/pg_plan_advice/pgpa_planner.c:824:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="contrib__pg_plan_advice__pgpa_ast_c__pgpa_identifiers_match_target.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_ast_c__pgpa_identifiers_match_target.html&quot;, &quot;source&quot;: &quot;source/contrib/pg_plan_advice/pgpa_ast.c.html#L285&quot;}, '*');"><code>symbol:contrib/pg_plan_advice/pgpa_ast.c#pgpa_identifiers_match_target</code></a>), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>contrib/pg_plan_advice/pgpa_planner.c:826:4</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>elog</code></a> at <code>contrib/pg_plan_advice/pgpa_planner.c:855:6</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>elog</code></a> at <code>contrib/pg_plan_advice/pgpa_planner.c:895:6</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/nodes/bitmapset.c.html#L798" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_add_member.html&quot;}, '*');"><code>bms_add_member</code></a> at <code>contrib/pg_plan_advice/pgpa_planner.c:911:25</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__bitmapset_c__bms_add_member.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_add_member.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/bitmapset.c.html#L798&quot;}, '*');"><code>symbol:src/backend/nodes/bitmapset.c#bms_add_member</code></a>), <a class="wiki-source-link" href="../../source/src/backend/nodes/bitmapset.c.html#L798" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_add_member.html&quot;}, '*');"><code>bms_add_member</code></a> at <code>contrib/pg_plan_advice/pgpa_planner.c:913:28</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__bitmapset_c__bms_add_member.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_add_member.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/bitmapset.c.html#L798&quot;}, '*');"><code>symbol:src/backend/nodes/bitmapset.c#bms_add_member</code></a>), <a class="wiki-source-link" href="../../source/src/backend/nodes/bitmapset.c.html#L798" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_add_member.html&quot;}, '*');"><code>bms_add_member</code></a> at <code>contrib/pg_plan_advice/pgpa_planner.c:930:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__bitmapset_c__bms_add_member.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_add_member.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/bitmapset.c.html#L798&quot;}, '*');"><code>symbol:src/backend/nodes/bitmapset.c#bms_add_member</code></a>), <a class="wiki-source-link" href="../../source/src/backend/nodes/bitmapset.c.html#L798" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_add_member.html&quot;}, '*');"><code>bms_add_member</code></a> at <code>contrib/pg_plan_advice/pgpa_planner.c:933:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__bitmapset_c__bms_add_member.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_add_member.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/bitmapset.c.html#L798&quot;}, '*');"><code>symbol:src/backend/nodes/bitmapset.c#bms_add_member</code></a>), <a class="wiki-source-link" href="../../source/contrib/pg_plan_advice/pgpa_trove.c.html#L322" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_trove_c__pgpa_trove_set_flags.html&quot;}, '*');"><code>pgpa_trove_set_flags</code></a> at <code>contrib/pg_plan_advice/pgpa_planner.c:945:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="contrib__pg_plan_advice__pgpa_trove_c__pgpa_trove_set_flags.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_trove_c__pgpa_trove_set_flags.html&quot;, &quot;source&quot;: &quot;source/contrib/pg_plan_advice/pgpa_trove.c.html#L322&quot;}, '*');"><code>symbol:contrib/pg_plan_advice/pgpa_trove.c#pgpa_trove_set_flags</code></a>), <a class="wiki-source-link" href="../../source/contrib/pg_plan_advice/pgpa_trove.c.html#L322" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_trove_c__pgpa_trove_set_flags.html&quot;}, '*');"><code>pgpa_trove_set_flags</code></a> at <code>contrib/pg_plan_advice/pgpa_planner.c:947:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="contrib__pg_plan_advice__pgpa_trove_c__pgpa_trove_set_flags.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_trove_c__pgpa_trove_set_flags.html&quot;, &quot;source&quot;: &quot;source/contrib/pg_plan_advice/pgpa_trove.c.html#L322&quot;}, '*');"><code>symbol:contrib/pg_plan_advice/pgpa_trove.c#pgpa_trove_set_flags</code></a>), <a class="wiki-source-link" href="../../source/contrib/pg_plan_advice/pgpa_trove.c.html#L322" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_trove_c__pgpa_trove_set_flags.html&quot;}, '*');"><code>pgpa_trove_set_flags</code></a> at <code>contrib/pg_plan_advice/pgpa_planner.c:953:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="contrib__pg_plan_advice__pgpa_trove_c__pgpa_trove_set_flags.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_trove_c__pgpa_trove_set_flags.html&quot;, &quot;source&quot;: &quot;source/contrib/pg_plan_advice/pgpa_trove.c.html#L322&quot;}, '*');"><code>symbol:contrib/pg_plan_advice/pgpa_trove.c#pgpa_trove_set_flags</code></a>), <a class="wiki-source-link" href="../../source/contrib/pg_plan_advice/pgpa_trove.c.html#L322" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_trove_c__pgpa_trove_set_flags.html&quot;}, '*');"><code>pgpa_trove_set_flags</code></a> at <code>contrib/pg_plan_advice/pgpa_planner.c:955:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="contrib__pg_plan_advice__pgpa_trove_c__pgpa_trove_set_flags.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_trove_c__pgpa_trove_set_flags.html&quot;, &quot;source&quot;: &quot;source/contrib/pg_plan_advice/pgpa_trove.c.html#L322&quot;}, '*');"><code>symbol:contrib/pg_plan_advice/pgpa_trove.c#pgpa_trove_set_flags</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/include/nodes/plannodes.h.html#L396" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__Append.html&quot;}, '*');"><code>Append</code></a>, <a class="wiki-source-link" href="../../source/src/include/nodes/bitmapset.h.html#L49" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__bitmapset_h__Bitmapset.html&quot;}, '*');"><code>Bitmapset</code></a>, <code>c</code>, <a class="wiki-source-link" href="../../source/src/include/nodes/plannodes.h.html#L1354" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__Gather.html&quot;}, '*');"><code>Gather</code></a>, <a class="wiki-source-link" href="../../source/src/include/nodes/plannodes.h.html#L431" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__MergeAppend.html&quot;}, '*');"><code>MergeAppend</code></a>, <a class="wiki-source-link" href="../../source/contrib/pg_plan_advice/pgpa_ast.h.html#L141" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_ast_h__pgpa_itm_type.html&quot;}, '*');"><code>pgpa_itm_type</code></a>, <a class="wiki-source-link" href="../../source/contrib/pg_plan_advice/pgpa_planner.c.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_planner_c__pgpa_join_state.html&quot;}, '*');"><code>pgpa_join_state</code></a>, <a class="wiki-source-link" href="../../source/contrib/pg_plan_advice/pgpa_trove.h.html#L26" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pg_plan_advice__pgpa_trove_h__pgpa_trove_entry.html&quot;}, '*');"><code>pgpa_trove_entry</code></a>, <code>uint64</code>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__when.html&quot;}, '*');"><code>when</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static void
+pgpa_planner_apply_joinrel_advice(uint64 *pgs_mask_p, char *plan_name,
+								  pgpa_join_state *pjs)
+{
+	int			i = -1;
+	int			flags;
+	bool		gather_conflict = false;
+	uint64		gather_mask = 0;
+	Bitmapset  *gather_partial_match = NULL;
+	Bitmapset  *gather_full_match = NULL;
+	bool		partitionwise_conflict = false;
+	int			partitionwise_outcome = 0;
+	Bitmapset  *partitionwise_partial_match = NULL;
+	Bitmapset  *partitionwise_full_match = NULL;
+
+	/* Iterate over all possibly-relevant advice. */
+	while ((i = bms_next_member(pjs-&gt;rel_indexes, i)) &gt;= 0)
+	{
+		pgpa_trove_entry *entry = &amp;pjs-&gt;rel_entries[i];
+		pgpa_itm_type itm;
+		bool		full_match = false;
+		uint64		my_gather_mask = 0;
+		int			my_partitionwise_outcome = 0;	/* &gt;0 yes, &lt;0 no */
+
+		/*
+		 * For GATHER and GATHER_MERGE, if the specified relations exactly
+		 * match this joinrel, do whatever the advice says; otherwise, don&#x27;t
+		 * allow Gather or Gather Merge at this level. For NO_GATHER, there
+		 * must be a single target relation which must be included in this
+		 * joinrel, so just don&#x27;t allow Gather or Gather Merge here, full
+		 * stop.
+		 */
+		if (entry-&gt;tag == PGPA_TAG_NO_GATHER)
+		{
+			my_gather_mask = PGS_CONSIDER_NONPARTIAL;
+			full_match = true;
+		}
+		else
+		{
+			int			total_count;
+
+			total_count = pjs-&gt;outer_count + pjs-&gt;inner_count;
+			itm = pgpa_identifiers_match_target(total_count, pjs-&gt;rids,
+												entry-&gt;target);
+			Assert(itm != PGPA_ITM_DISJOINT);
+
+			/*
+			 * If this entry has previously been marked inapplicable, don&#x27;t
+			 * enforce it. However, if appropriate, we still mark it fully
+			 * matched.
+			 */
+			if ((entry-&gt;flags &amp; PGPA_FB_INAPPLICABLE) != 0)
+			{
+				if (itm == PGPA_ITM_EQUAL)
+					entry-&gt;flags |= PGPA_FB_MATCH_FULL;
+				continue;
+			}
+
+			/*
+			 * Otherwise, if the specified targets exactly match this joinrel,</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

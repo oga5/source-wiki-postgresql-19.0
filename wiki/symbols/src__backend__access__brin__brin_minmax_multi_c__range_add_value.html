@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__access__brin__brin_minmax_multi_c__range_add_value.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/access/brin/brin_minmax_multi.c.html#L1701" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_minmax_multi_c__range_add_value.html&quot;}, '*');">range_add_value</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/access/brin/brin_minmax_multi.c:1701</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__access__brin.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__access__brin.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/brin/brin.c.html&quot;}, '*');"><code>module:src/backend/access/brin</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static bool range_add_value(BrinDesc *bdesc, Oid colloid, AttrNumber attno, Form_pg_attribute attr, Ranges *ranges, Datum newval)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>BrinDesc *bdesc</code>, <code>Oid colloid</code>, <code>AttrNumber attno</code>, <code>Form_pg_attribute attr</code>, <code>Ranges *ranges</code>, <code>Datum newval</code></li>
+<li>戻り値: <code>bool</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 15)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/access/brin/brin_minmax_multi.c.html#L2437" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_minmax_multi_c__brin_minmax_multi_add_value.html&quot;}, '*');"><code>brin_minmax_multi_add_value</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/access/brin/brin_minmax_multi.c.html#L295" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_minmax_multi_c__AssertCheckRanges.html&quot;}, '*');"><code>AssertCheckRanges</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/datum.c.html#L131" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datum_c__datumCopy.html&quot;}, '*');"><code>datumCopy</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/brin/brin_minmax_multi.c.html#L1600" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_minmax_multi_c__ensure_free_space_in_buffer.html&quot;}, '*');"><code>ensure_free_space_in_buffer</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/brin/brin_minmax_multi.c.html#L2924" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_minmax_multi_c__minmax_multi_get_strategy_procinfo.html&quot;}, '*');"><code>minmax_multi_get_strategy_procinfo</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/brin/brin_minmax_multi.c.html#L1044" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_minmax_multi_c__range_contains_value.html&quot;}, '*');"><code>range_contains_value</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/access/brin/brin_minmax_multi.c.html#L2437" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_minmax_multi_c__brin_minmax_multi_add_value.html&quot;}, '*');"><code>brin_minmax_multi_add_value</code></a> at <code>src/backend/access/brin/brin_minmax_multi.c:2563:14</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__brin__brin_minmax_multi_c__range_add_value.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_minmax_multi_c__range_add_value.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/brin/brin_minmax_multi.c.html#L1701&quot;}, '*');"><code>symbol:src/backend/access/brin/brin_minmax_multi.c#range_add_value</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/backend/access/brin/brin_minmax_multi.c.html#L2924" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_minmax_multi_c__minmax_multi_get_strategy_procinfo.html&quot;}, '*');"><code>minmax_multi_get_strategy_procinfo</code></a> at <code>src/backend/access/brin/brin_minmax_multi.c:1710:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__brin__brin_minmax_multi_c__minmax_multi_get_strategy_procinfo.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_minmax_multi_c__minmax_multi_get_strategy_procinfo.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/brin/brin_minmax_multi.c.html#L2924&quot;}, '*');"><code>symbol:src/backend/access/brin/brin_minmax_multi.c#minmax_multi_get_strategy_procinfo</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/brin/brin_minmax_multi.c.html#L295" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_minmax_multi_c__AssertCheckRanges.html&quot;}, '*');"><code>AssertCheckRanges</code></a> at <code>src/backend/access/brin/brin_minmax_multi.c:1714:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__brin__brin_minmax_multi_c__AssertCheckRanges.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_minmax_multi_c__AssertCheckRanges.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/brin/brin_minmax_multi.c.html#L295&quot;}, '*');"><code>symbol:src/backend/access/brin/brin_minmax_multi.c#AssertCheckRanges</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/brin/brin_minmax_multi.c.html#L1600" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_minmax_multi_c__ensure_free_space_in_buffer.html&quot;}, '*');"><code>ensure_free_space_in_buffer</code></a> at <code>src/backend/access/brin/brin_minmax_multi.c:1731:13</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__brin__brin_minmax_multi_c__ensure_free_space_in_buffer.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_minmax_multi_c__ensure_free_space_in_buffer.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/brin/brin_minmax_multi.c.html#L1600&quot;}, '*');"><code>symbol:src/backend/access/brin/brin_minmax_multi.c#ensure_free_space_in_buffer</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/brin/brin_minmax_multi.c.html#L1044" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_minmax_multi_c__range_contains_value.html&quot;}, '*');"><code>range_contains_value</code></a> at <code>src/backend/access/brin/brin_minmax_multi.c:1748:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__brin__brin_minmax_multi_c__range_contains_value.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_minmax_multi_c__range_contains_value.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/brin/brin_minmax_multi.c.html#L1044&quot;}, '*');"><code>symbol:src/backend/access/brin/brin_minmax_multi.c#range_contains_value</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/datum.c.html#L131" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datum_c__datumCopy.html&quot;}, '*');"><code>datumCopy</code></a> at <code>src/backend/access/brin/brin_minmax_multi.c:1752:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__datum_c__datumCopy.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datum_c__datumCopy.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/datum.c.html#L131&quot;}, '*');"><code>symbol:src/backend/utils/adt/datum.c#datumCopy</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/brin/brin_minmax_multi.c.html#L295" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_minmax_multi_c__AssertCheckRanges.html&quot;}, '*');"><code>AssertCheckRanges</code></a> at <code>src/backend/access/brin/brin_minmax_multi.c:1773:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__brin__brin_minmax_multi_c__AssertCheckRanges.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_minmax_multi_c__AssertCheckRanges.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/brin/brin_minmax_multi.c.html#L295&quot;}, '*');"><code>symbol:src/backend/access/brin/brin_minmax_multi.c#AssertCheckRanges</code></a>), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/access/brin/brin_minmax_multi.c:1776:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/access/brin/brin_minmax_multi.c.html#L1044" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_minmax_multi_c__range_contains_value.html&quot;}, '*');"><code>range_contains_value</code></a> at <code>src/backend/access/brin/brin_minmax_multi.c:1776:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__brin__brin_minmax_multi_c__range_contains_value.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_minmax_multi_c__range_contains_value.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/brin/brin_minmax_multi.c.html#L1044&quot;}, '*');"><code>symbol:src/backend/access/brin/brin_minmax_multi.c#range_contains_value</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>AttrNumber</code>, <a class="wiki-source-link" href="../../source/src/include/access/brin_internal.h.html#L44" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__brin_internal_h__BrinDesc.html&quot;}, '*');"><code>BrinDesc</code></a>, <code>Datum</code>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/test/expected/preproc-init.c.html#L82" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__test__expected__preproc-init_c__e.html&quot;}, '*');"><code>e</code></a>, <code>FmgrInfo</code>, <a class="wiki-source-link" href="../../source/src/include/catalog/pg_attribute.h.html#L206" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__catalog__pg_attribute_h__Form_pg_attribute.html&quot;}, '*');"><code>Form_pg_attribute</code></a>, <code>Oid</code>, <a class="wiki-source-link" href="../../source/src/backend/access/brin/brin_minmax_multi.c.html#L169" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__brin__brin_minmax_multi_c__Ranges.html&quot;}, '*');"><code>Ranges</code></a>, <code>rule</code>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__when.html&quot;}, '*');"><code>when</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static bool
+range_add_value(BrinDesc *bdesc, Oid colloid,
+				AttrNumber attno, Form_pg_attribute attr,
+				Ranges *ranges, Datum newval)
+{
+	FmgrInfo   *cmpFn;
+	bool		modified = false;
+
+	/* we&#x27;ll certainly need the comparator, so just look it up now */
+	cmpFn = minmax_multi_get_strategy_procinfo(bdesc, attno, attr-&gt;atttypid,
+											   BTLessStrategyNumber);
+
+	/* comprehensive checks of the input ranges */
+	AssertCheckRanges(ranges, cmpFn, colloid);
+
+	/*
+	 * Make sure there&#x27;s enough free space in the buffer. We only trigger this
+	 * when the buffer is full, which means it had to be modified as we size
+	 * it to be larger than what is stored on disk.
+	 *
+	 * This needs to happen before we check if the value is contained in the
+	 * range, because the value might be in the unsorted part, and we don&#x27;t
+	 * check that in range_contains_value. The deduplication would then move
+	 * it to the sorted part, and we&#x27;d add the value too, which violates the
+	 * rule that we never have duplicates with the ranges or sorted values.
+	 *
+	 * We might also deduplicate and recheck if the value is contained, but
+	 * that seems like overkill. We&#x27;d need to deduplicate anyway, so why not
+	 * do it now.
+	 */
+	modified = ensure_free_space_in_buffer(bdesc, colloid,
+										   attno, attr, ranges);
+
+	/*
+	 * Bail out if the value already is covered by the range.
+	 *
+	 * We could also add values until we hit values_per_range, and then do the
+	 * deduplication in a batch, hoping for better efficiency. But that would
+	 * mean we actually modify the range every time, which means having to
+	 * serialize the value, which does palloc, walks the values, copies them,
+	 * etc. Not exactly cheap.
+	 *
+	 * So instead we do the check, which should be fairly cheap - assuming the
+	 * comparator function is not very expensive.
+	 *
+	 * This also implies the values array can&#x27;t contain duplicate values.
+	 */
+	if (range_contains_value(bdesc, colloid, attno, attr, ranges, newval, false))
+		return modified;
+
+	/* Make a copy of the value, if needed. */
+	newval = datumCopy(newval, attr-&gt;attbyval, attr-&gt;attlen);
+
+	/*
+	 * If there&#x27;s space in the values array, copy it in and we&#x27;re done.
+	 *
+	 * We do want to keep the values sorted (to speed up searches), so we do a
+	 * simple insertion sort. We could do something more elaborate, e.g. by
+	 * sorting the values only now and then, but for small counts (e.g. when
+	 * maxvalues is 64) this should be fine.</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

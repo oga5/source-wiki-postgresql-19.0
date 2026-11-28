@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__optimizer__util__clauses_c__evaluate_expr.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/optimizer/util/clauses.c.html#L5901" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__clauses_c__evaluate_expr.html&quot;}, '*');">evaluate_expr</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/optimizer/util/clauses.c:5901</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__optimizer__util.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__optimizer__util.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/util/appendinfo.c.html&quot;}, '*');"><code>module:src/backend/optimizer/util</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>Expr * evaluate_expr(Expr *expr, Oid result_type, int32 result_typmod, Oid result_collation)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>Expr *expr</code>, <code>Oid result_type</code>, <code>int32 result_typmod</code>, <code>Oid result_collation</code></li>
+<li>戻り値: <code>Expr *</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 13)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/optimizer/util/clauses.c.html#L2790" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__clauses_c__eval_const_expressions_mutator.html&quot;}, '*');"><code>eval_const_expressions_mutator</code></a>, <a class="wiki-source-link" href="../../source/src/backend/optimizer/util/clauses.c.html#L5354" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__clauses_c__evaluate_function.html&quot;}, '*');"><code>evaluate_function</code></a>, <a class="wiki-source-link" href="../../source/src/backend/parser/parse_utilcmd.c.html#L4805" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_utilcmd_c__transformPartitionBoundValue.html&quot;}, '*');"><code>transformPartitionBoundValue</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/executor/execUtils.c.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__CreateExecutorState.html&quot;}, '*');"><code>CreateExecutorState</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/datum.c.html#L131" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datum_c__datumCopy.html&quot;}, '*');"><code>datumCopy</code></a>, <a class="wiki-source-link" href="../../source/src/backend/executor/execExpr.c.html#L142" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execExpr_c__ExecInitExpr.html&quot;}, '*');"><code>ExecInitExpr</code></a>, <a class="wiki-source-link" href="../../source/src/backend/nodes/nodeFuncs.c.html#L1850" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__fix_opfuncids.html&quot;}, '*');"><code>fix_opfuncids</code></a>, <a class="wiki-source-link" href="../../source/src/backend/executor/execUtils.c.html#L196" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__FreeExecutorState.html&quot;}, '*');"><code>FreeExecutorState</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/cache/lsyscache.c.html#L2562" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__get_typlenbyval.html&quot;}, '*');"><code>get_typlenbyval</code></a>, <a class="wiki-source-link" href="../../source/src/backend/nodes/makefuncs.c.html#L349" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__makefuncs_c__makeConst.html&quot;}, '*');"><code>makeConst</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/optimizer/util/clauses.c.html#L2790" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__clauses_c__eval_const_expressions_mutator.html&quot;}, '*');"><code>eval_const_expressions_mutator</code></a> at <code>src/backend/optimizer/util/clauses.c:3865:22</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__util__clauses_c__evaluate_expr.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__clauses_c__evaluate_expr.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/util/clauses.c.html#L5901&quot;}, '*');"><code>symbol:src/backend/optimizer/util/clauses.c#evaluate_expr</code></a>), <a class="wiki-source-link" href="../../source/src/backend/optimizer/util/clauses.c.html#L5354" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__clauses_c__evaluate_function.html&quot;}, '*');"><code>evaluate_function</code></a> at <code>src/backend/optimizer/util/clauses.c:5445:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__util__clauses_c__evaluate_expr.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__clauses_c__evaluate_expr.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/util/clauses.c.html#L5901&quot;}, '*');"><code>symbol:src/backend/optimizer/util/clauses.c#evaluate_expr</code></a>), <a class="wiki-source-link" href="../../source/src/backend/parser/parse_utilcmd.c.html#L4805" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_utilcmd_c__transformPartitionBoundValue.html&quot;}, '*');"><code>transformPartitionBoundValue</code></a> at <code>src/backend/parser/parse_utilcmd.c:4850:20</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__util__clauses_c__evaluate_expr.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__clauses_c__evaluate_expr.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/util/clauses.c.html#L5901&quot;}, '*');"><code>symbol:src/backend/optimizer/util/clauses.c#evaluate_expr</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/backend/executor/execUtils.c.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__CreateExecutorState.html&quot;}, '*');"><code>CreateExecutorState</code></a> at <code>src/backend/optimizer/util/clauses.c:5916:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__executor__execUtils_c__CreateExecutorState.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__CreateExecutorState.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/execUtils.c.html#L89&quot;}, '*');"><code>symbol:src/backend/executor/execUtils.c#CreateExecutorState</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/palloc.h.html#L137" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__palloc_h__MemoryContextSwitchTo.html&quot;}, '*');"><code>MemoryContextSwitchTo</code></a> at <code>src/backend/optimizer/util/clauses.c:5919:15</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/nodes/nodeFuncs.c.html#L1850" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__fix_opfuncids.html&quot;}, '*');"><code>fix_opfuncids</code></a> at <code>src/backend/optimizer/util/clauses.c:5922:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__nodeFuncs_c__fix_opfuncids.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__fix_opfuncids.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/nodeFuncs.c.html#L1850&quot;}, '*');"><code>symbol:src/backend/nodes/nodeFuncs.c#fix_opfuncids</code></a>), <a class="wiki-source-link" href="../../source/src/backend/executor/execExpr.c.html#L142" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execExpr_c__ExecInitExpr.html&quot;}, '*');"><code>ExecInitExpr</code></a> at <code>src/backend/optimizer/util/clauses.c:5928:14</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__executor__execExpr_c__ExecInitExpr.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execExpr_c__ExecInitExpr.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/execExpr.c.html#L142&quot;}, '*');"><code>symbol:src/backend/executor/execExpr.c#ExecInitExpr</code></a>), <a class="wiki-source-link" href="../../source/src/include/executor/executor.h.html#L443" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__executor_h__ExecEvalExprSwitchContext.html&quot;}, '*');"><code>ExecEvalExprSwitchContext</code></a> at <code>src/backend/optimizer/util/clauses.c:5938:14</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/executor/executor.h.html#L665" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/executor/executor.h.html&quot;}, '*');"><code>GetPerTupleExprContext</code></a> at <code>src/backend/optimizer/util/clauses.c:5939:13</code> (macro), <a class="wiki-source-link" href="../../source/src/backend/utils/cache/lsyscache.c.html#L2562" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__get_typlenbyval.html&quot;}, '*');"><code>get_typlenbyval</code></a> at <code>src/backend/optimizer/util/clauses.c:5943:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__cache__lsyscache_c__get_typlenbyval.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__get_typlenbyval.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/cache/lsyscache.c.html#L2562&quot;}, '*');"><code>symbol:src/backend/utils/cache/lsyscache.c#get_typlenbyval</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/palloc.h.html#L137" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__palloc_h__MemoryContextSwitchTo.html&quot;}, '*');"><code>MemoryContextSwitchTo</code></a> at <code>src/backend/optimizer/util/clauses.c:5946:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/postgres.h.html#L354" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/postgres.h.html&quot;}, '*');"><code>PointerGetDatum</code></a> at <code>src/backend/optimizer/util/clauses.c:5959:16</code> (macro), <a class="wiki-source-link" href="../../source/src/include/fmgr.h.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/fmgr.h.html&quot;}, '*');"><code>PG_DETOAST_DATUM_COPY</code></a> at <code>src/backend/optimizer/util/clauses.c:5959:32</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/datum.c.html#L131" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datum_c__datumCopy.html&quot;}, '*');"><code>datumCopy</code></a> at <code>src/backend/optimizer/util/clauses.c:5961:16</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__datum_c__datumCopy.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datum_c__datumCopy.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/datum.c.html#L131&quot;}, '*');"><code>symbol:src/backend/utils/adt/datum.c#datumCopy</code></a>), <a class="wiki-source-link" href="../../source/src/backend/executor/execUtils.c.html#L196" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__FreeExecutorState.html&quot;}, '*');"><code>FreeExecutorState</code></a> at <code>src/backend/optimizer/util/clauses.c:5965:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__executor__execUtils_c__FreeExecutorState.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execUtils_c__FreeExecutorState.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/execUtils.c.html#L196&quot;}, '*');"><code>symbol:src/backend/executor/execUtils.c#FreeExecutorState</code></a>), <a class="wiki-source-link" href="../../source/src/backend/nodes/makefuncs.c.html#L349" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__makefuncs_c__makeConst.html&quot;}, '*');"><code>makeConst</code></a> at <code>src/backend/optimizer/util/clauses.c:5970:18</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__makefuncs_c__makeConst.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__makefuncs_c__makeConst.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/makefuncs.c.html#L349&quot;}, '*');"><code>symbol:src/backend/nodes/makefuncs.c#makeConst</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>Datum</code>, <code>EState</code>, <a class="wiki-source-link" href="../../source/src/include/nodes/primnodes.h.html#L189" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__Expr.html&quot;}, '*');"><code>Expr</code></a>, <code>ExprState</code>, <code>int16</code>, <code>int32</code>, <code>MemoryContext</code>, <code>Node</code>, <code>Oid</code>, <a class="wiki-source-link" href="../../source/src/include/c.h.html#L781" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__c_h__varlena.html&quot;}, '*');"><code>varlena</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>Expr *
+evaluate_expr(Expr *expr, Oid result_type, int32 result_typmod,
+			  Oid result_collation)
+{
+	EState	   *estate;
+	ExprState  *exprstate;
+	MemoryContext oldcontext;
+	Datum		const_val;
+	bool		const_is_null;
+	int16		resultTypLen;
+	bool		resultTypByVal;
+
+	/*
+	 * To use the executor, we need an EState.
+	 */
+	estate = CreateExecutorState();
+
+	/* We can use the estate&#x27;s working context to avoid memory leaks. */
+	oldcontext = MemoryContextSwitchTo(estate-&gt;es_query_cxt);
+
+	/* Make sure any opfuncids are filled in. */
+	fix_opfuncids((Node *) expr);
+
+	/*
+	 * Prepare expr for execution.  (Note: we can&#x27;t use ExecPrepareExpr
+	 * because it&#x27;d result in recursively invoking eval_const_expressions.)
+	 */
+	exprstate = ExecInitExpr(expr, NULL);
+
+	/*
+	 * And evaluate it.
+	 *
+	 * It is OK to use a default econtext because none of the ExecEvalExpr()
+	 * code used in this situation will use econtext.  That might seem
+	 * fortuitous, but it&#x27;s not so unreasonable --- a constant expression does
+	 * not depend on context, by definition, n&#x27;est ce pas?
+	 */
+	const_val = ExecEvalExprSwitchContext(exprstate,
+										  GetPerTupleExprContext(estate),
+										  &amp;const_is_null);
+
+	/* Get info needed about result datatype */
+	get_typlenbyval(result_type, &amp;resultTypLen, &amp;resultTypByVal);
+
+	/* Get back to outer memory context */
+	MemoryContextSwitchTo(oldcontext);
+
+	/*
+	 * Must copy result out of sub-context used by expression eval.
+	 *
+	 * Also, if it&#x27;s varlena, forcibly detoast it.  This protects us against
+	 * storing TOAST pointers into plans that might outlive the referenced
+	 * data.  (makeConst would handle detoasting anyway, but it&#x27;s worth a few
+	 * extra lines here so that we can do the copy and detoast in one step.)
+	 */
+	if (!const_is_null)
+	{
+		if (resultTypLen == -1)
+			const_val = PointerGetDatum(PG_DETOAST_DATUM_COPY(const_val));
+		else</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

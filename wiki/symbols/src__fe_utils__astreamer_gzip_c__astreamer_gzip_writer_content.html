@@ -1,0 +1,78 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__fe_utils__astreamer_gzip_c__astreamer_gzip_writer_content.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/fe_utils/astreamer_gzip.c.html#L150" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__fe_utils__astreamer_gzip_c__astreamer_gzip_writer_content.html&quot;}, '*');">astreamer_gzip_writer_content</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/fe_utils/astreamer_gzip.c:150</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__fe_utils.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__fe_utils.html&quot;, &quot;source&quot;: &quot;source/src/fe_utils/archive.c.html&quot;}, '*');"><code>module:src/fe_utils</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static void astreamer_gzip_writer_content(astreamer *streamer, astreamer_member *member, const char *data, int len, astreamer_archive_context context)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>astreamer *streamer</code>, <code>astreamer_member *member</code>, <code>const char *data</code>, <code>int len</code>, <code>astreamer_archive_context context</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>medium</code> (score 8)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: なし</li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/fe_utils/astreamer_gzip.c.html#L218" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__fe_utils__astreamer_gzip_c__get_gz_error.html&quot;}, '*');"><code>get_gz_error</code></a></li>
+<li>呼び出し元サイト: なし</li>
+<li>呼び出しサイト: <code>gzwrite</code> at <code>src/fe_utils/astreamer_gzip.c:163:6</code> (unresolved), <code>pg_fatal</code> at <code>src/fe_utils/astreamer_gzip.c:168:3</code> (macro), <a class="wiki-source-link" href="../../source/src/fe_utils/astreamer_gzip.c.html#L218" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__fe_utils__astreamer_gzip_c__get_gz_error.html&quot;}, '*');"><code>get_gz_error</code></a> at <code>src/fe_utils/astreamer_gzip.c:169:28</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__fe_utils__astreamer_gzip_c__get_gz_error.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__fe_utils__astreamer_gzip_c__get_gz_error.html&quot;, &quot;source&quot;: &quot;source/src/fe_utils/astreamer_gzip.c.html#L218&quot;}, '*');"><code>symbol:src/fe_utils/astreamer_gzip.c#get_gz_error</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/include/fe_utils/astreamer.h.html#L40" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__fe_utils__astreamer_h__astreamer.html&quot;}, '*');"><code>astreamer</code></a>, <a class="wiki-source-link" href="../../source/src/include/fe_utils/astreamer.h.html#L62" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__fe_utils__astreamer_h__astreamer_archive_context.html&quot;}, '*');"><code>astreamer_archive_context</code></a>, <a class="wiki-source-link" href="../../source/src/fe_utils/astreamer_gzip.c.html#L39" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__fe_utils__astreamer_gzip_c__astreamer_gzip_writer.html&quot;}, '*');"><code>astreamer_gzip_writer</code></a>, <a class="wiki-source-link" href="../../source/src/include/fe_utils/astreamer.h.html#L93" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__fe_utils__astreamer_h__astreamer_member.html&quot;}, '*');"><code>astreamer_member</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static void
+astreamer_gzip_writer_content(astreamer *streamer,
+							  astreamer_member *member, const char *data,
+							  int len, astreamer_archive_context context)
+{
+	astreamer_gzip_writer *mystreamer;
+
+	mystreamer = (astreamer_gzip_writer *) streamer;
+
+	if (len == 0)
+		return;
+
+	errno = 0;
+	if (gzwrite(mystreamer-&gt;gzfile, data, len) != len)
+	{
+		/* if write didn&#x27;t set errno, assume problem is no disk space */
+		if (errno == 0)
+			errno = ENOSPC;
+		pg_fatal(&quot;could not write to compressed file \&quot;%s\&quot;: %s&quot;,
+				 mystreamer-&gt;pathname, get_gz_error(mystreamer-&gt;gzfile));
+	}
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

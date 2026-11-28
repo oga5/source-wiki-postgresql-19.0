@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__access__gin__ginget_c__scanGetItem.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/access/gin/ginget.c.html#L1299" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginget_c__scanGetItem.html&quot;}, '*');">scanGetItem</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/access/gin/ginget.c:1299</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__access__gin.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__access__gin.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/gin/ginarrayproc.c.html&quot;}, '*');"><code>module:src/backend/access/gin</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static bool scanGetItem(IndexScanDesc scan, ItemPointerData advancePast, ItemPointerData *item, bool *recheck)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>IndexScanDesc scan</code>, <code>ItemPointerData advancePast</code>, <code>ItemPointerData *item</code>, <code>bool *recheck</code></li>
+<li>戻り値: <code>bool</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 35)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/access/gin/ginget.c.html#L1930" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginget_c__gingetbitmap.html&quot;}, '*');"><code>gingetbitmap</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/access/gin/ginget.c.html#L1004" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginget_c__keyGetItem.html&quot;}, '*');"><code>keyGetItem</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/access/gin/ginget.c.html#L1930" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginget_c__gingetbitmap.html&quot;}, '*');"><code>gingetbitmap</code></a> at <code>src/backend/access/gin/ginget.c:1971:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__gin__ginget_c__scanGetItem.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginget_c__scanGetItem.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/gin/ginget.c.html#L1299&quot;}, '*');"><code>symbol:src/backend/access/gin/ginget.c#scanGetItem</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/miscadmin.h.html#L125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/miscadmin.h.html&quot;}, '*');"><code>CHECK_FOR_INTERRUPTS</code></a> at <code>src/backend/access/gin/ginget.c:1330:3</code> (macro), <a class="wiki-source-link" href="../../source/src/include/access/ginblock.h.html#L167" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/ginblock.h.html&quot;}, '*');"><code>ItemPointerSetMin</code></a> at <code>src/backend/access/gin/ginget.c:1332:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/ginblock.h.html#L176" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/ginblock.h.html&quot;}, '*');"><code>ItemPointerIsLossyPage</code></a> at <code>src/backend/access/gin/ginget.c:1342:8</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/access/gin/ginget.c:1348:5</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/access/gin/ginget.c.html#L1004" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginget_c__keyGetItem.html&quot;}, '*');"><code>keyGetItem</code></a> at <code>src/backend/access/gin/ginget.c:1353:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__gin__ginget_c__keyGetItem.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__gin__ginget_c__keyGetItem.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/gin/ginget.c.html#L1004&quot;}, '*');"><code>symbol:src/backend/access/gin/ginget.c#keyGetItem</code></a>), <a class="wiki-source-link" href="../../source/src/include/access/ginblock.h.html#L176" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/ginblock.h.html&quot;}, '*');"><code>ItemPointerIsLossyPage</code></a> at <code>src/backend/access/gin/ginget.c:1376:8</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/ginblock.h.html#L144" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/ginblock.h.html&quot;}, '*');"><code>GinItemPointerGetBlockNumber</code></a> at <code>src/backend/access/gin/ginget.c:1378:9</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/ginblock.h.html#L144" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/ginblock.h.html&quot;}, '*');"><code>GinItemPointerGetBlockNumber</code></a> at <code>src/backend/access/gin/ginget.c:1379:6</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/storage/itemptr.h.html#L143" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__itemptr_h__ItemPointerSet.html&quot;}, '*');"><code>ItemPointerSet</code></a> at <code>src/backend/access/gin/ginget.c:1381:6</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/ginblock.h.html#L144" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/ginblock.h.html&quot;}, '*');"><code>GinItemPointerGetBlockNumber</code></a> at <code>src/backend/access/gin/ginget.c:1382:12</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/access/gin/ginget.c:1388:5</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/ginblock.h.html#L147" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/ginblock.h.html&quot;}, '*');"><code>GinItemPointerGetOffsetNumber</code></a> at <code>src/backend/access/gin/ginget.c:1388:12</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/storage/itemptr.h.html#L143" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__itemptr_h__ItemPointerSet.html&quot;}, '*');"><code>ItemPointerSet</code></a> at <code>src/backend/access/gin/ginget.c:1389:5</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/ginblock.h.html#L144" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/ginblock.h.html&quot;}, '*');"><code>GinItemPointerGetBlockNumber</code></a> at <code>src/backend/access/gin/ginget.c:1390:11</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/storage/off.h.html#L54" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/storage/off.h.html&quot;}, '*');"><code>OffsetNumberPrev</code></a> at <code>src/backend/access/gin/ginget.c:1391:11</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/ginblock.h.html#L147" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/ginblock.h.html&quot;}, '*');"><code>GinItemPointerGetOffsetNumber</code></a> at <code>src/backend/access/gin/ginget.c:1391:28</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/ginblock.h.html#L176" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/ginblock.h.html&quot;}, '*');"><code>ItemPointerIsLossyPage</code></a> at <code>src/backend/access/gin/ginget.c:1410:9</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/ginblock.h.html#L176" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/ginblock.h.html&quot;}, '*');"><code>ItemPointerIsLossyPage</code></a> at <code>src/backend/access/gin/ginget.c:1411:6</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/access/gin/ginget.c:1413:6</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/ginblock.h.html#L144" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/ginblock.h.html&quot;}, '*');"><code>GinItemPointerGetBlockNumber</code></a> at <code>src/backend/access/gin/ginget.c:1413:13</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/ginblock.h.html#L144" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/ginblock.h.html&quot;}, '*');"><code>GinItemPointerGetBlockNumber</code></a> at <code>src/backend/access/gin/ginget.c:1413:60</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/ginblock.h.html#L144" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/ginblock.h.html&quot;}, '*');"><code>GinItemPointerGetBlockNumber</code></a> at <code>src/backend/access/gin/ginget.c:1414:15</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/ginblock.h.html#L144" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/ginblock.h.html&quot;}, '*');"><code>GinItemPointerGetBlockNumber</code></a> at <code>src/backend/access/gin/ginget.c:1415:9</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/access/gin/ginget.c:1419:6</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/gin_private.h.html#L491" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__gin_private_h__ginCompareItemPointers.html&quot;}, '*');"><code>ginCompareItemPointers</code></a> at <code>src/backend/access/gin/ginget.c:1419:13</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/gin_private.h.html#L491" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__gin_private_h__ginCompareItemPointers.html&quot;}, '*');"><code>ginCompareItemPointers</code></a> at <code>src/backend/access/gin/ginget.c:1420:15</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/access/gin/ginget.c:1426:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/ginblock.h.html#L169" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/ginblock.h.html&quot;}, '*');"><code>ItemPointerIsMin</code></a> at <code>src/backend/access/gin/ginget.c:1426:10</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/include/access/gin_private.h.html#L261" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__gin_private_h__GinScanKey.html&quot;}, '*');"><code>GinScanKey</code></a>, <a class="wiki-source-link" href="../../source/src/include/access/gin_private.h.html#L390" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/gin_private.h.html&quot;}, '*');"><code>GinScanOpaque</code></a>, <code>IndexScanDesc</code>, <code>ItemPointer</code>, <code>ItemPointerData</code>, <code>uint32</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>static bool
+scanGetItem(IndexScanDesc scan, ItemPointerData advancePast,
+			ItemPointerData *item, bool *recheck)
+{
+	GinScanOpaque so = (GinScanOpaque) scan-&gt;opaque;
+	uint32		i;
+	bool		match;
+
+	/*----------
+	 * Advance the scan keys in lock-step, until we find an item that matches
+	 * all the keys. If any key reports isFinished, meaning its subset of the
+	 * entries is exhausted, we can stop.  Otherwise, set *item to the next
+	 * matching item.
+	 *
+	 * This logic works only if a keyGetItem stream can never contain both
+	 * exact and lossy pointers for the same page.  Else we could have a
+	 * case like
+	 *
+	 *		stream 1		stream 2
+	 *		...             ...
+	 *		42/6			42/7
+	 *		50/1			42/0xffff
+	 *		...             ...
+	 *
+	 * We would conclude that 42/6 is not a match and advance stream 1,
+	 * thus never detecting the match to the lossy pointer in stream 2.
+	 * (keyGetItem has a similar problem versus entryGetItem.)
+	 *----------
+	 */
+	do
+	{
+		CHECK_FOR_INTERRUPTS();
+
+		ItemPointerSetMin(item);
+		match = true;
+		for (i = 0; i &lt; so-&gt;nkeys &amp;&amp; match; i++)
+		{
+			GinScanKey	key = so-&gt;keys + i;
+
+			/*
+			 * If we&#x27;re considering a lossy page, skip excludeOnly keys. They
+			 * can&#x27;t exclude the whole page anyway.
+			 */
+			if (ItemPointerIsLossyPage(item) &amp;&amp; key-&gt;excludeOnly)
+			{
+				/*
+				 * ginNewScanKey() should never mark the first key as
+				 * excludeOnly.
+				 */
+				Assert(i &gt; 0);
+				continue;
+			}
+
+			/* Fetch the next item for this key that is &gt; advancePast. */
+			keyGetItem(&amp;so-&gt;ginstate, so-&gt;tempCtx, key, advancePast);
+
+			if (key-&gt;isFinished)
+				return false;
+
+			/*</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

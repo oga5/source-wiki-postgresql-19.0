@@ -1,0 +1,113 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__bin__pg_dump__pg_dump_c__getOwnedSeqs.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_dump.c.html#L7781" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_dump_c__getOwnedSeqs.html&quot;}, '*');">getOwnedSeqs</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/bin/pg_dump/pg_dump.c:7781</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__bin__pg_dump.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__bin__pg_dump.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_dump/common.c.html&quot;}, '*');"><code>module:src/bin/pg_dump</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>void getOwnedSeqs(Archive *fout, TableInfo tblinfo[], int numTables)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>Archive *fout</code>, <code>TableInfo tblinfo[]</code>, <code>int numTables</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 16)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/bin/pg_dump/common.c.html#L97" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__common_c__getSchemaData.html&quot;}, '*');"><code>getSchemaData</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/bin/pg_dump/common.c.html#L864" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__common_c__findTableByOid.html&quot;}, '*');"><code>findTableByOid</code></a>, <code>pg_fatal</code></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/bin/pg_dump/common.c.html#L97" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__common_c__getSchemaData.html&quot;}, '*');"><code>getSchemaData</code></a> at <code>src/bin/pg_dump/common.c:130:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_dump__pg_dump_c__getOwnedSeqs.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_dump_c__getOwnedSeqs.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_dump/pg_dump.c.html#L7781&quot;}, '*');"><code>symbol:src/bin/pg_dump/pg_dump.c#getOwnedSeqs</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/c.h.html#L864" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>OidIsValid</code></a> at <code>src/bin/pg_dump/pg_dump.c:7795:8</code> (unresolved), <a class="wiki-source-link" href="../../source/src/bin/pg_dump/common.c.html#L864" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__common_c__findTableByOid.html&quot;}, '*');"><code>findTableByOid</code></a> at <code>src/bin/pg_dump/pg_dump.c:7798:16</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_dump__common_c__findTableByOid.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__common_c__findTableByOid.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_dump/common.c.html#L864&quot;}, '*');"><code>symbol:src/bin/pg_dump/common.c#findTableByOid</code></a>), <code>pg_fatal</code> at <code>src/bin/pg_dump/pg_dump.c:7800:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_upgrade__util_c__pg_fatal.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_upgrade__util_c__pg_fatal.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_upgrade/util.c.html#L269&quot;}, '*');"><code>symbol:src/bin/pg_upgrade/util.c#pg_fatal</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>Archive</code>, <a class="wiki-source-link" href="../../source/src/bin/pg_dump/pg_dump.h.html#L302" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__pg_dump_h__TableInfo.html&quot;}, '*');"><code>TableInfo</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>void
+getOwnedSeqs(Archive *fout, TableInfo tblinfo[], int numTables)
+{
+	int			i;
+
+	/*
+	 * Force sequences that are &quot;owned&quot; by table columns to be dumped whenever
+	 * their owning table is being dumped.
+	 */
+	for (i = 0; i &lt; numTables; i++)
+	{
+		TableInfo  *seqinfo = &amp;tblinfo[i];
+		TableInfo  *owning_tab;
+
+		if (!OidIsValid(seqinfo-&gt;owning_tab))
+			continue;			/* not an owned sequence */
+
+		owning_tab = findTableByOid(seqinfo-&gt;owning_tab);
+		if (owning_tab == NULL)
+			pg_fatal(&quot;failed sanity check, parent table with OID %u of sequence with OID %u not found&quot;,
+					 seqinfo-&gt;owning_tab, seqinfo-&gt;dobj.catId.oid);
+
+		/*
+		 * For an identity sequence, dump exactly the same components for the
+		 * sequence as for the owning table.  This is important because we
+		 * treat the identity sequence as an integral part of the table.  For
+		 * example, there is not any DDL command that allows creation of such
+		 * a sequence independently of the table.
+		 *
+		 * For other owned sequences such as serial sequences, we need to dump
+		 * the components that are being dumped for the table and any
+		 * components that the sequence is explicitly marked with.
+		 *
+		 * We can&#x27;t simply use the set of components which are being dumped
+		 * for the table as the table might be in an extension (and only the
+		 * non-extension components, eg: ACLs if changed, security labels, and
+		 * policies, are being dumped) while the sequence is not (and
+		 * therefore the definition and other components should also be
+		 * dumped).
+		 *
+		 * If the sequence is part of the extension then it should be properly
+		 * marked by checkExtensionMembership() and this will be a no-op as
+		 * the table will be equivalently marked.
+		 */
+		if (seqinfo-&gt;is_identity_sequence)
+			seqinfo-&gt;dobj.dump = owning_tab-&gt;dobj.dump;
+		else
+			seqinfo-&gt;dobj.dump |= owning_tab-&gt;dobj.dump;
+
+		/* Make sure that necessary data is available if we&#x27;re dumping it */
+		if (seqinfo-&gt;dobj.dump != DUMP_COMPONENT_NONE)
+		{
+			seqinfo-&gt;interesting = true;
+			owning_tab-&gt;interesting = true;
+		}
+	}
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

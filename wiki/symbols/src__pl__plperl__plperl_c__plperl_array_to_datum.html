@@ -1,0 +1,106 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__pl__plperl__plperl_c__plperl_array_to_datum.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/pl/plperl/plperl.c.html#L1409" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_array_to_datum.html&quot;}, '*');">plperl_array_to_datum</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/pl/plperl/plperl.c:1409</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__pl__plperl.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__pl__plperl.html&quot;, &quot;source&quot;: &quot;source/src/pl/plperl/plperl.c.html&quot;}, '*');"><code>module:src/pl/plperl</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static Datum plperl_array_to_datum(SV *src, Oid typid, int32 typmod)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>SV *src</code>, <code>Oid typid</code>, <code>int32 typmod</code></li>
+<li>戻り値: <code>Datum</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 18)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/pl/plperl/plperl.c.html#L1484" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_sv_to_datum.html&quot;}, '*');"><code>plperl_sv_to_datum</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/pl/plperl/plperl.c.html#L1461" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c___sv_to_datum_finfo.html&quot;}, '*');"><code>_sv_to_datum_finfo</code></a>, <a class="wiki-source-link" href="../../source/src/pl/plperl/plperl.c.html#L1291" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__array_to_datum_internal.html&quot;}, '*');"><code>array_to_datum_internal</code></a>, <a class="wiki-source-link" href="../../source/src/pl/plperl/plperl.c.html#L1392" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__av_count_limit.html&quot;}, '*');"><code>av_count_limit</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/arrayfuncs.c.html#L3614" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__arrayfuncs_c__construct_empty_array.html&quot;}, '*');"><code>construct_empty_array</code></a>, <code>errcode</code>, <code>errmsg</code>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/format_type.c.html#L342" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__format_type_c__format_type_be.html&quot;}, '*');"><code>format_type_be</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/cache/lsyscache.c.html#L3072" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__get_element_type.html&quot;}, '*');"><code>get_element_type</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/arrayfuncs.c.html#L5494" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__arrayfuncs_c__makeMdArrayResult.html&quot;}, '*');"><code>makeMdArrayResult</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/pl/plperl/plperl.c.html#L1484" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_sv_to_datum.html&quot;}, '*');"><code>plperl_sv_to_datum</code></a> at <code>src/pl/plperl/plperl.c:1528:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__pl__plperl__plperl_c__plperl_array_to_datum.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__plperl_array_to_datum.html&quot;, &quot;source&quot;: &quot;source/src/pl/plperl/plperl.c.html#L1409&quot;}, '*');"><code>symbol:src/pl/plperl/plperl.c#plperl_array_to_datum</code></a>)</li>
+<li>呼び出しサイト: <code>SvRV</code> at <code>src/pl/plperl/plperl.c:1413:23</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/utils/cache/lsyscache.c.html#L3072" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__get_element_type.html&quot;}, '*');"><code>get_element_type</code></a> at <code>src/pl/plperl/plperl.c:1423:14</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__cache__lsyscache_c__get_element_type.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__lsyscache_c__get_element_type.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/cache/lsyscache.c.html#L3072&quot;}, '*');"><code>symbol:src/backend/utils/cache/lsyscache.c#get_element_type</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/pl/plperl/plperl.c:1425:3</code> (unresolved), <code>errcode</code> at <code>src/pl/plperl/plperl.c:1426:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/pl/plperl/plperl.c:1427:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/format_type.c.html#L342" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__format_type_c__format_type_be.html&quot;}, '*');"><code>format_type_be</code></a> at <code>src/pl/plperl/plperl.c:1428:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__format_type_c__format_type_be.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__format_type_c__format_type_be.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/format_type.c.html#L342&quot;}, '*');"><code>symbol:src/backend/utils/adt/format_type.c#format_type_be</code></a>), <a class="wiki-source-link" href="../../source/src/pl/plperl/plperl.c.html#L1461" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c___sv_to_datum_finfo.html&quot;}, '*');"><code>_sv_to_datum_finfo</code></a> at <code>src/pl/plperl/plperl.c:1430:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__pl__plperl__plperl_c___sv_to_datum_finfo.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c___sv_to_datum_finfo.html&quot;, &quot;source&quot;: &quot;source/src/pl/plperl/plperl.c.html#L1461&quot;}, '*');"><code>symbol:src/pl/plperl/plperl.c#_sv_to_datum_finfo</code></a>), <code>sv_2mortal</code> at <code>src/pl/plperl/plperl.c:1435:2</code> (unresolved), <code>newRV</code> at <code>src/pl/plperl/plperl.c:1435:13</code> (unresolved), <code>memset</code> at <code>src/pl/plperl/plperl.c:1437:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/pl/plperl/plperl.c.html#L1392" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__av_count_limit.html&quot;}, '*');"><code>av_count_limit</code></a> at <code>src/pl/plperl/plperl.c:1438:12</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__pl__plperl__plperl_c__av_count_limit.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__av_count_limit.html&quot;, &quot;source&quot;: &quot;source/src/pl/plperl/plperl.c.html#L1392&quot;}, '*');"><code>symbol:src/pl/plperl/plperl.c#av_count_limit</code></a>), <a class="wiki-source-link" href="../../source/src/pl/plperl/plperl.c.html#L1291" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__array_to_datum_internal.html&quot;}, '*');"><code>array_to_datum_internal</code></a> at <code>src/pl/plperl/plperl.c:1440:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__pl__plperl__plperl_c__array_to_datum_internal.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__pl__plperl__plperl_c__array_to_datum_internal.html&quot;, &quot;source&quot;: &quot;source/src/pl/plperl/plperl.c.html#L1291&quot;}, '*');"><code>symbol:src/pl/plperl/plperl.c#array_to_datum_internal</code></a>), <a class="wiki-source-link" href="../../source/src/include/postgres.h.html#L354" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/postgres.h.html&quot;}, '*');"><code>PointerGetDatum</code></a> at <code>src/pl/plperl/plperl.c:1451:10</code> (macro), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/arrayfuncs.c.html#L3614" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__arrayfuncs_c__construct_empty_array.html&quot;}, '*');"><code>construct_empty_array</code></a> at <code>src/pl/plperl/plperl.c:1451:26</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__arrayfuncs_c__construct_empty_array.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__arrayfuncs_c__construct_empty_array.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/arrayfuncs.c.html#L3614&quot;}, '*');"><code>symbol:src/backend/utils/adt/arrayfuncs.c#construct_empty_array</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/arrayfuncs.c.html#L5494" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__arrayfuncs_c__makeMdArrayResult.html&quot;}, '*');"><code>makeMdArrayResult</code></a> at <code>src/pl/plperl/plperl.c:1456:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__arrayfuncs_c__makeMdArrayResult.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__arrayfuncs_c__makeMdArrayResult.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/arrayfuncs.c.html#L5494&quot;}, '*');"><code>symbol:src/backend/utils/adt/arrayfuncs.c#makeMdArrayResult</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>ArrayBuildState</code>, <code>Datum</code>, <code>FmgrInfo</code>, <code>int32</code>, <code>Oid</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>static Datum
+plperl_array_to_datum(SV *src, Oid typid, int32 typmod)
+{
+	dTHX;
+	AV		   *nav = (AV *) SvRV(src);
+	ArrayBuildState *astate = NULL;
+	Oid			elemtypid;
+	FmgrInfo	finfo;
+	Oid			typioparam;
+	int			dims[MAXDIM];
+	int			lbs[MAXDIM];
+	int			ndims = 1;
+	int			i;
+
+	elemtypid = get_element_type(typid);
+	if (!elemtypid)
+		ereport(ERROR,
+				(errcode(ERRCODE_DATATYPE_MISMATCH),
+				 errmsg(&quot;cannot convert Perl array to non-array type %s&quot;,
+						format_type_be(typid))));
+
+	_sv_to_datum_finfo(elemtypid, &amp;finfo, &amp;typioparam);
+
+	/* hold a reference on the array, per array_to_datum_internal */
+	ENTER;
+	SAVETMPS;
+	sv_2mortal(newRV((SV *) nav));
+
+	memset(dims, 0, sizeof(dims));
+	dims[0] = av_count_limit(nav);
+
+	array_to_datum_internal(nav, &amp;astate,
+							&amp;ndims, dims, 1,
+							elemtypid, typmod,
+							&amp;finfo, typioparam);
+
+	/* release our reference on the array */
+	FREETMPS;
+	LEAVE;
+
+	/* ensure we get zero-D array for no inputs, as per PG convention */
+	if (astate == NULL)
+		return PointerGetDatum(construct_empty_array(elemtypid));
+
+	for (i = 0; i &lt; ndims; i++)
+		lbs[i] = 1;
+
+	return makeMdArrayResult(astate, ndims, dims, lbs,
+							 CurrentMemoryContext, true);
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

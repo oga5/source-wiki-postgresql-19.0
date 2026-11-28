@@ -1,0 +1,107 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__commands__repack_c__process_concurrent_changes.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/commands/repack.c.html#L3160" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__repack_c__process_concurrent_changes.html&quot;}, '*');">process_concurrent_changes</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/commands/repack.c:3160</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__commands.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__commands.html&quot;, &quot;source&quot;: &quot;source/src/backend/commands/aggregatecmds.c.html&quot;}, '*');"><code>module:src/backend/commands</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static void process_concurrent_changes(XLogRecPtr end_of_wal, ChangeContext *chgcxt, bool done)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>XLogRecPtr end_of_wal</code>, <code>ChangeContext *chgcxt</code>, <code>bool done</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 20)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/commands/repack.c.html#L3388" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__repack_c__rebuild_relation_finish_concurrent.html&quot;}, '*');"><code>rebuild_relation_finish_concurrent</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/commands/repack.c.html#L2712" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__repack_c__apply_concurrent_changes.html&quot;}, '*');"><code>apply_concurrent_changes</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/file/buffile.c.html#L412" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__buffile_c__BufFileClose.html&quot;}, '*');"><code>BufFileClose</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/file/buffile.c.html#L291" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__buffile_c__BufFileOpenFileSet.html&quot;}, '*');"><code>BufFileOpenFileSet</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/condition_variable.c.html#L231" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__condition_variable_c__ConditionVariableCancelSleep.html&quot;}, '*');"><code>ConditionVariableCancelSleep</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/condition_variable.c.html#L57" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__condition_variable_c__ConditionVariablePrepareToSleep.html&quot;}, '*');"><code>ConditionVariablePrepareToSleep</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/condition_variable.c.html#L97" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__condition_variable_c__ConditionVariableSleep.html&quot;}, '*');"><code>ConditionVariableSleep</code></a>, <a class="wiki-source-link" href="../../source/src/backend/commands/repack.c.html#L4118" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__repack_c__DecodingWorkerFileName.html&quot;}, '*');"><code>DecodingWorkerFileName</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/dsm.c.html#L1102" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__dsm_c__dsm_segment_address.html&quot;}, '*');"><code>dsm_segment_address</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/activity/backend_progress.c.html#L48" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__backend_progress_c__pgstat_progress_update_param.html&quot;}, '*');"><code>pgstat_progress_update_param</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/commands/repack.c.html#L3388" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__repack_c__rebuild_relation_finish_concurrent.html&quot;}, '*');"><code>rebuild_relation_finish_concurrent</code></a> at <code>src/backend/commands/repack.c:3470:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__commands__repack_c__process_concurrent_changes.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__repack_c__process_concurrent_changes.html&quot;, &quot;source&quot;: &quot;source/src/backend/commands/repack.c.html#L3160&quot;}, '*');"><code>symbol:src/backend/commands/repack.c#process_concurrent_changes</code></a>), <a class="wiki-source-link" href="../../source/src/backend/commands/repack.c.html#L3388" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__repack_c__rebuild_relation_finish_concurrent.html&quot;}, '*');"><code>rebuild_relation_finish_concurrent</code></a> at <code>src/backend/commands/repack.c:3527:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__commands__repack_c__process_concurrent_changes.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__repack_c__process_concurrent_changes.html&quot;, &quot;source&quot;: &quot;source/src/backend/commands/repack.c.html#L3160&quot;}, '*');"><code>symbol:src/backend/commands/repack.c#process_concurrent_changes</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/backend/utils/activity/backend_progress.c.html#L48" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__backend_progress_c__pgstat_progress_update_param.html&quot;}, '*');"><code>pgstat_progress_update_param</code></a> at <code>src/backend/commands/repack.c:3167:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__activity__backend_progress_c__pgstat_progress_update_param.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__backend_progress_c__pgstat_progress_update_param.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/activity/backend_progress.c.html#L48&quot;}, '*');"><code>symbol:src/backend/utils/activity/backend_progress.c#pgstat_progress_update_param</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/dsm.c.html#L1102" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__dsm_c__dsm_segment_address.html&quot;}, '*');"><code>dsm_segment_address</code></a> at <code>src/backend/commands/repack.c:3171:36</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__ipc__dsm_c__dsm_segment_address.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__dsm_c__dsm_segment_address.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/dsm.c.html#L1102&quot;}, '*');"><code>symbol:src/backend/storage/ipc/dsm.c#dsm_segment_address</code></a>), <a class="wiki-source-link" href="../../source/src/include/storage/spin.h.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__spin_h__SpinLockAcquire.html&quot;}, '*');"><code>SpinLockAcquire</code></a> at <code>src/backend/commands/repack.c:3172:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/storage/spin.h.html#L61" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__spin_h__SpinLockRelease.html&quot;}, '*');"><code>SpinLockRelease</code></a> at <code>src/backend/commands/repack.c:3175:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/condition_variable.c.html#L57" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__condition_variable_c__ConditionVariablePrepareToSleep.html&quot;}, '*');"><code>ConditionVariablePrepareToSleep</code></a> at <code>src/backend/commands/repack.c:3182:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__lmgr__condition_variable_c__ConditionVariablePrepareToSleep.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__condition_variable_c__ConditionVariablePrepareToSleep.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/condition_variable.c.html#L57&quot;}, '*');"><code>symbol:src/backend/storage/lmgr/condition_variable.c#ConditionVariablePrepareToSleep</code></a>), <a class="wiki-source-link" href="../../source/src/include/storage/spin.h.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__spin_h__SpinLockAcquire.html&quot;}, '*');"><code>SpinLockAcquire</code></a> at <code>src/backend/commands/repack.c:3187:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/storage/spin.h.html#L61" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__spin_h__SpinLockRelease.html&quot;}, '*');"><code>SpinLockRelease</code></a> at <code>src/backend/commands/repack.c:3189:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/condition_variable.c.html#L97" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__condition_variable_c__ConditionVariableSleep.html&quot;}, '*');"><code>ConditionVariableSleep</code></a> at <code>src/backend/commands/repack.c:3197:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__lmgr__condition_variable_c__ConditionVariableSleep.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__condition_variable_c__ConditionVariableSleep.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/condition_variable.c.html#L97&quot;}, '*');"><code>symbol:src/backend/storage/lmgr/condition_variable.c#ConditionVariableSleep</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/condition_variable.c.html#L231" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__condition_variable_c__ConditionVariableCancelSleep.html&quot;}, '*');"><code>ConditionVariableCancelSleep</code></a> at <code>src/backend/commands/repack.c:3199:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__lmgr__condition_variable_c__ConditionVariableCancelSleep.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__condition_variable_c__ConditionVariableCancelSleep.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/condition_variable.c.html#L231&quot;}, '*');"><code>symbol:src/backend/storage/lmgr/condition_variable.c#ConditionVariableCancelSleep</code></a>), <a class="wiki-source-link" href="../../source/src/backend/commands/repack.c.html#L4118" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__repack_c__DecodingWorkerFileName.html&quot;}, '*');"><code>DecodingWorkerFileName</code></a> at <code>src/backend/commands/repack.c:3202:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__commands__repack_c__DecodingWorkerFileName.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__repack_c__DecodingWorkerFileName.html&quot;, &quot;source&quot;: &quot;source/src/backend/commands/repack.c.html#L4118&quot;}, '*');"><code>symbol:src/backend/commands/repack.c#DecodingWorkerFileName</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/file/buffile.c.html#L291" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__buffile_c__BufFileOpenFileSet.html&quot;}, '*');"><code>BufFileOpenFileSet</code></a> at <code>src/backend/commands/repack.c:3203:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__file__buffile_c__BufFileOpenFileSet.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__buffile_c__BufFileOpenFileSet.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/file/buffile.c.html#L291&quot;}, '*');"><code>symbol:src/backend/storage/file/buffile.c#BufFileOpenFileSet</code></a>), <a class="wiki-source-link" href="../../source/src/backend/commands/repack.c.html#L2712" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__repack_c__apply_concurrent_changes.html&quot;}, '*');"><code>apply_concurrent_changes</code></a> at <code>src/backend/commands/repack.c:3204:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__commands__repack_c__apply_concurrent_changes.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__repack_c__apply_concurrent_changes.html&quot;, &quot;source&quot;: &quot;source/src/backend/commands/repack.c.html#L2712&quot;}, '*');"><code>symbol:src/backend/commands/repack.c#apply_concurrent_changes</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/file/buffile.c.html#L412" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__buffile_c__BufFileClose.html&quot;}, '*');"><code>BufFileClose</code></a> at <code>src/backend/commands/repack.c:3206:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__file__buffile_c__BufFileClose.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__buffile_c__BufFileClose.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/file/buffile.c.html#L412&quot;}, '*');"><code>symbol:src/backend/storage/file/buffile.c#BufFileClose</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>BufFile</code>, <a class="wiki-source-link" href="../../source/src/backend/commands/repack.c.html#L107" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__repack_c__ChangeContext.html&quot;}, '*');"><code>ChangeContext</code></a>, <a class="wiki-source-link" href="../../source/src/include/commands/repack_internal.h.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__commands__repack_internal_h__DecodingWorkerShared.html&quot;}, '*');"><code>DecodingWorkerShared</code></a>, <code>XLogRecPtr</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>static void
+process_concurrent_changes(XLogRecPtr end_of_wal, ChangeContext *chgcxt, bool done)
+{
+	DecodingWorkerShared *shared;
+	char		fname[MAXPGPATH];
+	BufFile    *file;
+
+	pgstat_progress_update_param(PROGRESS_REPACK_PHASE,
+								 PROGRESS_REPACK_PHASE_CATCH_UP);
+
+	/* Ask the worker for the file. */
+	shared = (DecodingWorkerShared *) dsm_segment_address(decoding_worker-&gt;seg);
+	SpinLockAcquire(&amp;shared-&gt;mutex);
+	shared-&gt;lsn_upto = end_of_wal;
+	shared-&gt;done = done;
+	SpinLockRelease(&amp;shared-&gt;mutex);
+
+	/*
+	 * The worker needs to finish processing of the current WAL record. Even
+	 * if it&#x27;s idle, it&#x27;ll need to close the output file. Thus we&#x27;re likely to
+	 * wait, so prepare for sleep.
+	 */
+	ConditionVariablePrepareToSleep(&amp;shared-&gt;cv);
+	for (;;)
+	{
+		int			last_exported;
+
+		SpinLockAcquire(&amp;shared-&gt;mutex);
+		last_exported = shared-&gt;last_exported;
+		SpinLockRelease(&amp;shared-&gt;mutex);
+
+		/*
+		 * Has the worker exported the file we are waiting for?
+		 */
+		if (last_exported == chgcxt-&gt;cc_file_seq)
+			break;
+
+		ConditionVariableSleep(&amp;shared-&gt;cv, WAIT_EVENT_REPACK_WORKER_EXPORT);
+	}
+	ConditionVariableCancelSleep();
+
+	/* Open the file. */
+	DecodingWorkerFileName(fname, shared-&gt;relid, chgcxt-&gt;cc_file_seq);
+	file = BufFileOpenFileSet(&amp;shared-&gt;sfs.fs, fname, O_RDONLY, false);
+	apply_concurrent_changes(file, chgcxt);
+
+	BufFileClose(file);
+
+	/* Get ready for the next file. */
+	chgcxt-&gt;cc_file_seq++;
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

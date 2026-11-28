@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__partitioning__partprune_c__match_boolean_partition_clause.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/partitioning/partprune.c.html#L3737" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partprune_c__match_boolean_partition_clause.html&quot;}, '*');">match_boolean_partition_clause</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/partitioning/partprune.c:3737</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__partitioning.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__partitioning.html&quot;, &quot;source&quot;: &quot;source/src/backend/partitioning/partbounds.c.html&quot;}, '*');"><code>module:src/backend/partitioning</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static PartClauseMatchStatus match_boolean_partition_clause(Oid partopfamily, Expr *clause, const Expr *partkey, Expr **outconst, bool *notclause)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>Oid partopfamily</code>, <code>Expr *clause</code>, <code>const Expr *partkey</code>, <code>Expr **outconst</code>, <code>bool *notclause</code></li>
+<li>戻り値: <a class="wiki-source-link" href="../../source/src/backend/partitioning/partprune.c.html#L79" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partprune_c__PartClauseMatchStatus.html&quot;}, '*');"><code>PartClauseMatchStatus</code></a></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 30)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/partitioning/partprune.c.html#L1828" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partprune_c__match_clause_to_partition_key.html&quot;}, '*');"><code>match_clause_to_partition_key</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/nodes/equalfuncs.c.html#L222" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__equalfuncs_c__equal.html&quot;}, '*');"><code>equal</code></a>, <a class="wiki-source-link" href="../../source/src/backend/nodes/makefuncs.c.html#L407" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__makefuncs_c__makeBoolConst.html&quot;}, '*');"><code>makeBoolConst</code></a>, <a class="wiki-source-link" href="../../source/src/backend/optimizer/prep/prepqual.c.html#L72" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepqual_c__negate_clause.html&quot;}, '*');"><code>negate_clause</code></a>, <a class="wiki-source-link" href="../../source/src/backend/optimizer/util/placeholder.c.html#L586" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__placeholder_c__strip_noop_phvs.html&quot;}, '*');"><code>strip_noop_phvs</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/partitioning/partprune.c.html#L1828" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partprune_c__match_clause_to_partition_key.html&quot;}, '*');"><code>match_clause_to_partition_key</code></a> at <code>src/backend/partitioning/partprune.c:1844:20</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__partitioning__partprune_c__match_boolean_partition_clause.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partprune_c__match_boolean_partition_clause.html&quot;, &quot;source&quot;: &quot;source/src/backend/partitioning/partprune.c.html#L3737&quot;}, '*');"><code>symbol:src/backend/partitioning/partprune.c#match_boolean_partition_clause</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/catalog/pg_opfamily.h.html#L66" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/catalog/pg_opfamily.h.html&quot;}, '*');"><code>IsBuiltinBooleanOpfamily</code></a> at <code>src/backend/partitioning/partprune.c:3750:7</code> (macro), <a class="wiki-source-link" href="../../source/src/include/nodes/nodes.h.html#L162" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/nodes.h.html&quot;}, '*');"><code>IsA</code></a> at <code>src/backend/partitioning/partprune.c:3753:6</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/optimizer/util/placeholder.c.html#L586" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__placeholder_c__strip_noop_phvs.html&quot;}, '*');"><code>strip_noop_phvs</code></a> at <code>src/backend/partitioning/partprune.c:3758:21</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__util__placeholder_c__strip_noop_phvs.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__placeholder_c__strip_noop_phvs.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/util/placeholder.c.html#L586&quot;}, '*');"><code>symbol:src/backend/optimizer/util/placeholder.c#strip_noop_phvs</code></a>), <a class="wiki-source-link" href="../../source/src/include/nodes/nodes.h.html#L162" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/nodes.h.html&quot;}, '*');"><code>IsA</code></a> at <code>src/backend/partitioning/partprune.c:3759:10</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/nodes/equalfuncs.c.html#L222" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__equalfuncs_c__equal.html&quot;}, '*');"><code>equal</code></a> at <code>src/backend/partitioning/partprune.c:3762:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__equalfuncs_c__equal.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__equalfuncs_c__equal.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/equalfuncs.c.html#L222&quot;}, '*');"><code>symbol:src/backend/nodes/equalfuncs.c#equal</code></a>), <a class="wiki-source-link" href="../../source/src/backend/nodes/makefuncs.c.html#L407" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__makefuncs_c__makeBoolConst.html&quot;}, '*');"><code>makeBoolConst</code></a> at <code>src/backend/partitioning/partprune.c:3770:27</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__makefuncs_c__makeBoolConst.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__makefuncs_c__makeBoolConst.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/makefuncs.c.html#L407&quot;}, '*');"><code>symbol:src/backend/nodes/makefuncs.c#makeBoolConst</code></a>), <a class="wiki-source-link" href="../../source/src/backend/nodes/makefuncs.c.html#L407" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__makefuncs_c__makeBoolConst.html&quot;}, '*');"><code>makeBoolConst</code></a> at <code>src/backend/partitioning/partprune.c:3776:27</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__makefuncs_c__makeBoolConst.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__makefuncs_c__makeBoolConst.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/makefuncs.c.html#L407&quot;}, '*');"><code>symbol:src/backend/nodes/makefuncs.c#makeBoolConst</code></a>), <a class="wiki-source-link" href="../../source/src/include/nodes/nodeFuncs.h.html#L126" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__nodeFuncs_h__is_notclause.html&quot;}, '*');"><code>is_notclause</code></a> at <code>src/backend/partitioning/partprune.c:3792:25</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/nodes/nodeFuncs.h.html#L135" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__nodeFuncs_h__get_notclausearg.html&quot;}, '*');"><code>get_notclausearg</code></a> at <code>src/backend/partitioning/partprune.c:3794:28</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/optimizer/util/placeholder.c.html#L586" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__placeholder_c__strip_noop_phvs.html&quot;}, '*');"><code>strip_noop_phvs</code></a> at <code>src/backend/partitioning/partprune.c:3796:21</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__util__placeholder_c__strip_noop_phvs.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__placeholder_c__strip_noop_phvs.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/util/placeholder.c.html#L586&quot;}, '*');"><code>symbol:src/backend/optimizer/util/placeholder.c#strip_noop_phvs</code></a>), <a class="wiki-source-link" href="../../source/src/include/nodes/nodes.h.html#L162" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/nodes.h.html&quot;}, '*');"><code>IsA</code></a> at <code>src/backend/partitioning/partprune.c:3797:10</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/nodes/equalfuncs.c.html#L222" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__equalfuncs_c__equal.html&quot;}, '*');"><code>equal</code></a> at <code>src/backend/partitioning/partprune.c:3801:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__equalfuncs_c__equal.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__equalfuncs_c__equal.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/equalfuncs.c.html#L222&quot;}, '*');"><code>symbol:src/backend/nodes/equalfuncs.c#equal</code></a>), <a class="wiki-source-link" href="../../source/src/backend/nodes/makefuncs.c.html#L407" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__makefuncs_c__makeBoolConst.html&quot;}, '*');"><code>makeBoolConst</code></a> at <code>src/backend/partitioning/partprune.c:3802:25</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__makefuncs_c__makeBoolConst.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__makefuncs_c__makeBoolConst.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/makefuncs.c.html#L407&quot;}, '*');"><code>symbol:src/backend/nodes/makefuncs.c#makeBoolConst</code></a>), <a class="wiki-source-link" href="../../source/src/backend/nodes/equalfuncs.c.html#L222" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__equalfuncs_c__equal.html&quot;}, '*');"><code>equal</code></a> at <code>src/backend/partitioning/partprune.c:3803:12</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__equalfuncs_c__equal.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__equalfuncs_c__equal.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/equalfuncs.c.html#L222&quot;}, '*');"><code>symbol:src/backend/nodes/equalfuncs.c#equal</code></a>), <a class="wiki-source-link" href="../../source/src/backend/optimizer/prep/prepqual.c.html#L72" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepqual_c__negate_clause.html&quot;}, '*');"><code>negate_clause</code></a> at <code>src/backend/partitioning/partprune.c:3803:18</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__prep__prepqual_c__negate_clause.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepqual_c__negate_clause.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/prep/prepqual.c.html#L72&quot;}, '*');"><code>symbol:src/backend/optimizer/prep/prepqual.c#negate_clause</code></a>), <a class="wiki-source-link" href="../../source/src/backend/nodes/makefuncs.c.html#L407" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__makefuncs_c__makeBoolConst.html&quot;}, '*');"><code>makeBoolConst</code></a> at <code>src/backend/partitioning/partprune.c:3804:25</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__makefuncs_c__makeBoolConst.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__makefuncs_c__makeBoolConst.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/makefuncs.c.html#L407&quot;}, '*');"><code>symbol:src/backend/nodes/makefuncs.c#makeBoolConst</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/include/nodes/primnodes.h.html#L2009" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__BooleanTest.html&quot;}, '*');"><code>BooleanTest</code></a>, <a class="wiki-source-link" href="../../source/src/include/nodes/primnodes.h.html#L189" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__Expr.html&quot;}, '*');"><code>Expr</code></a>, <code>Node</code>, <code>Oid</code>, <a class="wiki-source-link" href="../../source/src/backend/partitioning/partprune.c.html#L79" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partprune_c__PartClauseMatchStatus.html&quot;}, '*');"><code>PartClauseMatchStatus</code></a>, <a class="wiki-source-link" href="../../source/src/include/nodes/primnodes.h.html#L1201" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__RelabelType.html&quot;}, '*');"><code>RelabelType</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static PartClauseMatchStatus
+match_boolean_partition_clause(Oid partopfamily, Expr *clause, const Expr *partkey,
+							   Expr **outconst, bool *notclause)
+{
+	Expr	   *leftop;
+
+	*outconst = NULL;
+	*notclause = false;
+
+	/*
+	 * Partitioning currently can only use built-in AMs, so checking for
+	 * built-in boolean opfamilies is good enough.
+	 */
+	if (!IsBuiltinBooleanOpfamily(partopfamily))
+		return PARTCLAUSE_UNSUPPORTED;
+
+	if (IsA(clause, BooleanTest))
+	{
+		BooleanTest *btest = (BooleanTest *) clause;
+
+		leftop = btest-&gt;arg;
+		leftop = (Expr *) strip_noop_phvs((Node *) leftop);
+		while (IsA(leftop, RelabelType))
+			leftop = ((RelabelType *) leftop)-&gt;arg;
+
+		if (equal(leftop, partkey))
+		{
+			switch (btest-&gt;booltesttype)
+			{
+				case IS_NOT_TRUE:
+					*notclause = true;
+					pg_fallthrough;
+				case IS_TRUE:
+					*outconst = (Expr *) makeBoolConst(true, false);
+					return PARTCLAUSE_MATCH_CLAUSE;
+				case IS_NOT_FALSE:
+					*notclause = true;
+					pg_fallthrough;
+				case IS_FALSE:
+					*outconst = (Expr *) makeBoolConst(false, false);
+					return PARTCLAUSE_MATCH_CLAUSE;
+				case IS_NOT_UNKNOWN:
+					*notclause = true;
+					pg_fallthrough;
+				case IS_UNKNOWN:
+					return PARTCLAUSE_MATCH_NULLNESS;
+				default:
+					return PARTCLAUSE_UNSUPPORTED;
+			}
+		}
+		/* does not match partition key */
+		return PARTCLAUSE_NOMATCH;
+	}
+	else
+	{
+		bool		is_not_clause = is_notclause(clause);
+
+		leftop = is_not_clause ? get_notclausearg(clause) : clause;
+
+		leftop = (Expr *) strip_noop_phvs((Node *) leftop);</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

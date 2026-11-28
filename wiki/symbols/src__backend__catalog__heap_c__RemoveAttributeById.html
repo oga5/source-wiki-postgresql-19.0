@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__catalog__heap_c__RemoveAttributeById.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/catalog/heap.c.html#L2008" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__heap_c__RemoveAttributeById.html&quot;}, '*');">RemoveAttributeById</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/catalog/heap.c:2008</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__catalog.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__catalog.html&quot;, &quot;source&quot;: &quot;source/src/backend/catalog/aclchk.c.html&quot;}, '*');"><code>module:src/backend/catalog</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>void RemoveAttributeById(Oid relid, AttrNumber attnum)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>Oid relid</code>, <code>AttrNumber attnum</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 16)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/catalog/dependency.c.html#L1367" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__doDeletion.html&quot;}, '*');"><code>doDeletion</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/access/common/reloptions.c.html#L1497" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__attoptions_get_version.html&quot;}, '*');"><code>attoptions_get_version</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/common/reloptions.c.html#L1560" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__attoptions_set_version.html&quot;}, '*');"><code>attoptions_set_version</code></a>, <a class="wiki-source-link" href="../../source/src/backend/catalog/indexing.c.html#L312" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__indexing_c__CatalogTupleUpdate.html&quot;}, '*');"><code>CatalogTupleUpdate</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/common/heaptuple.c.html#L1187" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_modify_tuple.html&quot;}, '*');"><code>heap_modify_tuple</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/adt/name.c.html#L232" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__name_c__namestrcpy.html&quot;}, '*');"><code>namestrcpy</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/common/relation.c.html#L205" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__relation_c__relation_close.html&quot;}, '*');"><code>relation_close</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/common/relation.c.html#L47" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__relation_c__relation_open.html&quot;}, '*');"><code>relation_open</code></a>, <a class="wiki-source-link" href="../../source/src/backend/catalog/heap.c.html#L3889" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__heap_c__RemoveStatistics.html&quot;}, '*');"><code>RemoveStatistics</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/cache/syscache.c.html#L595" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__SysCacheGetAttr.html&quot;}, '*');"><code>SysCacheGetAttr</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/table/table.c.html#L125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__table__table_c__table_close.html&quot;}, '*');"><code>table_close</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/table/table.c.html#L39" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__table__table_c__table_open.html&quot;}, '*');"><code>table_open</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/catalog/dependency.c.html#L1367" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__dependency_c__doDeletion.html&quot;}, '*');"><code>doDeletion</code></a> at <code>src/backend/catalog/dependency.c:1388:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__catalog__heap_c__RemoveAttributeById.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__heap_c__RemoveAttributeById.html&quot;, &quot;source&quot;: &quot;source/src/backend/catalog/heap.c.html#L2008&quot;}, '*');"><code>symbol:src/backend/catalog/heap.c#RemoveAttributeById</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/backend/access/common/relation.c.html#L47" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__relation_c__relation_open.html&quot;}, '*');"><code>relation_open</code></a> at <code>src/backend/catalog/heap.c:2026:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__common__relation_c__relation_open.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__relation_c__relation_open.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/common/relation.c.html#L47&quot;}, '*');"><code>symbol:src/backend/access/common/relation.c#relation_open</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/table/table.c.html#L39" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__table__table_c__table_open.html&quot;}, '*');"><code>table_open</code></a> at <code>src/backend/catalog/heap.c:2028:13</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__table__table_c__table_open.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__table__table_c__table_open.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/table/table.c.html#L39&quot;}, '*');"><code>symbol:src/backend/access/table/table.c#table_open</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/syscache.h.html#L93" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/syscache.h.html&quot;}, '*');"><code>SearchSysCacheCopy2</code></a> at <code>src/backend/catalog/heap.c:2030:10</code> (macro), <a class="wiki-source-link" href="../../source/src/include/postgres.h.html#L251" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__postgres_h__ObjectIdGetDatum.html&quot;}, '*');"><code>ObjectIdGetDatum</code></a> at <code>src/backend/catalog/heap.c:2031:9</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/postgres.h.html#L171" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__postgres_h__Int16GetDatum.html&quot;}, '*');"><code>Int16GetDatum</code></a> at <code>src/backend/catalog/heap.c:2032:9</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/htup.h.html#L78" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/htup.h.html&quot;}, '*');"><code>HeapTupleIsValid</code></a> at <code>src/backend/catalog/heap.c:2033:7</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>elog</code></a> at <code>src/backend/catalog/heap.c:2034:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/htup_details.h.html#L872" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__htup_details_h__GETSTRUCT.html&quot;}, '*');"><code>GETSTRUCT</code></a> at <code>src/backend/catalog/heap.c:2036:34</code> (unresolved), <code>snprintf</code> at <code>src/backend/catalog/heap.c:2060:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/name.c.html#L232" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__name_c__namestrcpy.html&quot;}, '*');"><code>namestrcpy</code></a> at <code>src/backend/catalog/heap.c:2062:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__name_c__namestrcpy.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__name_c__namestrcpy.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/name.c.html#L232&quot;}, '*');"><code>symbol:src/backend/utils/adt/name.c#namestrcpy</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/cache/syscache.c.html#L595" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__SysCacheGetAttr.html&quot;}, '*');"><code>SysCacheGetAttr</code></a> at <code>src/backend/catalog/heap.c:2090:14</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__cache__syscache_c__SysCacheGetAttr.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__SysCacheGetAttr.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/cache/syscache.c.html#L595&quot;}, '*');"><code>symbol:src/backend/utils/cache/syscache.c#SysCacheGetAttr</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/common/reloptions.c.html#L1497" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__attoptions_get_version.html&quot;}, '*');"><code>attoptions_get_version</code></a> at <code>src/backend/catalog/heap.c:2092:13</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__common__reloptions_c__attoptions_get_version.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__attoptions_get_version.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/common/reloptions.c.html#L1497&quot;}, '*');"><code>symbol:src/backend/access/common/reloptions.c#attoptions_get_version</code></a>), <a class="wiki-source-link" href="../../source/src/include/access/xlogdefs.h.html#L30" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/xlogdefs.h.html&quot;}, '*');"><code>XLogRecPtrIsInvalid</code></a> at <code>src/backend/catalog/heap.c:2094:7</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/access/common/reloptions.c.html#L1560" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__attoptions_set_version.html&quot;}, '*');"><code>attoptions_set_version</code></a> at <code>src/backend/catalog/heap.c:2098:5</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__common__reloptions_c__attoptions_set_version.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__attoptions_set_version.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/common/reloptions.c.html#L1560&quot;}, '*');"><code>symbol:src/backend/access/common/reloptions.c#attoptions_set_version</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/common/heaptuple.c.html#L1187" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_modify_tuple.html&quot;}, '*');"><code>heap_modify_tuple</code></a> at <code>src/backend/catalog/heap.c:2105:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__common__heaptuple_c__heap_modify_tuple.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_modify_tuple.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/common/heaptuple.c.html#L1187&quot;}, '*');"><code>symbol:src/backend/access/common/heaptuple.c#heap_modify_tuple</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/rel.h.html#L542" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/rel.h.html&quot;}, '*');"><code>RelationGetDescr</code></a> at <code>src/backend/catalog/heap.c:2105:35</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/catalog/indexing.c.html#L312" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__indexing_c__CatalogTupleUpdate.html&quot;}, '*');"><code>CatalogTupleUpdate</code></a> at <code>src/backend/catalog/heap.c:2108:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__catalog__indexing_c__CatalogTupleUpdate.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__indexing_c__CatalogTupleUpdate.html&quot;, &quot;source&quot;: &quot;source/src/backend/catalog/indexing.c.html#L312&quot;}, '*');"><code>symbol:src/backend/catalog/indexing.c#CatalogTupleUpdate</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/table/table.c.html#L125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__table__table_c__table_close.html&quot;}, '*');"><code>table_close</code></a> at <code>src/backend/catalog/heap.c:2116:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__table__table_c__table_close.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__table__table_c__table_close.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/table/table.c.html#L125&quot;}, '*');"><code>symbol:src/backend/access/table/table.c#table_close</code></a>), <a class="wiki-source-link" href="../../source/src/backend/catalog/heap.c.html#L3889" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__heap_c__RemoveStatistics.html&quot;}, '*');"><code>RemoveStatistics</code></a> at <code>src/backend/catalog/heap.c:2118:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__catalog__heap_c__RemoveStatistics.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__heap_c__RemoveStatistics.html&quot;, &quot;source&quot;: &quot;source/src/backend/catalog/heap.c.html#L3889&quot;}, '*');"><code>symbol:src/backend/catalog/heap.c#RemoveStatistics</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/common/relation.c.html#L205" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__relation_c__relation_close.html&quot;}, '*');"><code>relation_close</code></a> at <code>src/backend/catalog/heap.c:2120:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__common__relation_c__relation_close.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__relation_c__relation_close.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/common/relation.c.html#L205&quot;}, '*');"><code>symbol:src/backend/access/common/relation.c#relation_close</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>AttrNumber</code>, <code>Datum</code>, <a class="wiki-source-link" href="../../source/src/include/catalog/pg_attribute.h.html#L206" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__catalog__pg_attribute_h__Form_pg_attribute.html&quot;}, '*');"><code>Form_pg_attribute</code></a>, <code>HeapTuple</code>, <code>link</code>, <a class="wiki-source-link" href="../../source/src/timezone/zic.c.html#L310" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__zic_c__lookup.html&quot;}, '*');"><code>lookup</code></a>, <code>Oid</code>, <code>Relation</code>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__when.html&quot;}, '*');"><code>when</code></a>, <code>XLogRecPtr</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>void
+RemoveAttributeById(Oid relid, AttrNumber attnum)
+{
+	Relation	rel;
+	Relation	attr_rel;
+	HeapTuple	tuple;
+	Form_pg_attribute attStruct;
+	char		newattname[NAMEDATALEN];
+	Datum		valuesAtt[Natts_pg_attribute] = {0};
+	bool		nullsAtt[Natts_pg_attribute] = {0};
+	bool		replacesAtt[Natts_pg_attribute] = {0};
+
+	/*
+	 * Grab an exclusive lock on the target table, which we will NOT release
+	 * until end of transaction.  (In the simple case where we are directly
+	 * dropping this column, ATExecDropColumn already did this ... but when
+	 * cascading from a drop of some other object, we may not have any lock.)
+	 */
+	rel = relation_open(relid, AccessExclusiveLock);
+
+	attr_rel = table_open(AttributeRelationId, RowExclusiveLock);
+
+	tuple = SearchSysCacheCopy2(ATTNUM,
+								ObjectIdGetDatum(relid),
+								Int16GetDatum(attnum));
+	if (!HeapTupleIsValid(tuple))	/* shouldn&#x27;t happen */
+		elog(ERROR, &quot;cache lookup failed for attribute %d of relation %u&quot;,
+			 attnum, relid);
+	attStruct = (Form_pg_attribute) GETSTRUCT(tuple);
+
+	/* Mark the attribute as dropped */
+	attStruct-&gt;attisdropped = true;
+
+	/*
+	 * Set the type OID to invalid.  A dropped attribute&#x27;s type link cannot be
+	 * relied on (once the attribute is dropped, the type might be too).
+	 * Fortunately we do not need the type row --- the only really essential
+	 * information is the type&#x27;s typlen and typalign, which are preserved in
+	 * the attribute&#x27;s attlen and attalign.  We set atttypid to zero here as a
+	 * means of catching code that incorrectly expects it to be valid.
+	 */
+	attStruct-&gt;atttypid = InvalidOid;
+
+	/* Remove any not-null constraint the column may have */
+	attStruct-&gt;attnotnull = false;
+
+	/* Unset this so no one tries to look up the generation expression */
+	attStruct-&gt;attgenerated = &#x27;\0&#x27;;
+
+	/*
+	 * Change the column name to something that isn&#x27;t likely to conflict
+	 */
+	snprintf(newattname, sizeof(newattname),
+			 &quot;........pg.dropped.%d........&quot;, attnum);
+	namestrcpy(&amp;(attStruct-&gt;attname), newattname);
+
+	/* Clear the missing value */
+	attStruct-&gt;atthasmissing = false;
+	nullsAtt[Anum_pg_attribute_attmissingval - 1] = true;
+	replacesAtt[Anum_pg_attribute_attmissingval - 1] = true;</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

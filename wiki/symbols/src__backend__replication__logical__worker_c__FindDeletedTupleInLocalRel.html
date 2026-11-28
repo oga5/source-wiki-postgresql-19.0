@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__replication__logical__worker_c__FindDeletedTupleInLocalRel.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/replication/logical/worker.c.html#L3321" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__worker_c__FindDeletedTupleInLocalRel.html&quot;}, '*');">FindDeletedTupleInLocalRel</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/replication/logical/worker.c:3321</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__replication__logical.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__replication__logical.html&quot;, &quot;source&quot;: &quot;source/src/backend/replication/logical/applyparallelworker.c.html&quot;}, '*');"><code>module:src/backend/replication/logical</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static bool FindDeletedTupleInLocalRel(Relation localrel, LogicalRepRelMapEntry *relmapentry, TupleTableSlot *remoteslot, TransactionId *delete_xid, ReplOriginId *delete_origin, TimestampTz *delete_time)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>Relation localrel</code>, <code>LogicalRepRelMapEntry *relmapentry</code>, <code>TupleTableSlot *remoteslot</code>, <code>TransactionId *delete_xid</code>, <code>ReplOriginId *delete_origin</code>, <code>TimestampTz *delete_time</code></li>
+<li>戻り値: <code>bool</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 26)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/replication/logical/worker.c.html#L3409" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__worker_c__apply_handle_tuple_routing.html&quot;}, '*');"><code>apply_handle_tuple_routing</code></a>, <a class="wiki-source-link" href="../../source/src/backend/replication/logical/worker.c.html#L2936" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__worker_c__apply_handle_update_internal.html&quot;}, '*');"><code>apply_handle_update_internal</code></a></li>
+<li>呼び出し先: <code>errcode</code>, <code>errmsg</code>, <a class="wiki-source-link" href="../../source/src/backend/replication/logical/worker.c.html#L3284" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__worker_c__IsIndexUsableForFindingDeletedTuple.html&quot;}, '*');"><code>IsIndexUsableForFindingDeletedTuple</code></a>, <a class="wiki-source-link" href="../../source/src/backend/replication/logical/launcher.c.html#L269" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__logicalrep_worker_find.html&quot;}, '*');"><code>logicalrep_worker_find</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/lwlock.c.html#L1149" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockAcquire.html&quot;}, '*');"><code>LWLockAcquire</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/lwlock.c.html#L1766" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockRelease.html&quot;}, '*');"><code>LWLockRelease</code></a>, <a class="wiki-source-link" href="../../source/src/backend/executor/execReplication.c.html#L711" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execReplication_c__RelationFindDeletedTupleInfoByIndex.html&quot;}, '*');"><code>RelationFindDeletedTupleInfoByIndex</code></a>, <a class="wiki-source-link" href="../../source/src/backend/executor/execReplication.c.html#L624" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execReplication_c__RelationFindDeletedTupleInfoSeq.html&quot;}, '*');"><code>RelationFindDeletedTupleInfoSeq</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/replication/logical/worker.c.html#L2936" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__worker_c__apply_handle_update_internal.html&quot;}, '*');"><code>apply_handle_update_internal</code></a> at <code>src/backend/replication/logical/worker.c:3011:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__replication__logical__worker_c__FindDeletedTupleInLocalRel.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__worker_c__FindDeletedTupleInLocalRel.html&quot;, &quot;source&quot;: &quot;source/src/backend/replication/logical/worker.c.html#L3321&quot;}, '*');"><code>symbol:src/backend/replication/logical/worker.c#FindDeletedTupleInLocalRel</code></a>), <a class="wiki-source-link" href="../../source/src/backend/replication/logical/worker.c.html#L3409" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__worker_c__apply_handle_tuple_routing.html&quot;}, '*');"><code>apply_handle_tuple_routing</code></a> at <code>src/backend/replication/logical/worker.c:3530:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__replication__logical__worker_c__FindDeletedTupleInLocalRel.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__worker_c__FindDeletedTupleInLocalRel.html&quot;, &quot;source&quot;: &quot;source/src/backend/replication/logical/worker.c.html#L3321&quot;}, '*');"><code>symbol:src/backend/replication/logical/worker.c#FindDeletedTupleInLocalRel</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/replication/worker_internal.h.html#L382" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__replication__worker_internal_h__am_leader_apply_worker.html&quot;}, '*');"><code>am_leader_apply_worker</code></a> at <code>src/backend/replication/logical/worker.c:3352:6</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/lwlock.c.html#L1149" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockAcquire.html&quot;}, '*');"><code>LWLockAcquire</code></a> at <code>src/backend/replication/logical/worker.c:3365:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__lmgr__lwlock_c__LWLockAcquire.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockAcquire.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/lwlock.c.html#L1149&quot;}, '*');"><code>symbol:src/backend/storage/lmgr/lwlock.c#LWLockAcquire</code></a>), <a class="wiki-source-link" href="../../source/src/backend/replication/logical/launcher.c.html#L269" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__logicalrep_worker_find.html&quot;}, '*');"><code>logicalrep_worker_find</code></a> at <code>src/backend/replication/logical/worker.c:3366:12</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__replication__logical__launcher_c__logicalrep_worker_find.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__logicalrep_worker_find.html&quot;, &quot;source&quot;: &quot;source/src/backend/replication/logical/launcher.c.html#L269&quot;}, '*');"><code>symbol:src/backend/replication/logical/launcher.c#logicalrep_worker_find</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/replication/logical/worker.c:3371:4</code> (unresolved), <code>errcode</code> at <code>src/backend/replication/logical/worker.c:3372:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/backend/replication/logical/worker.c:3373:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/include/storage/spin.h.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__spin_h__SpinLockAcquire.html&quot;}, '*');"><code>SpinLockAcquire</code></a> at <code>src/backend/replication/logical/worker.c:3376:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/storage/spin.h.html#L61" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__spin_h__SpinLockRelease.html&quot;}, '*');"><code>SpinLockRelease</code></a> at <code>src/backend/replication/logical/worker.c:3378:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/lwlock.c.html#L1766" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockRelease.html&quot;}, '*');"><code>LWLockRelease</code></a> at <code>src/backend/replication/logical/worker.c:3379:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__lmgr__lwlock_c__LWLockRelease.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockRelease.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/lwlock.c.html#L1766&quot;}, '*');"><code>symbol:src/backend/storage/lmgr/lwlock.c#LWLockRelease</code></a>), <a class="wiki-source-link" href="../../source/src/include/access/transam.h.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/transam.h.html&quot;}, '*');"><code>TransactionIdIsValid</code></a> at <code>src/backend/replication/logical/worker.c:3387:7</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L864" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>OidIsValid</code></a> at <code>src/backend/replication/logical/worker.c:3390:6</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/replication/logical/worker.c.html#L3284" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__worker_c__IsIndexUsableForFindingDeletedTuple.html&quot;}, '*');"><code>IsIndexUsableForFindingDeletedTuple</code></a> at <code>src/backend/replication/logical/worker.c:3391:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__replication__logical__worker_c__IsIndexUsableForFindingDeletedTuple.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__worker_c__IsIndexUsableForFindingDeletedTuple.html&quot;, &quot;source&quot;: &quot;source/src/backend/replication/logical/worker.c.html#L3284&quot;}, '*');"><code>symbol:src/backend/replication/logical/worker.c#IsIndexUsableForFindingDeletedTuple</code></a>), <a class="wiki-source-link" href="../../source/src/backend/executor/execReplication.c.html#L711" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execReplication_c__RelationFindDeletedTupleInfoByIndex.html&quot;}, '*');"><code>RelationFindDeletedTupleInfoByIndex</code></a> at <code>src/backend/replication/logical/worker.c:3392:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__executor__execReplication_c__RelationFindDeletedTupleInfoByIndex.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execReplication_c__RelationFindDeletedTupleInfoByIndex.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/execReplication.c.html#L711&quot;}, '*');"><code>symbol:src/backend/executor/execReplication.c#RelationFindDeletedTupleInfoByIndex</code></a>), <a class="wiki-source-link" href="../../source/src/backend/executor/execReplication.c.html#L624" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execReplication_c__RelationFindDeletedTupleInfoSeq.html&quot;}, '*');"><code>RelationFindDeletedTupleInfoSeq</code></a> at <code>src/backend/replication/logical/worker.c:3398:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__executor__execReplication_c__RelationFindDeletedTupleInfoSeq.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execReplication_c__RelationFindDeletedTupleInfoSeq.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/execReplication.c.html#L624&quot;}, '*');"><code>symbol:src/backend/executor/execReplication.c#RelationFindDeletedTupleInfoSeq</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/include/replication/logicalrelation.h.html#L19" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__replication__logicalrelation_h__LogicalRepRelMapEntry.html&quot;}, '*');"><code>LogicalRepRelMapEntry</code></a>, <a class="wiki-source-link" href="../../source/src/include/replication/worker_internal.h.html#L37" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__replication__worker_internal_h__LogicalRepWorker.html&quot;}, '*');"><code>LogicalRepWorker</code></a>, <code>Oid</code>, <code>Relation</code>, <code>ReplOriginId</code>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/include/pgtypes_timestamp.h.html#L10" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__include__pgtypes_timestamp_h__timestamp.html&quot;}, '*');"><code>timestamp</code></a>, <code>TimestampTz</code>, <code>TransactionId</code>, <code>TupleTableSlot</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>static bool
+FindDeletedTupleInLocalRel(Relation localrel,
+						   LogicalRepRelMapEntry *relmapentry,
+						   TupleTableSlot *remoteslot,
+						   TransactionId *delete_xid, ReplOriginId *delete_origin,
+						   TimestampTz *delete_time)
+{
+	Oid			localidxoid = relmapentry-&gt;localindexoid;
+	TransactionId oldestxmin;
+
+	/*
+	 * Return false if either dead tuples are not retained or commit timestamp
+	 * data is not available.
+	 */
+	if (!MySubscription-&gt;retaindeadtuples || !track_commit_timestamp)
+		return false;
+
+	/*
+	 * For conflict detection, we use the leader worker&#x27;s
+	 * oldest_nonremovable_xid value instead of invoking
+	 * GetOldestNonRemovableTransactionId() or using the conflict detection
+	 * slot&#x27;s xmin. The oldest_nonremovable_xid acts as a threshold to
+	 * identify tuples that were recently deleted. These deleted tuples are no
+	 * longer visible to concurrent transactions. However, if a remote update
+	 * matches such a tuple, we log an update_deleted conflict.
+	 *
+	 * While GetOldestNonRemovableTransactionId() and slot.xmin may return
+	 * transaction IDs older than oldest_nonremovable_xid, for our current
+	 * purpose, it is acceptable to treat tuples deleted by transactions prior
+	 * to oldest_nonremovable_xid as update_missing conflicts.
+	 */
+	if (am_leader_apply_worker())
+	{
+		oldestxmin = MyLogicalRepWorker-&gt;oldest_nonremovable_xid;
+	}
+	else
+	{
+		LogicalRepWorker *leader;
+
+		/*
+		 * Obtain the information from the leader apply worker as only the
+		 * leader manages oldest_nonremovable_xid (see
+		 * maybe_advance_nonremovable_xid() for details).
+		 */
+		LWLockAcquire(LogicalRepWorkerLock, LW_SHARED);
+		leader = logicalrep_worker_find(WORKERTYPE_APPLY,
+										MyLogicalRepWorker-&gt;subid, InvalidOid,
+										false);
+		if (!leader)
+		{
+			ereport(ERROR,
+					(errcode(ERRCODE_OBJECT_NOT_IN_PREREQUISITE_STATE),
+					 errmsg(&quot;could not detect conflict as the leader apply worker has exited&quot;)));
+		}
+
+		SpinLockAcquire(&amp;leader-&gt;relmutex);
+		oldestxmin = leader-&gt;oldest_nonremovable_xid;
+		SpinLockRelease(&amp;leader-&gt;relmutex);
+		LWLockRelease(LogicalRepWorkerLock);
+	}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

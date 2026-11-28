@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__access__hash__hashsearch_c___hash_next.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/access/hash/hashsearch.c.html#L52" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashsearch_c___hash_next.html&quot;}, '*');">_hash_next</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/access/hash/hashsearch.c:52</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__access__hash.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__access__hash.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/hash/hash.c.html&quot;}, '*');"><code>module:src/backend/access/hash</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>bool _hash_next(IndexScanDesc scan, ScanDirection dir)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>IndexScanDesc scan</code>, <code>ScanDirection dir</code></li>
+<li>戻り値: <code>bool</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 24)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/access/hash/hash.c.html#L353" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hash_c__hashgetbitmap.html&quot;}, '*');"><code>hashgetbitmap</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/hash/hash.c.html#L302" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hash_c__hashgettuple.html&quot;}, '*');"><code>hashgettuple</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/access/hash/hashpage.c.html#L277" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashpage_c___hash_dropbuf.html&quot;}, '*');"><code>_hash_dropbuf</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/hash/hashpage.c.html#L289" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashpage_c___hash_dropscanbuf.html&quot;}, '*');"><code>_hash_dropscanbuf</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/hash/hashpage.c.html#L70" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashpage_c___hash_getbuf.html&quot;}, '*');"><code>_hash_getbuf</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/hash/hashutil.c.html#L535" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashutil_c___hash_kill_items.html&quot;}, '*');"><code>_hash_kill_items</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/hash/hashsearch.c.html#L510" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashsearch_c___hash_readpage.html&quot;}, '*');"><code>_hash_readpage</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/hash/hashsearch.c.html#L307" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashsearch_c___hash_step_to_populated_bucket.html&quot;}, '*');"><code>_hash_step_to_populated_bucket</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/hash/hashsearch.c.html#L273" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashsearch_c___hash_step_to_split_bucket.html&quot;}, '*');"><code>_hash_step_to_split_bucket</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/access/hash/hash.c.html#L302" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hash_c__hashgettuple.html&quot;}, '*');"><code>hashgettuple</code></a> at <code>src/backend/access/hash/hash.c:343:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__hash__hashsearch_c___hash_next.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashsearch_c___hash_next.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/hash/hashsearch.c.html#L52&quot;}, '*');"><code>symbol:src/backend/access/hash/hashsearch.c#_hash_next</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/hash/hash.c.html#L353" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hash_c__hashgetbitmap.html&quot;}, '*');"><code>hashgetbitmap</code></a> at <code>src/backend/access/hash/hash.c:375:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__hash__hashsearch_c___hash_next.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashsearch_c___hash_next.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/hash/hashsearch.c.html#L52&quot;}, '*');"><code>symbol:src/backend/access/hash/hashsearch.c#_hash_next</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/access/sdir.h.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/sdir.h.html&quot;}, '*');"><code>ScanDirectionIsForward</code></a> at <code>src/backend/access/hash/hashsearch.c:68:6</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/access/hash/hashutil.c.html#L535" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashutil_c___hash_kill_items.html&quot;}, '*');"><code>_hash_kill_items</code></a> at <code>src/backend/access/hash/hashsearch.c:73:5</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__hash__hashutil_c___hash_kill_items.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashutil_c___hash_kill_items.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/hash/hashutil.c.html#L535&quot;}, '*');"><code>symbol:src/backend/access/hash/hashutil.c#_hash_kill_items</code></a>), <a class="wiki-source-link" href="../../source/src/include/storage/block.h.html#L70" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__block_h__BlockNumberIsValid.html&quot;}, '*');"><code>BlockNumberIsValid</code></a> at <code>src/backend/access/hash/hashsearch.c:76:8</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/access/hash/hashpage.c.html#L70" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashpage_c___hash_getbuf.html&quot;}, '*');"><code>_hash_getbuf</code></a> at <code>src/backend/access/hash/hashsearch.c:78:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__hash__hashpage_c___hash_getbuf.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashpage_c___hash_getbuf.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/hash/hashpage.c.html#L70&quot;}, '*');"><code>symbol:src/backend/access/hash/hashpage.c#_hash_getbuf</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/hash/hashsearch.c.html#L510" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashsearch_c___hash_readpage.html&quot;}, '*');"><code>_hash_readpage</code></a> at <code>src/backend/access/hash/hashsearch.c:79:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__hash__hashsearch_c___hash_readpage.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashsearch_c___hash_readpage.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/hash/hashsearch.c.html#L510&quot;}, '*');"><code>symbol:src/backend/access/hash/hashsearch.c#_hash_readpage</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/hash/hashsearch.c.html#L273" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashsearch_c___hash_step_to_split_bucket.html&quot;}, '*');"><code>_hash_step_to_split_bucket</code></a> at <code>src/backend/access/hash/hashsearch.c:84:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__hash__hashsearch_c___hash_step_to_split_bucket.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashsearch_c___hash_step_to_split_bucket.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/hash/hashsearch.c.html#L273&quot;}, '*');"><code>symbol:src/backend/access/hash/hashsearch.c#_hash_step_to_split_bucket</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/hash/hashsearch.c.html#L510" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashsearch_c___hash_readpage.html&quot;}, '*');"><code>_hash_readpage</code></a> at <code>src/backend/access/hash/hashsearch.c:86:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__hash__hashsearch_c___hash_readpage.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashsearch_c___hash_readpage.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/hash/hashsearch.c.html#L510&quot;}, '*');"><code>symbol:src/backend/access/hash/hashsearch.c#_hash_readpage</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/hash/hashutil.c.html#L535" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashutil_c___hash_kill_items.html&quot;}, '*');"><code>_hash_kill_items</code></a> at <code>src/backend/access/hash/hashsearch.c:98:5</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__hash__hashutil_c___hash_kill_items.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashutil_c___hash_kill_items.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/hash/hashutil.c.html#L535&quot;}, '*');"><code>symbol:src/backend/access/hash/hashutil.c#_hash_kill_items</code></a>), <a class="wiki-source-link" href="../../source/src/include/storage/block.h.html#L70" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__block_h__BlockNumberIsValid.html&quot;}, '*');"><code>BlockNumberIsValid</code></a> at <code>src/backend/access/hash/hashsearch.c:101:8</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/access/hash/hashpage.c.html#L70" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashpage_c___hash_getbuf.html&quot;}, '*');"><code>_hash_getbuf</code></a> at <code>src/backend/access/hash/hashsearch.c:103:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__hash__hashpage_c___hash_getbuf.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashpage_c___hash_getbuf.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/hash/hashpage.c.html#L70&quot;}, '*');"><code>symbol:src/backend/access/hash/hashpage.c#_hash_getbuf</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/hash/hashpage.c.html#L277" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashpage_c___hash_dropbuf.html&quot;}, '*');"><code>_hash_dropbuf</code></a> at <code>src/backend/access/hash/hashsearch.c:113:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__hash__hashpage_c___hash_dropbuf.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashpage_c___hash_dropbuf.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/hash/hashpage.c.html#L277&quot;}, '*');"><code>symbol:src/backend/access/hash/hashpage.c#_hash_dropbuf</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/hash/hashsearch.c.html#L510" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashsearch_c___hash_readpage.html&quot;}, '*');"><code>_hash_readpage</code></a> at <code>src/backend/access/hash/hashsearch.c:115:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__hash__hashsearch_c___hash_readpage.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashsearch_c___hash_readpage.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/hash/hashsearch.c.html#L510&quot;}, '*');"><code>symbol:src/backend/access/hash/hashsearch.c#_hash_readpage</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/hash/hashsearch.c.html#L307" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashsearch_c___hash_step_to_populated_bucket.html&quot;}, '*');"><code>_hash_step_to_populated_bucket</code></a> at <code>src/backend/access/hash/hashsearch.c:120:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__hash__hashsearch_c___hash_step_to_populated_bucket.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashsearch_c___hash_step_to_populated_bucket.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/hash/hashsearch.c.html#L307&quot;}, '*');"><code>symbol:src/backend/access/hash/hashsearch.c#_hash_step_to_populated_bucket</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/hash/hashsearch.c.html#L510" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashsearch_c___hash_readpage.html&quot;}, '*');"><code>_hash_readpage</code></a> at <code>src/backend/access/hash/hashsearch.c:122:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__hash__hashsearch_c___hash_readpage.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashsearch_c___hash_readpage.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/hash/hashsearch.c.html#L510&quot;}, '*');"><code>symbol:src/backend/access/hash/hashsearch.c#_hash_readpage</code></a>), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/access/hash/hashsearch.c:137:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/sdir.h.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/sdir.h.html&quot;}, '*');"><code>ScanDirectionIsForward</code></a> at <code>src/backend/access/hash/hashsearch.c:138:31</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/access/hash/hashpage.c.html#L289" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashpage_c___hash_dropscanbuf.html&quot;}, '*');"><code>_hash_dropscanbuf</code></a> at <code>src/backend/access/hash/hashsearch.c:140:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__hash__hashpage_c___hash_dropscanbuf.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__hash__hashpage_c___hash_dropscanbuf.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/hash/hashpage.c.html#L289&quot;}, '*');"><code>symbol:src/backend/access/hash/hashpage.c#_hash_dropscanbuf</code></a>), <a class="wiki-source-link" href="../../source/src/include/access/hash.h.html#L144" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/hash.h.html&quot;}, '*');"><code>HashScanPosInvalidate</code></a> at <code>src/backend/access/hash/hashsearch.c:141:3</code> (macro)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>BlockNumber</code>, <a class="wiki-source-link" href="../../source/src/include/storage/buf.h.html#L23" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__buf_h__Buffer.html&quot;}, '*');"><code>Buffer</code></a>, <a class="wiki-source-link" href="../../source/src/include/access/hash.h.html#L192" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__hash_h__HashScanOpaque.html&quot;}, '*');"><code>HashScanOpaque</code></a>, <a class="wiki-source-link" href="../../source/src/include/access/hash.h.html#L103" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__hash_h__HashScanPosItem.html&quot;}, '*');"><code>HashScanPosItem</code></a>, <code>IndexScanDesc</code>, <code>Relation</code>, <code>ScanDirection</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>bool
+_hash_next(IndexScanDesc scan, ScanDirection dir)
+{
+	Relation	rel = scan-&gt;indexRelation;
+	HashScanOpaque so = (HashScanOpaque) scan-&gt;opaque;
+	HashScanPosItem *currItem;
+	BlockNumber blkno;
+	Buffer		buf;
+	bool		end_of_scan = false;
+
+	/*
+	 * Advance to the next tuple on the current page; or if done, try to read
+	 * data from the next or previous page based on the scan direction. Before
+	 * moving to the next or previous page make sure that we deal with all the
+	 * killed items.
+	 */
+	if (ScanDirectionIsForward(dir))
+	{
+		if (++so-&gt;currPos.itemIndex &gt; so-&gt;currPos.lastItem)
+		{
+			if (so-&gt;numKilled &gt; 0)
+				_hash_kill_items(scan);
+
+			blkno = so-&gt;currPos.nextPage;
+			if (BlockNumberIsValid(blkno))
+			{
+				buf = _hash_getbuf(rel, blkno, HASH_READ, LH_OVERFLOW_PAGE);
+				if (!_hash_readpage(scan, &amp;buf, dir))
+					end_of_scan = true;
+			}
+			else if (so-&gt;hashso_buc_populated &amp;&amp; !so-&gt;hashso_buc_split)
+			{
+				buf = _hash_step_to_split_bucket(scan);
+
+				if (!_hash_readpage(scan, &amp;buf, dir))
+					end_of_scan = true;
+			}
+			else
+				end_of_scan = true;
+		}
+	}
+	else
+	{
+		if (--so-&gt;currPos.itemIndex &lt; so-&gt;currPos.firstItem)
+		{
+			if (so-&gt;numKilled &gt; 0)
+				_hash_kill_items(scan);
+
+			blkno = so-&gt;currPos.prevPage;
+			if (BlockNumberIsValid(blkno))
+			{
+				buf = _hash_getbuf(rel, blkno, HASH_READ,
+								   LH_BUCKET_PAGE | LH_OVERFLOW_PAGE);
+
+				/*
+				 * We always maintain the pin on bucket page for whole scan
+				 * operation, so releasing the additional pin we have acquired
+				 * here.
+				 */
+				if (buf == so-&gt;hashso_bucket_buf ||</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

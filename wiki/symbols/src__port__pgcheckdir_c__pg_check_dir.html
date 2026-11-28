@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__port__pgcheckdir_c__pg_check_dir.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/port/pgcheckdir.c.html#L32" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__pgcheckdir_c__pg_check_dir.html&quot;}, '*');">pg_check_dir</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/port/pgcheckdir.c:32</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__port.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__port.html&quot;, &quot;source&quot;: &quot;source/src/port/bsearch_arg.c.html&quot;}, '*');"><code>module:src/port</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>int pg_check_dir(const char *dir)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>const char *dir</code></li>
+<li>戻り値: <code>int</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 26)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/backup/basebackup_server.c.html#L59" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__backup__basebackup_server_c__bbsink_server_new.html&quot;}, '*');"><code>bbsink_server_new</code></a>, <a class="wiki-source-link" href="../../source/src/bin/pg_upgrade/util.c.html#L62" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_upgrade__util_c__cleanup_output_dirs.html&quot;}, '*');"><code>cleanup_output_dirs</code></a>, <a class="wiki-source-link" href="../../source/src/bin/initdb/initdb.c.html#L2893" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__create_data_directory.html&quot;}, '*');"><code>create_data_directory</code></a>, <a class="wiki-source-link" href="../../source/src/bin/pg_waldump/pg_waldump.c.html#L121" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_waldump__pg_waldump_c__create_fullpage_directory.html&quot;}, '*');"><code>create_fullpage_directory</code></a>, <a class="wiki-source-link" href="../../source/src/bin/pg_dump/dumputils.c.html#L831" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__dumputils_c__create_or_open_dir.html&quot;}, '*');"><code>create_or_open_dir</code></a>, <a class="wiki-source-link" href="../../source/src/bin/pg_combinebackup/pg_combinebackup.c.html#L738" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_combinebackup__pg_combinebackup_c__create_output_directory.html&quot;}, '*');"><code>create_output_directory</code></a>, <a class="wiki-source-link" href="../../source/src/bin/initdb/initdb.c.html#L2951" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__create_xlog_or_symlink.html&quot;}, '*');"><code>create_xlog_or_symlink</code></a>, <code>main</code>, <a class="wiki-source-link" href="../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L748" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_basebackup_c__verify_dir_is_empty_or_create.html&quot;}, '*');"><code>verify_dir_is_empty_or_create</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/port/dirent.c.html#L126" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__dirent_c__closedir.html&quot;}, '*');"><code>closedir</code></a>, <a class="wiki-source-link" href="../../source/src/port/dirent.c.html#L32" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__dirent_c__opendir.html&quot;}, '*');"><code>opendir</code></a>, <a class="wiki-source-link" href="../../source/src/port/dirent.c.html#L77" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__dirent_c__readdir.html&quot;}, '*');"><code>readdir</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/backup/basebackup_server.c.html#L59" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__backup__basebackup_server_c__bbsink_server_new.html&quot;}, '*');"><code>bbsink_server_new</code></a> at <code>src/backend/backup/basebackup_server.c:91:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__port__pgcheckdir_c__pg_check_dir.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__pgcheckdir_c__pg_check_dir.html&quot;, &quot;source&quot;: &quot;source/src/port/pgcheckdir.c.html#L32&quot;}, '*');"><code>symbol:src/port/pgcheckdir.c#pg_check_dir</code></a>), <a class="wiki-source-link" href="../../source/src/bin/initdb/initdb.c.html#L2893" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__create_data_directory.html&quot;}, '*');"><code>create_data_directory</code></a> at <code>src/bin/initdb/initdb.c:2898:17</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__port__pgcheckdir_c__pg_check_dir.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__pgcheckdir_c__pg_check_dir.html&quot;, &quot;source&quot;: &quot;source/src/port/pgcheckdir.c.html#L32&quot;}, '*');"><code>symbol:src/port/pgcheckdir.c#pg_check_dir</code></a>), <a class="wiki-source-link" href="../../source/src/bin/initdb/initdb.c.html#L2951" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__initdb__initdb_c__create_xlog_or_symlink.html&quot;}, '*');"><code>create_xlog_or_symlink</code></a> at <code>src/bin/initdb/initdb.c:2969:18</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__port__pgcheckdir_c__pg_check_dir.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__pgcheckdir_c__pg_check_dir.html&quot;, &quot;source&quot;: &quot;source/src/port/pgcheckdir.c.html#L32&quot;}, '*');"><code>symbol:src/port/pgcheckdir.c#pg_check_dir</code></a>), <code>main</code> at <code>src/bin/initdb/initdb.c:3448:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__port__pgcheckdir_c__pg_check_dir.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__pgcheckdir_c__pg_check_dir.html&quot;, &quot;source&quot;: &quot;source/src/port/pgcheckdir.c.html#L32&quot;}, '*');"><code>symbol:src/port/pgcheckdir.c#pg_check_dir</code></a>), <a class="wiki-source-link" href="../../source/src/bin/pg_basebackup/pg_basebackup.c.html#L748" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_basebackup__pg_basebackup_c__verify_dir_is_empty_or_create.html&quot;}, '*');"><code>verify_dir_is_empty_or_create</code></a> at <code>src/bin/pg_basebackup/pg_basebackup.c:751:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__port__pgcheckdir_c__pg_check_dir.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__pgcheckdir_c__pg_check_dir.html&quot;, &quot;source&quot;: &quot;source/src/port/pgcheckdir.c.html#L32&quot;}, '*');"><code>symbol:src/port/pgcheckdir.c#pg_check_dir</code></a>), <a class="wiki-source-link" href="../../source/src/bin/pg_combinebackup/pg_combinebackup.c.html#L738" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_combinebackup__pg_combinebackup_c__create_output_directory.html&quot;}, '*');"><code>create_output_directory</code></a> at <code>src/bin/pg_combinebackup/pg_combinebackup.c:741:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__port__pgcheckdir_c__pg_check_dir.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__pgcheckdir_c__pg_check_dir.html&quot;, &quot;source&quot;: &quot;source/src/port/pgcheckdir.c.html#L32&quot;}, '*');"><code>symbol:src/port/pgcheckdir.c#pg_check_dir</code></a>), <a class="wiki-source-link" href="../../source/src/bin/pg_dump/dumputils.c.html#L831" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__dumputils_c__create_or_open_dir.html&quot;}, '*');"><code>create_or_open_dir</code></a> at <code>src/bin/pg_dump/dumputils.c:836:17</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__port__pgcheckdir_c__pg_check_dir.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__pgcheckdir_c__pg_check_dir.html&quot;, &quot;source&quot;: &quot;source/src/port/pgcheckdir.c.html#L32&quot;}, '*');"><code>symbol:src/port/pgcheckdir.c#pg_check_dir</code></a>), <a class="wiki-source-link" href="../../source/src/bin/pg_upgrade/util.c.html#L62" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_upgrade__util_c__cleanup_output_dirs.html&quot;}, '*');"><code>cleanup_output_dirs</code></a> at <code>src/bin/pg_upgrade/util.c:79:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__port__pgcheckdir_c__pg_check_dir.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__pgcheckdir_c__pg_check_dir.html&quot;, &quot;source&quot;: &quot;source/src/port/pgcheckdir.c.html#L32&quot;}, '*');"><code>symbol:src/port/pgcheckdir.c#pg_check_dir</code></a>), <a class="wiki-source-link" href="../../source/src/bin/pg_waldump/pg_waldump.c.html#L121" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_waldump__pg_waldump_c__create_fullpage_directory.html&quot;}, '*');"><code>create_fullpage_directory</code></a> at <code>src/bin/pg_waldump/pg_waldump.c:126:17</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__port__pgcheckdir_c__pg_check_dir.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__pgcheckdir_c__pg_check_dir.html&quot;, &quot;source&quot;: &quot;source/src/port/pgcheckdir.c.html#L32&quot;}, '*');"><code>symbol:src/port/pgcheckdir.c#pg_check_dir</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/port/dirent.c.html#L32" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__dirent_c__opendir.html&quot;}, '*');"><code>opendir</code></a> at <code>src/port/pgcheckdir.c:42:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__port__dirent_c__opendir.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__dirent_c__opendir.html&quot;, &quot;source&quot;: &quot;source/src/port/dirent.c.html#L32&quot;}, '*');"><code>symbol:src/port/dirent.c#opendir</code></a>), <a class="wiki-source-link" href="../../source/src/port/dirent.c.html#L77" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__dirent_c__readdir.html&quot;}, '*');"><code>readdir</code></a> at <code>src/port/pgcheckdir.c:46:28</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__port__dirent_c__readdir.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__dirent_c__readdir.html&quot;, &quot;source&quot;: &quot;source/src/port/dirent.c.html#L77&quot;}, '*');"><code>symbol:src/port/dirent.c#readdir</code></a>), <code>strcmp</code> at <code>src/port/pgcheckdir.c:48:7</code> (unresolved), <code>strcmp</code> at <code>src/port/pgcheckdir.c:49:4</code> (unresolved), <a class="wiki-source-link" href="../../source/src/port/dirent.c.html#L126" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__dirent_c__closedir.html&quot;}, '*');"><code>closedir</code></a> at <code>src/port/pgcheckdir.c:78:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__port__dirent_c__closedir.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__dirent_c__closedir.html&quot;, &quot;source&quot;: &quot;source/src/port/dirent.c.html#L126&quot;}, '*');"><code>symbol:src/port/dirent.c#closedir</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>DIR</code>, <a class="wiki-source-link" href="../../source/src/include/port/win32_msvc/dirent.h.html#L9" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__port__win32_msvc__dirent_h__dirent.html&quot;}, '*');"><code>dirent</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>int
+pg_check_dir(const char *dir)
+{
+	int			result = 1;
+	DIR		   *chkdir;
+	struct dirent *file;
+	bool		dot_found = false;
+	bool		mount_found = false;
+	int			readdir_errno;
+
+	chkdir = opendir(dir);
+	if (chkdir == NULL)
+		return (errno == ENOENT) ? 0 : -1;
+
+	while (errno = 0, (file = readdir(chkdir)) != NULL)
+	{
+		if (strcmp(&quot;.&quot;, file-&gt;d_name) == 0 ||
+			strcmp(&quot;..&quot;, file-&gt;d_name) == 0)
+		{
+			/* skip this and parent directory */
+			continue;
+		}
+#ifndef WIN32
+		/* file starts with &quot;.&quot; */
+		else if (file-&gt;d_name[0] == &#x27;.&#x27;)
+		{
+			dot_found = true;
+		}
+		/* lost+found directory */
+		else if (strcmp(&quot;lost+found&quot;, file-&gt;d_name) == 0)
+		{
+			mount_found = true;
+		}
+#endif
+		else
+		{
+			result = 4;			/* not empty */
+			break;
+		}
+	}
+
+	if (errno)
+		result = -1;			/* some kind of I/O error? */
+
+	/* Close chkdir and avoid overwriting the readdir errno on success */
+	readdir_errno = errno;
+	if (closedir(chkdir))
+		result = -1;			/* error executing closedir */
+	else
+		errno = readdir_errno;
+
+	/* We report on mount point if we find a lost+found directory */
+	if (result == 1 &amp;&amp; mount_found)
+		result = 3;
+
+	/* We report on dot-files if we _only_ find dot files */
+	if (result == 1 &amp;&amp; dot_found)
+		result = 2;
+
+	return result;</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

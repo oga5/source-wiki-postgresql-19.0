@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__access__nbtree__nbtree_c__btrescan.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/access/nbtree/nbtree.c.html#L393" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtree_c__btrescan.html&quot;}, '*');">btrescan</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/access/nbtree/nbtree.c:393</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__access__nbtree.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__access__nbtree.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/nbtree/nbtcompare.c.html&quot;}, '*');"><code>module:src/backend/access/nbtree</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>void btrescan(IndexScanDesc scan, ScanKey scankey, int nscankeys, ScanKey orderbys, int norderbys)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>IndexScanDesc scan</code>, <code>ScanKey scankey</code>, <code>int nscankeys</code>, <code>ScanKey orderbys</code>, <code>int norderbys</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 18)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: なし</li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/access/nbtree/nbtutils.c.html#L190" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtutils_c___bt_killitems.html&quot;}, '*');"><code>_bt_killitems</code></a></li>
+<li>呼び出し元サイト: なし</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/access/nbtree.h.html#L1021" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/nbtree.h.html&quot;}, '*');"><code>BTScanPosIsValid</code></a> at <code>src/backend/access/nbtree/nbtree.c:400:6</code> (macro), <a class="wiki-source-link" href="../../source/src/backend/access/nbtree/nbtutils.c.html#L190" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtutils_c___bt_killitems.html&quot;}, '*');"><code>_bt_killitems</code></a> at <code>src/backend/access/nbtree/nbtree.c:404:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__nbtree__nbtutils_c___bt_killitems.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtutils_c___bt_killitems.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/nbtree/nbtutils.c.html#L190&quot;}, '*');"><code>symbol:src/backend/access/nbtree/nbtutils.c#_bt_killitems</code></a>), <a class="wiki-source-link" href="../../source/src/include/access/nbtree.h.html#L1015" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/nbtree.h.html&quot;}, '*');"><code>BTScanPosUnpinIfPinned</code></a> at <code>src/backend/access/nbtree/nbtree.c:405:3</code> (macro), <a class="wiki-source-link" href="../../source/src/include/access/nbtree.h.html#L1027" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/nbtree.h.html&quot;}, '*');"><code>BTScanPosInvalidate</code></a> at <code>src/backend/access/nbtree/nbtree.c:406:3</code> (macro), <a class="wiki-source-link" href="../../source/src/include/utils/snapmgr.h.html#L74" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/snapmgr.h.html&quot;}, '*');"><code>IsMVCCLikeSnapshot</code></a> at <code>src/backend/access/nbtree/nbtree.c:426:8</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/nbtree.h.html#L1015" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/nbtree.h.html&quot;}, '*');"><code>BTScanPosUnpinIfPinned</code></a> at <code>src/backend/access/nbtree/nbtree.c:433:2</code> (macro), <a class="wiki-source-link" href="../../source/src/include/access/nbtree.h.html#L1027" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/nbtree.h.html&quot;}, '*');"><code>BTScanPosInvalidate</code></a> at <code>src/backend/access/nbtree/nbtree.c:434:2</code> (macro), <code>palloc</code> at <code>src/backend/access/nbtree/nbtree.c:444:29</code> (unresolved, confidence=low), <code>memcpy</code> at <code>src/backend/access/nbtree/nbtree.c:452:3</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/include/access/nbtree.h.html#L1097" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/nbtree.h.html&quot;}, '*');"><code>BTScanOpaque</code></a>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__index.html&quot;}, '*');"><code>index</code></a>, <code>IndexScanDesc</code>, <code>ScanKey</code>, <code>ScanKeyData</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>void
+btrescan(IndexScanDesc scan, ScanKey scankey, int nscankeys,
+		 ScanKey orderbys, int norderbys)
+{
+	BTScanOpaque so = (BTScanOpaque) scan-&gt;opaque;
+
+	/* we aren&#x27;t holding any read locks, but gotta drop the pins */
+	if (BTScanPosIsValid(so-&gt;currPos))
+	{
+		/* Before leaving current page, deal with any killed items */
+		if (so-&gt;numKilled &gt; 0)
+			_bt_killitems(scan);
+		BTScanPosUnpinIfPinned(so-&gt;currPos);
+		BTScanPosInvalidate(so-&gt;currPos);
+	}
+
+	/*
+	 * We prefer to eagerly drop leaf page pins before btgettuple returns.
+	 * This avoids making VACUUM wait to acquire a cleanup lock on the page.
+	 *
+	 * We cannot safely drop leaf page pins during index-only scans due to a
+	 * race condition involving VACUUM setting pages all-visible in the VM.
+	 * It&#x27;s also unsafe for plain index scans that use a non-MVCC snapshot.
+	 *
+	 * Also opt out of dropping leaf page pins eagerly during bitmap scans.
+	 * Pins cannot be held for more than an instant during bitmap scans either
+	 * way, so we might as well avoid wasting cycles on acquiring page LSNs.
+	 *
+	 * See nbtree/README section on making concurrent TID recycling safe.
+	 *
+	 * Note: so-&gt;dropPin should never change across rescans.
+	 */
+	so-&gt;dropPin = (!scan-&gt;xs_want_itup &amp;&amp;
+				   IsMVCCLikeSnapshot(scan-&gt;xs_snapshot) &amp;&amp;
+				   scan-&gt;heapRelation != NULL);
+
+	so-&gt;markItemIndex = -1;
+	so-&gt;needPrimScan = false;
+	so-&gt;scanBehind = false;
+	so-&gt;oppositeDirCheck = false;
+	BTScanPosUnpinIfPinned(so-&gt;markPos);
+	BTScanPosInvalidate(so-&gt;markPos);
+
+	/*
+	 * Allocate tuple workspace arrays, if needed for an index-only scan and
+	 * not already done in a previous rescan call.  To save on palloc
+	 * overhead, both workspaces are allocated as one palloc block; only this
+	 * function and btendscan know that.
+	 */
+	if (scan-&gt;xs_want_itup &amp;&amp; so-&gt;currTuples == NULL)
+	{
+		so-&gt;currTuples = (char *) palloc(BLCKSZ * 2);
+		so-&gt;markTuples = so-&gt;currTuples + BLCKSZ;
+	}
+
+	/*
+	 * Reset the scan keys
+	 */
+	if (scankey &amp;&amp; scan-&gt;numberOfKeys &gt; 0)
+		memcpy(scan-&gt;keyData, scankey, scan-&gt;numberOfKeys * sizeof(ScanKeyData));</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

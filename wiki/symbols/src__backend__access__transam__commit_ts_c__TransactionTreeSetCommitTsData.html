@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__access__transam__commit_ts_c__TransactionTreeSetCommitTsData.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/access/transam/commit_ts.c.html#L149" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__TransactionTreeSetCommitTsData.html&quot;}, '*');">TransactionTreeSetCommitTsData</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/access/transam/commit_ts.c:149</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__access__transam.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__access__transam.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/clog.c.html&quot;}, '*');"><code>module:src/backend/access/transam</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>void TransactionTreeSetCommitTsData(TransactionId xid, int nsubxids, TransactionId *subxids, TimestampTz timestamp, ReplOriginId nodeid)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>TransactionId xid</code>, <code>int nsubxids</code>, <code>TransactionId *subxids</code>, <code>TimestampTz timestamp</code>, <code>ReplOriginId nodeid</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 21)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/access/transam/xact.c.html#L1345" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xact_c__RecordTransactionCommit.html&quot;}, '*');"><code>RecordTransactionCommit</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/transam/twophase.c.html#L2346" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__RecordTransactionCommitPrepared.html&quot;}, '*');"><code>RecordTransactionCommitPrepared</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/transam/xact.c.html#L6234" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xact_c__xact_redo_commit.html&quot;}, '*');"><code>xact_redo_commit</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/lwlock.c.html#L1149" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockAcquire.html&quot;}, '*');"><code>LWLockAcquire</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/lwlock.c.html#L1766" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockRelease.html&quot;}, '*');"><code>LWLockRelease</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/transam/commit_ts.c.html#L230" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__SetXidCommitTsInPage.html&quot;}, '*');"><code>SetXidCommitTsInPage</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/transam/commit_ts.c.html#L72" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__TransactionIdToCTsPage.html&quot;}, '*');"><code>TransactionIdToCTsPage</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/access/transam/twophase.c.html#L2346" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__twophase_c__RecordTransactionCommitPrepared.html&quot;}, '*');"><code>RecordTransactionCommitPrepared</code></a> at <code>src/backend/access/transam/twophase.c:2427:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__transam__commit_ts_c__TransactionTreeSetCommitTsData.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__TransactionTreeSetCommitTsData.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/commit_ts.c.html#L149&quot;}, '*');"><code>symbol:src/backend/access/transam/commit_ts.c#TransactionTreeSetCommitTsData</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/transam/xact.c.html#L1345" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xact_c__RecordTransactionCommit.html&quot;}, '*');"><code>RecordTransactionCommit</code></a> at <code>src/backend/access/transam/xact.c:1514:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__transam__commit_ts_c__TransactionTreeSetCommitTsData.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__TransactionTreeSetCommitTsData.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/commit_ts.c.html#L149&quot;}, '*');"><code>symbol:src/backend/access/transam/commit_ts.c#TransactionTreeSetCommitTsData</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/transam/xact.c.html#L6234" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xact_c__xact_redo_commit.html&quot;}, '*');"><code>xact_redo_commit</code></a> at <code>src/backend/access/transam/xact.c:6259:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__transam__commit_ts_c__TransactionTreeSetCommitTsData.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__TransactionTreeSetCommitTsData.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/commit_ts.c.html#L149&quot;}, '*');"><code>symbol:src/backend/access/transam/commit_ts.c#TransactionTreeSetCommitTsData</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/backend/access/transam/commit_ts.c.html#L72" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__TransactionIdToCTsPage.html&quot;}, '*');"><code>TransactionIdToCTsPage</code></a> at <code>src/backend/access/transam/commit_ts.c:189:19</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__transam__commit_ts_c__TransactionIdToCTsPage.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__TransactionIdToCTsPage.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/commit_ts.c.html#L72&quot;}, '*');"><code>symbol:src/backend/access/transam/commit_ts.c#TransactionIdToCTsPage</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/transam/commit_ts.c.html#L72" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__TransactionIdToCTsPage.html&quot;}, '*');"><code>TransactionIdToCTsPage</code></a> at <code>src/backend/access/transam/commit_ts.c:194:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__transam__commit_ts_c__TransactionIdToCTsPage.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__TransactionIdToCTsPage.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/commit_ts.c.html#L72&quot;}, '*');"><code>symbol:src/backend/access/transam/commit_ts.c#TransactionIdToCTsPage</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/transam/commit_ts.c.html#L230" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__SetXidCommitTsInPage.html&quot;}, '*');"><code>SetXidCommitTsInPage</code></a> at <code>src/backend/access/transam/commit_ts.c:199:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__transam__commit_ts_c__SetXidCommitTsInPage.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__commit_ts_c__SetXidCommitTsInPage.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/commit_ts.c.html#L230&quot;}, '*');"><code>symbol:src/backend/access/transam/commit_ts.c#SetXidCommitTsInPage</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/lwlock.c.html#L1149" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockAcquire.html&quot;}, '*');"><code>LWLockAcquire</code></a> at <code>src/backend/access/transam/commit_ts.c:215:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__lmgr__lwlock_c__LWLockAcquire.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockAcquire.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/lwlock.c.html#L1149&quot;}, '*');"><code>symbol:src/backend/storage/lmgr/lwlock.c#LWLockAcquire</code></a>), <a class="wiki-source-link" href="../../source/src/include/access/transam.h.html#L262" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__transam_h__TransactionIdPrecedes.html&quot;}, '*');"><code>TransactionIdPrecedes</code></a> at <code>src/backend/access/transam/commit_ts.c:221:6</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/lwlock.c.html#L1766" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockRelease.html&quot;}, '*');"><code>LWLockRelease</code></a> at <code>src/backend/access/transam/commit_ts.c:223:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__lmgr__lwlock_c__LWLockRelease.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockRelease.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/lwlock.c.html#L1766&quot;}, '*');"><code>symbol:src/backend/storage/lmgr/lwlock.c#LWLockRelease</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>int64</code>, <code>ReplOriginId</code>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/include/pgtypes_timestamp.h.html#L10" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__include__pgtypes_timestamp_h__timestamp.html&quot;}, '*');"><code>timestamp</code></a>, <code>TimestampTz</code>, <code>TransactionId</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>void
+TransactionTreeSetCommitTsData(TransactionId xid, int nsubxids,
+							   TransactionId *subxids, TimestampTz timestamp,
+							   ReplOriginId nodeid)
+{
+	int			i;
+	TransactionId headxid;
+	TransactionId newestXact;
+
+	/*
+	 * No-op if the module is not active.
+	 *
+	 * An unlocked read here is fine, because in a standby (the only place
+	 * where the flag can change in flight) this routine is only called by the
+	 * recovery process, which is also the only process which can change the
+	 * flag.
+	 */
+	if (!commitTsShared-&gt;commitTsActive)
+		return;
+
+	/*
+	 * Figure out the latest Xid in this batch: either the last subxid if
+	 * there&#x27;s any, otherwise the parent xid.
+	 */
+	if (nsubxids &gt; 0)
+		newestXact = subxids[nsubxids - 1];
+	else
+		newestXact = xid;
+
+	/*
+	 * We split the xids to set the timestamp to in groups belonging to the
+	 * same SLRU page; the first element in each such set is its head.  The
+	 * first group has the main XID as the head; subsequent sets use the first
+	 * subxid not on the previous page as head.  This way, we only have to
+	 * lock/modify each SLRU page once.
+	 */
+	headxid = xid;
+	i = 0;
+	for (;;)
+	{
+		int64		pageno = TransactionIdToCTsPage(headxid);
+		int			j;
+
+		for (j = i; j &lt; nsubxids; j++)
+		{
+			if (TransactionIdToCTsPage(subxids[j]) != pageno)
+				break;
+		}
+		/* subxids[i..j] are on the same page as the head */
+
+		SetXidCommitTsInPage(headxid, j - i, subxids + i, timestamp, nodeid,
+							 pageno);
+
+		/* if we wrote out all subxids, we&#x27;re done. */
+		if (j &gt;= nsubxids)
+			break;
+
+		/*
+		 * Set the new head and skip over it, as well as over the subxids we
+		 * just wrote.</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

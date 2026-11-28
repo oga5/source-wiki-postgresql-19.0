@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__utils__misc__guc_c__parse_int.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/utils/misc/guc.c.html#L2774" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_c__parse_int.html&quot;}, '*');">parse_int</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/utils/misc/guc.c:2774</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__utils__misc.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__utils__misc.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/misc/conffiles.c.html&quot;}, '*');"><code>module:src/backend/utils/misc</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>bool parse_int(const char *value, int *result, int flags, const char **hintmsg)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>const char *value</code>, <code>int *result</code>, <code>int flags</code>, <code>const char **hintmsg</code></li>
+<li>戻り値: <code>bool</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 27)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/postgres_fdw.c.html#L7063" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__postgres_fdw_c__apply_server_options.html&quot;}, '*');"><code>apply_server_options</code></a>, <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/postgres_fdw.c.html#L7095" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__postgres_fdw_c__apply_table_options.html&quot;}, '*');"><code>apply_table_options</code></a>, <a class="wiki-source-link" href="../../source/src/backend/commands/vacuum.c.html#L162" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__vacuum_c__ExecVacuum.html&quot;}, '*');"><code>ExecVacuum</code></a>, <a class="wiki-source-link" href="../../source/src/backend/commands/wait.c.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__wait_c__ExecWaitStmt.html&quot;}, '*');"><code>ExecWaitStmt</code></a>, <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/postgres_fdw.c.html#L8773" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__postgres_fdw_c__get_batch_size_option.html&quot;}, '*');"><code>get_batch_size_option</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/misc/guc.c.html#L3027" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_c__parse_and_validate_value.html&quot;}, '*');"><code>parse_and_validate_value</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/common/reloptions.c.html#L1787" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__parse_one_reloption.html&quot;}, '*');"><code>parse_one_reloption</code></a>, <a class="wiki-source-link" href="../../source/src/backend/commands/subscriptioncmds.c.html#L152" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__subscriptioncmds_c__parse_subscription_options.html&quot;}, '*');"><code>parse_subscription_options</code></a>, <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/option.c.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__option_c__postgres_fdw_validator.html&quot;}, '*');"><code>postgres_fdw_validator</code></a>, <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/postgres_fdw.c.html#L5098" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__postgres_fdw_c__postgresAcquireSampleRowsFunc.html&quot;}, '*');"><code>postgresAcquireSampleRowsFunc</code></a>, <a class="wiki-source-link" href="../../source/src/backend/replication/logical/worker.c.html#L5237" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__worker_c__set_wal_receiver_timeout.html&quot;}, '*');"><code>set_wal_receiver_timeout</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/utils/misc/guc.c.html#L2577" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_c__convert_to_base_unit.html&quot;}, '*');"><code>convert_to_base_unit</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/option.c.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__option_c__postgres_fdw_validator.html&quot;}, '*');"><code>postgres_fdw_validator</code></a> at <code>contrib/postgres_fdw/option.c:169:16</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__misc__guc_c__parse_int.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_c__parse_int.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/misc/guc.c.html#L2774&quot;}, '*');"><code>symbol:src/backend/utils/misc/guc.c#parse_int</code></a>), <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/postgres_fdw.c.html#L5098" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__postgres_fdw_c__postgresAcquireSampleRowsFunc.html&quot;}, '*');"><code>postgresAcquireSampleRowsFunc</code></a> at <code>contrib/postgres_fdw/postgres_fdw.c:5310:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__misc__guc_c__parse_int.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_c__parse_int.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/misc/guc.c.html#L2774&quot;}, '*');"><code>symbol:src/backend/utils/misc/guc.c#parse_int</code></a>), <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/postgres_fdw.c.html#L5098" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__postgres_fdw_c__postgresAcquireSampleRowsFunc.html&quot;}, '*');"><code>postgresAcquireSampleRowsFunc</code></a> at <code>contrib/postgres_fdw/postgres_fdw.c:5320:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__misc__guc_c__parse_int.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_c__parse_int.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/misc/guc.c.html#L2774&quot;}, '*');"><code>symbol:src/backend/utils/misc/guc.c#parse_int</code></a>), <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/postgres_fdw.c.html#L7063" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__postgres_fdw_c__apply_server_options.html&quot;}, '*');"><code>apply_server_options</code></a> at <code>contrib/postgres_fdw/postgres_fdw.c:7084:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__misc__guc_c__parse_int.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_c__parse_int.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/misc/guc.c.html#L2774&quot;}, '*');"><code>symbol:src/backend/utils/misc/guc.c#parse_int</code></a>), <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/postgres_fdw.c.html#L7095" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__postgres_fdw_c__apply_table_options.html&quot;}, '*');"><code>apply_table_options</code></a> at <code>contrib/postgres_fdw/postgres_fdw.c:7107:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__misc__guc_c__parse_int.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_c__parse_int.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/misc/guc.c.html#L2774&quot;}, '*');"><code>symbol:src/backend/utils/misc/guc.c#parse_int</code></a>), <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/postgres_fdw.c.html#L8773" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__postgres_fdw_c__get_batch_size_option.html&quot;}, '*');"><code>get_batch_size_option</code></a> at <code>contrib/postgres_fdw/postgres_fdw.c:8803:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__misc__guc_c__parse_int.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_c__parse_int.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/misc/guc.c.html#L2774&quot;}, '*');"><code>symbol:src/backend/utils/misc/guc.c#parse_int</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/common/reloptions.c.html#L1787" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__reloptions_c__parse_one_reloption.html&quot;}, '*');"><code>parse_one_reloption</code></a> at <code>src/backend/access/common/reloptions.c:1837:14</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__misc__guc_c__parse_int.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_c__parse_int.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/misc/guc.c.html#L2774&quot;}, '*');"><code>symbol:src/backend/utils/misc/guc.c#parse_int</code></a>), <a class="wiki-source-link" href="../../source/src/backend/commands/subscriptioncmds.c.html#L152" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__subscriptioncmds_c__parse_subscription_options.html&quot;}, '*');"><code>parse_subscription_options</code></a> at <code>src/backend/commands/subscriptioncmds.c:434:13</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__misc__guc_c__parse_int.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_c__parse_int.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/misc/guc.c.html#L2774&quot;}, '*');"><code>symbol:src/backend/utils/misc/guc.c#parse_int</code></a>), <a class="wiki-source-link" href="../../source/src/backend/commands/vacuum.c.html#L162" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__vacuum_c__ExecVacuum.html&quot;}, '*');"><code>ExecVacuum</code></a> at <code>src/backend/commands/vacuum.c:219:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__misc__guc_c__parse_int.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_c__parse_int.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/misc/guc.c.html#L2774&quot;}, '*');"><code>symbol:src/backend/utils/misc/guc.c#parse_int</code></a>), <a class="wiki-source-link" href="../../source/src/backend/commands/wait.c.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__wait_c__ExecWaitStmt.html&quot;}, '*');"><code>ExecWaitStmt</code></a> at <code>src/backend/commands/wait.c:103:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__misc__guc_c__parse_int.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_c__parse_int.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/misc/guc.c.html#L2774&quot;}, '*');"><code>symbol:src/backend/utils/misc/guc.c#parse_int</code></a>), <a class="wiki-source-link" href="../../source/src/backend/replication/logical/worker.c.html#L5237" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__worker_c__set_wal_receiver_timeout.html&quot;}, '*');"><code>set_wal_receiver_timeout</code></a> at <code>src/backend/replication/logical/worker.c:5250:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__misc__guc_c__parse_int.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_c__parse_int.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/misc/guc.c.html#L2774&quot;}, '*');"><code>symbol:src/backend/utils/misc/guc.c#parse_int</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/misc/guc.c.html#L3027" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_c__parse_and_validate_value.html&quot;}, '*');"><code>parse_and_validate_value</code></a> at <code>src/backend/utils/misc/guc.c:3056:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__misc__guc_c__parse_int.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_c__parse_int.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/misc/guc.c.html#L2774&quot;}, '*');"><code>symbol:src/backend/utils/misc/guc.c#parse_int</code></a>)</li>
+<li>呼び出しサイト: <code>strtol</code> at <code>src/backend/utils/misc/guc.c:2798:8</code> (unresolved), <code>strtod</code> at <code>src/backend/utils/misc/guc.c:2803:9</code> (unresolved), <a class="wiki-source-link" href="../../source/src/pl/plperl/plperl_system.h.html#L171" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/pl/plperl/plperl_system.h.html&quot;}, '*');"><code>isnan</code></a> at <code>src/backend/utils/misc/guc.c:2810:6</code> (unresolved), <code>isspace</code> at <code>src/backend/utils/misc/guc.c:2814:9</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/utils/misc/guc.c.html#L2577" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_c__convert_to_base_unit.html&quot;}, '*');"><code>convert_to_base_unit</code></a> at <code>src/backend/utils/misc/guc.c:2823:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__misc__guc_c__convert_to_base_unit.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_c__convert_to_base_unit.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/misc/guc.c.html#L2577&quot;}, '*');"><code>symbol:src/backend/utils/misc/guc.c#convert_to_base_unit</code></a>), <code>rint</code> at <code>src/backend/utils/misc/guc.c:2840:8</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L1294" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>gettext_noop</code></a> at <code>src/backend/utils/misc/guc.c:2845:15</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>decimal</code>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/test/expected/preproc-init.c.html#L82" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__test__expected__preproc-init_c__e.html&quot;}, '*');"><code>e</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>bool
+parse_int(const char *value, int *result, int flags, const char **hintmsg)
+{
+	/*
+	 * We assume here that double is wide enough to represent any integer
+	 * value with adequate precision.
+	 */
+	double		val;
+	char	   *endptr;
+
+	/* To suppress compiler warnings, always set output params */
+	if (result)
+		*result = 0;
+	if (hintmsg)
+		*hintmsg = NULL;
+
+	/*
+	 * Try to parse as an integer (allowing octal or hex input).  If the
+	 * conversion stops at a decimal point or &#x27;e&#x27;, or overflows, re-parse as
+	 * float.  This should work fine as long as we have no unit names starting
+	 * with &#x27;e&#x27;.  If we ever do, the test could be extended to check for a
+	 * sign or digit after &#x27;e&#x27;, but for now that&#x27;s unnecessary.
+	 */
+	errno = 0;
+	val = strtol(value, &amp;endptr, 0);
+	if (*endptr == &#x27;.&#x27; || *endptr == &#x27;e&#x27; || *endptr == &#x27;E&#x27; ||
+		errno == ERANGE)
+	{
+		errno = 0;
+		val = strtod(value, &amp;endptr);
+	}
+
+	if (endptr == value || errno == ERANGE)
+		return false;			/* no HINT for these cases */
+
+	/* reject NaN (infinities will fail range check below) */
+	if (isnan(val))
+		return false;			/* treat same as syntax error; no HINT */
+
+	/* allow whitespace between number and unit */
+	while (isspace((unsigned char) *endptr))
+		endptr++;
+
+	/* Handle possible unit */
+	if (*endptr != &#x27;\0&#x27;)
+	{
+		if ((flags &amp; GUC_UNIT) == 0)
+			return false;		/* this setting does not accept a unit */
+
+		if (!convert_to_base_unit(val,
+								  endptr, (flags &amp; GUC_UNIT),
+								  &amp;val))
+		{
+			/* invalid unit, or garbage after the unit; set hint and fail. */
+			if (hintmsg)
+			{
+				if (flags &amp; GUC_UNIT_MEMORY)
+					*hintmsg = memory_units_hint;
+				else
+					*hintmsg = time_units_hint;</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

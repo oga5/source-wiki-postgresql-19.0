@@ -1,0 +1,106 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__executor__nodeAgg_c__hash_choose_num_partitions.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/executor/nodeAgg.c.html#L2098" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__hash_choose_num_partitions.html&quot;}, '*');">hash_choose_num_partitions</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/executor/nodeAgg.c:2098</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__executor.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__executor.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/execAmi.c.html&quot;}, '*');"><code>module:src/backend/executor</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static int hash_choose_num_partitions(double input_groups, double hashentrysize, int used_bits, int *log2_npartitions)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>double input_groups</code>, <code>double hashentrysize</code>, <code>int used_bits</code>, <code>int *log2_npartitions</code></li>
+<li>戻り値: <code>int</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 13)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/executor/nodeAgg.c.html#L1820" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__hash_agg_set_limits.html&quot;}, '*');"><code>hash_agg_set_limits</code></a>, <a class="wiki-source-link" href="../../source/src/backend/executor/nodeAgg.c.html#L2998" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__hashagg_spill_init.html&quot;}, '*');"><code>hashagg_spill_init</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/executor/nodeHash.c.html#L3679" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__get_hash_memory_limit.html&quot;}, '*');"><code>get_hash_memory_limit</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/executor/nodeAgg.c.html#L1820" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__hash_agg_set_limits.html&quot;}, '*');"><code>hash_agg_set_limits</code></a> at <code>src/backend/executor/nodeAgg.c:1844:16</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__executor__nodeAgg_c__hash_choose_num_partitions.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__hash_choose_num_partitions.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/nodeAgg.c.html#L2098&quot;}, '*');"><code>symbol:src/backend/executor/nodeAgg.c#hash_choose_num_partitions</code></a>), <a class="wiki-source-link" href="../../source/src/backend/executor/nodeAgg.c.html#L2998" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__hashagg_spill_init.html&quot;}, '*');"><code>hashagg_spill_init</code></a> at <code>src/backend/executor/nodeAgg.c:3005:16</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__executor__nodeAgg_c__hash_choose_num_partitions.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__hash_choose_num_partitions.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/nodeAgg.c.html#L2098&quot;}, '*');"><code>symbol:src/backend/executor/nodeAgg.c#hash_choose_num_partitions</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/backend/executor/nodeHash.c.html#L3679" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__get_hash_memory_limit.html&quot;}, '*');"><code>get_hash_memory_limit</code></a> at <code>src/backend/executor/nodeAgg.c:2102:25</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__executor__nodeHash_c__get_hash_memory_limit.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeHash_c__get_hash_memory_limit.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/nodeHash.c.html#L3679&quot;}, '*');"><code>symbol:src/backend/executor/nodeHash.c#get_hash_memory_limit</code></a>), <a class="wiki-source-link" href="../../source/src/include/port/pg_bitutils.h.html#L257" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__port__pg_bitutils_h__pg_ceil_log2_32.html&quot;}, '*');"><code>pg_ceil_log2_32</code></a> at <code>src/backend/executor/nodeAgg.c:2134:19</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>Size</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>static int
+hash_choose_num_partitions(double input_groups, double hashentrysize,
+						   int used_bits, int *log2_npartitions)
+{
+	Size		hash_mem_limit = get_hash_memory_limit();
+	double		partition_limit;
+	double		mem_wanted;
+	double		dpartitions;
+	int			npartitions;
+	int			partition_bits;
+
+	/*
+	 * Avoid creating so many partitions that the memory requirements of the
+	 * open partition files are greater than 1/4 of hash_mem.
+	 */
+	partition_limit =
+		(hash_mem_limit * 0.25 - HASHAGG_READ_BUFFER_SIZE) /
+		HASHAGG_WRITE_BUFFER_SIZE;
+
+	mem_wanted = HASHAGG_PARTITION_FACTOR * input_groups * hashentrysize;
+
+	/* make enough partitions so that each one is likely to fit in memory */
+	dpartitions = 1 + (mem_wanted / hash_mem_limit);
+
+	if (dpartitions &gt; partition_limit)
+		dpartitions = partition_limit;
+
+	if (dpartitions &lt; HASHAGG_MIN_PARTITIONS)
+		dpartitions = HASHAGG_MIN_PARTITIONS;
+	if (dpartitions &gt; HASHAGG_MAX_PARTITIONS)
+		dpartitions = HASHAGG_MAX_PARTITIONS;
+
+	/* HASHAGG_MAX_PARTITIONS limit makes this safe */
+	npartitions = (int) dpartitions;
+
+	/* ceil(log2(npartitions)) */
+	partition_bits = pg_ceil_log2_32(npartitions);
+
+	/* make sure that we don&#x27;t exhaust the hash bits */
+	if (partition_bits + used_bits &gt;= 32)
+		partition_bits = 32 - used_bits;
+
+	if (log2_npartitions != NULL)
+		*log2_npartitions = partition_bits;
+
+	/* number of partitions will be a power of two */
+	npartitions = 1 &lt;&lt; partition_bits;
+
+	return npartitions;
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

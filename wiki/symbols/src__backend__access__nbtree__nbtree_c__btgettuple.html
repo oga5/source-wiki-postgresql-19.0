@@ -1,0 +1,113 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__access__nbtree__nbtree_c__btgettuple.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/access/nbtree/nbtree.c.html#L235" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtree_c__btgettuple.html&quot;}, '*');">btgettuple</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/access/nbtree/nbtree.c:235</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__access__nbtree.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__access__nbtree.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/nbtree/nbtcompare.c.html&quot;}, '*');"><code>module:src/backend/access/nbtree</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>bool btgettuple(IndexScanDesc scan, ScanDirection dir)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>IndexScanDesc scan</code>, <code>ScanDirection dir</code></li>
+<li>戻り値: <code>bool</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 21)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: なし</li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/access/nbtree/nbtsearch.c.html#L882" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtsearch_c___bt_first.html&quot;}, '*');"><code>_bt_first</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/nbtree/nbtsearch.c.html#L1585" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtsearch_c___bt_next.html&quot;}, '*');"><code>_bt_next</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/nbtree/nbtree.c.html#L661" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtree_c___bt_start_prim_scan.html&quot;}, '*');"><code>_bt_start_prim_scan</code></a></li>
+<li>呼び出し元サイト: なし</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/access/nbtree/nbtree.c:241:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/nbtree.h.html#L1021" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/nbtree.h.html&quot;}, '*');"><code>BTScanPosIsValid</code></a> at <code>src/backend/access/nbtree/nbtree.c:254:8</code> (macro), <a class="wiki-source-link" href="../../source/src/backend/access/nbtree/nbtsearch.c.html#L882" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtsearch_c___bt_first.html&quot;}, '*');"><code>_bt_first</code></a> at <code>src/backend/access/nbtree/nbtree.c:255:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__nbtree__nbtsearch_c___bt_first.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtsearch_c___bt_first.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/nbtree/nbtsearch.c.html#L882&quot;}, '*');"><code>symbol:src/backend/access/nbtree/nbtsearch.c#_bt_first</code></a>), <code>palloc_array</code> at <code>src/backend/access/nbtree/nbtree.c:273:24</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/access/nbtree/nbtsearch.c.html#L1585" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtsearch_c___bt_next.html&quot;}, '*');"><code>_bt_next</code></a> at <code>src/backend/access/nbtree/nbtree.c:281:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__nbtree__nbtsearch_c___bt_next.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtsearch_c___bt_next.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/nbtree/nbtsearch.c.html#L1585&quot;}, '*');"><code>symbol:src/backend/access/nbtree/nbtsearch.c#_bt_next</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/nbtree/nbtree.c.html#L661" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtree_c___bt_start_prim_scan.html&quot;}, '*');"><code>_bt_start_prim_scan</code></a> at <code>src/backend/access/nbtree/nbtree.c:288:31</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__nbtree__nbtree_c___bt_start_prim_scan.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtree_c___bt_start_prim_scan.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/nbtree/nbtree.c.html#L661&quot;}, '*');"><code>symbol:src/backend/access/nbtree/nbtree.c#_bt_start_prim_scan</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/include/access/nbtree.h.html#L1097" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/nbtree.h.html&quot;}, '*');"><code>BTScanOpaque</code></a>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__index.html&quot;}, '*');"><code>index</code></a>, <code>IndexScanDesc</code>, <code>ScanDirection</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>bool
+btgettuple(IndexScanDesc scan, ScanDirection dir)
+{
+	BTScanOpaque so = (BTScanOpaque) scan-&gt;opaque;
+	bool		res;
+
+	Assert(scan-&gt;heapRelation != NULL);
+
+	/* btree indexes are never lossy */
+	scan-&gt;xs_recheck = false;
+
+	/* Each loop iteration performs another primitive index scan */
+	do
+	{
+		/*
+		 * If we&#x27;ve already initialized this scan, we can just advance it in
+		 * the appropriate direction.  If we haven&#x27;t done so yet, we call
+		 * _bt_first() to get the first item in the scan.
+		 */
+		if (!BTScanPosIsValid(so-&gt;currPos))
+			res = _bt_first(scan, dir);
+		else
+		{
+			/*
+			 * Check to see if we should kill the previously-fetched tuple.
+			 */
+			if (scan-&gt;kill_prior_tuple)
+			{
+				/*
+				 * Yes, remember it for later. (We&#x27;ll deal with all such
+				 * tuples at once right before leaving the index page.)  The
+				 * test for numKilled overrun is not just paranoia: if the
+				 * caller reverses direction in the indexscan then the same
+				 * item might get entered multiple times. It&#x27;s not worth
+				 * trying to optimize that, so we don&#x27;t detect it, but instead
+				 * just forget any excess entries.
+				 */
+				if (so-&gt;killedItems == NULL)
+					so-&gt;killedItems = palloc_array(int, MaxTIDsPerBTreePage);
+				if (so-&gt;numKilled &lt; MaxTIDsPerBTreePage)
+					so-&gt;killedItems[so-&gt;numKilled++] = so-&gt;currPos.itemIndex;
+			}
+
+			/*
+			 * Now continue the scan.
+			 */
+			res = _bt_next(scan, dir);
+		}
+
+		/* If we have a tuple, return it ... */
+		if (res)
+			break;
+		/* ... otherwise see if we need another primitive index scan */
+	} while (so-&gt;numArrayKeys &amp;&amp; _bt_start_prim_scan(scan));
+
+	return res;
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__storage__ipc__procarray_c__ProcArrayInstallImportedXmin.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/storage/ipc/procarray.c.html#L2478" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__procarray_c__ProcArrayInstallImportedXmin.html&quot;}, '*');">ProcArrayInstallImportedXmin</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/storage/ipc/procarray.c:2478</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__storage__ipc.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__storage__ipc.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/barrier.c.html&quot;}, '*');"><code>module:src/backend/storage/ipc</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>bool ProcArrayInstallImportedXmin(TransactionId xmin, VirtualTransactionId *sourcevxid)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>TransactionId xmin</code>, <code>VirtualTransactionId *sourcevxid</code></li>
+<li>戻り値: <code>bool</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 21)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/predicate.c.html#L1692" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__predicate_c__GetSerializableTransactionSnapshotInt.html&quot;}, '*');"><code>GetSerializableTransactionSnapshotInt</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/time/snapmgr.c.html#L510" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__time__snapmgr_c__SetTransactionSnapshot.html&quot;}, '*');"><code>SetTransactionSnapshot</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/lwlock.c.html#L1149" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockAcquire.html&quot;}, '*');"><code>LWLockAcquire</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/lwlock.c.html#L1766" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockRelease.html&quot;}, '*');"><code>LWLockRelease</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/predicate.c.html#L1692" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__predicate_c__GetSerializableTransactionSnapshotInt.html&quot;}, '*');"><code>GetSerializableTransactionSnapshotInt</code></a> at <code>src/backend/storage/lmgr/predicate.c:1750:12</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__ipc__procarray_c__ProcArrayInstallImportedXmin.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__procarray_c__ProcArrayInstallImportedXmin.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/procarray.c.html#L2478&quot;}, '*');"><code>symbol:src/backend/storage/ipc/procarray.c#ProcArrayInstallImportedXmin</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/time/snapmgr.c.html#L510" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__time__snapmgr_c__SetTransactionSnapshot.html&quot;}, '*');"><code>SetTransactionSnapshot</code></a> at <code>src/backend/utils/time/snapmgr.c:572:12</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__ipc__procarray_c__ProcArrayInstallImportedXmin.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__procarray_c__ProcArrayInstallImportedXmin.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/ipc/procarray.c.html#L2478&quot;}, '*');"><code>symbol:src/backend/storage/ipc/procarray.c#ProcArrayInstallImportedXmin</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/storage/ipc/procarray.c:2486:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/transam.h.html#L42" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/transam.h.html&quot;}, '*');"><code>TransactionIdIsNormal</code></a> at <code>src/backend/storage/ipc/procarray.c:2486:9</code> (macro), <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/lwlock.c.html#L1149" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockAcquire.html&quot;}, '*');"><code>LWLockAcquire</code></a> at <code>src/backend/storage/ipc/procarray.c:2496:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__lmgr__lwlock_c__LWLockAcquire.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockAcquire.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/lwlock.c.html#L1149&quot;}, '*');"><code>symbol:src/backend/storage/lmgr/lwlock.c#LWLockAcquire</code></a>), <code>UINT32_ACCESS_ONCE</code> at <code>src/backend/storage/ipc/procarray.c:2532:9</code> (macro), <a class="wiki-source-link" href="../../source/src/include/access/transam.h.html#L42" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/transam.h.html&quot;}, '*');"><code>TransactionIdIsNormal</code></a> at <code>src/backend/storage/ipc/procarray.c:2533:8</code> (macro), <a class="wiki-source-link" href="../../source/src/include/access/transam.h.html#L281" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__transam_h__TransactionIdPrecedesOrEquals.html&quot;}, '*');"><code>TransactionIdPrecedesOrEquals</code></a> at <code>src/backend/storage/ipc/procarray.c:2534:5</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/storage/lmgr/lwlock.c.html#L1766" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockRelease.html&quot;}, '*');"><code>LWLockRelease</code></a> at <code>src/backend/storage/ipc/procarray.c:2549:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__storage__lmgr__lwlock_c__LWLockRelease.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockRelease.html&quot;, &quot;source&quot;: &quot;source/src/backend/storage/lmgr/lwlock.c.html#L1766&quot;}, '*');"><code>symbol:src/backend/storage/lmgr/lwlock.c#LWLockRelease</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>c</code>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__index.html&quot;}, '*');"><code>index</code></a>, <code>PGPROC</code>, <a class="wiki-source-link" href="../../source/src/backend/storage/ipc/procarray.c.html#L76" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__procarray_c__ProcArrayStruct.html&quot;}, '*');"><code>ProcArrayStruct</code></a>, <code>TransactionId</code>, <code>VirtualTransactionId</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>bool
+ProcArrayInstallImportedXmin(TransactionId xmin,
+							 VirtualTransactionId *sourcevxid)
+{
+	bool		result = false;
+	ProcArrayStruct *arrayP = procArray;
+	int			index;
+
+	Assert(TransactionIdIsNormal(xmin));
+	if (!sourcevxid)
+		return false;
+
+	/*
+	 * Take the lock in exclusive mode to ensure that installing xmin is
+	 * atomic with our check that the source transaction is still running.
+	 * (Using shared mode risks a concurrent VACUUM whose ComputeXidHorizons()
+	 * call fails to observe the xmin in either the source proc or our own.)
+	 */
+	LWLockAcquire(ProcArrayLock, LW_EXCLUSIVE);
+
+	/*
+	 * Find the PGPROC entry of the source transaction. (This could use
+	 * GetPGProcByNumber(), unless it&#x27;s a prepared xact.  But this isn&#x27;t
+	 * performance critical.)
+	 */
+	for (index = 0; index &lt; arrayP-&gt;numProcs; index++)
+	{
+		int			pgprocno = arrayP-&gt;pgprocnos[index];
+		PGPROC	   *proc = &amp;allProcs[pgprocno];
+		int			statusFlags = ProcGlobal-&gt;statusFlags[index];
+		TransactionId xid;
+
+		/* Ignore procs running LAZY VACUUM */
+		if (statusFlags &amp; PROC_IN_VACUUM)
+			continue;
+
+		/* We are only interested in the specific virtual transaction. */
+		if (proc-&gt;vxid.procNumber != sourcevxid-&gt;procNumber)
+			continue;
+		if (proc-&gt;vxid.lxid != sourcevxid-&gt;localTransactionId)
+			continue;
+
+		/*
+		 * We check the transaction&#x27;s database ID for paranoia&#x27;s sake: if it&#x27;s
+		 * in another DB then its xmin does not cover us.  Caller should have
+		 * detected this already, so we just treat any funny cases as
+		 * &quot;transaction not found&quot;.
+		 */
+		if (proc-&gt;databaseId != MyDatabaseId)
+			continue;
+
+		/*
+		 * Likewise, let&#x27;s just make real sure its xmin does cover us.
+		 */
+		xid = UINT32_ACCESS_ONCE(proc-&gt;xmin);
+		if (!TransactionIdIsNormal(xid) ||
+			!TransactionIdPrecedesOrEquals(xid, xmin))
+			continue;
+
+		/*</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

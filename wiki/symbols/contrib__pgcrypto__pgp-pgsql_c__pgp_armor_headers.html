@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/contrib__pgcrypto__pgp-pgsql_c__pgp_armor_headers.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/contrib/pgcrypto/pgp-pgsql.c.html#L915" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-pgsql_c__pgp_armor_headers.html&quot;}, '*');">pgp_armor_headers</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>contrib/pgcrypto/pgp-pgsql.c:915</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/contrib__pgcrypto.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/contrib__pgcrypto.html&quot;, &quot;source&quot;: &quot;source/contrib/pgcrypto/crypt-blowfish.c.html&quot;}, '*');"><code>module:contrib/pgcrypto</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>Datum pgp_armor_headers(PG_FUNCTION_ARGS)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>PG_FUNCTION_ARGS</code></li>
+<li>戻り値: <code>Datum</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 20)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: なし</li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/executor/execTuples.c.html#L2486" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execTuples_c__BuildTupleFromCStrings.html&quot;}, '*');"><code>BuildTupleFromCStrings</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/fmgr/funcapi.c.html#L275" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__funcapi_c__get_call_result_type.html&quot;}, '*');"><code>get_call_result_type</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/mb/mbutils.c.html#L686" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mb__mbutils_c__pg_any_to_server.html&quot;}, '*');"><code>pg_any_to_server</code></a>, <a class="wiki-source-link" href="../../source/contrib/pgcrypto/pgp-armor.c.html#L389" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-armor_c__pgp_extract_armor_headers.html&quot;}, '*');"><code>pgp_extract_armor_headers</code></a>, <a class="wiki-source-link" href="../../source/contrib/pgcrypto/px.c.html#L93" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__px_c__px_THROW_ERROR.html&quot;}, '*');"><code>px_THROW_ERROR</code></a>, <a class="wiki-source-link" href="../../source/src/backend/executor/execTuples.c.html#L2437" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execTuples_c__TupleDescGetAttInMetadata.html&quot;}, '*');"><code>TupleDescGetAttInMetadata</code></a></li>
+<li>呼び出し元サイト: なし</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/funcapi.h.html#L305" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/funcapi.h.html&quot;}, '*');"><code>SRF_IS_FIRSTCALL</code></a> at <code>contrib/pgcrypto/pgp-pgsql.c:926:6</code> (macro), <a class="wiki-source-link" href="../../source/src/include/fmgr.h.html#L318" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/fmgr.h.html&quot;}, '*');"><code>PG_GETARG_TEXT_PP</code></a> at <code>contrib/pgcrypto/pgp-pgsql.c:928:19</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/funcapi.h.html#L307" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/funcapi.h.html&quot;}, '*');"><code>SRF_FIRSTCALL_INIT</code></a> at <code>contrib/pgcrypto/pgp-pgsql.c:932:13</code> (macro), <a class="wiki-source-link" href="../../source/src/include/utils/palloc.h.html#L137" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__palloc_h__MemoryContextSwitchTo.html&quot;}, '*');"><code>MemoryContextSwitchTo</code></a> at <code>contrib/pgcrypto/pgp-pgsql.c:935:16</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/utils/fmgr/funcapi.c.html#L275" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__funcapi_c__get_call_result_type.html&quot;}, '*');"><code>get_call_result_type</code></a> at <code>contrib/pgcrypto/pgp-pgsql.c:938:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__fmgr__funcapi_c__get_call_result_type.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__funcapi_c__get_call_result_type.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/fmgr/funcapi.c.html#L275&quot;}, '*');"><code>symbol:src/backend/utils/fmgr/funcapi.c#get_call_result_type</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>elog</code></a> at <code>contrib/pgcrypto/pgp-pgsql.c:939:4</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/executor/execTuples.c.html#L2437" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execTuples_c__TupleDescGetAttInMetadata.html&quot;}, '*');"><code>TupleDescGetAttInMetadata</code></a> at <code>contrib/pgcrypto/pgp-pgsql.c:941:15</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__executor__execTuples_c__TupleDescGetAttInMetadata.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execTuples_c__TupleDescGetAttInMetadata.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/execTuples.c.html#L2437&quot;}, '*');"><code>symbol:src/backend/executor/execTuples.c#TupleDescGetAttInMetadata</code></a>), <code>palloc_object</code> at <code>contrib/pgcrypto/pgp-pgsql.c:944:11</code> (unresolved), <a class="wiki-source-link" href="../../source/contrib/pgcrypto/pgp-armor.c.html#L389" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-armor_c__pgp_extract_armor_headers.html&quot;}, '*');"><code>pgp_extract_armor_headers</code></a> at <code>contrib/pgcrypto/pgp-pgsql.c:946:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="contrib__pgcrypto__pgp-armor_c__pgp_extract_armor_headers.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-armor_c__pgp_extract_armor_headers.html&quot;, &quot;source&quot;: &quot;source/contrib/pgcrypto/pgp-armor.c.html#L389&quot;}, '*');"><code>symbol:contrib/pgcrypto/pgp-armor.c#pgp_extract_armor_headers</code></a>), <a class="wiki-source-link" href="../../source/src/include/varatt.h.html#L486" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__varatt_h__VARDATA_ANY.html&quot;}, '*');"><code>VARDATA_ANY</code></a> at <code>contrib/pgcrypto/pgp-pgsql.c:946:45</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/varatt.h.html#L472" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__varatt_h__VARSIZE_ANY_EXHDR.html&quot;}, '*');"><code>VARSIZE_ANY_EXHDR</code></a> at <code>contrib/pgcrypto/pgp-pgsql.c:947:11</code> (unresolved), <a class="wiki-source-link" href="../../source/contrib/pgcrypto/px.c.html#L93" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__px_c__px_THROW_ERROR.html&quot;}, '*');"><code>px_THROW_ERROR</code></a> at <code>contrib/pgcrypto/pgp-pgsql.c:951:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="contrib__pgcrypto__px_c__px_THROW_ERROR.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__px_c__px_THROW_ERROR.html&quot;, &quot;source&quot;: &quot;source/contrib/pgcrypto/px.c.html#L93&quot;}, '*');"><code>symbol:contrib/pgcrypto/px.c#px_THROW_ERROR</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/palloc.h.html#L137" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__palloc_h__MemoryContextSwitchTo.html&quot;}, '*');"><code>MemoryContextSwitchTo</code></a> at <code>contrib/pgcrypto/pgp-pgsql.c:953:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/funcapi.h.html#L309" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/funcapi.h.html&quot;}, '*');"><code>SRF_PERCALL_SETUP</code></a> at <code>contrib/pgcrypto/pgp-pgsql.c:957:12</code> (macro), <a class="wiki-source-link" href="../../source/src/include/funcapi.h.html#L329" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/funcapi.h.html&quot;}, '*');"><code>SRF_RETURN_DONE</code></a> at <code>contrib/pgcrypto/pgp-pgsql.c:961:3</code> (macro), <a class="wiki-source-link" href="../../source/src/backend/utils/mb/mbutils.c.html#L686" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mb__mbutils_c__pg_any_to_server.html&quot;}, '*');"><code>pg_any_to_server</code></a> at <code>contrib/pgcrypto/pgp-pgsql.c:970:15</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__mb__mbutils_c__pg_any_to_server.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mb__mbutils_c__pg_any_to_server.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/mb/mbutils.c.html#L686&quot;}, '*');"><code>symbol:src/backend/utils/mb/mbutils.c#pg_any_to_server</code></a>), <code>strlen</code> at <code>contrib/pgcrypto/pgp-pgsql.c:970:41</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/utils/mb/mbutils.c.html#L686" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mb__mbutils_c__pg_any_to_server.html&quot;}, '*');"><code>pg_any_to_server</code></a> at <code>contrib/pgcrypto/pgp-pgsql.c:971:15</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__mb__mbutils_c__pg_any_to_server.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mb__mbutils_c__pg_any_to_server.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/mb/mbutils.c.html#L686&quot;}, '*');"><code>symbol:src/backend/utils/mb/mbutils.c#pg_any_to_server</code></a>), <code>strlen</code> at <code>contrib/pgcrypto/pgp-pgsql.c:971:41</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/executor/execTuples.c.html#L2486" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execTuples_c__BuildTupleFromCStrings.html&quot;}, '*');"><code>BuildTupleFromCStrings</code></a> at <code>contrib/pgcrypto/pgp-pgsql.c:974:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__executor__execTuples_c__BuildTupleFromCStrings.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execTuples_c__BuildTupleFromCStrings.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/execTuples.c.html#L2486&quot;}, '*');"><code>symbol:src/backend/executor/execTuples.c#BuildTupleFromCStrings</code></a>), <a class="wiki-source-link" href="../../source/src/include/funcapi.h.html#L311" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/funcapi.h.html&quot;}, '*');"><code>SRF_RETURN_NEXT</code></a> at <code>contrib/pgcrypto/pgp-pgsql.c:975:3</code> (macro), <a class="wiki-source-link" href="../../source/src/include/funcapi.h.html#L229" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__funcapi_h__HeapTupleGetDatum.html&quot;}, '*');"><code>HeapTupleGetDatum</code></a> at <code>contrib/pgcrypto/pgp-pgsql.c:975:28</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/include/funcapi.h.html#L35" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__funcapi_h__AttInMetadata.html&quot;}, '*');"><code>AttInMetadata</code></a>, <code>Datum</code>, <code>descriptor</code>, <a class="wiki-source-link" href="../../source/src/include/funcapi.h.html#L57" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__funcapi_h__FuncCallContext.html&quot;}, '*');"><code>FuncCallContext</code></a>, <code>HeapTuple</code>, <code>MemoryContext</code>, <code>PG_FUNCTION_ARGS</code>, <a class="wiki-source-link" href="../../source/contrib/pgcrypto/pgp-pgsql.c.html#L908" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__pgcrypto__pgp-pgsql_c__pgp_armor_headers_state.html&quot;}, '*');"><code>pgp_armor_headers_state</code></a>, <code>state</code>, <a class="wiki-source-link" href="../../source/src/include/c.h.html#L795" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>text</code></a>, <code>TupleDesc</code>, <code>uint8</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>Datum
+pgp_armor_headers(PG_FUNCTION_ARGS)
+{
+	FuncCallContext *funcctx;
+	pgp_armor_headers_state *state;
+	char	   *utf8key;
+	char	   *utf8val;
+	HeapTuple	tuple;
+	TupleDesc	tupdesc;
+	AttInMetadata *attinmeta;
+
+	if (SRF_IS_FIRSTCALL())
+	{
+		text	   *data = PG_GETARG_TEXT_PP(0);
+		int			res;
+		MemoryContext oldcontext;
+
+		funcctx = SRF_FIRSTCALL_INIT();
+
+		/* we need the state allocated in the multi call context */
+		oldcontext = MemoryContextSwitchTo(funcctx-&gt;multi_call_memory_ctx);
+
+		/* Build a tuple descriptor for our result type */
+		if (get_call_result_type(fcinfo, NULL, &amp;tupdesc) != TYPEFUNC_COMPOSITE)
+			elog(ERROR, &quot;return type must be a row type&quot;);
+
+		attinmeta = TupleDescGetAttInMetadata(tupdesc);
+		funcctx-&gt;attinmeta = attinmeta;
+
+		state = palloc_object(pgp_armor_headers_state);
+
+		res = pgp_extract_armor_headers((uint8 *) VARDATA_ANY(data),
+										VARSIZE_ANY_EXHDR(data),
+										&amp;state-&gt;nheaders, &amp;state-&gt;keys,
+										&amp;state-&gt;values);
+		if (res &lt; 0)
+			px_THROW_ERROR(res);
+
+		MemoryContextSwitchTo(oldcontext);
+		funcctx-&gt;user_fctx = state;
+	}
+
+	funcctx = SRF_PERCALL_SETUP();
+	state = (pgp_armor_headers_state *) funcctx-&gt;user_fctx;
+
+	if (funcctx-&gt;call_cntr &gt;= state-&gt;nheaders)
+		SRF_RETURN_DONE(funcctx);
+	else
+	{
+		char	   *values[2];
+
+		/* we assume that the keys (and values) are in UTF-8. */
+		utf8key = state-&gt;keys[funcctx-&gt;call_cntr];
+		utf8val = state-&gt;values[funcctx-&gt;call_cntr];
+
+		values[0] = pg_any_to_server(utf8key, strlen(utf8key), PG_UTF8);
+		values[1] = pg_any_to_server(utf8val, strlen(utf8val), PG_UTF8);
+
+		/* build a tuple */
+		tuple = BuildTupleFromCStrings(funcctx-&gt;attinmeta, values);</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

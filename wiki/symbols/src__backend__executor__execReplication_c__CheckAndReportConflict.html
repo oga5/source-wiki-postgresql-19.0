@@ -1,0 +1,89 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__executor__execReplication_c__CheckAndReportConflict.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/executor/execReplication.c.html#L849" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execReplication_c__CheckAndReportConflict.html&quot;}, '*');">CheckAndReportConflict</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/executor/execReplication.c:849</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__executor.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__executor.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/execAmi.c.html&quot;}, '*');"><code>module:src/backend/executor</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static void CheckAndReportConflict(ResultRelInfo *resultRelInfo, EState *estate, ConflictType type, List *recheckIndexes, TupleTableSlot *searchslot, TupleTableSlot *remoteslot)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>ResultRelInfo *resultRelInfo</code>, <code>EState *estate</code>, <code>ConflictType type</code>, <code>List *recheckIndexes</code>, <code>TupleTableSlot *searchslot</code>, <code>TupleTableSlot *remoteslot</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 14)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/executor/execReplication.c.html#L889" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execReplication_c__ExecSimpleRelationInsert.html&quot;}, '*');"><code>ExecSimpleRelationInsert</code></a>, <a class="wiki-source-link" href="../../source/src/backend/executor/execReplication.c.html#L985" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execReplication_c__ExecSimpleRelationUpdate.html&quot;}, '*');"><code>ExecSimpleRelationUpdate</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/executor/execReplication.c.html#L795" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execReplication_c__FindConflictTuple.html&quot;}, '*');"><code>FindConflictTuple</code></a>, <a class="wiki-source-link" href="../../source/src/backend/replication/logical/conflict.c.html#L63" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__conflict_c__GetTupleTransactionInfo.html&quot;}, '*');"><code>GetTupleTransactionInfo</code></a>, <a class="wiki-source-link" href="../../source/src/backend/nodes/list.c.html#L338" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__list_c__lappend.html&quot;}, '*');"><code>lappend</code></a>, <a class="wiki-source-link" href="../../source/src/backend/nodes/list.c.html#L721" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__list_c__list_member_oid.html&quot;}, '*');"><code>list_member_oid</code></a>, <a class="wiki-source-link" href="../../source/src/backend/replication/logical/conflict.c.html#L104" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__conflict_c__ReportApplyConflict.html&quot;}, '*');"><code>ReportApplyConflict</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/executor/execReplication.c.html#L889" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execReplication_c__ExecSimpleRelationInsert.html&quot;}, '*');"><code>ExecSimpleRelationInsert</code></a> at <code>src/backend/executor/execReplication.c:962:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__executor__execReplication_c__CheckAndReportConflict.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execReplication_c__CheckAndReportConflict.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/execReplication.c.html#L849&quot;}, '*');"><code>symbol:src/backend/executor/execReplication.c#CheckAndReportConflict</code></a>), <a class="wiki-source-link" href="../../source/src/backend/executor/execReplication.c.html#L985" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execReplication_c__ExecSimpleRelationUpdate.html&quot;}, '*');"><code>ExecSimpleRelationUpdate</code></a> at <code>src/backend/executor/execReplication.c:1056:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__executor__execReplication_c__CheckAndReportConflict.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execReplication_c__CheckAndReportConflict.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/execReplication.c.html#L849&quot;}, '*');"><code>symbol:src/backend/executor/execReplication.c#CheckAndReportConflict</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L503" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/pg_list.h.html&quot;}, '*');"><code>foreach_oid</code></a> at <code>src/backend/executor/execReplication.c:858:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/nodes/list.c.html#L721" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__list_c__list_member_oid.html&quot;}, '*');"><code>list_member_oid</code></a> at <code>src/backend/executor/execReplication.c:860:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__list_c__list_member_oid.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__list_c__list_member_oid.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/list.c.html#L721&quot;}, '*');"><code>symbol:src/backend/nodes/list.c#list_member_oid</code></a>), <a class="wiki-source-link" href="../../source/src/backend/executor/execReplication.c.html#L795" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execReplication_c__FindConflictTuple.html&quot;}, '*');"><code>FindConflictTuple</code></a> at <code>src/backend/executor/execReplication.c:861:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__executor__execReplication_c__FindConflictTuple.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execReplication_c__FindConflictTuple.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/execReplication.c.html#L795&quot;}, '*');"><code>symbol:src/backend/executor/execReplication.c#FindConflictTuple</code></a>), <code>palloc0_object</code> at <code>src/backend/executor/execReplication.c:864:39</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/replication/logical/conflict.c.html#L63" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__conflict_c__GetTupleTransactionInfo.html&quot;}, '*');"><code>GetTupleTransactionInfo</code></a> at <code>src/backend/executor/execReplication.c:869:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__replication__logical__conflict_c__GetTupleTransactionInfo.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__conflict_c__GetTupleTransactionInfo.html&quot;, &quot;source&quot;: &quot;source/src/backend/replication/logical/conflict.c.html#L63&quot;}, '*');"><code>symbol:src/backend/replication/logical/conflict.c#GetTupleTransactionInfo</code></a>), <a class="wiki-source-link" href="../../source/src/backend/nodes/list.c.html#L338" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__list_c__lappend.html&quot;}, '*');"><code>lappend</code></a> at <code>src/backend/executor/execReplication.c:872:21</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__list_c__lappend.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__list_c__lappend.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/list.c.html#L338&quot;}, '*');"><code>symbol:src/backend/nodes/list.c#lappend</code></a>), <a class="wiki-source-link" href="../../source/src/backend/replication/logical/conflict.c.html#L104" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__conflict_c__ReportApplyConflict.html&quot;}, '*');"><code>ReportApplyConflict</code></a> at <code>src/backend/executor/execReplication.c:878:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__replication__logical__conflict_c__ReportApplyConflict.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__conflict_c__ReportApplyConflict.html&quot;, &quot;source&quot;: &quot;source/src/backend/replication/logical/conflict.c.html#L104&quot;}, '*');"><code>symbol:src/backend/replication/logical/conflict.c#ReportApplyConflict</code></a>), <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L151" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pg_list_h__list_length.html&quot;}, '*');"><code>list_length</code></a> at <code>src/backend/executor/execReplication.c:879:8</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/include/replication/conflict.h.html#L69" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__replication__conflict_h__ConflictTupleInfo.html&quot;}, '*');"><code>ConflictTupleInfo</code></a>, <a class="wiki-source-link" href="../../source/src/include/replication/conflict.h.html#L31" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__replication__conflict_h__ConflictType.html&quot;}, '*');"><code>ConflictType</code></a>, <code>EState</code>, <code>List</code>, <code>ResultRelInfo</code>, <code>TupleTableSlot</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>static void
+CheckAndReportConflict(ResultRelInfo *resultRelInfo, EState *estate,
+					   ConflictType type, List *recheckIndexes,
+					   TupleTableSlot *searchslot, TupleTableSlot *remoteslot)
+{
+	List	   *conflicttuples = NIL;
+	TupleTableSlot *conflictslot;
+
+	/* Check all the unique indexes for conflicts */
+	foreach_oid(uniqueidx, resultRelInfo-&gt;ri_onConflictArbiterIndexes)
+	{
+		if (list_member_oid(recheckIndexes, uniqueidx) &amp;&amp;
+			FindConflictTuple(resultRelInfo, estate, uniqueidx, remoteslot,
+							  &amp;conflictslot))
+		{
+			ConflictTupleInfo *conflicttuple = palloc0_object(ConflictTupleInfo);
+
+			conflicttuple-&gt;slot = conflictslot;
+			conflicttuple-&gt;indexoid = uniqueidx;
+
+			GetTupleTransactionInfo(conflictslot, &amp;conflicttuple-&gt;xmin,
+									&amp;conflicttuple-&gt;origin, &amp;conflicttuple-&gt;ts);
+
+			conflicttuples = lappend(conflicttuples, conflicttuple);
+		}
+	}
+
+	/* Report the conflict, if found */
+	if (conflicttuples)
+		ReportApplyConflict(estate, resultRelInfo, ERROR,
+							list_length(conflicttuples) &gt; 1 ? CT_MULTIPLE_UNIQUE_CONFLICTS : type,
+							searchslot, remoteslot, conflicttuples);
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

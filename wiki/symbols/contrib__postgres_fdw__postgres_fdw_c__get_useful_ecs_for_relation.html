@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/contrib__postgres_fdw__postgres_fdw_c__get_useful_ecs_for_relation.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/contrib/postgres_fdw/postgres_fdw.c.html#L907" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__postgres_fdw_c__get_useful_ecs_for_relation.html&quot;}, '*');">get_useful_ecs_for_relation</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>contrib/postgres_fdw/postgres_fdw.c:907</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/contrib__postgres_fdw.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/contrib__postgres_fdw.html&quot;, &quot;source&quot;: &quot;source/contrib/postgres_fdw/connection.c.html&quot;}, '*');"><code>module:contrib/postgres_fdw</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static List * get_useful_ecs_for_relation(PlannerInfo *root, RelOptInfo *rel)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>PlannerInfo *root</code>, <code>RelOptInfo *rel</code></li>
+<li>戻り値: <code>List *</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 21)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <code>get_useful_pathkeys_for_relation</code></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/nodes/bitmapset.c.html#L574" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_overlap.html&quot;}, '*');"><code>bms_overlap</code></a>, <a class="wiki-source-link" href="../../source/src/backend/optimizer/path/equivclass.c.html#L3586" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__eclass_useful_for_merging.html&quot;}, '*');"><code>eclass_useful_for_merging</code></a>, <a class="wiki-source-link" href="../../source/src/backend/nodes/list.c.html#L338" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__list_c__lappend.html&quot;}, '*');"><code>lappend</code></a>, <a class="wiki-source-link" href="../../source/src/backend/nodes/list.c.html#L1355" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__list_c__list_append_unique_ptr.html&quot;}, '*');"><code>list_append_unique_ptr</code></a>, <a class="wiki-source-link" href="../../source/src/backend/optimizer/path/pathkeys.c.html#L1517" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__pathkeys_c__update_mergeclause_eclasses.html&quot;}, '*');"><code>update_mergeclause_eclasses</code></a></li>
+<li>呼び出し元サイト: <code>get_useful_pathkeys_for_relation</code> at <code>contrib/postgres_fdw/postgres_fdw.c:1059:23</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="contrib__postgres_fdw__postgres_fdw_c__get_useful_ecs_for_relation.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__postgres_fdw_c__get_useful_ecs_for_relation.html&quot;, &quot;source&quot;: &quot;source/contrib/postgres_fdw/postgres_fdw.c.html#L907&quot;}, '*');"><code>symbol:contrib/postgres_fdw/postgres_fdw.c#get_useful_ecs_for_relation</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L405" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/pg_list.h.html&quot;}, '*');"><code>foreach</code></a> at <code>contrib/postgres_fdw/postgres_fdw.c:920:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L172" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/pg_list.h.html&quot;}, '*');"><code>lfirst</code></a> at <code>contrib/postgres_fdw/postgres_fdw.c:922:52</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/optimizer/path/equivclass.c.html#L3586" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__eclass_useful_for_merging.html&quot;}, '*');"><code>eclass_useful_for_merging</code></a> at <code>contrib/postgres_fdw/postgres_fdw.c:924:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__path__equivclass_c__eclass_useful_for_merging.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__eclass_useful_for_merging.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/path/equivclass.c.html#L3586&quot;}, '*');"><code>symbol:src/backend/optimizer/path/equivclass.c#eclass_useful_for_merging</code></a>), <a class="wiki-source-link" href="../../source/src/backend/nodes/list.c.html#L338" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__list_c__lappend.html&quot;}, '*');"><code>lappend</code></a> at <code>contrib/postgres_fdw/postgres_fdw.c:925:26</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__list_c__lappend.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__list_c__lappend.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/list.c.html#L338&quot;}, '*');"><code>symbol:src/backend/nodes/list.c#lappend</code></a>), <a class="wiki-source-link" href="../../source/src/include/nodes/pathnodes.h.html#L1007" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/pathnodes.h.html&quot;}, '*');"><code>IS_OTHER_REL</code></a> at <code>contrib/postgres_fdw/postgres_fdw.c:938:6</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>contrib/postgres_fdw/postgres_fdw.c:940:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/nodes/bitmapset.h.html#L118" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/bitmapset.h.html&quot;}, '*');"><code>bms_is_empty</code></a> at <code>contrib/postgres_fdw/postgres_fdw.c:940:11</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L405" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/pg_list.h.html&quot;}, '*');"><code>foreach</code></a> at <code>contrib/postgres_fdw/postgres_fdw.c:947:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L172" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/pg_list.h.html&quot;}, '*');"><code>lfirst</code></a> at <code>contrib/postgres_fdw/postgres_fdw.c:949:49</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/optimizer/path/pathkeys.c.html#L1517" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__pathkeys_c__update_mergeclause_eclasses.html&quot;}, '*');"><code>update_mergeclause_eclasses</code></a> at <code>contrib/postgres_fdw/postgres_fdw.c:956:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__path__pathkeys_c__update_mergeclause_eclasses.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__pathkeys_c__update_mergeclause_eclasses.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/path/pathkeys.c.html#L1517&quot;}, '*');"><code>symbol:src/backend/optimizer/path/pathkeys.c#update_mergeclause_eclasses</code></a>), <a class="wiki-source-link" href="../../source/src/backend/nodes/bitmapset.c.html#L574" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_overlap.html&quot;}, '*');"><code>bms_overlap</code></a> at <code>contrib/postgres_fdw/postgres_fdw.c:983:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__bitmapset_c__bms_overlap.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_overlap.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/bitmapset.c.html#L574&quot;}, '*');"><code>symbol:src/backend/nodes/bitmapset.c#bms_overlap</code></a>), <a class="wiki-source-link" href="../../source/src/backend/nodes/list.c.html#L1355" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__list_c__list_append_unique_ptr.html&quot;}, '*');"><code>list_append_unique_ptr</code></a> at <code>contrib/postgres_fdw/postgres_fdw.c:984:25</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__list_c__list_append_unique_ptr.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__list_c__list_append_unique_ptr.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/list.c.html#L1355&quot;}, '*');"><code>symbol:src/backend/nodes/list.c#list_append_unique_ptr</code></a>), <a class="wiki-source-link" href="../../source/src/backend/nodes/bitmapset.c.html#L574" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_overlap.html&quot;}, '*');"><code>bms_overlap</code></a> at <code>contrib/postgres_fdw/postgres_fdw.c:986:12</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__bitmapset_c__bms_overlap.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_overlap.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/bitmapset.c.html#L574&quot;}, '*');"><code>symbol:src/backend/nodes/bitmapset.c#bms_overlap</code></a>), <a class="wiki-source-link" href="../../source/src/backend/nodes/list.c.html#L1355" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__list_c__list_append_unique_ptr.html&quot;}, '*');"><code>list_append_unique_ptr</code></a> at <code>contrib/postgres_fdw/postgres_fdw.c:987:25</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__list_c__list_append_unique_ptr.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__list_c__list_append_unique_ptr.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/list.c.html#L1355&quot;}, '*');"><code>symbol:src/backend/nodes/list.c#list_append_unique_ptr</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/include/nodes/pathnodes.h.html#L1656" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__EquivalenceClass.html&quot;}, '*');"><code>EquivalenceClass</code></a>, <code>List</code>, <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pg_list_h__ListCell.html&quot;}, '*');"><code>ListCell</code></a>, <code>PlannerInfo</code>, <a class="wiki-source-link" href="../../source/src/include/nodes/pathnodes.h.html#L103" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/pathnodes.h.html&quot;}, '*');"><code>Relids</code></a>, <code>RelOptInfo</code>, <a class="wiki-source-link" href="../../source/src/include/nodes/pathnodes.h.html#L2915" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__RestrictInfo.html&quot;}, '*');"><code>RestrictInfo</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static List *
+get_useful_ecs_for_relation(PlannerInfo *root, RelOptInfo *rel)
+{
+	List	   *useful_eclass_list = NIL;
+	ListCell   *lc;
+	Relids		relids;
+
+	/*
+	 * First, consider whether any active EC is potentially useful for a merge
+	 * join against this relation.
+	 */
+	if (rel-&gt;has_eclass_joins)
+	{
+		foreach(lc, root-&gt;eq_classes)
+		{
+			EquivalenceClass *cur_ec = (EquivalenceClass *) lfirst(lc);
+
+			if (eclass_useful_for_merging(root, cur_ec, rel))
+				useful_eclass_list = lappend(useful_eclass_list, cur_ec);
+		}
+	}
+
+	/*
+	 * Next, consider whether there are any non-EC derivable join clauses that
+	 * are merge-joinable.  If the joininfo list is empty, we can exit
+	 * quickly.
+	 */
+	if (rel-&gt;joininfo == NIL)
+		return useful_eclass_list;
+
+	/* If this is a child rel, we must use the topmost parent rel to search. */
+	if (IS_OTHER_REL(rel))
+	{
+		Assert(!bms_is_empty(rel-&gt;top_parent_relids));
+		relids = rel-&gt;top_parent_relids;
+	}
+	else
+		relids = rel-&gt;relids;
+
+	/* Check each join clause in turn. */
+	foreach(lc, rel-&gt;joininfo)
+	{
+		RestrictInfo *restrictinfo = (RestrictInfo *) lfirst(lc);
+
+		/* Consider only mergejoinable clauses */
+		if (restrictinfo-&gt;mergeopfamilies == NIL)
+			continue;
+
+		/* Make sure we&#x27;ve got canonical ECs. */
+		update_mergeclause_eclasses(root, restrictinfo);
+
+		/*
+		 * restrictinfo-&gt;mergeopfamilies != NIL is sufficient to guarantee
+		 * that left_ec and right_ec will be initialized, per comments in
+		 * distribute_qual_to_rels.
+		 *
+		 * We want to identify which side of this merge-joinable clause
+		 * contains columns from the relation produced by this RelOptInfo. We
+		 * test for overlap, not containment, because there could be extra
+		 * relations on either side.  For example, suppose we&#x27;ve got something</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

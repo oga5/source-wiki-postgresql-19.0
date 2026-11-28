@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__utils__mmgr__mcxt_c__MemoryContextAllocAligned.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/utils/mmgr/mcxt.c.html#L1484" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__mcxt_c__MemoryContextAllocAligned.html&quot;}, '*');">MemoryContextAllocAligned</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/utils/mmgr/mcxt.c:1484</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__utils__mmgr.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__utils__mmgr.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/mmgr/alignedalloc.c.html&quot;}, '*');"><code>module:src/backend/utils/mmgr</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>void * MemoryContextAllocAligned(MemoryContext context, Size size, Size alignto, int flags)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>MemoryContext context</code>, <code>Size size</code>, <code>Size alignto</code>, <code>int flags</code></li>
+<li>戻り値: <code>void *</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 18)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/utils/mmgr/alignedalloc.c.html#L69" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__alignedalloc_c__AlignedAllocRealloc.html&quot;}, '*');"><code>AlignedAllocRealloc</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/buffer/localbuf.c.html#L924" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__localbuf_c__GetLocalBufferStorage.html&quot;}, '*');"><code>GetLocalBufferStorage</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/mmgr/mcxt.c.html#L1615" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__mcxt_c__palloc_aligned.html&quot;}, '*');"><code>palloc_aligned</code></a>, <a class="wiki-source-link" href="../../source/src/backend/storage/smgr/bulk_write.c.html#L346" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__smgr__bulk_write_c__smgr_bulk_get_buf.html&quot;}, '*');"><code>smgr_bulk_get_buf</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/utils/mmgr/mcxt.c.html#L1291" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__mcxt_c__MemoryContextAllocExtended.html&quot;}, '*');"><code>MemoryContextAllocExtended</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/storage/buffer/localbuf.c.html#L924" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__localbuf_c__GetLocalBufferStorage.html&quot;}, '*');"><code>GetLocalBufferStorage</code></a> at <code>src/backend/storage/buffer/localbuf.c:961:15</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__mmgr__mcxt_c__MemoryContextAllocAligned.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__mcxt_c__MemoryContextAllocAligned.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/mmgr/mcxt.c.html#L1484&quot;}, '*');"><code>symbol:src/backend/utils/mmgr/mcxt.c#MemoryContextAllocAligned</code></a>), <a class="wiki-source-link" href="../../source/src/backend/storage/smgr/bulk_write.c.html#L346" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__smgr__bulk_write_c__smgr_bulk_get_buf.html&quot;}, '*');"><code>smgr_bulk_get_buf</code></a> at <code>src/backend/storage/smgr/bulk_write.c:349:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__mmgr__mcxt_c__MemoryContextAllocAligned.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__mcxt_c__MemoryContextAllocAligned.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/mmgr/mcxt.c.html#L1484&quot;}, '*');"><code>symbol:src/backend/utils/mmgr/mcxt.c#MemoryContextAllocAligned</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/mmgr/alignedalloc.c.html#L69" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__alignedalloc_c__AlignedAllocRealloc.html&quot;}, '*');"><code>AlignedAllocRealloc</code></a> at <code>src/backend/utils/mmgr/alignedalloc.c:116:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__mmgr__mcxt_c__MemoryContextAllocAligned.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__mcxt_c__MemoryContextAllocAligned.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/mmgr/mcxt.c.html#L1484&quot;}, '*');"><code>symbol:src/backend/utils/mmgr/mcxt.c#MemoryContextAllocAligned</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/mmgr/mcxt.c.html#L1615" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__mcxt_c__palloc_aligned.html&quot;}, '*');"><code>palloc_aligned</code></a> at <code>src/backend/utils/mmgr/mcxt.c:1618:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__mmgr__mcxt_c__MemoryContextAllocAligned.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__mcxt_c__MemoryContextAllocAligned.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/mmgr/mcxt.c.html#L1484&quot;}, '*');"><code>symbol:src/backend/utils/mmgr/mcxt.c#MemoryContextAllocAligned</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/utils/mmgr/mcxt.c:1500:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/utils/mmgr/mcxt.c:1503:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L442" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>unlikely</code></a> at <code>src/backend/utils/mmgr/mcxt.c:1509:6</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/utils/mmgr/mcxt.c.html#L1291" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__mcxt_c__MemoryContextAllocExtended.html&quot;}, '*');"><code>MemoryContextAllocExtended</code></a> at <code>src/backend/utils/mmgr/mcxt.c:1510:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__mmgr__mcxt_c__MemoryContextAllocExtended.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__mcxt_c__MemoryContextAllocExtended.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/mmgr/mcxt.c.html#L1291&quot;}, '*');"><code>symbol:src/backend/utils/mmgr/mcxt.c#MemoryContextAllocExtended</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/memutils_internal.h.html#L104" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/memutils_internal.h.html&quot;}, '*');"><code>PallocAlignedExtraBytes</code></a> at <code>src/backend/utils/mmgr/mcxt.c:1529:22</code> (macro), <a class="wiki-source-link" href="../../source/src/backend/utils/mmgr/mcxt.c.html#L1291" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__mcxt_c__MemoryContextAllocExtended.html&quot;}, '*');"><code>MemoryContextAllocExtended</code></a> at <code>src/backend/utils/mmgr/mcxt.c:1541:14</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__mmgr__mcxt_c__MemoryContextAllocExtended.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__mcxt_c__MemoryContextAllocExtended.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/mmgr/mcxt.c.html#L1291&quot;}, '*');"><code>symbol:src/backend/utils/mmgr/mcxt.c#MemoryContextAllocExtended</code></a>), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L442" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>unlikely</code></a> at <code>src/backend/utils/mmgr/mcxt.c:1544:6</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/utils/mmgr/mcxt.c:1547:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L895" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>TYPEALIGN</code></a> at <code>src/backend/utils/mmgr/mcxt.c:1552:21</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/memutils_memorychunk.h.html#L135" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/memutils_memorychunk.h.html&quot;}, '*');"><code>PointerGetMemoryChunk</code></a> at <code>src/backend/utils/mmgr/mcxt.c:1555:17</code> (macro), <a class="wiki-source-link" href="../../source/src/include/utils/memutils_memorychunk.h.html#L168" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__memutils_memorychunk_h__MemoryChunkSetHdrMask.html&quot;}, '*');"><code>MemoryChunkSetHdrMask</code></a> at <code>src/backend/utils/mmgr/mcxt.c:1567:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/utils/mmgr/mcxt.c:1571:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L895" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>TYPEALIGN</code></a> at <code>src/backend/utils/mmgr/mcxt.c:1571:18</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/memdebug.h.html#L51" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__memdebug_h__set_sentinel.html&quot;}, '*');"><code>set_sentinel</code></a> at <code>src/backend/utils/mmgr/mcxt.c:1576:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/memdebug.h.html#L30" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/memdebug.h.html&quot;}, '*');"><code>VALGRIND_MEMPOOL_FREE</code></a> at <code>src/backend/utils/mmgr/mcxt.c:1590:2</code> (macro), <a class="wiki-source-link" href="../../source/src/include/utils/memdebug.h.html#L29" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/memdebug.h.html&quot;}, '*');"><code>VALGRIND_MEMPOOL_ALLOC</code></a> at <code>src/backend/utils/mmgr/mcxt.c:1591:2</code> (macro), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L1146" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>MemSetAligned</code></a> at <code>src/backend/utils/mmgr/mcxt.c:1595:3</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/include/utils/memutils_memorychunk.h.html#L124" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__memutils_memorychunk_h__MemoryChunk.html&quot;}, '*');"><code>MemoryChunk</code></a>, <code>MemoryContext</code>, <code>Size</code>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__when.html&quot;}, '*');"><code>when</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>void *
+MemoryContextAllocAligned(MemoryContext context,
+						  Size size, Size alignto, int flags)
+{
+	MemoryChunk *alignedchunk;
+	Size		alloc_size;
+	void	   *unaligned;
+	void	   *aligned;
+
+	/*
+	 * Restrict alignto to ensure that it can fit into the &quot;value&quot; field of
+	 * the redirection MemoryChunk, and that the distance back to the start of
+	 * the unaligned chunk will fit into the space available for that.  This
+	 * isn&#x27;t a limitation in practice, since it wouldn&#x27;t make much sense to
+	 * waste that much space.
+	 */
+	Assert(alignto &lt; (128 * 1024 * 1024));
+
+	/* ensure alignto is a power of 2 */
+	Assert((alignto &amp; (alignto - 1)) == 0);
+
+	/*
+	 * If the alignment requirements are less than what we already guarantee
+	 * then just use the standard allocation function.
+	 */
+	if (unlikely(alignto &lt;= MAXIMUM_ALIGNOF))
+		return MemoryContextAllocExtended(context, size, flags);
+
+	/*
+	 * We implement aligned pointers by simply allocating enough memory for
+	 * the requested size plus the alignment and an additional &quot;redirection&quot;
+	 * MemoryChunk.  This additional MemoryChunk is required for operations
+	 * such as pfree when used on the pointer returned by this function.  We
+	 * use this redirection MemoryChunk in order to find the pointer to the
+	 * memory that was returned by the MemoryContextAllocExtended call below.
+	 * We do that by &quot;borrowing&quot; the block offset field and instead of using
+	 * that to find the offset into the owning block, we use it to find the
+	 * original allocated address.
+	 *
+	 * Here we must allocate enough extra memory so that we can still align
+	 * the pointer returned by MemoryContextAllocExtended and also have enough
+	 * space for the redirection MemoryChunk.  Since allocations will already
+	 * be at least aligned by MAXIMUM_ALIGNOF, we can subtract that amount
+	 * from the allocation size to save a little memory.
+	 */
+	alloc_size = size + PallocAlignedExtraBytes(alignto);
+
+#ifdef MEMORY_CONTEXT_CHECKING
+	/* ensure there&#x27;s space for a sentinel byte */
+	alloc_size += 1;
+#endif
+
+	/*
+	 * Perform the actual allocation, but do not pass down MCXT_ALLOC_ZERO.
+	 * This ensures that wasted bytes beyond the aligned chunk do not become
+	 * DEFINED.
+	 */
+	unaligned = MemoryContextAllocExtended(context, alloc_size,
+										   flags &amp; ~MCXT_ALLOC_ZERO);
+</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

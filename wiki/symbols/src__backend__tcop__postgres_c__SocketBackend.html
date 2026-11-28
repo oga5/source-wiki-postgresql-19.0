@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__tcop__postgres_c__SocketBackend.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/tcop/postgres.c.html#L364" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__SocketBackend.html&quot;}, '*');">SocketBackend</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/tcop/postgres.c:364</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__tcop.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__tcop.html&quot;, &quot;source&quot;: &quot;source/src/backend/tcop/backend_startup.c.html&quot;}, '*');"><code>module:src/backend/tcop</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static int SocketBackend(StringInfo inBuf)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>StringInfo inBuf</code></li>
+<li>戻り値: <code>int</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 21)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/tcop/postgres.c.html#L492" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__ReadCommand.html&quot;}, '*');"><code>ReadCommand</code></a></li>
+<li>呼び出し先: <code>errcode</code>, <code>errmsg</code>, <a class="wiki-source-link" href="../../source/src/backend/utils/error/elog.c.html#L1355" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg_internal.html&quot;}, '*');"><code>errmsg_internal</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/transam/xact.c.html#L389" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xact_c__IsTransactionState.html&quot;}, '*');"><code>IsTransactionState</code></a>, <a class="wiki-source-link" href="../../source/src/backend/libpq/pqcomm.c.html#L963" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__pq_getbyte.html&quot;}, '*');"><code>pq_getbyte</code></a>, <a class="wiki-source-link" href="../../source/src/backend/libpq/pqcomm.c.html#L1203" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__pq_getmessage.html&quot;}, '*');"><code>pq_getmessage</code></a>, <a class="wiki-source-link" href="../../source/src/backend/libpq/pqcomm.c.html#L1141" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__pq_startmsgread.html&quot;}, '*');"><code>pq_startmsgread</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/tcop/postgres.c.html#L492" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__ReadCommand.html&quot;}, '*');"><code>ReadCommand</code></a> at <code>src/backend/tcop/postgres.c:498:12</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__tcop__postgres_c__SocketBackend.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__SocketBackend.html&quot;, &quot;source&quot;: &quot;source/src/backend/tcop/postgres.c.html#L364&quot;}, '*');"><code>symbol:src/backend/tcop/postgres.c#SocketBackend</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/miscadmin.h.html#L144" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/miscadmin.h.html&quot;}, '*');"><code>HOLD_CANCEL_INTERRUPTS</code></a> at <code>src/backend/tcop/postgres.c:373:2</code> (macro), <a class="wiki-source-link" href="../../source/src/backend/libpq/pqcomm.c.html#L1141" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__pq_startmsgread.html&quot;}, '*');"><code>pq_startmsgread</code></a> at <code>src/backend/tcop/postgres.c:374:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__libpq__pqcomm_c__pq_startmsgread.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__pq_startmsgread.html&quot;, &quot;source&quot;: &quot;source/src/backend/libpq/pqcomm.c.html#L1141&quot;}, '*');"><code>symbol:src/backend/libpq/pqcomm.c#pq_startmsgread</code></a>), <a class="wiki-source-link" href="../../source/src/backend/libpq/pqcomm.c.html#L963" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__pq_getbyte.html&quot;}, '*');"><code>pq_getbyte</code></a> at <code>src/backend/tcop/postgres.c:375:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__libpq__pqcomm_c__pq_getbyte.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__pq_getbyte.html&quot;, &quot;source&quot;: &quot;source/src/backend/libpq/pqcomm.c.html#L963&quot;}, '*');"><code>symbol:src/backend/libpq/pqcomm.c#pq_getbyte</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/transam/xact.c.html#L389" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xact_c__IsTransactionState.html&quot;}, '*');"><code>IsTransactionState</code></a> at <code>src/backend/tcop/postgres.c:379:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__transam__xact_c__IsTransactionState.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xact_c__IsTransactionState.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/xact.c.html#L389&quot;}, '*');"><code>symbol:src/backend/access/transam/xact.c#IsTransactionState</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/tcop/postgres.c:380:4</code> (unresolved), <code>errcode</code> at <code>src/backend/tcop/postgres.c:381:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/backend/tcop/postgres.c:382:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/tcop/postgres.c:391:4</code> (unresolved), <code>errcode</code> at <code>src/backend/tcop/postgres.c:392:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/error/elog.c.html#L1355" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg_internal.html&quot;}, '*');"><code>errmsg_internal</code></a> at <code>src/backend/tcop/postgres.c:393:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg_internal.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg_internal.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1355&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg_internal</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/tcop/postgres.c:466:4</code> (unresolved), <code>errcode</code> at <code>src/backend/tcop/postgres.c:467:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/backend/tcop/postgres.c:468:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/backend/libpq/pqcomm.c.html#L1203" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__pq_getmessage.html&quot;}, '*');"><code>pq_getmessage</code></a> at <code>src/backend/tcop/postgres.c:478:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__libpq__pqcomm_c__pq_getmessage.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__pqcomm_c__pq_getmessage.html&quot;, &quot;source&quot;: &quot;source/src/backend/libpq/pqcomm.c.html#L1203&quot;}, '*');"><code>symbol:src/backend/libpq/pqcomm.c#pq_getmessage</code></a>), <a class="wiki-source-link" href="../../source/src/include/miscadmin.h.html#L146" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/miscadmin.h.html&quot;}, '*');"><code>RESUME_CANCEL_INTERRUPTS</code></a> at <code>src/backend/tcop/postgres.c:480:2</code> (macro)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/interfaces/ecpg/ecpglib/ecpglib_extern.h.html#L101" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__ecpglib__ecpglib_extern_h__connection.html&quot;}, '*');"><code>connection</code></a>, <code>StringInfo</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>static int
+SocketBackend(StringInfo inBuf)
+{
+	int			qtype;
+	int			maxmsglen;
+
+	/*
+	 * Get message type code from the frontend.
+	 */
+	HOLD_CANCEL_INTERRUPTS();
+	pq_startmsgread();
+	qtype = pq_getbyte();
+
+	if (qtype == EOF)			/* frontend disconnected */
+	{
+		if (IsTransactionState())
+			ereport(COMMERROR,
+					(errcode(ERRCODE_CONNECTION_FAILURE),
+					 errmsg(&quot;unexpected EOF on client connection with an open transaction&quot;)));
+		else
+		{
+			/*
+			 * Can&#x27;t send DEBUG log messages to client at this point. Since
+			 * we&#x27;re disconnecting right away, we don&#x27;t need to restore
+			 * whereToSendOutput.
+			 */
+			whereToSendOutput = DestNone;
+			ereport(DEBUG1,
+					(errcode(ERRCODE_CONNECTION_DOES_NOT_EXIST),
+					 errmsg_internal(&quot;unexpected EOF on client connection&quot;)));
+		}
+		return qtype;
+	}
+
+	/*
+	 * Validate message type code before trying to read body; if we have lost
+	 * sync, better to say &quot;command unknown&quot; than to run out of memory because
+	 * we used garbage as a length word.  We can also select a type-dependent
+	 * limit on what a sane length word could be.  (The limit could be chosen
+	 * more granularly, but it&#x27;s not clear it&#x27;s worth fussing over.)
+	 *
+	 * This also gives us a place to set the doing_extended_query_message flag
+	 * as soon as possible.
+	 */
+	switch (qtype)
+	{
+		case PqMsg_Query:
+			maxmsglen = PQ_LARGE_MESSAGE_LIMIT;
+			doing_extended_query_message = false;
+			break;
+
+		case PqMsg_FunctionCall:
+			maxmsglen = PQ_LARGE_MESSAGE_LIMIT;
+			doing_extended_query_message = false;
+			break;
+
+		case PqMsg_Terminate:
+			maxmsglen = PQ_SMALL_MESSAGE_LIMIT;
+			doing_extended_query_message = false;
+			ignore_till_sync = false;</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

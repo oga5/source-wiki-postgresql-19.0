@@ -1,0 +1,113 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__commands__tablecmds_c__SetIndexStorageProperties.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L9785" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__SetIndexStorageProperties.html&quot;}, '*');">SetIndexStorageProperties</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/commands/tablecmds.c:9785</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__commands.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__commands.html&quot;, &quot;source&quot;: &quot;source/src/backend/commands/aggregatecmds.c.html&quot;}, '*');"><code>module:src/backend/commands</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static void SetIndexStorageProperties(Relation rel, Relation attrelation, AttrNumber attnum, bool setstorage, char newstorage, bool setcompression, char newcompression, LOCKMODE lockmode)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>Relation rel</code>, <code>Relation attrelation</code>, <code>AttrNumber attnum</code>, <code>bool setstorage</code>, <code>char newstorage</code>, <code>bool setcompression</code>, <code>char newcompression</code>, <code>LOCKMODE lockmode</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 27)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L20066" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__ATExecSetCompression.html&quot;}, '*');"><code>ATExecSetCompression</code></a>, <a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L9848" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__ATExecSetStorage.html&quot;}, '*');"><code>ATExecSetStorage</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/catalog/indexing.c.html#L312" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__indexing_c__CatalogTupleUpdate.html&quot;}, '*');"><code>CatalogTupleUpdate</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/common/heaptuple.c.html#L2098" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_freetuple.html&quot;}, '*');"><code>heap_freetuple</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/index/indexam.c.html#L177" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__index__indexam_c__index_close.html&quot;}, '*');"><code>index_close</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/index/indexam.c.html#L133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__index__indexam_c__index_open.html&quot;}, '*');"><code>index_open</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/cache/relcache.c.html#L4891" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__relcache_c__RelationGetIndexList.html&quot;}, '*');"><code>RelationGetIndexList</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/cache/syscache.c.html#L561" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__SearchSysCacheCopyAttNum.html&quot;}, '*');"><code>SearchSysCacheCopyAttNum</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L9848" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__ATExecSetStorage.html&quot;}, '*');"><code>ATExecSetStorage</code></a> at <code>src/backend/commands/tablecmds.c:9887:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__commands__tablecmds_c__SetIndexStorageProperties.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__SetIndexStorageProperties.html&quot;, &quot;source&quot;: &quot;source/src/backend/commands/tablecmds.c.html#L9785&quot;}, '*');"><code>symbol:src/backend/commands/tablecmds.c#SetIndexStorageProperties</code></a>), <a class="wiki-source-link" href="../../source/src/backend/commands/tablecmds.c.html#L20066" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__ATExecSetCompression.html&quot;}, '*');"><code>ATExecSetCompression</code></a> at <code>src/backend/commands/tablecmds.c:20118:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__commands__tablecmds_c__SetIndexStorageProperties.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__commands__tablecmds_c__SetIndexStorageProperties.html&quot;, &quot;source&quot;: &quot;source/src/backend/commands/tablecmds.c.html#L9785&quot;}, '*');"><code>symbol:src/backend/commands/tablecmds.c#SetIndexStorageProperties</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L405" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/pg_list.h.html&quot;}, '*');"><code>foreach</code></a> at <code>src/backend/commands/tablecmds.c:9794:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/utils/cache/relcache.c.html#L4891" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__relcache_c__RelationGetIndexList.html&quot;}, '*');"><code>RelationGetIndexList</code></a> at <code>src/backend/commands/tablecmds.c:9794:14</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__cache__relcache_c__RelationGetIndexList.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__relcache_c__RelationGetIndexList.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/cache/relcache.c.html#L4891&quot;}, '*');"><code>symbol:src/backend/utils/cache/relcache.c#RelationGetIndexList</code></a>), <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L174" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/pg_list.h.html&quot;}, '*');"><code>lfirst_oid</code></a> at <code>src/backend/commands/tablecmds.c:9796:20</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/access/index/indexam.c.html#L133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__index__indexam_c__index_open.html&quot;}, '*');"><code>index_open</code></a> at <code>src/backend/commands/tablecmds.c:9801:12</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__index__indexam_c__index_open.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__index__indexam_c__index_open.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/index/indexam.c.html#L133&quot;}, '*');"><code>symbol:src/backend/access/index/indexam.c#index_open</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/index/indexam.c.html#L177" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__index__indexam_c__index_close.html&quot;}, '*');"><code>index_close</code></a> at <code>src/backend/commands/tablecmds.c:9814:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__index__indexam_c__index_close.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__index__indexam_c__index_close.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/index/indexam.c.html#L177&quot;}, '*');"><code>symbol:src/backend/access/index/indexam.c#index_close</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/cache/syscache.c.html#L561" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__SearchSysCacheCopyAttNum.html&quot;}, '*');"><code>SearchSysCacheCopyAttNum</code></a> at <code>src/backend/commands/tablecmds.c:9818:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__cache__syscache_c__SearchSysCacheCopyAttNum.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__syscache_c__SearchSysCacheCopyAttNum.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/cache/syscache.c.html#L561&quot;}, '*');"><code>symbol:src/backend/utils/cache/syscache.c#SearchSysCacheCopyAttNum</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/rel.h.html#L516" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/rel.h.html&quot;}, '*');"><code>RelationGetRelid</code></a> at <code>src/backend/commands/tablecmds.c:9818:36</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/htup.h.html#L78" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/htup.h.html&quot;}, '*');"><code>HeapTupleIsValid</code></a> at <code>src/backend/commands/tablecmds.c:9820:7</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/htup_details.h.html#L872" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__htup_details_h__GETSTRUCT.html&quot;}, '*');"><code>GETSTRUCT</code></a> at <code>src/backend/commands/tablecmds.c:9822:54</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/catalog/indexing.c.html#L312" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__indexing_c__CatalogTupleUpdate.html&quot;}, '*');"><code>CatalogTupleUpdate</code></a> at <code>src/backend/commands/tablecmds.c:9830:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__catalog__indexing_c__CatalogTupleUpdate.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__indexing_c__CatalogTupleUpdate.html&quot;, &quot;source&quot;: &quot;source/src/backend/catalog/indexing.c.html#L312&quot;}, '*');"><code>symbol:src/backend/catalog/indexing.c#CatalogTupleUpdate</code></a>), <a class="wiki-source-link" href="../../source/src/include/catalog/objectaccess.h.html#L197" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/catalog/objectaccess.h.html&quot;}, '*');"><code>InvokeObjectPostAlterHook</code></a> at <code>src/backend/commands/tablecmds.c:9832:4</code> (macro), <a class="wiki-source-link" href="../../source/src/include/utils/rel.h.html#L516" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/rel.h.html&quot;}, '*');"><code>RelationGetRelid</code></a> at <code>src/backend/commands/tablecmds.c:9833:12</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/access/common/heaptuple.c.html#L2098" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_freetuple.html&quot;}, '*');"><code>heap_freetuple</code></a> at <code>src/backend/commands/tablecmds.c:9836:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__common__heaptuple_c__heap_freetuple.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_freetuple.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/common/heaptuple.c.html#L2098&quot;}, '*');"><code>symbol:src/backend/access/common/heaptuple.c#heap_freetuple</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/index/indexam.c.html#L177" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__index__indexam_c__index_close.html&quot;}, '*');"><code>index_close</code></a> at <code>src/backend/commands/tablecmds.c:9839:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__index__indexam_c__index_close.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__index__indexam_c__index_close.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/index/indexam.c.html#L177&quot;}, '*');"><code>symbol:src/backend/access/index/indexam.c#index_close</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>AttrNumber</code>, <a class="wiki-source-link" href="../../source/src/include/catalog/pg_attribute.h.html#L206" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__catalog__pg_attribute_h__Form_pg_attribute.html&quot;}, '*');"><code>Form_pg_attribute</code></a>, <code>HeapTuple</code>, <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pg_list_h__ListCell.html&quot;}, '*');"><code>ListCell</code></a>, <code>LOCKMODE</code>, <code>Oid</code>, <code>Relation</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>static void
+SetIndexStorageProperties(Relation rel, Relation attrelation,
+						  AttrNumber attnum,
+						  bool setstorage, char newstorage,
+						  bool setcompression, char newcompression,
+						  LOCKMODE lockmode)
+{
+	ListCell   *lc;
+
+	foreach(lc, RelationGetIndexList(rel))
+	{
+		Oid			indexoid = lfirst_oid(lc);
+		Relation	indrel;
+		AttrNumber	indattnum = 0;
+		HeapTuple	tuple;
+
+		indrel = index_open(indexoid, lockmode);
+
+		for (int i = 0; i &lt; indrel-&gt;rd_index-&gt;indnatts; i++)
+		{
+			if (indrel-&gt;rd_index-&gt;indkey.values[i] == attnum)
+			{
+				indattnum = i + 1;
+				break;
+			}
+		}
+
+		if (indattnum == 0)
+		{
+			index_close(indrel, lockmode);
+			continue;
+		}
+
+		tuple = SearchSysCacheCopyAttNum(RelationGetRelid(indrel), indattnum);
+
+		if (HeapTupleIsValid(tuple))
+		{
+			Form_pg_attribute attrtuple = (Form_pg_attribute) GETSTRUCT(tuple);
+
+			if (setstorage)
+				attrtuple-&gt;attstorage = newstorage;
+
+			if (setcompression)
+				attrtuple-&gt;attcompression = newcompression;
+
+			CatalogTupleUpdate(attrelation, &amp;tuple-&gt;t_self, tuple);
+
+			InvokeObjectPostAlterHook(RelationRelationId,
+									  RelationGetRelid(rel),
+									  attrtuple-&gt;attnum);
+
+			heap_freetuple(tuple);
+		}
+
+		index_close(indrel, lockmode);
+	}
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

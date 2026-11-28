@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/contrib__postgres_fdw__connection_c__pgfdw_subxact_callback.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/contrib/postgres_fdw/connection.c.html#L1375" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_subxact_callback.html&quot;}, '*');">pgfdw_subxact_callback</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>contrib/postgres_fdw/connection.c:1375</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/contrib__postgres_fdw.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/contrib__postgres_fdw.html&quot;, &quot;source&quot;: &quot;source/contrib/postgres_fdw/connection.c.html&quot;}, '*');"><code>module:contrib/postgres_fdw</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static void pgfdw_subxact_callback(SubXactEvent event, SubTransactionId mySubid, SubTransactionId parentSubid, void *arg)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>SubXactEvent event</code>, <code>SubTransactionId mySubid</code>, <code>SubTransactionId parentSubid</code>, <code>void *arg</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 29)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: なし</li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/connection.c.html#L875" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__do_sql_command.html&quot;}, '*');"><code>do_sql_command</code></a>, <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/connection.c.html#L882" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__do_sql_command_begin.html&quot;}, '*');"><code>do_sql_command_begin</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/transam/xact.c.html#L931" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xact_c__GetCurrentTransactionNestLevel.html&quot;}, '*');"><code>GetCurrentTransactionNestLevel</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/hash/dynahash.c.html#L1316" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__hash_seq_init.html&quot;}, '*');"><code>hash_seq_init</code></a>, <a class="wiki-source-link" href="../../source/src/backend/utils/hash/dynahash.c.html#L1351" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__hash_seq_search.html&quot;}, '*');"><code>hash_seq_search</code></a>, <a class="wiki-source-link" href="../../source/src/backend/nodes/list.c.html#L338" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__list_c__lappend.html&quot;}, '*');"><code>lappend</code></a>, <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/connection.c.html#L1923" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_abort_cleanup.html&quot;}, '*');"><code>pgfdw_abort_cleanup</code></a>, <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/connection.c.html#L1997" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_abort_cleanup_begin.html&quot;}, '*');"><code>pgfdw_abort_cleanup_begin</code></a>, <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/connection.c.html#L2168" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_finish_abort_cleanup.html&quot;}, '*');"><code>pgfdw_finish_abort_cleanup</code></a>, <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/connection.c.html#L2134" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_finish_pre_subcommit_cleanup.html&quot;}, '*');"><code>pgfdw_finish_pre_subcommit_cleanup</code></a>, <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/connection.c.html#L1547" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_reject_incomplete_xact_state_change.html&quot;}, '*');"><code>pgfdw_reject_incomplete_xact_state_change</code></a>, <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/connection.c.html#L1568" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_reset_xact_state.html&quot;}, '*');"><code>pgfdw_reset_xact_state</code></a></li>
+<li>呼び出し元サイト: なし</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/backend/access/transam/xact.c.html#L931" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xact_c__GetCurrentTransactionNestLevel.html&quot;}, '*');"><code>GetCurrentTransactionNestLevel</code></a> at <code>contrib/postgres_fdw/connection.c:1398:13</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__transam__xact_c__GetCurrentTransactionNestLevel.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xact_c__GetCurrentTransactionNestLevel.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/xact.c.html#L931&quot;}, '*');"><code>symbol:src/backend/access/transam/xact.c#GetCurrentTransactionNestLevel</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/hash/dynahash.c.html#L1316" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__hash_seq_init.html&quot;}, '*');"><code>hash_seq_init</code></a> at <code>contrib/postgres_fdw/connection.c:1399:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__hash__dynahash_c__hash_seq_init.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__hash_seq_init.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/hash/dynahash.c.html#L1316&quot;}, '*');"><code>symbol:src/backend/utils/hash/dynahash.c#hash_seq_init</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/hash/dynahash.c.html#L1351" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__hash_seq_search.html&quot;}, '*');"><code>hash_seq_search</code></a> at <code>contrib/postgres_fdw/connection.c:1400:37</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__hash__dynahash_c__hash_seq_search.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__hash_seq_search.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/hash/dynahash.c.html#L1351&quot;}, '*');"><code>symbol:src/backend/utils/hash/dynahash.c#hash_seq_search</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>elog</code></a> at <code>contrib/postgres_fdw/connection.c:1412:4</code> (unresolved), <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/connection.c.html#L1547" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_reject_incomplete_xact_state_change.html&quot;}, '*');"><code>pgfdw_reject_incomplete_xact_state_change</code></a> at <code>contrib/postgres_fdw/connection.c:1421:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="contrib__postgres_fdw__connection_c__pgfdw_reject_incomplete_xact_state_change.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_reject_incomplete_xact_state_change.html&quot;, &quot;source&quot;: &quot;source/contrib/postgres_fdw/connection.c.html#L1547&quot;}, '*');"><code>symbol:contrib/postgres_fdw/connection.c#pgfdw_reject_incomplete_xact_state_change</code></a>), <code>snprintf</code> at <code>contrib/postgres_fdw/connection.c:1424:4</code> (unresolved), <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/connection.c.html#L882" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__do_sql_command_begin.html&quot;}, '*');"><code>do_sql_command_begin</code></a> at <code>contrib/postgres_fdw/connection.c:1428:5</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="contrib__postgres_fdw__connection_c__do_sql_command_begin.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__do_sql_command_begin.html&quot;, &quot;source&quot;: &quot;source/contrib/postgres_fdw/connection.c.html#L882&quot;}, '*');"><code>symbol:contrib/postgres_fdw/connection.c#do_sql_command_begin</code></a>), <a class="wiki-source-link" href="../../source/src/backend/nodes/list.c.html#L338" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__list_c__lappend.html&quot;}, '*');"><code>lappend</code></a> at <code>contrib/postgres_fdw/connection.c:1429:23</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__list_c__lappend.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__list_c__lappend.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/list.c.html#L338&quot;}, '*');"><code>symbol:src/backend/nodes/list.c#lappend</code></a>), <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/connection.c.html#L875" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__do_sql_command.html&quot;}, '*');"><code>do_sql_command</code></a> at <code>contrib/postgres_fdw/connection.c:1432:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="contrib__postgres_fdw__connection_c__do_sql_command.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__do_sql_command.html&quot;, &quot;source&quot;: &quot;source/contrib/postgres_fdw/connection.c.html#L875&quot;}, '*');"><code>symbol:contrib/postgres_fdw/connection.c#do_sql_command</code></a>), <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/connection.c.html#L1997" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_abort_cleanup_begin.html&quot;}, '*');"><code>pgfdw_abort_cleanup_begin</code></a> at <code>contrib/postgres_fdw/connection.c:1440:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="contrib__postgres_fdw__connection_c__pgfdw_abort_cleanup_begin.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_abort_cleanup_begin.html&quot;, &quot;source&quot;: &quot;source/contrib/postgres_fdw/connection.c.html#L1997&quot;}, '*');"><code>symbol:contrib/postgres_fdw/connection.c#pgfdw_abort_cleanup_begin</code></a>), <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/connection.c.html#L1923" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_abort_cleanup.html&quot;}, '*');"><code>pgfdw_abort_cleanup</code></a> at <code>contrib/postgres_fdw/connection.c:1446:5</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="contrib__postgres_fdw__connection_c__pgfdw_abort_cleanup.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_abort_cleanup.html&quot;, &quot;source&quot;: &quot;source/contrib/postgres_fdw/connection.c.html#L1923&quot;}, '*');"><code>symbol:contrib/postgres_fdw/connection.c#pgfdw_abort_cleanup</code></a>), <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/connection.c.html#L1568" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_reset_xact_state.html&quot;}, '*');"><code>pgfdw_reset_xact_state</code></a> at <code>contrib/postgres_fdw/connection.c:1450:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="contrib__postgres_fdw__connection_c__pgfdw_reset_xact_state.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_reset_xact_state.html&quot;, &quot;source&quot;: &quot;source/contrib/postgres_fdw/connection.c.html#L1568&quot;}, '*');"><code>symbol:contrib/postgres_fdw/connection.c#pgfdw_reset_xact_state</code></a>), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>contrib/postgres_fdw/connection.c:1458:4</code> (unresolved), <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/connection.c.html#L2134" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_finish_pre_subcommit_cleanup.html&quot;}, '*');"><code>pgfdw_finish_pre_subcommit_cleanup</code></a> at <code>contrib/postgres_fdw/connection.c:1459:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="contrib__postgres_fdw__connection_c__pgfdw_finish_pre_subcommit_cleanup.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_finish_pre_subcommit_cleanup.html&quot;, &quot;source&quot;: &quot;source/contrib/postgres_fdw/connection.c.html#L2134&quot;}, '*');"><code>symbol:contrib/postgres_fdw/connection.c#pgfdw_finish_pre_subcommit_cleanup</code></a>), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>contrib/postgres_fdw/connection.c:1463:4</code> (unresolved), <a class="wiki-source-link" href="../../source/contrib/postgres_fdw/connection.c.html#L2168" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_finish_abort_cleanup.html&quot;}, '*');"><code>pgfdw_finish_abort_cleanup</code></a> at <code>contrib/postgres_fdw/connection.c:1464:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="contrib__postgres_fdw__connection_c__pgfdw_finish_abort_cleanup.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__pgfdw_finish_abort_cleanup.html&quot;, &quot;source&quot;: &quot;source/contrib/postgres_fdw/connection.c.html#L2168&quot;}, '*');"><code>symbol:contrib/postgres_fdw/connection.c#pgfdw_finish_abort_cleanup</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/contrib/postgres_fdw/connection.c.html#L56" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__postgres_fdw__connection_c__ConnCacheEntry.html&quot;}, '*');"><code>ConnCacheEntry</code></a>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/ecpglib/ecpglib_extern.h.html#L101" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__ecpglib__ecpglib_extern_h__connection.html&quot;}, '*');"><code>connection</code></a>, <a class="wiki-source-link" href="../../source/src/include/utils/hsearch.h.html#L115" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__hsearch_h__HASH_SEQ_STATUS.html&quot;}, '*');"><code>HASH_SEQ_STATUS</code></a>, <code>List</code>, <a class="wiki-source-link" href="../../source/src/include/nodes/plannodes.h.html#L536" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__Scan.html&quot;}, '*');"><code>Scan</code></a>, <code>SubTransactionId</code>, <a class="wiki-source-link" href="../../source/src/include/access/xact.h.html#L141" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/xact.h.html&quot;}, '*');"><code>SubXactEvent</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static void
+pgfdw_subxact_callback(SubXactEvent event, SubTransactionId mySubid,
+					   SubTransactionId parentSubid, void *arg)
+{
+	HASH_SEQ_STATUS scan;
+	ConnCacheEntry *entry;
+	int			curlevel;
+	List	   *pending_entries = NIL;
+	List	   *cancel_requested = NIL;
+
+	/* Nothing to do at subxact start, nor after commit. */
+	if (!(event == SUBXACT_EVENT_PRE_COMMIT_SUB ||
+		  event == SUBXACT_EVENT_ABORT_SUB))
+		return;
+
+	/* Quick exit if no connections were touched in this transaction. */
+	if (!xact_got_connection)
+		return;
+
+	/*
+	 * Scan all connection cache entries to find open remote subtransactions
+	 * of the current level, and close them.
+	 */
+	curlevel = GetCurrentTransactionNestLevel();
+	hash_seq_init(&amp;scan, ConnectionHash);
+	while ((entry = (ConnCacheEntry *) hash_seq_search(&amp;scan)))
+	{
+		char		sql[100];
+
+		/*
+		 * We only care about connections with open remote subtransactions of
+		 * the current level.
+		 */
+		if (entry-&gt;conn == NULL || entry-&gt;xact_depth &lt; curlevel)
+			continue;
+
+		if (entry-&gt;xact_depth &gt; curlevel)
+			elog(ERROR, &quot;missed cleaning up remote subtransaction at level %d&quot;,
+				 entry-&gt;xact_depth);
+
+		if (event == SUBXACT_EVENT_PRE_COMMIT_SUB)
+		{
+			/*
+			 * If abort cleanup previously failed for this connection, we
+			 * can&#x27;t issue any more commands against it.
+			 */
+			pgfdw_reject_incomplete_xact_state_change(entry);
+
+			/* Commit all remote subtransactions during pre-commit */
+			snprintf(sql, sizeof(sql), &quot;RELEASE SAVEPOINT s%d&quot;, curlevel);
+			entry-&gt;changing_xact_state = true;
+			if (entry-&gt;parallel_commit)
+			{
+				do_sql_command_begin(entry-&gt;conn, sql);
+				pending_entries = lappend(pending_entries, entry);
+				continue;
+			}
+			do_sql_command(entry-&gt;conn, sql);
+			entry-&gt;changing_xact_state = false;
+		}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

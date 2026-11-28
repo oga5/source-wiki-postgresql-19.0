@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__libpq__auth_c__pam_passwd_conv_proc.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/libpq/auth.c.html#L1974" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__auth_c__pam_passwd_conv_proc.html&quot;}, '*');">pam_passwd_conv_proc</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/libpq/auth.c:1974</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__libpq.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__libpq.html&quot;, &quot;source&quot;: &quot;source/src/backend/libpq/auth-oauth.c.html&quot;}, '*');"><code>module:src/backend/libpq</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static int pam_passwd_conv_proc(int num_msg, PG_PAM_CONST struct pam_message **msg, struct pam_response **resp, void *appdata_ptr)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>int num_msg</code>, <code>PG_PAM_CONST struct pam_message **msg</code>, <code>struct pam_response **resp</code>, <code>void *appdata_ptr</code></li>
+<li>戻り値: <code>int</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 35)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: なし</li>
+<li>呼び出し先: <code>errcode</code>, <code>errmsg</code>, <a class="wiki-source-link" href="../../source/src/backend/libpq/auth.c.html#L713" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__auth_c__recv_password_packet.html&quot;}, '*');"><code>recv_password_packet</code></a>, <a class="wiki-source-link" href="../../source/src/backend/libpq/auth.c.html#L683" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__auth_c__sendAuthRequest.html&quot;}, '*');"><code>sendAuthRequest</code></a></li>
+<li>呼び出し元サイト: なし</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/snowball/snowball_runtime.h.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/snowball/snowball_runtime.h.html&quot;}, '*');"><code>calloc</code></a> at <code>src/backend/libpq/auth.c:2002:15</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/libpq/auth.c:2004:3</code> (unresolved), <code>errcode</code> at <code>src/backend/libpq/auth.c:2005:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/backend/libpq/auth.c:2006:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <code>strlen</code> at <code>src/backend/libpq/auth.c:2015:9</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/libpq/auth.c.html#L683" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__auth_c__sendAuthRequest.html&quot;}, '*');"><code>sendAuthRequest</code></a> at <code>src/backend/libpq/auth.c:2022:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__libpq__auth_c__sendAuthRequest.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__auth_c__sendAuthRequest.html&quot;, &quot;source&quot;: &quot;source/src/backend/libpq/auth.c.html#L683&quot;}, '*');"><code>symbol:src/backend/libpq/auth.c#sendAuthRequest</code></a>), <a class="wiki-source-link" href="../../source/src/backend/libpq/auth.c.html#L713" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__auth_c__recv_password_packet.html&quot;}, '*');"><code>recv_password_packet</code></a> at <code>src/backend/libpq/auth.c:2023:15</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__libpq__auth_c__recv_password_packet.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__libpq__auth_c__recv_password_packet.html&quot;, &quot;source&quot;: &quot;source/src/backend/libpq/auth.c.html#L713&quot;}, '*');"><code>symbol:src/backend/libpq/auth.c#recv_password_packet</code></a>), <code>strdup</code> at <code>src/backend/libpq/auth.c:2035:26</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/libpq/auth.c:2040:5</code> (unresolved), <code>errmsg</code> at <code>src/backend/libpq/auth.c:2041:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <code>strdup</code> at <code>src/backend/libpq/auth.c:2046:26</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/libpq/auth.c:2051:5</code> (unresolved), <code>errmsg</code> at <code>src/backend/libpq/auth.c:2052:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/include/snowball/snowball_runtime.h.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/snowball/snowball_runtime.h.html&quot;}, '*');"><code>free</code></a> at <code>src/backend/libpq/auth.c:2065:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/snowball/snowball_runtime.h.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/snowball/snowball_runtime.h.html&quot;}, '*');"><code>free</code></a> at <code>src/backend/libpq/auth.c:2066:2</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p>なし</p>
+<h2>ソース抜粋</h2>
+<pre><code>static int
+pam_passwd_conv_proc(int num_msg, PG_PAM_CONST struct pam_message **msg,
+					 struct pam_response **resp, void *appdata_ptr)
+{
+	const char *passwd;
+	struct pam_response *reply;
+	int			i;
+
+	if (appdata_ptr)
+		passwd = (char *) appdata_ptr;
+	else
+	{
+		/*
+		 * Workaround for Solaris 2.6 where the PAM library is broken and does
+		 * not pass appdata_ptr to the conversation routine
+		 */
+		passwd = pam_passwd;
+	}
+
+	*resp = NULL;				/* in case of error exit */
+
+	if (num_msg &lt;= 0 || num_msg &gt; PAM_MAX_NUM_MSG)
+		return PAM_CONV_ERR;
+
+	/*
+	 * Explicitly not using palloc here - PAM will free this memory in
+	 * pam_end()
+	 */
+	if ((reply = calloc(num_msg, sizeof(struct pam_response))) == NULL)
+	{
+		ereport(LOG,
+				(errcode(ERRCODE_OUT_OF_MEMORY),
+				 errmsg(&quot;out of memory&quot;)));
+		return PAM_CONV_ERR;
+	}
+
+	for (i = 0; i &lt; num_msg; i++)
+	{
+		switch (msg[i]-&gt;msg_style)
+		{
+			case PAM_PROMPT_ECHO_OFF:
+				if (strlen(passwd) == 0)
+				{
+					/*
+					 * Password wasn&#x27;t passed to PAM the first time around -
+					 * let&#x27;s go ask the client to send a password, which we
+					 * then stuff into PAM.
+					 */
+					sendAuthRequest(pam_port_cludge, AUTH_REQ_PASSWORD, NULL, 0);
+					passwd = recv_password_packet(pam_port_cludge);
+					if (passwd == NULL)
+					{
+						/*
+						 * Client didn&#x27;t want to send password.  We
+						 * intentionally do not log anything about this,
+						 * either here or at higher levels.
+						 */
+						pam_no_password = true;
+						goto fail;
+					}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

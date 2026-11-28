@@ -1,0 +1,99 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__replication__logical__launcher_c__collect_min_nonremovable_xid.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/replication/logical/launcher.c.html#L1475" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__collect_min_nonremovable_xid.html&quot;}, '*');">collect_min_nonremovable_xid</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/replication/logical/launcher.c:1475</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__replication__logical.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__replication__logical.html&quot;, &quot;source&quot;: &quot;source/src/backend/replication/logical/applyparallelworker.c.html&quot;}, '*');"><code>module:src/backend/replication/logical</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static bool collect_min_nonremovable_xid(Subscription *sub, LogicalRepWorker *worker, TransactionId *xmin)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>Subscription *sub</code>, <code>LogicalRepWorker *worker</code>, <code>TransactionId *xmin</code></li>
+<li>戻り値: <code>bool</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 20)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/replication/logical/launcher.c.html#L1206" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__ApplyLauncherMain.html&quot;}, '*');"><code>ApplyLauncherMain</code></a></li>
+<li>呼び出し先: なし</li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/replication/logical/launcher.c.html#L1206" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__ApplyLauncherMain.html&quot;}, '*');"><code>ApplyLauncherMain</code></a> at <code>src/backend/replication/logical/launcher.c:1356:5</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__replication__logical__launcher_c__collect_min_nonremovable_xid.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__launcher_c__collect_min_nonremovable_xid.html&quot;, &quot;source&quot;: &quot;source/src/backend/replication/logical/launcher.c.html#L1475&quot;}, '*');"><code>symbol:src/backend/replication/logical/launcher.c#collect_min_nonremovable_xid</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/replication/logical/launcher.c:1489:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/storage/spin.h.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__spin_h__SpinLockAcquire.html&quot;}, '*');"><code>SpinLockAcquire</code></a> at <code>src/backend/replication/logical/launcher.c:1493:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/storage/spin.h.html#L61" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__spin_h__SpinLockRelease.html&quot;}, '*');"><code>SpinLockRelease</code></a> at <code>src/backend/replication/logical/launcher.c:1495:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/transam.h.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/transam.h.html&quot;}, '*');"><code>TransactionIdIsValid</code></a> at <code>src/backend/replication/logical/launcher.c:1509:7</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/transam.h.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/transam.h.html&quot;}, '*');"><code>TransactionIdIsValid</code></a> at <code>src/backend/replication/logical/launcher.c:1512:7</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/access/transam.h.html#L262" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__transam_h__TransactionIdPrecedes.html&quot;}, '*');"><code>TransactionIdPrecedes</code></a> at <code>src/backend/replication/logical/launcher.c:1513:3</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/include/replication/worker_internal.h.html#L37" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__replication__worker_internal_h__LogicalRepWorker.html&quot;}, '*');"><code>LogicalRepWorker</code></a>, <a class="wiki-source-link" href="../../source/src/include/catalog/pg_subscription.h.html#L131" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__catalog__pg_subscription_h__Subscription.html&quot;}, '*');"><code>Subscription</code></a>, <code>TransactionId</code>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__when.html&quot;}, '*');"><code>when</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static bool
+collect_min_nonremovable_xid(Subscription *sub, LogicalRepWorker *worker,
+							 TransactionId *xmin)
+{
+	TransactionId nonremovable_xid = InvalidTransactionId;
+
+	/* Skip subscriptions that are not actively retaining dead tuples */
+	if (!sub-&gt;retaindeadtuples || !sub-&gt;retentionactive)
+		return true;
+
+	/*
+	 * The replication slot for conflict detection must be created before the
+	 * worker starts.
+	 */
+	Assert(MyReplicationSlot);
+
+	if (worker)
+	{
+		SpinLockAcquire(&amp;worker-&gt;relmutex);
+		nonremovable_xid = worker-&gt;oldest_nonremovable_xid;
+		SpinLockRelease(&amp;worker-&gt;relmutex);
+	}
+
+	/*
+	 * Skip the xmin update if the apply worker&#x27;s oldest_nonremovable_xid is
+	 * invalid, or if the worker is not running (worker is NULL).
+	 *
+	 * Although this function proceeds only when retentionactive is true,
+	 * worker&#x27;s oldest_nonremovable_xid being invalid can still happen when
+	 * the worker has stopped retention after the launcher fetched
+	 * retentionactive, or when the worker recently enabled retention but
+	 * hasn&#x27;t restarted yet and the XID is still invalid. In either case, it&#x27;s
+	 * unnecessary to update the slot&#x27;s xmin in this cycle.
+	 */
+	if (!TransactionIdIsValid(nonremovable_xid))
+		return false;
+
+	if (!TransactionIdIsValid(*xmin) ||
+		TransactionIdPrecedes(nonremovable_xid, *xmin))
+		*xmin = nonremovable_xid;
+
+	return true;
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

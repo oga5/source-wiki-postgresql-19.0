@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__bin__pg_dump__compress_zstd_c__Zstd_read_internal.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/bin/pg_dump/compress_zstd.c.html#L289" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_zstd_c__Zstd_read_internal.html&quot;}, '*');">Zstd_read_internal</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/bin/pg_dump/compress_zstd.c:289</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__bin__pg_dump.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__bin__pg_dump.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_dump/common.c.html&quot;}, '*');"><code>module:src/bin/pg_dump</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static size_t Zstd_read_internal(void *ptr, size_t size, CompressFileHandle *CFH, bool exit_on_error)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>void *ptr</code>, <code>size_t size</code>, <code>CompressFileHandle *CFH</code>, <code>bool exit_on_error</code></li>
+<li>戻り値: <code>size_t</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 35)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/bin/pg_dump/compress_zstd.c.html#L459" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_zstd_c__Zstd_gets.html&quot;}, '*');"><code>Zstd_gets</code></a>, <a class="wiki-source-link" href="../../source/src/bin/pg_dump/compress_zstd.c.html#L484" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_zstd_c__Zstd_read.html&quot;}, '*');"><code>Zstd_read</code></a></li>
+<li>呼び出し先: <code>pg_fatal</code>, <a class="wiki-source-link" href="../../source/src/common/fe_memutils.c.html#L58" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__fe_memutils_c__pg_malloc0.html&quot;}, '*');"><code>pg_malloc0</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/bin/pg_dump/compress_zstd.c.html#L459" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_zstd_c__Zstd_gets.html&quot;}, '*');"><code>Zstd_gets</code></a> at <code>src/bin/pg_dump/compress_zstd.c:472:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_dump__compress_zstd_c__Zstd_read_internal.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_zstd_c__Zstd_read_internal.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_dump/compress_zstd.c.html#L289&quot;}, '*');"><code>symbol:src/bin/pg_dump/compress_zstd.c#Zstd_read_internal</code></a>), <a class="wiki-source-link" href="../../source/src/bin/pg_dump/compress_zstd.c.html#L484" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_zstd_c__Zstd_read.html&quot;}, '*');"><code>Zstd_read</code></a> at <code>src/bin/pg_dump/compress_zstd.c:487:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_dump__compress_zstd_c__Zstd_read_internal.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_zstd_c__Zstd_read_internal.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_dump/compress_zstd.c.html#L289&quot;}, '*');"><code>symbol:src/bin/pg_dump/compress_zstd.c#Zstd_read_internal</code></a>)</li>
+<li>呼び出しサイト: <code>ZSTD_DStreamInSize</code> at <code>src/bin/pg_dump/compress_zstd.c:295:33</code> (unresolved), <a class="wiki-source-link" href="../../source/src/common/fe_memutils.c.html#L58" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__fe_memutils_c__pg_malloc0.html&quot;}, '*');"><code>pg_malloc0</code></a> at <code>src/bin/pg_dump/compress_zstd.c:305:23</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__common__fe_memutils_c__pg_malloc0.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__fe_memutils_c__pg_malloc0.html&quot;, &quot;source&quot;: &quot;source/src/common/fe_memutils.c.html#L58&quot;}, '*');"><code>symbol:src/common/fe_memutils.c#pg_malloc0</code></a>), <code>ZSTD_createDStream</code> at <code>src/bin/pg_dump/compress_zstd.c:306:21</code> (unresolved), <code>pg_fatal</code> at <code>src/bin/pg_dump/compress_zstd.c:310:5</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_upgrade__util_c__pg_fatal.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_upgrade__util_c__pg_fatal.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_upgrade/util.c.html#L269&quot;}, '*');"><code>symbol:src/bin/pg_upgrade/util.c#pg_fatal</code></a>), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/bin/pg_dump/compress_zstd.c:321:3</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/bin/pg_dump/compress_zstd.c:322:3</code> (unresolved), <code>fread</code> at <code>src/bin/pg_dump/compress_zstd.c:338:10</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L1331" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>unconstify</code></a> at <code>src/bin/pg_dump/compress_zstd.c:338:16</code> (unresolved), <code>ferror</code> at <code>src/bin/pg_dump/compress_zstd.c:339:8</code> (unresolved), <code>pg_fatal</code> at <code>src/bin/pg_dump/compress_zstd.c:342:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_upgrade__util_c__pg_fatal.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_upgrade__util_c__pg_fatal.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_upgrade/util.c.html#L269&quot;}, '*');"><code>symbol:src/bin/pg_upgrade/util.c#pg_fatal</code></a>), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/bin/pg_dump/compress_zstd.c:348:4</code> (unresolved), <code>ZSTD_decompressStream</code> at <code>src/bin/pg_dump/compress_zstd.c:357:12</code> (unresolved), <code>ZSTD_isError</code> at <code>src/bin/pg_dump/compress_zstd.c:358:10</code> (unresolved), <code>pg_fatal</code> at <code>src/bin/pg_dump/compress_zstd.c:361:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_upgrade__util_c__pg_fatal.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_upgrade__util_c__pg_fatal.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_upgrade/util.c.html#L269&quot;}, '*');"><code>symbol:src/bin/pg_upgrade/util.c#pg_fatal</code></a>), <code>ZSTD_getErrorName</code> at <code>src/bin/pg_dump/compress_zstd.c:361:50</code> (unresolved), <code>pg_fatal</code> at <code>src/bin/pg_dump/compress_zstd.c:370:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_upgrade__util_c__pg_fatal.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_upgrade__util_c__pg_fatal.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_upgrade/util.c.html#L269&quot;}, '*');"><code>symbol:src/bin/pg_upgrade/util.c#pg_fatal</code></a>), <code>ZSTD_decompressStream</code> at <code>src/bin/pg_dump/compress_zstd.c:382:10</code> (unresolved), <code>ZSTD_isError</code> at <code>src/bin/pg_dump/compress_zstd.c:384:8</code> (unresolved), <code>pg_fatal</code> at <code>src/bin/pg_dump/compress_zstd.c:387:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__bin__pg_upgrade__util_c__pg_fatal.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_upgrade__util_c__pg_fatal.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_upgrade/util.c.html#L269&quot;}, '*');"><code>symbol:src/bin/pg_upgrade/util.c#pg_fatal</code></a>), <code>ZSTD_getErrorName</code> at <code>src/bin/pg_dump/compress_zstd.c:387:48</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/bin/pg_dump/compress_io.h.html#L98" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_io_h__CompressFileHandle.html&quot;}, '*');"><code>CompressFileHandle</code></a>, <a class="wiki-source-link" href="../../source/src/bin/pg_dump/compress_zstd.c.html#L39" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_dump__compress_zstd_c__ZstdCompressorState.html&quot;}, '*');"><code>ZstdCompressorState</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static size_t
+Zstd_read_internal(void *ptr, size_t size, CompressFileHandle *CFH, bool exit_on_error)
+{
+	ZstdCompressorState *zstdcs = (ZstdCompressorState *) CFH-&gt;private_data;
+	ZSTD_inBuffer *input = &amp;zstdcs-&gt;input;
+	ZSTD_outBuffer *output = &amp;zstdcs-&gt;output;
+	size_t		input_allocated_size = ZSTD_DStreamInSize();
+	size_t		res,
+				cnt;
+
+	/*
+	 * If this is the first call to the reading function, initialize the
+	 * required datastructures.
+	 */
+	if (zstdcs-&gt;dstream == NULL)
+	{
+		zstdcs-&gt;input.src = pg_malloc0(input_allocated_size);
+		zstdcs-&gt;dstream = ZSTD_createDStream();
+		if (zstdcs-&gt;dstream == NULL)
+		{
+			if (exit_on_error)
+				pg_fatal(&quot;could not initialize compression library&quot;);
+			return -1;
+		}
+	}
+
+	output-&gt;size = size;
+	output-&gt;dst = ptr;
+	output-&gt;pos = 0;
+
+	while (output-&gt;pos &lt; output-&gt;size)
+	{
+		Assert(input-&gt;pos &lt;= input-&gt;size);
+		Assert(input-&gt;size &lt;= input_allocated_size);
+
+		/*
+		 * If the input is completely consumed, start back at the beginning
+		 */
+		if (input-&gt;pos == input-&gt;size)
+		{
+			/* input-&gt;size is size produced by &quot;fread&quot; */
+			input-&gt;size = 0;
+			/* input-&gt;pos is position consumed by decompress */
+			input-&gt;pos = 0;
+		}
+
+		/* read compressed data if we must produce more input */
+		if (input-&gt;pos == input-&gt;size)
+		{
+			cnt = fread(unconstify(void *, input-&gt;src), 1, input_allocated_size, zstdcs-&gt;fp);
+			if (ferror(zstdcs-&gt;fp))
+			{
+				if (exit_on_error)
+					pg_fatal(&quot;could not read from input file: %m&quot;);
+				return -1;
+			}
+
+			input-&gt;size = cnt;
+
+			Assert(cnt &lt;= input_allocated_size);</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

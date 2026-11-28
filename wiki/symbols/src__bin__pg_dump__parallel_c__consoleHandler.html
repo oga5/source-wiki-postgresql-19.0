@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__bin__pg_dump__parallel_c__consoleHandler.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1>consoleHandler</h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/bin/pg_dump/parallel.c:635</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__bin__pg_dump.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__bin__pg_dump.html&quot;, &quot;source&quot;: &quot;source/src/bin/pg_dump/common.c.html&quot;}, '*');"><code>module:src/bin/pg_dump</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static BOOL WINAPI consoleHandler(DWORD dwCtrlType)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>DWORD dwCtrlType</code></li>
+<li>戻り値: <code>BOOL WINAPI</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 22)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: なし</li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-cancel.c.html#L547" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-cancel_c__PQcancel.html&quot;}, '*');"><code>PQcancel</code></a></li>
+<li>呼び出し元サイト: なし</li>
+<li>呼び出しサイト: <code>EnterCriticalSection</code> at <code>src/bin/pg_dump/parallel.c:645:3</code> (unresolved), <code>TerminateThread</code> at <code>src/bin/pg_dump/parallel.c:671:6</code> (unresolved), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-cancel.c.html#L547" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-cancel_c__PQcancel.html&quot;}, '*');"><code>PQcancel</code></a> at <code>src/bin/pg_dump/parallel.c:674:13</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-cancel_c__PQcancel.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-cancel_c__PQcancel.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-cancel.c.html#L547&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-cancel.c#PQcancel</code></a>), <a class="wiki-source-link" href="../../source/src/interfaces/libpq/fe-cancel.c.html#L547" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-cancel_c__PQcancel.html&quot;}, '*');"><code>PQcancel</code></a> at <code>src/bin/pg_dump/parallel.c:683:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__interfaces__libpq__fe-cancel_c__PQcancel.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__libpq__fe-cancel_c__PQcancel.html&quot;, &quot;source&quot;: &quot;source/src/interfaces/libpq/fe-cancel.c.html#L547&quot;}, '*');"><code>symbol:src/interfaces/libpq/fe-cancel.c#PQcancel</code></a>), <code>LeaveCriticalSection</code> at <code>src/bin/pg_dump/parallel.c:686:3</code> (unresolved), <code>write_stderr</code> at <code>src/bin/pg_dump/parallel.c:696:4</code> (macro), <code>write_stderr</code> at <code>src/bin/pg_dump/parallel.c:697:4</code> (macro), <code>write_stderr</code> at <code>src/bin/pg_dump/parallel.c:699:3</code> (macro)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>ArchiveHandle</code>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/ecpglib/ecpglib_extern.h.html#L101" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__ecpglib__ecpglib_extern_h__connection.html&quot;}, '*');"><code>connection</code></a>, <a class="wiki-source-link" href="../../source/src/port/win32error.c.html#L20" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__win32error_c__DWORD.html&quot;}, '*');"><code>DWORD</code></a>, <code>ParallelSlot</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>static BOOL WINAPI
+consoleHandler(DWORD dwCtrlType)
+{
+	int			i;
+	char		errbuf[1];
+
+	if (dwCtrlType == CTRL_C_EVENT ||
+		dwCtrlType == CTRL_BREAK_EVENT)
+	{
+		/* Critical section prevents changing data we look at here */
+		EnterCriticalSection(&amp;signal_info_lock);
+
+		/*
+		 * If in parallel mode, stop worker threads and send QueryCancel to
+		 * their connected backends.  The main point of stopping the worker
+		 * threads is to keep them from reporting the query cancels as errors,
+		 * which would clutter the user&#x27;s screen.  We needn&#x27;t stop the leader
+		 * thread since it won&#x27;t be doing much anyway.  Do this before
+		 * canceling the main transaction, else we might get invalid-snapshot
+		 * errors reported before we can stop the workers.  Ignore errors,
+		 * there&#x27;s not much we can do about them anyway.
+		 */
+		if (signal_info.pstate != NULL)
+		{
+			for (i = 0; i &lt; signal_info.pstate-&gt;numWorkers; i++)
+			{
+				ParallelSlot *slot = &amp;(signal_info.pstate-&gt;parallelSlot[i]);
+				ArchiveHandle *AH = slot-&gt;AH;
+				HANDLE		hThread = (HANDLE) slot-&gt;hThread;
+
+				/*
+				 * Using TerminateThread here may leave some resources leaked,
+				 * but it doesn&#x27;t matter since we&#x27;re about to end the whole
+				 * process.
+				 */
+				if (hThread != INVALID_HANDLE_VALUE)
+					TerminateThread(hThread, 0);
+
+				if (AH != NULL &amp;&amp; AH-&gt;connCancel != NULL)
+					(void) PQcancel(AH-&gt;connCancel, errbuf, sizeof(errbuf));
+			}
+		}
+
+		/*
+		 * Send QueryCancel to leader connection, if enabled.  Ignore errors,
+		 * there&#x27;s not much we can do about them anyway.
+		 */
+		if (signal_info.myAH != NULL &amp;&amp; signal_info.myAH-&gt;connCancel != NULL)
+			(void) PQcancel(signal_info.myAH-&gt;connCancel,
+							errbuf, sizeof(errbuf));
+
+		LeaveCriticalSection(&amp;signal_info_lock);
+
+		/*
+		 * Report we&#x27;re quitting, using nothing more complicated than
+		 * write(2).  (We might be able to get away with using pg_log_*()
+		 * here, but since we terminated other threads uncleanly above, it
+		 * seems better to assume as little as possible.)
+		 */
+		if (progname)</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

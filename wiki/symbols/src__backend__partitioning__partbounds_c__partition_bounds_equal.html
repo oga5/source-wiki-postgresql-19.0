@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__partitioning__partbounds_c__partition_bounds_equal.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/partitioning/partbounds.c.html#L887" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partbounds_c__partition_bounds_equal.html&quot;}, '*');">partition_bounds_equal</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/partitioning/partbounds.c:887</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__partitioning.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__partitioning.html&quot;, &quot;source&quot;: &quot;source/src/backend/partitioning/partbounds.c.html&quot;}, '*');"><code>module:src/backend/partitioning</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>bool partition_bounds_equal(int partnatts, int16 *parttyplen, bool *parttypbyval, PartitionBoundInfo b1, PartitionBoundInfo b2)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>int partnatts</code>, <code>int16 *parttyplen</code>, <code>bool *parttypbyval</code>, <code>PartitionBoundInfo b1</code>, <code>PartitionBoundInfo b2</code></li>
+<li>戻り値: <code>bool</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 30)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/optimizer/path/joinrels.c.html#L1980" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinrels_c__compute_partition_bounds.html&quot;}, '*');"><code>compute_partition_bounds</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/utils/adt/datum.c.html#L222" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datum_c__datumIsEqual.html&quot;}, '*');"><code>datumIsEqual</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/optimizer/path/joinrels.c.html#L1980" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__joinrels_c__compute_partition_bounds.html&quot;}, '*');"><code>compute_partition_bounds</code></a> at <code>src/backend/optimizer/path/joinrels.c:2012:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__partitioning__partbounds_c__partition_bounds_equal.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partbounds_c__partition_bounds_equal.html&quot;, &quot;source&quot;: &quot;source/src/backend/partitioning/partbounds.c.html#L887&quot;}, '*');"><code>symbol:src/backend/partitioning/partbounds.c#partition_bounds_equal</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/partitioning/partbounds.c:935:4</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/datum.c.html#L222" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datum_c__datumIsEqual.html&quot;}, '*');"><code>datumIsEqual</code></a> at <code>src/backend/partitioning/partbounds.c:975:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__datum_c__datumIsEqual.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datum_c__datumIsEqual.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/datum.c.html#L222&quot;}, '*');"><code>symbol:src/backend/utils/adt/datum.c#datumIsEqual</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>Hash</code>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__index.html&quot;}, '*');"><code>index</code></a>, <code>int16</code>, <a class="wiki-source-link" href="../../source/src/include/partitioning/partdefs.h.html#L16" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__partitioning__partdefs_h__PartitionBoundInfo.html&quot;}, '*');"><code>PartitionBoundInfo</code></a>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__when.html&quot;}, '*');"><code>when</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>bool
+partition_bounds_equal(int partnatts, int16 *parttyplen, bool *parttypbyval,
+					   PartitionBoundInfo b1, PartitionBoundInfo b2)
+{
+	int			i;
+
+	if (b1-&gt;strategy != b2-&gt;strategy)
+		return false;
+
+	if (b1-&gt;ndatums != b2-&gt;ndatums)
+		return false;
+
+	if (b1-&gt;nindexes != b2-&gt;nindexes)
+		return false;
+
+	if (b1-&gt;null_index != b2-&gt;null_index)
+		return false;
+
+	if (b1-&gt;default_index != b2-&gt;default_index)
+		return false;
+
+	/* For all partition strategies, the indexes[] arrays have to match */
+	for (i = 0; i &lt; b1-&gt;nindexes; i++)
+	{
+		if (b1-&gt;indexes[i] != b2-&gt;indexes[i])
+			return false;
+	}
+
+	/* Finally, compare the datums[] arrays */
+	if (b1-&gt;strategy == PARTITION_STRATEGY_HASH)
+	{
+		/*
+		 * We arrange the partitions in the ascending order of their moduli
+		 * and remainders.  Also every modulus is factor of next larger
+		 * modulus.  Therefore we can safely store index of a given partition
+		 * in indexes array at remainder of that partition.  Also entries at
+		 * (remainder + N * modulus) positions in indexes array are all same
+		 * for (modulus, remainder) specification for any partition.  Thus the
+		 * datums arrays from the given bounds are the same, if and only if
+		 * their indexes arrays are the same.  So, it suffices to compare the
+		 * indexes arrays.
+		 *
+		 * Nonetheless make sure that the bounds are indeed the same when the
+		 * indexes match.  Hash partition bound stores modulus and remainder
+		 * at b1-&gt;datums[i][0] and b1-&gt;datums[i][1] position respectively.
+		 */
+#ifdef USE_ASSERT_CHECKING
+		for (i = 0; i &lt; b1-&gt;ndatums; i++)
+			Assert((b1-&gt;datums[i][0] == b2-&gt;datums[i][0] &amp;&amp;
+					b1-&gt;datums[i][1] == b2-&gt;datums[i][1]));
+#endif
+	}
+	else
+	{
+		for (i = 0; i &lt; b1-&gt;ndatums; i++)
+		{
+			int			j;
+
+			for (j = 0; j &lt; partnatts; j++)
+			{</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

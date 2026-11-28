@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__replication__logical__reorderbuffer_c__ReorderBufferProcessPartialChange.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/replication/logical/reorderbuffer.c.html#L743" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__reorderbuffer_c__ReorderBufferProcessPartialChange.html&quot;}, '*');">ReorderBufferProcessPartialChange</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/replication/logical/reorderbuffer.c:743</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__replication__logical.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__replication__logical.html&quot;, &quot;source&quot;: &quot;source/src/backend/replication/logical/applyparallelworker.c.html&quot;}, '*');"><code>module:src/backend/replication/logical</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static void ReorderBufferProcessPartialChange(ReorderBuffer *rb, ReorderBufferTXN *txn, ReorderBufferChange *change, bool toast_insert)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>ReorderBuffer *rb</code>, <code>ReorderBufferTXN *txn</code>, <code>ReorderBufferChange *change</code>, <code>bool toast_insert</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 16)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/replication/logical/reorderbuffer.c.html#L812" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__reorderbuffer_c__ReorderBufferQueueChange.html&quot;}, '*');"><code>ReorderBufferQueueChange</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/replication/logical/reorderbuffer.c.html#L4455" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__reorderbuffer_c__ReorderBufferCanStartStreaming.html&quot;}, '*');"><code>ReorderBufferCanStartStreaming</code></a>, <a class="wiki-source-link" href="../../source/src/backend/replication/logical/reorderbuffer.c.html#L4446" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__reorderbuffer_c__ReorderBufferCanStream.html&quot;}, '*');"><code>ReorderBufferCanStream</code></a>, <a class="wiki-source-link" href="../../source/src/backend/replication/logical/reorderbuffer.c.html#L4481" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__reorderbuffer_c__ReorderBufferStreamTXN.html&quot;}, '*');"><code>ReorderBufferStreamTXN</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/replication/logical/reorderbuffer.c.html#L812" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__reorderbuffer_c__ReorderBufferQueueChange.html&quot;}, '*');"><code>ReorderBufferQueueChange</code></a> at <code>src/backend/replication/logical/reorderbuffer.c:865:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__replication__logical__reorderbuffer_c__ReorderBufferProcessPartialChange.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__reorderbuffer_c__ReorderBufferProcessPartialChange.html&quot;, &quot;source&quot;: &quot;source/src/backend/replication/logical/reorderbuffer.c.html#L743&quot;}, '*');"><code>symbol:src/backend/replication/logical/reorderbuffer.c#ReorderBufferProcessPartialChange</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/backend/replication/logical/reorderbuffer.c.html#L4446" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__reorderbuffer_c__ReorderBufferCanStream.html&quot;}, '*');"><code>ReorderBufferCanStream</code></a> at <code>src/backend/replication/logical/reorderbuffer.c:754:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__replication__logical__reorderbuffer_c__ReorderBufferCanStream.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__reorderbuffer_c__ReorderBufferCanStream.html&quot;, &quot;source&quot;: &quot;source/src/backend/replication/logical/reorderbuffer.c.html#L4446&quot;}, '*');"><code>symbol:src/backend/replication/logical/reorderbuffer.c#ReorderBufferCanStream</code></a>), <a class="wiki-source-link" href="../../source/src/include/replication/reorderbuffer.h.html#L293" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/replication/reorderbuffer.h.html&quot;}, '*');"><code>rbtxn_get_toptxn</code></a> at <code>src/backend/replication/logical/reorderbuffer.c:758:11</code> (macro), <a class="wiki-source-link" href="../../source/src/include/replication/reorderbuffer.h.html#L213" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/replication/reorderbuffer.h.html&quot;}, '*');"><code>rbtxn_has_partial_change</code></a> at <code>src/backend/replication/logical/reorderbuffer.c:776:11</code> (macro), <a class="wiki-source-link" href="../../source/src/backend/replication/logical/reorderbuffer.c.html#L207" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/replication/logical/reorderbuffer.c.html&quot;}, '*');"><code>IsInsertOrUpdate</code></a> at <code>src/backend/replication/logical/reorderbuffer.c:777:5</code> (macro), <a class="wiki-source-link" href="../../source/src/backend/replication/logical/reorderbuffer.c.html#L198" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/replication/logical/reorderbuffer.c.html&quot;}, '*');"><code>IsSpecInsert</code></a> at <code>src/backend/replication/logical/reorderbuffer.c:786:6</code> (macro), <a class="wiki-source-link" href="../../source/src/include/replication/reorderbuffer.h.html#L213" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/replication/reorderbuffer.h.html&quot;}, '*');"><code>rbtxn_has_partial_change</code></a> at <code>src/backend/replication/logical/reorderbuffer.c:788:11</code> (macro), <a class="wiki-source-link" href="../../source/src/backend/replication/logical/reorderbuffer.c.html#L202" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/replication/logical/reorderbuffer.c.html&quot;}, '*');"><code>IsSpecConfirmOrAbort</code></a> at <code>src/backend/replication/logical/reorderbuffer.c:789:5</code> (macro), <a class="wiki-source-link" href="../../source/src/backend/replication/logical/reorderbuffer.c.html#L4455" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__reorderbuffer_c__ReorderBufferCanStartStreaming.html&quot;}, '*');"><code>ReorderBufferCanStartStreaming</code></a> at <code>src/backend/replication/logical/reorderbuffer.c:801:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__replication__logical__reorderbuffer_c__ReorderBufferCanStartStreaming.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__reorderbuffer_c__ReorderBufferCanStartStreaming.html&quot;, &quot;source&quot;: &quot;source/src/backend/replication/logical/reorderbuffer.c.html#L4455&quot;}, '*');"><code>symbol:src/backend/replication/logical/reorderbuffer.c#ReorderBufferCanStartStreaming</code></a>), <a class="wiki-source-link" href="../../source/src/include/replication/reorderbuffer.h.html#L213" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/replication/reorderbuffer.h.html&quot;}, '*');"><code>rbtxn_has_partial_change</code></a> at <code>src/backend/replication/logical/reorderbuffer.c:802:5</code> (macro), <a class="wiki-source-link" href="../../source/src/include/replication/reorderbuffer.h.html#L201" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/replication/reorderbuffer.h.html&quot;}, '*');"><code>rbtxn_is_serialized</code></a> at <code>src/backend/replication/logical/reorderbuffer.c:803:3</code> (macro), <a class="wiki-source-link" href="../../source/src/include/replication/reorderbuffer.h.html#L219" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/replication/reorderbuffer.h.html&quot;}, '*');"><code>rbtxn_has_streamable_change</code></a> at <code>src/backend/replication/logical/reorderbuffer.c:804:3</code> (macro), <a class="wiki-source-link" href="../../source/src/backend/replication/logical/reorderbuffer.c.html#L4481" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__reorderbuffer_c__ReorderBufferStreamTXN.html&quot;}, '*');"><code>ReorderBufferStreamTXN</code></a> at <code>src/backend/replication/logical/reorderbuffer.c:805:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__replication__logical__reorderbuffer_c__ReorderBufferStreamTXN.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__reorderbuffer_c__ReorderBufferStreamTXN.html&quot;, &quot;source&quot;: &quot;source/src/backend/replication/logical/reorderbuffer.c.html#L4481&quot;}, '*');"><code>symbol:src/backend/replication/logical/reorderbuffer.c#ReorderBufferStreamTXN</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>ReorderBuffer</code>, <code>ReorderBufferChange</code>, <code>ReorderBufferTXN</code>, <code>token</code>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__when.html&quot;}, '*');"><code>when</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static void
+ReorderBufferProcessPartialChange(ReorderBuffer *rb, ReorderBufferTXN *txn,
+								  ReorderBufferChange *change,
+								  bool toast_insert)
+{
+	ReorderBufferTXN *toptxn;
+
+	/*
+	 * The partial changes need to be processed only while streaming
+	 * in-progress transactions.
+	 */
+	if (!ReorderBufferCanStream(rb))
+		return;
+
+	/* Get the top transaction. */
+	toptxn = rbtxn_get_toptxn(txn);
+
+	/*
+	 * Indicate a partial change for toast inserts.  The change will be
+	 * considered as complete once we get the insert or update on the main
+	 * table and we are sure that the pending toast chunks are not required
+	 * anymore.
+	 *
+	 * If we allow streaming when there are pending toast chunks then such
+	 * chunks won&#x27;t be released till the insert (multi_insert) is complete and
+	 * we expect the txn to have streamed all changes after streaming.  This
+	 * restriction is mainly to ensure the correctness of streamed
+	 * transactions and it doesn&#x27;t seem worth uplifting such a restriction
+	 * just to allow this case because anyway we will stream the transaction
+	 * once such an insert is complete.
+	 */
+	if (toast_insert)
+		toptxn-&gt;txn_flags |= RBTXN_HAS_PARTIAL_CHANGE;
+	else if (rbtxn_has_partial_change(toptxn) &amp;&amp;
+			 IsInsertOrUpdate(change-&gt;action) &amp;&amp;
+			 change-&gt;data.tp.clear_toast_afterwards)
+		toptxn-&gt;txn_flags &amp;= ~RBTXN_HAS_PARTIAL_CHANGE;
+
+	/*
+	 * Indicate a partial change for speculative inserts.  The change will be
+	 * considered as complete once we get the speculative confirm or abort
+	 * token.
+	 */
+	if (IsSpecInsert(change-&gt;action))
+		toptxn-&gt;txn_flags |= RBTXN_HAS_PARTIAL_CHANGE;
+	else if (rbtxn_has_partial_change(toptxn) &amp;&amp;
+			 IsSpecConfirmOrAbort(change-&gt;action))
+		toptxn-&gt;txn_flags &amp;= ~RBTXN_HAS_PARTIAL_CHANGE;
+
+	/*
+	 * Stream the transaction if it is serialized before and the changes are
+	 * now complete in the top-level transaction.
+	 *
+	 * The reason for doing the streaming of such a transaction as soon as we
+	 * get the complete change for it is that previously it would have reached
+	 * the memory threshold and wouldn&#x27;t get streamed because of incomplete
+	 * changes.  Delaying such transactions would increase apply lag for them.
+	 */
+	if (ReorderBufferCanStartStreaming(rb) &amp;&amp;
+		!(rbtxn_has_partial_change(toptxn)) &amp;&amp;</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

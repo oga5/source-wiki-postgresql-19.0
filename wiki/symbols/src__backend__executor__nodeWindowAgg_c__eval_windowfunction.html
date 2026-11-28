@@ -1,0 +1,113 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__executor__nodeWindowAgg_c__eval_windowfunction.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/executor/nodeWindowAgg.c.html#L1079" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__eval_windowfunction.html&quot;}, '*');">eval_windowfunction</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/executor/nodeWindowAgg.c:1079</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__executor.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__executor.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/execAmi.c.html&quot;}, '*');"><code>module:src/backend/executor</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static void eval_windowfunction(WindowAggState *winstate, WindowStatePerFunc perfuncstate, Datum *result, bool *isnull)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>WindowAggState *winstate</code>, <code>WindowStatePerFunc perfuncstate</code>, <code>Datum *result</code>, <code>bool *isnull</code></li>
+<li>戻り値: <code>void</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 18)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/executor/nodeWindowAgg.c.html#L2293" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__ExecWindowAgg.html&quot;}, '*');"><code>ExecWindowAgg</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/utils/adt/datum.c.html#L131" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datum_c__datumCopy.html&quot;}, '*');"><code>datumCopy</code></a>, <code>errcode</code>, <a class="wiki-source-link" href="../../source/src/backend/utils/error/elog.c.html#L1378" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg_plural.html&quot;}, '*');"><code>errmsg_plural</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/executor/nodeWindowAgg.c.html#L2293" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__ExecWindowAgg.html&quot;}, '*');"><code>ExecWindowAgg</code></a> at <code>src/backend/executor/nodeWindowAgg.c:2422:5</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__executor__nodeWindowAgg_c__eval_windowfunction.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__eval_windowfunction.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/nodeWindowAgg.c.html#L1079&quot;}, '*');"><code>symbol:src/backend/executor/nodeWindowAgg.c#eval_windowfunction</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/fmgr.h.html#L110" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/fmgr.h.html&quot;}, '*');"><code>LOCAL_FCINFO</code></a> at <code>src/backend/executor/nodeWindowAgg.c:1083:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/palloc.h.html#L137" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__palloc_h__MemoryContextSwitchTo.html&quot;}, '*');"><code>MemoryContextSwitchTo</code></a> at <code>src/backend/executor/nodeWindowAgg.c:1086:15</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/executor/nodeWindowAgg.c:1095:3</code> (unresolved), <code>errcode</code> at <code>src/backend/executor/nodeWindowAgg.c:1096:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <a class="wiki-source-link" href="../../source/src/backend/utils/error/elog.c.html#L1378" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg_plural.html&quot;}, '*');"><code>errmsg_plural</code></a> at <code>src/backend/executor/nodeWindowAgg.c:1097:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg_plural.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg_plural.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1378&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg_plural</code></a>), <a class="wiki-source-link" href="../../source/src/include/fmgr.h.html#L150" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/fmgr.h.html&quot;}, '*');"><code>InitFunctionCallInfoData</code></a> at <code>src/backend/executor/nodeWindowAgg.c:1108:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/fmgr.h.html#L172" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/fmgr.h.html&quot;}, '*');"><code>FunctionCallInvoke</code></a> at <code>src/backend/executor/nodeWindowAgg.c:1118:12</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/datum.c.html#L131" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datum_c__datumCopy.html&quot;}, '*');"><code>datumCopy</code></a> at <code>src/backend/executor/nodeWindowAgg.c:1130:13</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__datum_c__datumCopy.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datum_c__datumCopy.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/datum.c.html#L131&quot;}, '*');"><code>symbol:src/backend/utils/adt/datum.c#datumCopy</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/palloc.h.html#L137" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__palloc_h__MemoryContextSwitchTo.html&quot;}, '*');"><code>MemoryContextSwitchTo</code></a> at <code>src/backend/executor/nodeWindowAgg.c:1134:2</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L198" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__arguments.html&quot;}, '*');"><code>arguments</code></a>, <code>Datum</code>, <code>MemoryContext</code>, <code>Node</code>, <a class="wiki-source-link" href="../../source/src/include/nodes/execnodes.h.html#L2508" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__WindowAggState.html&quot;}, '*');"><code>WindowAggState</code></a>, <a class="wiki-source-link" href="../../source/src/include/nodes/primnodes.h.html#L590" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__WindowFunc.html&quot;}, '*');"><code>WindowFunc</code></a>, <a class="wiki-source-link" href="../../source/src/include/windowapi.h.html#L39" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__windowapi_h__WindowObject.html&quot;}, '*');"><code>WindowObject</code></a>, <a class="wiki-source-link" href="../../source/src/include/nodes/execnodes.h.html#L2493" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__WindowStatePerFunc.html&quot;}, '*');"><code>WindowStatePerFunc</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static void
+eval_windowfunction(WindowAggState *winstate, WindowStatePerFunc perfuncstate,
+					Datum *result, bool *isnull)
+{
+	LOCAL_FCINFO(fcinfo, FUNC_MAX_ARGS);
+	MemoryContext oldContext;
+
+	oldContext = MemoryContextSwitchTo(winstate-&gt;ss.ps.ps_ExprContext-&gt;ecxt_per_tuple_memory);
+
+	/*
+	 * Protect fixed-size fcinfo.  Ordinarily this would have been checked
+	 * while creating the WindowFunc, but it&#x27;s possible that we are looking at
+	 * a parsetree from a stored view that was made by a server executable
+	 * with a different value of FUNC_MAX_ARGS.
+	 */
+	if (perfuncstate-&gt;numArguments &gt; FUNC_MAX_ARGS)
+		ereport(ERROR,
+				(errcode(ERRCODE_TOO_MANY_ARGUMENTS),
+				 errmsg_plural(&quot;cannot pass more than %d argument to a function&quot;,
+							   &quot;cannot pass more than %d arguments to a function&quot;,
+							   FUNC_MAX_ARGS,
+							   FUNC_MAX_ARGS)));
+
+	/*
+	 * We don&#x27;t pass any normal arguments to a window function, but we do pass
+	 * it the number of arguments, in order to permit window function
+	 * implementations to support varying numbers of arguments.  The real info
+	 * goes through the WindowObject, which is passed via fcinfo-&gt;context.
+	 */
+	InitFunctionCallInfoData(*fcinfo, &amp;(perfuncstate-&gt;flinfo),
+							 perfuncstate-&gt;numArguments,
+							 perfuncstate-&gt;winCollation,
+							 (Node *) perfuncstate-&gt;winobj, NULL);
+	/* Just in case, make all the regular argument slots be null */
+	for (int argno = 0; argno &lt; perfuncstate-&gt;numArguments; argno++)
+		fcinfo-&gt;args[argno].isnull = true;
+	/* Window functions don&#x27;t have a current aggregate context, either */
+	winstate-&gt;curaggcontext = NULL;
+
+	*result = FunctionCallInvoke(fcinfo);
+	*isnull = fcinfo-&gt;isnull;
+
+	/*
+	 * The window function might have returned a pass-by-ref result that&#x27;s
+	 * just a pointer into one of the WindowObject&#x27;s temporary slots.  That&#x27;s
+	 * not a problem if it&#x27;s the only window function using the WindowObject;
+	 * but if there&#x27;s more than one function, we&#x27;d better copy the result to
+	 * ensure it&#x27;s not clobbered by later window functions.
+	 */
+	if (!perfuncstate-&gt;resulttypeByVal &amp;&amp; !fcinfo-&gt;isnull &amp;&amp;
+		winstate-&gt;numfuncs &gt; 1)
+		*result = datumCopy(*result,
+							perfuncstate-&gt;resulttypeByVal,
+							perfuncstate-&gt;resulttypeLen);
+
+	MemoryContextSwitchTo(oldContext);
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

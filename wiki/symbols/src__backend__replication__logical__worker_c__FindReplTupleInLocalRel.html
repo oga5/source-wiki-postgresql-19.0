@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__replication__logical__worker_c__FindReplTupleInLocalRel.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/replication/logical/worker.c.html#L3206" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__worker_c__FindReplTupleInLocalRel.html&quot;}, '*');">FindReplTupleInLocalRel</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/replication/logical/worker.c:3206</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__replication__logical.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__replication__logical.html&quot;, &quot;source&quot;: &quot;source/src/backend/replication/logical/applyparallelworker.c.html&quot;}, '*');"><code>module:src/backend/replication/logical</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static bool FindReplTupleInLocalRel(ApplyExecutionData *edata, Relation localrel, LogicalRepRelMapEntry *relmapentry, TupleTableSlot *remoteslot, TupleTableSlot **localslot)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>ApplyExecutionData *edata</code>, <code>Relation localrel</code>, <code>LogicalRepRelMapEntry *relmapentry</code>, <code>TupleTableSlot *remoteslot</code>, <code>TupleTableSlot **localslot</code></li>
+<li>戻り値: <code>bool</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 23)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/replication/logical/worker.c.html#L3135" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__worker_c__apply_handle_delete_internal.html&quot;}, '*');"><code>apply_handle_delete_internal</code></a>, <a class="wiki-source-link" href="../../source/src/backend/replication/logical/worker.c.html#L3409" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__worker_c__apply_handle_tuple_routing.html&quot;}, '*');"><code>apply_handle_tuple_routing</code></a>, <a class="wiki-source-link" href="../../source/src/backend/replication/logical/worker.c.html#L2936" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__worker_c__apply_handle_update_internal.html&quot;}, '*');"><code>apply_handle_update_internal</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/access/common/heaptuple.c.html#L501" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_attisnull.html&quot;}, '*');"><code>heap_attisnull</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/index/indexam.c.html#L177" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__index__indexam_c__index_close.html&quot;}, '*');"><code>index_close</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/index/indexam.c.html#L133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__index__indexam_c__index_open.html&quot;}, '*');"><code>index_open</code></a>, <a class="wiki-source-link" href="../../source/src/backend/replication/logical/relation.c.html#L848" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__relation_c__IsIndexUsableForReplicaIdentityFull.html&quot;}, '*');"><code>IsIndexUsableForReplicaIdentityFull</code></a>, <a class="wiki-source-link" href="../../source/src/backend/executor/execReplication.c.html#L191" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execReplication_c__RelationFindReplTupleByIndex.html&quot;}, '*');"><code>RelationFindReplTupleByIndex</code></a>, <a class="wiki-source-link" href="../../source/src/backend/executor/execReplication.c.html#L426" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execReplication_c__RelationFindReplTupleSeq.html&quot;}, '*');"><code>RelationFindReplTupleSeq</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/table/tableam.c.html#L91" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__table__tableam_c__table_slot_create.html&quot;}, '*');"><code>table_slot_create</code></a>, <a class="wiki-source-link" href="../../source/src/backend/replication/logical/worker.c.html#L2626" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__worker_c__TargetPrivilegesCheck.html&quot;}, '*');"><code>TargetPrivilegesCheck</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/replication/logical/worker.c.html#L2936" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__worker_c__apply_handle_update_internal.html&quot;}, '*');"><code>apply_handle_update_internal</code></a> at <code>src/backend/replication/logical/worker.c:2957:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__replication__logical__worker_c__FindReplTupleInLocalRel.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__worker_c__FindReplTupleInLocalRel.html&quot;, &quot;source&quot;: &quot;source/src/backend/replication/logical/worker.c.html#L3206&quot;}, '*');"><code>symbol:src/backend/replication/logical/worker.c#FindReplTupleInLocalRel</code></a>), <a class="wiki-source-link" href="../../source/src/backend/replication/logical/worker.c.html#L3135" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__worker_c__apply_handle_delete_internal.html&quot;}, '*');"><code>apply_handle_delete_internal</code></a> at <code>src/backend/replication/logical/worker.c:3155:10</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__replication__logical__worker_c__FindReplTupleInLocalRel.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__worker_c__FindReplTupleInLocalRel.html&quot;, &quot;source&quot;: &quot;source/src/backend/replication/logical/worker.c.html#L3206&quot;}, '*');"><code>symbol:src/backend/replication/logical/worker.c#FindReplTupleInLocalRel</code></a>), <a class="wiki-source-link" href="../../source/src/backend/replication/logical/worker.c.html#L3409" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__worker_c__apply_handle_tuple_routing.html&quot;}, '*');"><code>apply_handle_tuple_routing</code></a> at <code>src/backend/replication/logical/worker.c:3518:13</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__replication__logical__worker_c__FindReplTupleInLocalRel.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__worker_c__FindReplTupleInLocalRel.html&quot;, &quot;source&quot;: &quot;source/src/backend/replication/logical/worker.c.html#L3206&quot;}, '*');"><code>symbol:src/backend/replication/logical/worker.c#FindReplTupleInLocalRel</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/backend/replication/logical/worker.c.html#L2626" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__worker_c__TargetPrivilegesCheck.html&quot;}, '*');"><code>TargetPrivilegesCheck</code></a> at <code>src/backend/replication/logical/worker.c:3220:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__replication__logical__worker_c__TargetPrivilegesCheck.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__worker_c__TargetPrivilegesCheck.html&quot;, &quot;source&quot;: &quot;source/src/backend/replication/logical/worker.c.html#L2626&quot;}, '*');"><code>symbol:src/backend/replication/logical/worker.c#TargetPrivilegesCheck</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/table/tableam.c.html#L91" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__table__tableam_c__table_slot_create.html&quot;}, '*');"><code>table_slot_create</code></a> at <code>src/backend/replication/logical/worker.c:3222:15</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__table__tableam_c__table_slot_create.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__table__tableam_c__table_slot_create.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/table/tableam.c.html#L91&quot;}, '*');"><code>symbol:src/backend/access/table/tableam.c#table_slot_create</code></a>), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/replication/logical/worker.c:3224:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L864" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>OidIsValid</code></a> at <code>src/backend/replication/logical/worker.c:3224:9</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L864" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>OidIsValid</code></a> at <code>src/backend/replication/logical/worker.c:3227:6</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/access/index/indexam.c.html#L133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__index__indexam_c__index_open.html&quot;}, '*');"><code>index_open</code></a> at <code>src/backend/replication/logical/worker.c:3230:21</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__index__indexam_c__index_open.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__index__indexam_c__index_open.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/index/indexam.c.html#L133&quot;}, '*');"><code>symbol:src/backend/access/index/indexam.c#index_open</code></a>), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/replication/logical/worker.c:3242:4</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/replication/logical/worker.c:3243:4</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/access/common/heaptuple.c.html#L501" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_attisnull.html&quot;}, '*');"><code>heap_attisnull</code></a> at <code>src/backend/replication/logical/worker.c:3243:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__common__heaptuple_c__heap_attisnull.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__heaptuple_c__heap_attisnull.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/common/heaptuple.c.html#L501&quot;}, '*');"><code>symbol:src/backend/access/common/heaptuple.c#heap_attisnull</code></a>), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/replication/logical/worker.c:3249:4</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/replication/logical/worker.c:3250:4</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/replication/logical/relation.c.html#L848" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__relation_c__IsIndexUsableForReplicaIdentityFull.html&quot;}, '*');"><code>IsIndexUsableForReplicaIdentityFull</code></a> at <code>src/backend/replication/logical/worker.c:3250:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__replication__logical__relation_c__IsIndexUsableForReplicaIdentityFull.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__relation_c__IsIndexUsableForReplicaIdentityFull.html&quot;, &quot;source&quot;: &quot;source/src/backend/replication/logical/relation.c.html#L848&quot;}, '*');"><code>symbol:src/backend/replication/logical/relation.c#IsIndexUsableForReplicaIdentityFull</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/index/indexam.c.html#L177" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__index__indexam_c__index_close.html&quot;}, '*');"><code>index_close</code></a> at <code>src/backend/replication/logical/worker.c:3253:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__index__indexam_c__index_close.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__index__indexam_c__index_close.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/index/indexam.c.html#L177&quot;}, '*');"><code>symbol:src/backend/access/index/indexam.c#index_close</code></a>), <a class="wiki-source-link" href="../../source/src/backend/executor/execReplication.c.html#L191" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execReplication_c__RelationFindReplTupleByIndex.html&quot;}, '*');"><code>RelationFindReplTupleByIndex</code></a> at <code>src/backend/replication/logical/worker.c:3256:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__executor__execReplication_c__RelationFindReplTupleByIndex.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execReplication_c__RelationFindReplTupleByIndex.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/execReplication.c.html#L191&quot;}, '*');"><code>symbol:src/backend/executor/execReplication.c#RelationFindReplTupleByIndex</code></a>), <a class="wiki-source-link" href="../../source/src/backend/executor/execReplication.c.html#L426" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execReplication_c__RelationFindReplTupleSeq.html&quot;}, '*');"><code>RelationFindReplTupleSeq</code></a> at <code>src/backend/replication/logical/worker.c:3262:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__executor__execReplication_c__RelationFindReplTupleSeq.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execReplication_c__RelationFindReplTupleSeq.html&quot;, &quot;source&quot;: &quot;source/src/backend/executor/execReplication.c.html#L426&quot;}, '*');"><code>symbol:src/backend/executor/execReplication.c#RelationFindReplTupleSeq</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/backend/replication/logical/worker.c.html#L316" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__worker_c__ApplyExecutionData.html&quot;}, '*');"><code>ApplyExecutionData</code></a>, <code>EState</code>, <a class="wiki-source-link" href="../../source/src/include/replication/logicalrelation.h.html#L19" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__replication__logicalrelation_h__LogicalRepRelMapEntry.html&quot;}, '*');"><code>LogicalRepRelMapEntry</code></a>, <code>Oid</code>, <code>Relation</code>, <code>TupleTableSlot</code>, <a class="wiki-source-link" href="../../source/src/include/nodes/plannodes.h.html#L1326" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__Unique.html&quot;}, '*');"><code>Unique</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>static bool
+FindReplTupleInLocalRel(ApplyExecutionData *edata, Relation localrel,
+						LogicalRepRelMapEntry *relmapentry,
+						TupleTableSlot *remoteslot,
+						TupleTableSlot **localslot)
+{
+	EState	   *estate = edata-&gt;estate;
+	Oid			localidxoid = relmapentry-&gt;localindexoid;
+	bool		found;
+
+	/*
+	 * Regardless of the top-level operation, we&#x27;re performing a read here, so
+	 * check for SELECT privileges.
+	 */
+	TargetPrivilegesCheck(localrel, ACL_SELECT);
+
+	*localslot = table_slot_create(localrel, &amp;estate-&gt;es_tupleTable);
+
+	Assert(OidIsValid(localidxoid) ||
+		   (relmapentry-&gt;remoterel.replident == REPLICA_IDENTITY_FULL));
+
+	if (OidIsValid(localidxoid))
+	{
+#ifdef USE_ASSERT_CHECKING
+		Relation	idxrel = index_open(localidxoid, AccessShareLock);
+
+		if (relmapentry-&gt;idxisreplident)
+		{
+			/*
+			 * We cannot assert this is still the replica identity or primary
+			 * key. DROP INDEX CONCURRENTLY and REINDEX CONCURRENTLY clear
+			 * indisvalid and indisreplident without conflicting with our
+			 * RowExclusiveLock, so GetRelationIdentityOrPK() may no longer
+			 * return it. Unique and non-partial is what the scan actually
+			 * relies on, and no DDL can take those away.
+			 */
+			Assert(idxrel-&gt;rd_index-&gt;indisunique);
+			Assert(heap_attisnull(idxrel-&gt;rd_indextuple,
+								  Anum_pg_index_indpred, NULL));
+		}
+		else
+		{
+			/* Otherwise every match is compared, so we need a whole row. */
+			Assert(relmapentry-&gt;remoterel.replident == REPLICA_IDENTITY_FULL);
+			Assert(IsIndexUsableForReplicaIdentityFull(idxrel,
+													   relmapentry-&gt;attrmap));
+		}
+		index_close(idxrel, AccessShareLock);
+#endif
+
+		found = RelationFindReplTupleByIndex(localrel, localidxoid,
+											 relmapentry-&gt;idxisreplident,
+											 LockTupleExclusive,
+											 remoteslot, *localslot);
+	}
+	else
+		found = RelationFindReplTupleSeq(localrel, LockTupleExclusive,
+										 remoteslot, *localslot);
+
+	return found;</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

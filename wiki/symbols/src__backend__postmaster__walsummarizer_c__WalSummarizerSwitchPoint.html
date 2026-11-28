@@ -1,0 +1,103 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__postmaster__walsummarizer_c__WalSummarizerSwitchPoint.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/postmaster/walsummarizer.c.html#L902" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__walsummarizer_c__WalSummarizerSwitchPoint.html&quot;}, '*');">WalSummarizerSwitchPoint</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/postmaster/walsummarizer.c:902</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__postmaster.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__postmaster.html&quot;, &quot;source&quot;: &quot;source/src/backend/postmaster/autovacuum.c.html&quot;}, '*');"><code>module:src/backend/postmaster</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>static XLogRecPtr WalSummarizerSwitchPoint(TimeLineID current_tli, List *tles, int *num_descendant_tlis, TimeLineID **descendant_tlis)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>TimeLineID current_tli</code>, <code>List *tles</code>, <code>int *num_descendant_tlis</code>, <code>TimeLineID **descendant_tlis</code></li>
+<li>戻り値: <code>XLogRecPtr</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 18)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/postmaster/walsummarizer.c.html#L222" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__walsummarizer_c__WalSummarizerMain.html&quot;}, '*');"><code>WalSummarizerMain</code></a></li>
+<li>呼び出し先: <code>errmsg</code>, <code>foreach_ptr</code></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/postmaster/walsummarizer.c.html#L222" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__walsummarizer_c__WalSummarizerMain.html&quot;}, '*');"><code>WalSummarizerMain</code></a> at <code>src/backend/postmaster/walsummarizer.c:403:17</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__postmaster__walsummarizer_c__WalSummarizerSwitchPoint.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__walsummarizer_c__WalSummarizerSwitchPoint.html&quot;, &quot;source&quot;: &quot;source/src/backend/postmaster/walsummarizer.c.html#L902&quot;}, '*');"><code>symbol:src/backend/postmaster/walsummarizer.c#WalSummarizerSwitchPoint</code></a>)</li>
+<li>呼び出しサイト: <code>foreach_ptr</code> at <code>src/backend/postmaster/walsummarizer.c:913:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__test__modules__test_cplusplusext__test_cplusplusext_cpp__foreach_ptr.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__test__modules__test_cplusplusext__test_cplusplusext_cpp__foreach_ptr.html&quot;, &quot;source&quot;: &quot;source/src/test/modules/test_cplusplusext/test_cplusplusext.cpp.html#L44&quot;}, '*');"><code>symbol:src/test/modules/test_cplusplusext/test_cplusplusext.cpp#foreach_ptr</code></a>), <a class="wiki-source-link" href="../../source/src/include/access/xlogdefs.h.html#L29" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/xlogdefs.h.html&quot;}, '*');"><code>XLogRecPtrIsValid</code></a> at <code>src/backend/postmaster/walsummarizer.c:924:7</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/postmaster/walsummarizer.c:925:3</code> (unresolved), <code>errmsg</code> at <code>src/backend/postmaster/walsummarizer.c:926:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>elog</code></a> at <code>src/backend/postmaster/walsummarizer.c:929:3</code> (unresolved), <code>palloc_array</code> at <code>src/backend/postmaster/walsummarizer.c:937:21</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L330" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pg_list_h__list_nth.html&quot;}, '*');"><code>list_nth</code></a> at <code>src/backend/postmaster/walsummarizer.c:942:34</code> (unresolved)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>List</code>, <a class="wiki-source-link" href="../../source/src/include/access/timeline.h.html#L25" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__timeline_h__TimeLineHistoryEntry.html&quot;}, '*');"><code>TimeLineHistoryEntry</code></a>, <code>TimeLineID</code>, <code>XLogRecPtr</code></p>
+<h2>ソース抜粋</h2>
+<pre><code>static XLogRecPtr
+WalSummarizerSwitchPoint(TimeLineID current_tli, List *tles,
+						 int *num_descendant_tlis, TimeLineID **descendant_tlis)
+{
+	XLogRecPtr	switch_lsn = InvalidXLogRecPtr;
+	int			count = 0;
+
+	/*
+	 * Find the switch point and, at the same time, count the number of TLIs
+	 * in this history that are descendants of that TLI.
+	 */
+	foreach_ptr(TimeLineHistoryEntry, tle, tles)
+	{
+		if (tle-&gt;tli == current_tli)
+		{
+			switch_lsn = tle-&gt;end;
+			break;
+		}
+		++count;
+	}
+
+	/* Sanity checks. */
+	if (!XLogRecPtrIsValid(switch_lsn))
+		ereport(ERROR,
+				(errmsg(&quot;requested timeline %u is not in this server&#x27;s history&quot;,
+						current_tli)));
+	if (count == 0)
+		elog(ERROR, &quot;cannot compute switch point for current TLI %u&quot;, current_tli);
+
+	/*
+	 * Generate an array of TLIs that are part of this history and descendants
+	 * of current_tli. The TLE list starts with the newest timeline and works
+	 * backward toward older timelines; we want the opposite ordering.
+	 */
+	*num_descendant_tlis = count;
+	*descendant_tlis = palloc_array(TimeLineID, count);
+	for (int i = 0; i &lt; count; ++i)
+	{
+		TimeLineHistoryEntry *tle;
+
+		tle = (TimeLineHistoryEntry *) list_nth(tles, count - i - 1);
+		(*descendant_tlis)[i] = tle-&gt;tli;
+	}
+
+	/* Return value is the switchpoint. */
+	return switch_lsn;
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

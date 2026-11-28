@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>symbols/src__backend__parser__parse_clause_c__setTargetTable.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/parser/parse_clause.c.html#L177" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__setTargetTable.html&quot;}, '*');">setTargetTable</a></h1>
+<h2>定義</h2>
+<ul>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/parser/parse_clause.c:177</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__parser.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__parser.html&quot;, &quot;source&quot;: &quot;source/src/backend/parser/analyze.c.html&quot;}, '*');"><code>module:src/backend/parser</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>静的シンボル索引から生成された初期シンボルページです。</p>
+<h2>シグネチャまたは形状</h2>
+<ul>
+<li>シグネチャ: <code>int setTargetTable(ParseState *pstate, RangeVar *relation, bool inh, bool alsoSource, AclMode requiredPerms)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数: <code>ParseState *pstate</code>, <code>RangeVar *relation</code>, <code>bool inh</code>, <code>bool alsoSource</code>, <code>AclMode requiredPerms</code></li>
+<li>戻り値: <code>int</code></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<p>まだ解析していません。</p>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li>複雑度: <code>high</code> (score 16)</li>
+</ul>
+<p>まだ解析していません。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/parser/analyze.c.html#L567" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__transformDeleteStmt.html&quot;}, '*');"><code>transformDeleteStmt</code></a>, <a class="wiki-source-link" href="../../source/src/backend/parser/analyze.c.html#L647" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__transformInsertStmt.html&quot;}, '*');"><code>transformInsertStmt</code></a>, <a class="wiki-source-link" href="../../source/src/backend/parser/parse_merge.c.html#L106" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_merge_c__transformMergeStmt.html&quot;}, '*');"><code>transformMergeStmt</code></a>, <a class="wiki-source-link" href="../../source/src/backend/parser/analyze.c.html#L2535" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__transformUpdateStmt.html&quot;}, '*');"><code>transformUpdateStmt</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/parser/parse_relation.c.html#L2731" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_relation_c__addNSItemToQuery.html&quot;}, '*');"><code>addNSItemToQuery</code></a>, <a class="wiki-source-link" href="../../source/src/backend/parser/parse_relation.c.html#L1603" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_relation_c__addRangeTableEntryForRelation.html&quot;}, '*');"><code>addRangeTableEntryForRelation</code></a>, <code>errcode</code>, <code>errmsg</code>, <a class="wiki-source-link" href="../../source/src/backend/parser/parse_relation.c.html#L1458" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_relation_c__parserOpenTable.html&quot;}, '*');"><code>parserOpenTable</code></a>, <a class="wiki-source-link" href="../../source/src/backend/parser/parse_relation.c.html#L338" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_relation_c__scanNameSpaceForENR.html&quot;}, '*');"><code>scanNameSpaceForENR</code></a>, <a class="wiki-source-link" href="../../source/src/backend/access/table/table.c.html#L125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__table__table_c__table_close.html&quot;}, '*');"><code>table_close</code></a></li>
+<li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/parser/analyze.c.html#L567" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__transformDeleteStmt.html&quot;}, '*');"><code>transformDeleteStmt</code></a> at <code>src/backend/parser/analyze.c:585:24</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__parser__parse_clause_c__setTargetTable.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__setTargetTable.html&quot;, &quot;source&quot;: &quot;source/src/backend/parser/parse_clause.c.html#L177&quot;}, '*');"><code>symbol:src/backend/parser/parse_clause.c#setTargetTable</code></a>), <a class="wiki-source-link" href="../../source/src/backend/parser/analyze.c.html#L647" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__transformInsertStmt.html&quot;}, '*');"><code>transformInsertStmt</code></a> at <code>src/backend/parser/analyze.c:741:24</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__parser__parse_clause_c__setTargetTable.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__setTargetTable.html&quot;, &quot;source&quot;: &quot;source/src/backend/parser/parse_clause.c.html#L177&quot;}, '*');"><code>symbol:src/backend/parser/parse_clause.c#setTargetTable</code></a>), <a class="wiki-source-link" href="../../source/src/backend/parser/analyze.c.html#L2535" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__transformUpdateStmt.html&quot;}, '*');"><code>transformUpdateStmt</code></a> at <code>src/backend/parser/analyze.c:2552:24</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__parser__parse_clause_c__setTargetTable.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__setTargetTable.html&quot;, &quot;source&quot;: &quot;source/src/backend/parser/parse_clause.c.html#L177&quot;}, '*');"><code>symbol:src/backend/parser/parse_clause.c#setTargetTable</code></a>), <a class="wiki-source-link" href="../../source/src/backend/parser/parse_merge.c.html#L106" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_merge_c__transformMergeStmt.html&quot;}, '*');"><code>transformMergeStmt</code></a> at <code>src/backend/parser/parse_merge.c:192:24</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__parser__parse_clause_c__setTargetTable.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_clause_c__setTargetTable.html&quot;, &quot;source&quot;: &quot;source/src/backend/parser/parse_clause.c.html#L177&quot;}, '*');"><code>symbol:src/backend/parser/parse_clause.c#setTargetTable</code></a>)</li>
+<li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/backend/parser/parse_relation.c.html#L338" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_relation_c__scanNameSpaceForENR.html&quot;}, '*');"><code>scanNameSpaceForENR</code></a> at <code>src/backend/parser/parse_clause.c:188:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__parser__parse_relation_c__scanNameSpaceForENR.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_relation_c__scanNameSpaceForENR.html&quot;, &quot;source&quot;: &quot;source/src/backend/parser/parse_relation.c.html#L338&quot;}, '*');"><code>symbol:src/backend/parser/parse_relation.c#scanNameSpaceForENR</code></a>), <a class="wiki-source-link" href="../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> at <code>src/backend/parser/parse_clause.c:189:3</code> (unresolved), <code>errcode</code> at <code>src/backend/parser/parse_clause.c:190:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errcode.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errcode.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L881&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errcode</code></a>), <code>errmsg</code> at <code>src/backend/parser/parse_clause.c:191:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__error__elog_c__errmsg.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__error__elog_c__errmsg.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/error/elog.c.html#L1100&quot;}, '*');"><code>symbol:src/backend/utils/error/elog.c#errmsg</code></a>), <a class="wiki-source-link" href="../../source/src/backend/access/table/table.c.html#L125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__table__table_c__table_close.html&quot;}, '*');"><code>table_close</code></a> at <code>src/backend/parser/parse_clause.c:196:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__access__table__table_c__table_close.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__table__table_c__table_close.html&quot;, &quot;source&quot;: &quot;source/src/backend/access/table/table.c.html#L125&quot;}, '*');"><code>symbol:src/backend/access/table/table.c#table_close</code></a>), <a class="wiki-source-link" href="../../source/src/backend/parser/parse_relation.c.html#L1458" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_relation_c__parserOpenTable.html&quot;}, '*');"><code>parserOpenTable</code></a> at <code>src/backend/parser/parse_clause.c:205:30</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__parser__parse_relation_c__parserOpenTable.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_relation_c__parserOpenTable.html&quot;, &quot;source&quot;: &quot;source/src/backend/parser/parse_relation.c.html#L1458&quot;}, '*');"><code>symbol:src/backend/parser/parse_relation.c#parserOpenTable</code></a>), <a class="wiki-source-link" href="../../source/src/backend/parser/parse_relation.c.html#L1603" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_relation_c__addRangeTableEntryForRelation.html&quot;}, '*');"><code>addRangeTableEntryForRelation</code></a> at <code>src/backend/parser/parse_clause.c:211:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__parser__parse_relation_c__addRangeTableEntryForRelation.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_relation_c__addRangeTableEntryForRelation.html&quot;, &quot;source&quot;: &quot;source/src/backend/parser/parse_relation.c.html#L1603&quot;}, '*');"><code>symbol:src/backend/parser/parse_relation.c#addRangeTableEntryForRelation</code></a>), <a class="wiki-source-link" href="../../source/src/backend/parser/parse_relation.c.html#L2731" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_relation_c__addNSItemToQuery.html&quot;}, '*');"><code>addNSItemToQuery</code></a> at <code>src/backend/parser/parse_clause.c:233:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__parser__parse_relation_c__addNSItemToQuery.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_relation_c__addNSItemToQuery.html&quot;, &quot;source&quot;: &quot;source/src/backend/parser/parse_relation.c.html#L2731&quot;}, '*');"><code>symbol:src/backend/parser/parse_relation.c#addNSItemToQuery</code></a>)</li>
+</ul>
+<h2>関連データ構造</h2>
+<p><a class="wiki-source-link" href="../../source/src/include/nodes/parsenodes.h.html#L74" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/nodes/parsenodes.h.html&quot;}, '*');"><code>AclMode</code></a>, <a class="wiki-source-link" href="../../source/src/include/parser/parse_node.h.html#L24" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__parser__parse_node_h__ParseNamespaceItem.html&quot;}, '*');"><code>ParseNamespaceItem</code></a>, <code>ParseState</code>, <code>RangeVar</code>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/ecpglib/ecpglib_extern.h.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__ecpglib__ecpglib_extern_h__statement.html&quot;}, '*');"><code>statement</code></a></p>
+<h2>ソース抜粋</h2>
+<pre><code>int
+setTargetTable(ParseState *pstate, RangeVar *relation,
+			   bool inh, bool alsoSource, AclMode requiredPerms)
+{
+	ParseNamespaceItem *nsitem;
+
+	/*
+	 * ENRs hide tables of the same name, so we need to check for them first.
+	 * In contrast, CTEs don&#x27;t hide tables (for this purpose).
+	 */
+	if (relation-&gt;schemaname == NULL &amp;&amp;
+		scanNameSpaceForENR(pstate, relation-&gt;relname))
+		ereport(ERROR,
+				(errcode(ERRCODE_FEATURE_NOT_SUPPORTED),
+				 errmsg(&quot;relation \&quot;%s\&quot; cannot be the target of a modifying statement&quot;,
+						relation-&gt;relname)));
+
+	/* Close old target; this could only happen for multi-action rules */
+	if (pstate-&gt;p_target_relation != NULL)
+		table_close(pstate-&gt;p_target_relation, NoLock);
+
+	/*
+	 * Open target rel and grab suitable lock (which we will hold till end of
+	 * transaction).
+	 *
+	 * free_parsestate() will eventually do the corresponding table_close(),
+	 * but *not* release the lock.
+	 */
+	pstate-&gt;p_target_relation = parserOpenTable(pstate, relation,
+												RowExclusiveLock);
+
+	/*
+	 * Now build an RTE and a ParseNamespaceItem.
+	 */
+	nsitem = addRangeTableEntryForRelation(pstate, pstate-&gt;p_target_relation,
+										   RowExclusiveLock,
+										   relation-&gt;alias, inh, false);
+
+	/* remember the RTE/nsitem as being the query target */
+	pstate-&gt;p_target_nsitem = nsitem;
+
+	/*
+	 * Override addRangeTableEntry&#x27;s default ACL_SELECT permissions check, and
+	 * instead mark target table as requiring exactly the specified
+	 * permissions.
+	 *
+	 * If we find an explicit reference to the rel later during parse
+	 * analysis, we will add the ACL_SELECT bit back again; see
+	 * markVarForSelectPriv and its callers.
+	 */
+	nsitem-&gt;p_perminfo-&gt;requiredPerms = requiredPerms;
+
+	/*
+	 * If UPDATE/DELETE, add table to joinlist and namespace.
+	 */
+	if (alsoSource)
+		addNSItemToQuery(pstate, nsitem, true, true, true);
+
+	return nsitem-&gt;p_rtindex;
+}</code></pre>
+<h2>失敗モードと境界条件</h2>
+<p>まだ解析していません。</p>
+<h2>保守担当者向けメモ</h2>
+<ul>
+<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>
