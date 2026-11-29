@@ -4,17 +4,24 @@
   <header class="overview-hero">
     <p class="overview-kicker">Project overview</p>
     <h1>postgresql-19.0</h1>
-    <p>Static source statistics with LLM overview pending.</p>
+    <p>LLM-generated overview with static source statistics.</p>
   </header>
   <section class="overview-section overview-summary">
     <h2>Overview</h2>
-    <p>LLM-generated project overview is not available yet. Run the source-wiki analysis cycle to generate one.</p>
+    <h3>このシステムは何か</h3>
+<p><code>postgresql-19.0</code> は、拡張性とトランザクション整合性を備えたオープンソースのリレーショナルデータベース管理システム（RDBMS）です。本コードベースはコアサーバープロセス、クエリ処理系、ストレージ管理、クライアント通信インターフェース、および各種ユーティリティ・拡張機能で構成されています。</p>
+<h3>アーキテクチャ概観</h3>
+<p>システムはマルチプロセスモデルを中核としており、親プロセス（Postmaster）が接続受付とバックグラウンドワーカーの制御を担い、クライアント接続ごとにバックエンドプロセスがクエリを実行します。</p>
+<p>クエリ処理パイプラインは以下の階層で構成されます： 1. <strong>プロトコル・通信・ディスパッチ</strong>: <code>src/backend/tcop</code>、<code>src/interfaces/libpq</code> 2. <strong>構文解析・意味解析</strong>: <code>src/backend/parser</code> 3. <strong>プランニング・最適化</strong>: <code>src/backend/optimizer</code>（ヘッダは <code>src/include/optimizer</code>） 4. <strong>実行</strong>: <code>src/backend/executor</code> 5. <strong>アクセス方式・トランザクション</strong>: <code>src/backend/access</code>、<code>src/backend/access/transam</code> 6. <strong>ストレージ・バッファ管理</strong>: <code>src/backend/storage</code>（ヘッダは <code>src/include/storage</code>）</p>
+<p>これらを下位の共有ユーティリティ（<code>src/common</code>）、移植性レイヤー（<code>src/port</code>）、およびシステムカタログ（<code>src/backend/catalog</code>）が支えています。</p>
+<h3>実行時ライフサイクル</h3>
+<p>1. <strong>プロセス起動</strong>: <code>src/backend/main/main.c</code> の <code>main</code> 関数から開始し、プラットフォーム依存の初期化を経て、実行バイナリの役割に応じた初期化ルーチンへ分岐します。 2. <strong>サーバー待受</strong>: <code>src/backend/postmaster/postmaster.c</code> がリスニングソケットを開設し、バックグラウンドワーカー（Checkpointer, Syslogger, Autovacuum 等）を立ち上げるとともに、新規接続を監視します。 3. <strong>バックエンド起動</strong>: 接続確立に伴い <code>src/backend/postmaster/launch_backend.c</code> などにより専用のバックエンドプロセスが生成され、クライアントとハンドシェイクを行います。 4. <strong>コマンドディスパッチループ</strong>: バックエンドは <code>src/backend/tcop/postgres.c</code> のメインループに入り、libpqプロトコルのメッセージを受信・解釈してクエリ処理パイプラインを駆動します。 5. <strong>クエリ処理</strong>: <code>src/backend/parser/parser.c</code> による構文解析、<code>src/backend/parser/analyze.c</code> による意味解析、<code>src/include/optimizer/planner.h</code> で宣言されるプランナによる最適化を経て、<code>src/backend/executor/execMain.c</code> でプランツリーが実行されます。 6. <strong>トランザクション確定</strong>: <code>src/backend/access/transam/xact.c</code> によりコミットまたはアボート処理が行われ、WALログが <code>src/backend/access/transam/xlog.c</code> を介してフラッシュされます。</p>
   </section>
   <section class="overview-stats" aria-label="Source statistics">
     <div><strong>2561</strong><span>Files</span></div>
     <div><strong>1804601</strong><span>Lines</span></div>
-    <div><strong>46339</strong><span>Symbols</span></div>
-    <div><strong>27048</strong><span>Functions</span></div>
+    <div><strong>46404</strong><span>Symbols</span></div>
+    <div><strong>27113</strong><span>Functions</span></div>
     <div><strong>4759</strong><span>Types</span></div>
     <div><strong>310</strong><span>Modules</span></div>
   </section>
@@ -24,7 +31,10 @@
   </section>
   <section class="overview-section">
     <h2>Topics</h2>
-    <ol class="call-flow-list"><li><a href="source/src/bin/pg_dump/pg_dump.c.html#L421" target="source-view" onclick="if (parent !== window) { parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;source&quot;: &quot;source/src/bin/pg_dump/pg_dump.c.html#L421&quot;}, '*'); return false; }">main</a><span>Source representative · src/bin/pg_dump/pg_dump.c:421</span><code>main -> BuildArchiveDependencies -> CloseArchive -> ConnectDatabaseAhx -> CreateArchive -> InitDumpOptions -> NewRestoreOptions -> ...</code></li><li><a href="source/src/backend/postmaster/postmaster.c.html#L495" target="source-view" onclick="if (parent !== window) { parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;source&quot;: &quot;source/src/backend/postmaster/postmaster.c.html#L495&quot;}, '*'); return false; }">PostmasterMain</a><span>Source representative · src/backend/postmaster/postmaster.c:495</span><code>PostmasterMain -> AddToDataDirLockFile -> ApplyLauncherRegister -> ChangeToDataDir -> CheckDateTokenTables -> CreateDataDirLockFile -> CreateOptsFile -> ...</code></li><li><a href="source/src/backend/tcop/postgres.c.html#L4277" target="source-view" onclick="if (parent !== window) { parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;source&quot;: &quot;source/src/backend/tcop/postgres.c.html#L4277&quot;}, '*'); return false; }">PostgresMain</a><span>Source representative · src/backend/tcop/postgres.c:4277</span><code>PostgresMain -> AbortCurrentTransaction -> AbortTransaction -> BaseInit -> BeginReportingGUCOptions -> DropPreparedStatement -> EmitErrorReport -> ...</code></li><li><a href="source/src/backend/access/transam/parallel.c.html#L1311" target="source-view" onclick="if (parent !== window) { parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/parallel.c.html#L1311&quot;}, '*'); return false; }">ParallelWorkerMain</a><span>Source representative · src/backend/access/transam/parallel.c:1311</span><code>ParallelWorkerMain -> AttachSerializableXact -> AttachSession -> BackgroundWorkerInitializeConnectionByOid -> BackgroundWorkerUnblockSignals -> BecomeLockGroupMember -> CommitTransactionCommand -> ...</code></li><li><a href="wiki/src/backend/executor/nodeHash.c.html" target="wiki-view">File: src/backend/executor/nodeHash.c</a><span>制御フローとデータフロー</span><p>1. <strong>初期化</strong>:</p>
+    <ol class="call-flow-list"><li><a href="source/src/bin/pg_dump/pg_dump.c.html#L421" target="source-view" onclick="if (parent !== window) { parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;source&quot;: &quot;source/src/bin/pg_dump/pg_dump.c.html#L421&quot;}, '*'); return false; }">main</a><span>Source representative · src/bin/pg_dump/pg_dump.c:421</span><code>main -> BuildArchiveDependencies -> CloseArchive -> ConnectDatabaseAhx -> CreateArchive -> InitDumpOptions -> NewRestoreOptions -> ...</code></li><li><a href="source/src/backend/postmaster/postmaster.c.html#L495" target="source-view" onclick="if (parent !== window) { parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;source&quot;: &quot;source/src/backend/postmaster/postmaster.c.html#L495&quot;}, '*'); return false; }">PostmasterMain</a><span>Source representative · src/backend/postmaster/postmaster.c:495</span><code>PostmasterMain -> AddToDataDirLockFile -> ApplyLauncherRegister -> ChangeToDataDir -> CheckDateTokenTables -> CreateDataDirLockFile -> CreateOptsFile -> ...</code></li><li><a href="source/src/backend/tcop/postgres.c.html#L4277" target="source-view" onclick="if (parent !== window) { parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;source&quot;: &quot;source/src/backend/tcop/postgres.c.html#L4277&quot;}, '*'); return false; }">PostgresMain</a><span>Source representative · src/backend/tcop/postgres.c:4277</span><code>PostgresMain -> AbortCurrentTransaction -> AbortTransaction -> BaseInit -> BeginReportingGUCOptions -> DropPreparedStatement -> EmitErrorReport -> ...</code></li><li><a href="source/src/backend/access/transam/parallel.c.html#L1311" target="source-view" onclick="if (parent !== window) { parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/parallel.c.html#L1311&quot;}, '*'); return false; }">ParallelWorkerMain</a><span>Source representative · src/backend/access/transam/parallel.c:1311</span><code>ParallelWorkerMain -> AttachSerializableXact -> AttachSession -> BackgroundWorkerInitializeConnectionByOid -> BackgroundWorkerUnblockSignals -> BecomeLockGroupMember -> CommitTransactionCommand -> ...</code></li><li><a href="wiki/src/backend/access/heap/heapam.c.html" target="wiki-view">File: src/backend/access/heap/heapam.c</a><span>制御フローとデータフロー</span><ul>
+<li><strong>スキャンフロー</strong>: <code>heap_beginscan</code> がスキャン記述子を初期化し、<code>initscan</code> でブロック数とアクセストラテジーを決定。<code>heap_getnext</code> / <code>heap_getnextslot</code> がページバッファのピン留め・共有ロックを行いながら、<code>heapgettup</code> またはページ単位の <code>heapgettup_pagemode</code> で可視タプルを返却する。</li>
+<li><strong>更新・削除フロー</strong>: <code>heap_update</code> や <code>heap_delete</code> は、対象バッファの排他的ロックを取得し、<code>HeapTupleSatisfiesUpdate</code> で可視性を確認。競合がある場合は <code>MultiXactIdWait</code> や <code>XactLockTableWait</code> で待機し、変更後はクリティカルセクション内でページを更新、<code>log_heap_update</code> 等でWALを書き込み、バッファをダーティマークする。</li>
+</ul></li><li><a href="wiki/src/backend/executor/nodeHash.c.html" target="wiki-view">File: src/backend/executor/nodeHash.c</a><span>制御フローとデータフロー</span><p>1. <strong>初期化</strong>:</p>
 <ul>
 <li>計画時に計算された行数や幅をもとに、プランナと共通の <code>ExecChooseHashTableSize</code> でバケット数とバッチ数を算出する。</li>
 <li><code>ExecHashTableCreate</code> が呼ばれ、クエリ用メモリコンテキスト下に <code>hashCxt</code> と、その子としてタプル格納用の <code>batchCxt</code>, <code>spillCxt</code> を作成する。</li>
@@ -52,6 +62,24 @@
 <li><strong>JSONBの反復処理</strong>: JSONB関数（<code>jsonb_object_keys</code>, <code>jsonb_each</code>, <code>jsonb_set</code> など）は、<code>JsonbIteratorInit</code> と <code>JsonbIteratorNext</code> を用いてバイナリツリーを直接イテレートし、<code>WJB_KEY</code>, <code>WJB_VALUE</code>, <code>WJB_ELEM</code> などのトークンを処理します。</li>
 <li><strong>レコードポップレートの流れ</strong>: <code>json_populate_record</code> は、対象のコンポジット型から <code>TupleDesc</code> を取得し、JSONオブジェクトをハッシュ（<code>get_json_object_as_hash</code>）またはJSONBコンテナとして保持します。各列の属性名に対応する値を <code>populate_record_field</code> 経由で取得し、スカラー、配列、サブコンポジット、またはドメインの型I/O関数を安全に呼び出して（<code>InputFunctionCallSafe</code>）、最終的に <code>heap_form_tuple</code> でヒープタプルを構築します。</li>
 <li><strong>エラーハンドリング</strong>: <code>escontext</code>（<code>ErrorSaveContext</code>）が渡された場合、パースエラーや型変換エラーは <code>errsave</code> を通じてソフトエラーとして捕捉され、ハードクラッシュ（<code>ereport(ERROR)</code>）の代わりに処理が中断されます。</li>
+</ul></li><li><a href="wiki/src/include/fmgr.h.html" target="wiki-view">File: src/include/fmgr.h</a><span>制御フローとデータフロー</span><ul>
+<li><strong>関数呼び出しのフロー</strong>: </li>
+<p>1. 呼び出し側は事前に <code>fmgr_info()</code> を用いて対象関数の OID から <code>FmgrInfo</code> 構造体を初期化するか、<code>OidFunctionCallN</code> などのショートカット関数を使用します。 2. スタック上またはヒープ上に <code>FunctionCallInfoBaseData</code>（<code>LOCAL_FCINFO</code> マクロなどを使用）を確保し、<code>InitFunctionCallInfoData</code> で初期化、引数を <code>args</code> に設定します。 3. <code>FunctionCallInvoke(fcinfo)</code> マクロを介して、<code>flinfo-&gt;fn_addr(fcinfo)</code> が直接呼び出されます。 4. 被呼び出し側（<code>PG_FUNCTION_ARGS</code> で定義されたC関数）は、<code>PG_GETARG_xxx</code> マクロで引数を取り出し、演算結果を <code>PG_RETURN_xxx</code> マクロで返します。NULLの結果を返す場合は <code>PG_RETURN_NULL()</code> により <code>fcinfo-&gt;isnull = true</code> が設定されます。</p>
+<li><strong>メモリ管理とライフサイクル</strong>: </li>
+<li><code>FmgrInfo</code> の <code>fn_extra</code> や付随データは、指定された <code>fn_mcxt</code>（通常は呼び出し元のメモリコンテキスト、あるいは永続的なコンテキスト）上に割り当てられます。</li>
+<li>可変長型（varlena）のデータ処理では、必要に応じて <code>pg_detoast_datum</code> により palloc されたデトースト済みコピーが生成され、必要に応じて <code>PG_FREE_IF_COPY</code> で解放されます。</li>
+</ul></li><li><a href="wiki/src/include/lib/stringinfo.h.html" target="wiki-view">File: src/include/lib/stringinfo.h</a><span>制御フローとデータフロー</span><ul>
+<li>バッファの生成元（<code>makeStringInfo</code>, <code>initStringInfo</code> 等）に応じて、<code>palloc()</code> または既存バッファへの参照が割り当てられます。</li>
+<li>追記系関数（<code>appendStringInfo</code> 等）は、必要に応じて <code>enlargeStringInfo()</code> を呼び出してバッファサイズを動的に拡張します。</li>
+<li>読み取り専用バッファ (<code>maxlen == 0</code>) に対しては、追跡やリセット操作がアサーションによって制限されます。</li>
+</ul></li><li><a href="wiki/src/include/nodes/nodes.h.html" target="wiki-view">File: src/include/nodes/nodes.h</a><span>制御フローとデータフロー</span><p>このファイルは純粋な宣言とインライン関数・マクロで構成されているため、直接的な複雑な制御フローはありません。</p>
+<ul>
+<li><strong>データ生成フロー</strong>: <code>makeNode(Query)</code> などのマクロを起点として <code>newNode()</code> が呼び出され、<code>palloc0</code> によってメモリ領域の確保と <code>NodeTag</code> の初期化が行われます。</li>
+<li><strong>型安全チェックフロー</strong>: アサートが有効な環境下では、<code>castNode</code> が <code>castNodeImpl</code> を経由して実行時タグ検証 (<code>nodeTag(ptr) == type</code>) を行い、型違反を早期に検出します。</li>
+</ul></li><li><a href="wiki/src/include/nodes/pg_list.h.html" target="wiki-view">File: src/include/nodes/pg_list.h</a><span>制御フローとデータフロー</span><ul>
+<li><strong>走査制御</strong>: <code>foreach</code> などのマクロは、対応する <code>ForEachState</code> などの状態構造体をループ初期化時に構築し、条件評価部でインデックスのインクリメントとセルポインタの更新をインラインで展開する。これにより、オーバーヘッドを最小限に抑えつつ安全な走査を実現している。</li>
+<li><strong>データ抽出</strong>: リスト要素へのアクセスは、<code>list_nth_cell</code> や <code>list_last_cell</code> でセルを取得し、<code>lfirst</code> 系のマクロや <code>castNode</code> を通じて型安全なポインタや数値へ変換される。</li>
+<li><strong>メモリ管理</strong>: 空リストは常に <code>NULL</code>（<code>NIL</code>）として表現され、非空リストは固定ヘッダーと拡張可能な要素配列によって構成される。破壊的な変更を行う関数（<code>lappend</code> や <code>list_delete</code> など）は <code>pg_nodiscard</code> 属性が付与されており、戻り値の新しいリストポインタを捨てずに受け取る強制力を持つ。</li>
 </ul></li></ol>
   </section>
 </main><script>

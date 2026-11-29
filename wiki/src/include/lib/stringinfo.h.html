@@ -1,0 +1,57 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>src/include/lib/stringinfo.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/lib/stringinfo.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/lib/stringinfo.h.html&quot;}, '*');">src/include/lib/stringinfo.h</a></h1>
+<h2>概要</h2>
+<p>最大 1GB までの可変長文字列およびバイナリデータを効率的にバッファリングするための <code>StringInfo</code> データ型と関連 API を定義するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/lib</code> モジュールにおいて、文字列操作や動的バッファ管理の基盤ユーティリティとして機能します。実体は対となる <a class="wiki-source-link" href="../../../../source/src/common/stringinfo.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/common/stringinfo.c.html&quot;}, '*');"><code>src/common/stringinfo.c</code></a> に実装されています。</p>
+<h2>責務</h2>
+<ul>
+<li>拡張可能な文字列／バイナリバッファ構造体 (<code>StringInfoData</code>) の定義。</li>
+<li>メモリ割り当ての初期化、破棄、容量拡張を行う関数の宣言およびインライン提供。</li>
+<li>書式付き出力や文字・文字列追加、バイナリ結合のための操作インターフェースの提供。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><code>struct StringInfoData</code>: バッファへのポインタ、現在長、最大長、カーソル位置を保持する基本構造体。</li>
+<li><code>typedef StringInfo</code>: <code>StringInfoData *</code> を表す型エイリアス。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/lib/stringinfo.h.html#L156" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__lib__stringinfo_h__initReadOnlyStringInfo.html&quot;}, '*');"><code>initReadOnlyStringInfo</code></a>: 既存のバッファをコピーせずに読み取り専用の <code>StringInfo</code> として初期化するインライン関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/lib/stringinfo.h.html#L174" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__lib__stringinfo_h__initStringInfoFromString.html&quot;}, '*');"><code>initStringInfoFromString</code></a>: 既存の palloc 済み NUL 終端バッファをラップし、追記可能として初期化するインライン関数。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li>バッファの生成元（<a class="wiki-source-link" href="../../../../source/src/common/stringinfo.c.html#L71" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__stringinfo_c__makeStringInfo.html&quot;}, '*');"><code>makeStringInfo</code></a>, <a class="wiki-source-link" href="../../../../source/src/common/stringinfo.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__stringinfo_c__initStringInfo.html&quot;}, '*');"><code>initStringInfo</code></a> 等）に応じて、<code>palloc()</code> または既存バッファへの参照が割り当てられます。</li>
+<li>追記系関数（<a class="wiki-source-link" href="../../../../source/src/common/stringinfo.c.html#L144" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__stringinfo_c__appendStringInfo.html&quot;}, '*');"><code>appendStringInfo</code></a> 等）は、必要に応じて <code>enlargeStringInfo()</code> を呼び出してバッファサイズを動的に拡張します。</li>
+<li>読み取り専用バッファ (<code>maxlen == 0</code>) に対しては、追跡やリセット操作がアサーションによって制限されます。</li>
+</ul>
+<h2>直接依存</h2>
+<p>このファイルには直接的な <code>#include</code> ディレクティブは存在しません。</p>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/common/stringinfo.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/common/stringinfo.c.html&quot;}, '*');"><code>src/common/stringinfo.c</code></a>: <code>StringInfo</code> インターフェースの実際の実装が含まれるペアファイル。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>読み取り専用の <code>StringInfo</code> は変更やリセットが不可能です。利用時はライフサイクルと <code>maxlen == 0</code> の特性に注意してください。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/lib/stringinfo.h.html#L231" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/lib/stringinfo.h.html&quot;}, '*');"><code>appendStringInfoCharMacro</code></a> などのマクロは高速化のために引数を複数回評価するため、副作用を持つ式を渡さないよう注意が必要です。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__lib__stringinfo_h__StringInfoData.html" target="wiki-view"><code>StringInfoData</code></a></li>
+<li><a href="../../../symbols/src__include__lib__stringinfo_h__StringInfo.html" target="wiki-view"><code>StringInfo</code></a></li>
+<li><a href="../../../symbols/src__include__lib__stringinfo_h__initReadOnlyStringInfo.html" target="wiki-view"><code>initReadOnlyStringInfo</code></a></li>
+<li><a href="../../../symbols/src__include__lib__stringinfo_h__initStringInfoFromString.html" target="wiki-view"><code>initStringInfoFromString</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

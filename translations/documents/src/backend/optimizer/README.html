@@ -1,5 +1,5 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>src/backend/optimizer/README</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/backend/optimizer/README</code></p><p><a href="../../../../../source/src/backend/optimizer/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-incomplete">Translation in progress: 1/8 chunks complete. Pending chunks show their original text below.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><p class="markdown-preserve-lines">src/backend/optimizer/README</p>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>src/backend/optimizer/README</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/backend/optimizer/README</code></p><p><a href="../../../../../source/src/backend/optimizer/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-incomplete">Translation in progress: 5/8 chunks complete. Pending chunks show their original text below.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><p class="markdown-preserve-lines">src/backend/optimizer/README</p>
 <h1>オプティマイザ</h1>
 <p class="markdown-preserve-lines">これらのディレクトリは、パーサから返された Query 構造体を受け取り、エグゼキュータで使用される計画（plan）を生成します。/plan ディレクトリは実際の出力計画を生成し、/path コードはテーブルを結合するすべての可能な方法を生成し、/prep は特殊なケースに対するさまざまな前処理ステップを処理します。/util はユーティリティ関連です。/geqo は独立した「遺伝的アルゴリズムによる最適化（genetic optimization）」プランナです。これは、すべての可能な結合ツリーを網羅的に検討するのではなく、結合ツリー空間を準ランダムに探索します。（ただし、/geqo によって検討された各結合はパスを作成するために /path に渡されるため、GEQOモードであっても特定の結合ペアごとにすべての可能な実装パスを検討します。）</p>
 <h2>パスと結合ペア</h2>
@@ -55,885 +55,332 @@
 <p class="markdown-preserve-lines">機能*しない*ケースの例としては、外部結合の NULL になり得る側への内部結合の移動、またはそこからの内部結合の移動があります。</p>
 <p class="markdown-preserve-lines">	A leftjoin (B join C on (Pbc)) on (Pab)
 	!= (A leftjoin B on (Pab)) join C on (Pbc)</p>
-<p class="markdown-preserve-lines">SEMI 結合の動作は少し異なります。セミ結合は、別のセミ結合、左結合、または反結合の左辺への結合の結合法則の再適用（reassociation）や、左辺からの結合法則の再適用を行うことができますが、右辺に対しては行うことができません。同様に、内部結合、左結合、または反結合は、セミ結合の左辺への結合法則の再適用や、左辺からの結合法則の再適用を行うことができますが、右辺に対しては行うことができません。</p></section><section class="document-translation-chunk pending" data-chunk-order="1"><h2>Chunk 2: translation pending</h2><p>This chunk has not been translated yet. Original text:</p><pre class="document-translation-text">ANTI joins work approximately like LEFT joins, except that identity 3
-fails if the join to C is an antijoin (even if Pbc is strict, and in
-both the cases where the other join is a leftjoin and where it is an
-antijoin).  So we can&#x27;t reorder antijoins into or out of the RHS of a
-leftjoin or antijoin, even if the relevant clause is strict.
-
-The current code does not attempt to re-order FULL JOINs at all.
-FULL JOIN ordering is enforced by not collapsing FULL JOIN nodes when
-translating the jointree to &quot;joinlist&quot; representation.  Other types of
-JOIN nodes are normally collapsed so that they participate fully in the
-join order search.  To avoid generating illegal join orders, the planner
-creates a SpecialJoinInfo node for each non-inner join, and join_is_legal
-checks this list to decide if a proposed join is legal.
-
-What we store in SpecialJoinInfo nodes are the minimum sets of Relids
-required on each side of the join to form the outer join.  Note that
-these are minimums; there&#x27;s no explicit maximum, since joining other
-rels to the OJ&#x27;s syntactic rels may be legal.  Per identities 1 and 2,
-non-FULL joins can be freely associated into the lefthand side of an
-OJ, but in some cases they can&#x27;t be associated into the righthand side.
-So the restriction enforced by join_is_legal is that a proposed join
-can&#x27;t join a rel within or partly within an RHS boundary to one outside
-the boundary, unless the proposed join is a LEFT join that can associate
-into the SpecialJoinInfo&#x27;s RHS using identity 3.
-
-The use of minimum Relid sets has some pitfalls; consider a query like
+<p class="markdown-preserve-lines">SEMI 結合の動作は少し異なります。セミ結合は、別のセミ結合、左結合、または反結合の左辺への結合の結合法則の再適用（reassociation）や、左辺からの結合法則の再適用を行うことができますが、右辺に対しては行うことができません。同様に、内部結合、左結合、または反結合は、セミ結合の左辺への結合法則の再適用や、左辺からの結合法則の再適用を行うことができますが、右辺に対しては行うことができません。</p></section><section class="document-translation-chunk translated" data-chunk-order="1"><p class="markdown-preserve-lines">ANTI結合は、Cへの結合がアンチ結合である場合（Pbcがstrictである場合や、もう一方の結合が左結合である場合とアンチ結合である場合の両方を含めて）に恒等式3が成り立たない点を除き、LEFT結合とほぼ同様に機能します。したがって、関連する句がstrictであっても、左結合またはアンチ結合のRHSに対してアンチ結合を出し入れする順序の変更は行えません。</p>
+<p class="markdown-preserve-lines">現在のコードでは、FULL JOINの順序変更は一切試みられません。FULL JOINの順序付けは、ジョインツリーを「joinlist」表現に変換する際にFULL JOINノードを折りたたまない（collapseしない）ことによって強制されます。他の種類のJOINノードは通常、結合順序探索に完全に参加できるよう折りたたまれます。不正な結合順序の生成を防ぐため、プランナは各非内部結合に対してSpecialJoinInfoノードを作成し、join_is_legalがこのリストをチェックして、提案された結合が正当であるかを判断します。</p>
+<p class="markdown-preserve-lines">SpecialJoinInfoノードに格納されるのは、外部結合を形成するために結合の各側で必要とされるRelidの最小セットです。これらは最小限であることに注意してください。OJの構文上のrelに対して他のrelを結合することは正当である可能性があるため、明示的な最大値はありません。恒等式1および2に基づき、非FULL結合はOJの左辺に自由に結合（結合法則の適用）できますが、右辺には結合できない場合があります。そのため、join_is_legalによって強制される制約は、提案された結合が恒等式3を使用してSpecialJoinInfoのRHSに結合できるLEFT結合でない限り、RHS境界内またはその一部に属するrelを境界外のrelと結合することはできない、というものです。</p>
+<p class="markdown-preserve-lines">最小Relidセットの使用にはいくつかの落とし穴があります。例えば次のようなクエリを考えてみます。
 	A leftjoin (B leftjoin (C innerjoin D) on (Pbcd)) on Pa
-where Pa doesn&#x27;t mention B/C/D at all.  In this case a naive computation
-would give the upper leftjoin&#x27;s min LHS as {A} and min RHS as {C,D} (since
-we know that the innerjoin can&#x27;t associate out of the leftjoin&#x27;s RHS, and
-enforce that by including its relids in the leftjoin&#x27;s min RHS).  And the
-lower leftjoin has min LHS of {B} and min RHS of {C,D}.  Given such
-information, join_is_legal would think it&#x27;s okay to associate the upper
-join into the lower join&#x27;s RHS, transforming the query to
+ここでPaはB/C/Dをまったく参照していません。この場合、単純な計算では、上位のleftjoinの最小LHSは{A}、最小RHSは{C,D}になります（innerjoinはleftjoinのRHSから外へ結合できないことが分かっており、そのrelidをleftjoinの最小RHSに含めることでそれを強制するため）。また、下位のleftjoinの最小LHSは{B}、最小RHSは{C,D}となります。このような情報が与えられると、join_is_legalは上位の結合を下位の結合のRHSに関連付けても問題ないと判断し、クエリを次のように変換してしまいます。
 	B leftjoin (A leftjoin (C innerjoin D) on Pa) on (Pbcd)
-which yields totally wrong answers.  We prevent that by forcing the min RHS
-for the upper join to include B.  This is perhaps overly restrictive, but
-such cases don&#x27;t arise often so it&#x27;s not clear that it&#x27;s worth developing a
-more complicated system.
-
-
-Pulling Up Subqueries
----------------------
-
-As we described above, a subquery appearing in the range table is planned
-independently and treated as a &quot;black box&quot; during planning of the outer
-query.  This is necessary when the subquery uses features such as
-aggregates, GROUP, or DISTINCT.  But if the subquery is just a simple
-scan or join, treating the subquery as a black box may produce a poor plan
-compared to considering it as part of the entire plan search space.
-Therefore, at the start of the planning process the planner looks for
-simple subqueries and pulls them up into the main query&#x27;s jointree.
-
-Pulling up a subquery may result in FROM-list joins appearing below the top
-of the join tree.  Each FROM-list is planned using the dynamic-programming
-search method described above.
-
-If pulling up a subquery produces a FROM-list as a direct child of another
-FROM-list, then we can merge the two FROM-lists together.  Once that&#x27;s
-done, the subquery is an absolutely integral part of the outer query and
-will not constrain the join tree search space at all.  However, that could
-result in unpleasant growth of planning time, since the dynamic-programming
-search has runtime exponential in the number of FROM-items considered.
-Therefore, we don&#x27;t merge FROM-lists if the result would have too many
-FROM-items in one list.
-
-
-Vars and PlaceHolderVars
-------------------------
-
-A Var node is simply the parse-tree representation of a table column
-reference.  However, in the presence of outer joins, that concept is
-more subtle than it might seem.  We need to distinguish the values of
-a Var &quot;above&quot; and &quot;below&quot; any outer join that could force the Var to
-null.  As an example, consider
-
-	SELECT * FROM t1 LEFT JOIN t2 ON (t1.x = t2.y) WHERE foo(t2.z)
-
-(Assume foo() is not strict, so that we can&#x27;t reduce the left join to
-a plain join.)  A naive implementation might try to push the foo(t2.z)
-call down to the scan of t2, but that is not correct because
-(a) what foo() should actually see for a null-extended join row is NULL,
-and (b) if foo() returns false, we should suppress the t1 row from the
-join altogether, not emit it with a null-extended t2 row.  On the other
-hand, it *would* be correct (and desirable) to push that call down to
-the scan level if the query were
-
-	SELECT * FROM t1 LEFT JOIN t2 ON (t1.x = t2.y AND foo(t2.z))
-
-This motivates considering &quot;t2.z&quot; within the left join&#x27;s ON clause
-to be a different value from &quot;t2.z&quot; outside the JOIN clause.  The
-former can be identified with t2.z as seen at the relation scan level,
-but the latter can&#x27;t.
-
-Another example occurs in connection with EquivalenceClasses (discussed
-below).  Given
-
-	SELECT * FROM t1 LEFT JOIN t2 ON (t1.x = t2.y) WHERE t1.x = 42
-
-we would like to use the EquivalenceClass mechanisms to derive &quot;t2.y = 42&quot;
-to use as a restriction clause for the scan of t2.  (That works, because t2
-rows having y different from 42 cannot affect the query result.)  However,
-it&#x27;d be wrong to conclude that t2.y will be equal to t1.x in every joined
-row.  Part of the solution to this problem is to deem that &quot;t2.y&quot; in the
-ON clause refers to the relation-scan-level value of t2.y, but not to the
-value that y will have in joined rows, where it might be NULL rather than
-equal to t1.x.
-
-Therefore, Var nodes are decorated with &quot;varnullingrels&quot;, which are sets
-of the rangetable indexes of outer joins that potentially null the Var
-at the point where it appears in the query.  (Using a set, not an ordered
-list, is fine since it doesn&#x27;t matter which join forced the value to null;
-and that avoids having to change the representation when we consider
-different outer-join orders.)  In the examples above, all occurrences of
-t1.x would have empty varnullingrels, since the left join doesn&#x27;t null t1.
-The t2 references within the JOIN ON clauses would also have empty
-varnullingrels.  But outside the JOIN clauses, any Vars referencing t2
-would have varnullingrels containing the index of the JOIN&#x27;s rangetable
-entry (RTE), so that they&#x27;d be understood as potentially different from
-the t2 values seen at scan level.  Labeling t2.z in the WHERE clause with
-the JOIN&#x27;s RT index lets us recognize that that occurrence of foo(t2.z)
-cannot be pushed down to the t2 scan level: we cannot evaluate that value
-at the scan level, but only after the join has been done.
-
-For LEFT and RIGHT outer joins, only Vars coming from the nullable side
-of the join are marked with that join&#x27;s RT index.  For FULL joins, Vars
-from both inputs are marked.  (Such marking doesn&#x27;t let us tell which
-side of the full join a Var came from; but that information can be found
-elsewhere at need.)
-
-Notionally, a Var having nonempty varnullingrels can be thought of as
+これは完全に誤った結果をもたらします。これを防ぐため、上位の結合の最小RHSにBを強制的に含めるようにしています。これは過度に制限的かもしれませんが、このようなケースは頻繁には発生しないため、より複雑なシステムを開発する価値があるかどうかは明らかではありません。</p>
+<h2>サブクエリの引き上げ (Pulling Up Subqueries)</h2>
+<p class="markdown-preserve-lines">前述のように、range table内に出現するサブクエリは独立して計画され、外側クエリの計画中は「ブラックボックス」として扱われます。これは、サブクエリが集約、GROUP、またはDISTINCTなどの機能を使用している場合に必要となります。しかし、サブクエリが単なる単純なスキャンまたは結合である場合、サブクエリをブラックボックスとして扱うと、計画探索空間全体の一部として考慮する場合に比べて劣ったプランが生成される可能性があります。そのため、計画プロセスの開始時に、プランナは単純なサブクエリを探し、それらをメインクエリのジョインツリーへ引き上げます（pull upします）。</p>
+<p class="markdown-preserve-lines">サブクエリを引き上げると、ジョインツリーの最上位の下にFROMリスト結合が現れることがあります。各FROMリストは、前述の動的計画法による探索手法を用いて計画されます。</p>
+<p class="markdown-preserve-lines">サブクエリの引き上げにより、あるFROMリストが別のFROMリストの直接の子として生成された場合、2つのFROMリストをマージできます。それが完了すると、サブクエリは外側クエリの完全に一体不可分な一部となり、ジョインツリーの探索空間をまったく制約しなくなります。しかし、動的計画法による探索は考慮するFROM項目の数に対して実行時間が指数関数的になるため、計画時間が不快なほど増大する可能性があります。そのため、1つのリスト内のFROM項目が多すぎることになる場合は、FROMリストのマージを行いません。</p>
+<h2>Vars and PlaceHolderVars</h2>
+<p class="markdown-preserve-lines">Varノードは単にテーブル列参照のパースツリー表現です。しかし、外部結合が存在する場合、その概念は一見するよりも微妙です。Varをnullに強制する可能性のある外部結合の「上」と「下」で、そのVarの値を区別する必要があります。例として、次を考えてみます。</p>
+<p class="markdown-preserve-lines">	SELECT * FROM t1 LEFT JOIN t2 ON (t1.x = t2.y) WHERE foo(t2.z)</p>
+<p class="markdown-preserve-lines">（foo()はstrictではないため、左結合を通常の結合に簡約できないと仮定します。）ナイーブな実装では、foo(t2.z)の呼び出しをt2のスキャンにプッシュダウンしようとするかもしれませんが、それは正しくありません。なぜなら、(a) null拡張された結合行に対してfoo()が実際に見るべきものはNULLであり、(b) foo()がfalseを返した場合、t1の行をnull拡張されたt2の行とともに出力するのではなく、結合から完全に除外する必要があるからです。一方で、クエリが次のようなものであれば、その呼び出しをスキャンレベルにプッシュダウンすることは正しく（かつ望ましい）なります。</p>
+<p class="markdown-preserve-lines">	SELECT * FROM t1 LEFT JOIN t2 ON (t1.x = t2.y AND foo(t2.z))</p>
+<p class="markdown-preserve-lines">これにより、左結合のON句内の「t2.z」は、JOIN句の外側にある「t2.z」とは異なる値であると見なす動機付けが得られます。前者はリレーションスキャンレベルで見られるt2.zと同一視できますが、後者はできません。</p>
+<p class="markdown-preserve-lines">もう1つの例は、EquivalenceClasses（後述）に関連して発生します。次が与えられたとします。</p>
+<p class="markdown-preserve-lines">	SELECT * FROM t1 LEFT JOIN t2 ON (t1.x = t2.y) WHERE t1.x = 42</p>
+<p class="markdown-preserve-lines">この場合、EquivalenceClassの仕組みを使用して「t2.y = 42」を導出し、t2のスキャンの制限句として使用したいと考えます（yが42と異なるt2の行はクエリ結果に影響を与えないため、これは機能します）。しかし、結合されたすべての行でt2.yがt1.xと等しくなると結論付けるのは誤りです。この問題の解決策の一部は、ON句内の「t2.y」はt2.yのリレーションスキャンレベルの値を参照していると見なし、t1.xと等しいのではなくNULLになる可能性がある結合行においてyが持つことになる値を参照しているとは見なさない、とすることです。</p>
+<p class="markdown-preserve-lines">したがって、Varノードには「varnullingrels」が付与されます。これは、クエリ内でそのVarが出現する箇所において、そのVarを潜在的にnullにする外部結合のrangetableインデックスのセットです。（順序付きリストではなくセットを使用するのは、どの結合が値をnullに強制したかは問題にならないため問題なく、またこれにより異なる外部結合の順序を考慮する際に表現を変更する必要がなくなります。）上記の例では、左結合はt1をnullにしないため、t1.xのすべての出現で空のvarnullingrelsを持ちます。JOINのON句内のt2参照も空のvarnullingrelsを持ちます。しかし、JOIN句の外側では、t2を参照するすべてのVarがJOINのrangetableエントリ（RTE）のインデックスを含むvarnullingrelsを持つため、スキャンレベルで見られるt2の値とは潜在的に異なると理解されます。WHERE句内のt2.zにJOINのRTインデックスをラベル付けすることで、そのfoo(t2.z)の出現をt2のスキャンレベルにプッシュダウンできないことを認識できます。つまり、スキャンレベルではその値を評価できず、結合が行われた後にのみ評価できます。</p>
+<p class="markdown-preserve-lines">LEFTおよびRIGHT外部結合の場合、結合のnullableな側から来るVarのみが、その結合のRTインデックスでマークされます。FULL結合の場合、両方の入力からのVarがマークされます。（このようなマーキングでは、Varが完全結合のどちら側から来たかを判断することはできませんが、その情報は必要に応じて他の場所で見つけることができます。）</p>
+<p class="markdown-preserve-lines">概念的には、空でないvarnullingrelsを持つVarは次のように考えることができます。
 	CASE WHEN any-of-these-outer-joins-produced-a-null-extended-row
 	  THEN NULL
 	  ELSE the-scan-level-value-of-the-column
 	  END
-It&#x27;s only notional, because no such calculation is ever done explicitly.
-In a finished plan, Vars occurring in scan-level plan nodes represent
-the actual table column values, but upper-level Vars are always
-references to outputs of lower-level plan nodes.  When a join node emits
-a null-extended row, it just returns nulls for the relevant output
-columns rather than copying up values from its input.  Because we don&#x27;t
-ever have to do this calculation explicitly, it&#x27;s not necessary to
-distinguish which side of an outer join got null-extended, which&#x27;d
-otherwise be essential information for FULL JOIN cases.
-
-Outer join identity 3 (discussed above) complicates this picture
-a bit.  In the form
+このような計算が明示的に行われることは決してないため、これは単なる概念にすぎません。完成したプランでは、スキャンレベルのプランノードに出現するVarは実際のテーブル列の値を表しますが、上位レベルのVarは常に下位レベルのプランノードの出力への参照です。結合ノードがnull拡張された行を出力する場合、入力から値をコピーするのではなく、関連する出力列に対して単にnullを返します。この計算を明示的に行う必要がまったくないため、外部結合のどちら側がnull拡張されたかを区別する必要はありません。区別が必要ならFULL JOINのケースでは不可欠な情報となってしまいます。</p>
+<p class="markdown-preserve-lines">外部結合の恒等式3（前述）は、この状況を少し複雑にします。次の形式では、
 	A leftjoin (B leftjoin C on (Pbc)) on (Pab)
-all of the Vars in clauses Pbc and Pab will have empty varnullingrels,
-but if we start with
+句PbcおよびPab内のすべてのVarは空のvarnullingrelsを持ちますが、次から開始した場合、
 	(A leftjoin B on (Pab)) leftjoin C on (Pbc)
-then the parser will have marked Pbc&#x27;s B Vars with the A/B join&#x27;s
-RT index, making this form artificially different from the first.
-For discussion&#x27;s sake, let&#x27;s denote this marking with a star:
+パーサはPbcのBのVarをA/B結合のRTインデックスでマークしているため、この形式は最初の形式と人為的に異なるものになります。議論のため、このマーキングをアスタリスクで表すことにします。
 	(A leftjoin B on (Pab)) leftjoin C on (Pb*c)
-To cope with this, once we have detected that commuting these joins
-is legal, we generate both the Pbc and Pb*c forms of that ON clause,
-by either removing or adding the first join&#x27;s RT index in the B Vars
-that the parser created.  While generating paths for a plan step that
-joins B and C, we include as a relevant join qual only the form that
-is appropriate depending on whether A has already been joined to B.
-
-It&#x27;s also worth noting that identity 3 makes &quot;the left join&#x27;s RT index&quot;
-itself a bit of a fuzzy concept, since the syntactic scope of each join
-RTE will depend on which form was produced by the parser.  We resolve
-this by considering that a left join&#x27;s identity is determined by its
-minimum set of right-hand-side input relations.  In both forms allowed
-by identity 3, we can identify the first join as having minimum RHS B
-and the second join as having minimum RHS C.
-
-Another thing to notice is that C Vars appearing outside the nested
-JOIN clauses will be marked as nulled by both left joins if the
-original parser input was in the first form of identity 3, but if the
-parser input was in the second form, such Vars will only be marked as
-nulled by the second join.  This is not really a semantic problem:
-such Vars will be marked the same way throughout the upper part of the
-query, so they will all look equal() which is correct; and they will not
-look equal() to any C Var appearing in the JOIN ON clause or below these
-joins.  However, when building Vars representing the outputs of join
-relations, we need to ensure that their varnullingrels are set to
-values consistent with the syntactic join order, so that they will
-appear equal() to pre-existing Vars in the upper part of the query.
-
-Outer joins also complicate handling of subquery pull-up.  Consider
-
-	SELECT ..., ss.x FROM tab1
-	  LEFT JOIN (SELECT *, 42 AS x FROM tab2) ss ON ...
-
-We want to be able to pull up the subquery as discussed previously,
-but we can&#x27;t just replace the &quot;ss.x&quot; Var in the top-level SELECT list
-with the constant 42.  That&#x27;d result in always emitting 42, rather
-than emitting NULL in null-extended join rows.
-
-To solve this, we introduce the concept of PlaceHolderVars.
-A PlaceHolderVar is somewhat like a Var, in that its value originates
-at a relation scan level and can then be forced to null by higher-level
-outer joins; hence PlaceHolderVars carry a set of nulling rel IDs just
-like Vars.  Unlike a Var, whose original value comes from a table,
-a PlaceHolderVar&#x27;s original value is defined by a query-determined
-expression (&quot;42&quot; in this example); so we represent the PlaceHolderVar
-as a node with that expression as child.  We insert a PlaceHolderVar
-whenever subquery pullup needs to replace a subquery-referencing Var
-that has nonempty varnullingrels with an expression that is not simply a
-Var.  (When the replacement expression is a pulled-up Var, we can just
-add the replaced Var&#x27;s varnullingrels to its set.  Also, if the replaced
-Var has empty varnullingrels, we don&#x27;t need a PlaceHolderVar: there is
-nothing that&#x27;d force the value to null, so the pulled-up expression is
-fine to use as-is.)  In a finished plan, a PlaceHolderVar becomes just
-the contained expression at whatever plan level it&#x27;s supposed to be
-evaluated at, and then upper-level occurrences are replaced by Var
-references to that output column of the lower plan level.  That causes
-the value to go to null when appropriate at an outer join, in the same
-way as for normal Vars.  Thus, PlaceHolderVars are never seen outside
-the planner.
-
-</pre></section><section class="document-translation-chunk pending" data-chunk-order="2"><h2>Chunk 3: translation pending</h2><p>This chunk has not been translated yet. Original text:</p><pre class="document-translation-text">PlaceHolderVars (PHVs) are more complicated than Vars in another way:
-their original value might need to be calculated at a join, not a
-base-level relation scan.  This can happen when a pulled-up subquery
-contains a join.  Because of this, a PHV can create a join order
-constraint that wouldn&#x27;t otherwise exist, to ensure that it can
-be calculated before it is used.  A PHV&#x27;s expression can also contain
-LATERAL references, adding complications that are discussed below.
-
-
-Relation Identification and Qual Clause Placement
--------------------------------------------------
-
-A qual clause obtained from WHERE or JOIN/ON can be enforced at the lowest
-scan or join level that includes all relations used in the clause.  For
-this purpose we consider that outer joins listed in varnullingrels or
-phnullingrels are used in the clause, since we can&#x27;t compute the qual&#x27;s
-result correctly until we know whether such Vars have gone to null.
-
-The one exception to this general rule is that a non-degenerate outer
-JOIN/ON qual (one that references the non-nullable side of the join)
-cannot be enforced below that join, even if it doesn&#x27;t reference the
-nullable side.  Pushing it down into the non-nullable side would result
-in rows disappearing from the join&#x27;s result, rather than appearing as
-null-extended rows.  To handle that, when we identify such a qual we
-artificially add the join&#x27;s minimum input relid set to the set of
-relations it is considered to use, forcing it to be evaluated exactly at
-that join level.  The same happens for outer-join quals that mention no
-relations at all.
-
-When attaching a qual clause to a join plan node that is performing an
-outer join, the qual clause is considered a &quot;join clause&quot; (that is, it is
-applied before the join performs null-extension) if it does not reference
-that outer join in any varnullingrels or phnullingrels set, or a &quot;filter
-clause&quot; (applied after null-extension) if it does reference that outer
-join.  A qual clause that originally appeared in that outer join&#x27;s JOIN/ON
-will fall into the first category, since the parser would not have marked
-any of its Vars as referencing the outer join.  A qual clause that
-originally came from some upper ON clause or WHERE clause will be seen as
-referencing the outer join if it references any of the nullable side&#x27;s
-Vars, since those Vars will be so marked by the parser.  But, if such a
-qual does not reference any nullable-side Vars, it&#x27;s okay to push it down
-into the non-nullable side, so it won&#x27;t get attached to the join node in
-the first place.
-
-These things lead us to identify join relations within the planner
-by the sets of base relation RT indexes plus outer join RT indexes
-that they include.  In that way, the sets of relations used by qual
-clauses can be directly compared to join relations&#x27; relid sets to
-see where to place the clauses.  These identifying sets are unique
-because, for any given collection of base relations, there is only
-one valid set of outer joins to have performed along the way to
-joining that set of base relations (although the order of applying
-them could vary, as discussed above).
-
-SEMI joins do not have RT indexes, because they are artifacts made by
-the planner rather than the parser.  (We could create rangetable
-entries for them, but there seems no need at present.)  This does not
-cause a problem for qual placement, because the nullable side of a
-semijoin is not referenceable from above the join, so there is never a
-need to cite it in varnullingrels or phnullingrels.  It does not cause a
-problem for join relation identification either, since whether a semijoin
-has been completed is again implicit in the set of base relations
-included in the join.
-
-As usual, outer join identity 3 complicates matters.  If we start with
+これに対処するため、これらの結合の交換が正当であると検出されたら、パーサが作成したBのVarにおいて最初の結合のRTインデックスを削除または追加することにより、そのON句のPbc形式とPb*c形式の両方を生成します。BとCを結合するプランステップのパスを生成する間、Aが既にBに結合されているかどうかに応じて適切な形式のみを関連する結合条件（join qual）として含めます。</p>
+<p class="markdown-preserve-lines">また、恒等式3によって各結合RTEの構文スコープがパーサによってどちらの形式が生成されたかに依存することになるため、「左結合のRTインデックス」自体がやや曖昧な概念になる点にも注目する価値があります。これは、左結合の同一性は右辺入力リレーションの最小セットによって決定されると見なすことで解決します。恒等式3で許可される両方の形式において、最初の結合は最小RHSがBであり、2番目の結合は最小RHSがCであると識別できます。</p>
+<p class="markdown-preserve-lines">もう1つの注意点は、元のパーサ入力が恒等式3の最初の形式であった場合、ネストされたJOIN句の外側に現れるCのVarは両方の左結合によってnull化されるものとしてマークされますが、パーサ入力が2番目の形式であった場合、そのようなVarは2番目の結合によってのみnull化されるものとしてマークされるということです。これは実際には意味論的な問題ではありません。そのようなVarはクエリの上位部分全体で同じ方法でマークされるため、すべてがequal()に見え、これは正しい動作です。また、JOINのON句内やこれらの結合の下位に現れるいかなるCのVarともequal()には見えません。ただし、結合リレーションの出力を表すVarを構築する際には、クエリの上位部分にある既存のVarとequal()に見えるよう、それらのvarnullingrelsが構文上の結合順序と一致する値に設定されていることを確認する必要があります。</p>
+<p class="markdown-preserve-lines">外部結合は、サブクエリの引き上げの処理も複雑にします。次を考えてみます。</p>
+<p class="markdown-preserve-lines">	SELECT ..., ss.x FROM tab1
+	  LEFT JOIN (SELECT *, 42 AS x FROM tab2) ss ON ...</p>
+<p class="markdown-preserve-lines">前述のようにサブクエリを引き上げられるようにしたいのですが、最上位のSELECTリストにある「ss.x」のVarを単に定数42で置き換えることはできません。そうすると、null拡張された結合行でNULLを出力するのではなく、常に42を出力することになってしまいます。</p>
+<p class="markdown-preserve-lines">これを解決するために、PlaceHolderVarの概念を導入します。PlaceHolderVarは、その値がリレーションスキャンレベルで生じ、その後より上位レベルの外部結合によってnullに強制され得るという点で、Varに似ています。そのため、PlaceHolderVarはVarと同様にnull化リレーションIDのセットを保持します。元の値がテーブルから取得されるVarとは異なり、PlaceHolderVarの元の値はクエリによって決定される式（この例では「42」）によって定義されます。そのため、PlaceHolderVarはその式を子として持つノードとして表現されます。サブクエリの引き上げにおいて、空でないvarnullingrelsを持つサブクエリ参照Varを、単なるVarではない式で置き換える必要がある場合は常に、PlaceHolderVarを挿入します。（置き換える式が引き上げられたVarである場合は、置き換えられるVarのvarnullingrelsをそのセットに追加するだけで済みます。また、置き換えられるVarのvarnullingrelsが空である場合は、PlaceHolderVarは不要です。値をnullに強制するものが何もないため、引き上げられた式をそのまま使用して問題ありません。）完成したプランでは、PlaceHolderVarは、それが評価されることになっている任意のプランレベルにおける単なる内包された式となり、上位レベルの出現箇所は、下位プランレベルのその出力列へのVar参照で置き換えられます。これにより、通常のVarと同じ方法で、外部結合において適切なタイミングで値がnullになります。したがって、PlaceHolderVarがプランナの外部で見られることは決してありません。</p></section><section class="document-translation-chunk translated" data-chunk-order="2"><p class="markdown-preserve-lines">PlaceHolderVar（PHV）は、別の点でもVarより複雑です。
+その元の値は、ベースレベルのリレーションスキャンではなく、
+結合の時点で計算する必要がある場合があります。これは、引き上げられた
+サブクエリに結合が含まれている場合に発生することがあります。このため、
+PHVが使用される前に確実に計算できるようにするために、他の方法では
+存在しない結合順序の制約が生じる可能性があります。また、PHVの式には
+LATERAL参照が含まれる場合もあり、後述するような複雑さが加わります。</p>
+<h2>リレーションの識別とQual句の配置</h2>
+<p class="markdown-preserve-lines">WHEREまたはJOIN/ONから取得されたqual句は、その句で使用されている
+すべてのリレーションを含む最も低いスキャンまたは結合レベルで適用
+できます。この目的のために、varnullingrelsまたはphnullingrelsに
+リストされている外部結合はその句で使用されているとみなします。
+これは、そのようなVarがNULLになったかどうかが分かるまで、qualの
+結果を正しく計算できないためです。</p>
+<p class="markdown-preserve-lines">この一般的な規則に対する唯一の例外は、非縮退な外部JOIN/ONのqual
+（結合の非NULL可能側を参照するもの）は、NULL可能側を参照していなくても、
+その結合より下位では適用できないという点です。これを非NULL可能側に
+プッシュダウンすると、行がNULL拡張された行として現れるのではなく、
+結合結果から行自体が消失してしまいます。これに対処するため、
+そのようなqualを特定したときは、それが使用するとみなされるリレーションの
+セットにその結合の最小入力relidセットを人為的に追加し、その結合レベルで
+正確に評価されるように強制します。どのリレーションにも言及していない
+外部結合qualに対しても同じ処理が行われます。</p>
+<p class="markdown-preserve-lines">外部結合を実行している結合プランノードにqual句を付加する際、そのqual句が
+varnullingrelsまたはphnullingrelsのいずれのセットでもその外部結合を
+参照していない場合は「結合句（join clause）」（つまり、結合がNULL拡張を
+実行する前に適用される）とみなされ、その外部結合を参照している場合は
+「フィルタ句（filter clause）」（NULL拡張の後に適用される）とみなされます。
+その外部結合のJOIN/ONに元々現れていたqual句は最初のカテゴリに分類されます。
+これは、パーサがそのVarのいずれにも外部結合を参照しているというマークを
+付けていないためです。上位のON句またはWHERE句から元々来たqual句は、
+NULL可能側のVarを参照している場合、それらのVarはパーサによってそのように
+マークされているため、外部結合を参照しているとみなされます。しかし、
+そのようなqualがNULL可能側のVarをまったく参照していない場合は、
+非NULL可能側にプッシュダウンしても問題ないため、そもそもその結合ノードには
+付加されません。</p>
+<p class="markdown-preserve-lines">これらのことから、プランナ内では、含まれるベースリレーションのRTインデックスと
+外部結合のRTインデックスのセットによって結合リレーションを識別することになります。
+そうすることで、qual句で使用されているリレーションのセットを結合リレーションの
+relidセットと直接比較して、句をどこに配置すべきかを判断できます。これらの
+識別用セットは一意です。なぜなら、ベースリレーションの任意のコレクションに
+対して、そのベースリレーションのセットを結合する過程で実行されるべき有効な
+外部結合のセットは1つしか存在しないためです（ただし、上述のように、それらを
+適用する順序は異なる場合があります）。</p>
+<p class="markdown-preserve-lines">SEMI結合にはRTインデックスがありません。これは、パーサではなくプランナによって
+作成される成果物だからです。（これらに対してレンジテーブルエントリを作成することも
+できますが、現時点ではその必要はないようです。）セミ結合のNULL可能側はその結合の
+上位から参照できないため、varnullingrelsやphnullingrelsでそれを引用する必要は
+一切なく、このことがqualの配置において問題を引き起こすことはありません。また、
+セミ結合が完了しているかどうかは、結合に含まれるベースリレーションのセットに
+暗黙的に含まれているため、結合リレーションの識別においても問題にはなりません。</p>
+<p class="markdown-preserve-lines">いつものように、外部結合の恒等式3が問題を複雑にします。
 	(A leftjoin B on (Pab)) leftjoin C on (Pbc)
-then the parser will have marked any C Vars appearing above these joins
-with the RT index of the B/C join.  If we now transform to
+から開始した場合、パーサはこれらの結合の上位に現れるすべてのCのVarに
+B/C結合のRTインデックスをマークします。ここで、
 	A leftjoin (B leftjoin C on (Pbc)) on (Pab)
-then it would appear that a clause using only such Vars could be pushed
-down and applied as a filter clause (not a join clause) at the lower
-B/C join.  But *this might not give the right answer* since the clause
-might see a non-null value for the C Var that will be replaced by null
-once the A/B join is performed.  We handle this by saying that the
-pushed-down join hasn&#x27;t completely performed the work of the B/C join
-and hence is not entitled to include that outer join relid in its
-relid set.  When we form the A/B join, both outer joins&#x27; relids will
-be added to its relid set, and then the upper clause will be applied
-at the correct join level.  (Note there is no problem when identity 3
-is applied in the other direction: if we started with the second form
-then upper C Vars are marked with both outer join relids, so they
-cannot drop below whichever join is applied second.)  Similarly,
-Vars representing the output of a pushed-down join do not acquire
-nullingrel bits for that join until after the upper join is performed.
-
-There is one additional complication for qual clause placement, which
-occurs when we have made multiple versions of an outer-join clause as
-described previously (that is, we have both &quot;Pbc&quot; and &quot;Pb*c&quot; forms of
-the same clause seen in outer join identity 3).  When forming an outer
-join we only want to apply one of the redundant versions of the clause.
-If we are forming the B/C join without having yet computed the A/B
-join, it&#x27;s easy to reject the &quot;Pb*c&quot; form since its required relid
-set includes the A/B join relid which is not in the input.  However,
-if we form B/C after A/B, then both forms of the clause are applicable
-so far as that test can tell.  We have to look more closely to notice
-that the &quot;Pbc&quot; clause form refers to relation B which is no longer
-directly accessible.  While such a check could be performed using the
-per-relation RelOptInfo.nulling_relids data, it would be annoyingly
-expensive to do over and over as we consider different join paths.
-To make this simple and reliable, we compute an &quot;incompatible_relids&quot;
-set for each variant version (clone) of a redundant clause.  A clone
-clause should not be applied if any of the outer-join relids listed in
-incompatible_relids has already been computed below the current join.
-
-
-Optimizer Functions
--------------------
-
-The primary entry point is planner().
-
-planner()
-set up for recursive handling of subqueries
+に変換すると、そのようなVarのみを使用する句はプッシュダウンして、下位の
+B/C結合で（結合句ではなく）フィルタ句として適用できるように見えます。
+しかし、A/B結合が実行されるとNULLに置き換えられるはずのCのVarについて、
+句が非NULLの値を参照してしまう可能性があるため、*これは正しい答えを
+返さない可能性があります*。これに対処するため、プッシュダウンされた
+結合はB/C結合の処理を完全に実行したわけではないため、その外部結合の
+relidを自身のrelidセットに含める権利はないものとみなします。A/B結合を
+形成するときに、両方の外部結合のrelidがそのrelidセットに追加され、
+その結果上位の句が正しい結合レベルで適用されます。（なお、恒等式3が
+逆方向に適用される場合は問題ありません。2番目の形式から開始した場合、
+上位のCのVarには両方の外部結合のrelidがマークされているため、2番目に
+適用される結合より下に落ちることはできません。）同様に、プッシュダウン
+された結合の出力を表すVarは、上位の結合が実行されるまで、その結合に対する
+nullingrelビットを取得しません。</p>
+<p class="markdown-preserve-lines">qual句の配置にはさらにもう1つの複雑さがあります。これは、前述のように
+外部結合句の複数のバージョンを作成した場合（つまり、外部結合の恒等式3に
+見られる同じ句の「Pbc」形式と「Pb*c」形式の両方がある場合）に発生します。
+外部結合を形成する際、冗長なバージョンの句のうち1つだけを適用したいと
+考えます。まだA/B結合を計算せずにB/C結合を形成している場合、「Pb*c」形式は
+その必須relidセットに入力にはないA/B結合のrelidが含まれているため、
+容易に除外できます。しかし、A/Bの後にB/Cを形成する場合、そのテストで
+判定できる限りにおいては、句の両方の形式が適用可能になってしまいます。
+「Pbc」句の形式が、もはや直接アクセスできないリレーションBを参照して
+いることに気付くためには、より詳細に調べる必要があります。このような
+チェックはリレーションごとのRelOptInfo.nulling_relidsデータを使用して
+実行することもできますが、さまざまな結合パスを検討する中でこれを何度も
+繰り返すのは煩わしいほどコストがかかります。これを単純かつ確実にするため、
+冗長な句の各バリアントバージョン（クローン）に対して「incompatible_relids」
+セットを計算します。incompatible_relidsにリストされている外部結合relidの
+いずれかが現在の結合より下位ですでに計算されている場合、クローン句は
+適用すべきではありません。</p>
+<h2>オプティマイザの関数</h2>
+<p class="markdown-preserve-lines">主要なエントリポイントはplanner()です。</p>
+<p class="markdown-preserve-lines">planner()
+サブクエリを再帰的に処理するための準備を行う
 -subquery_planner()
- pull up sublinks and subqueries from rangetable, if possible
- canonicalize qual
-     Attempt to simplify WHERE clause to the most useful form; this includes
-     flattening nested AND/ORs and detecting clauses that are duplicated in
-     different branches of an OR.
- simplify constant expressions
- process sublinks
- convert Vars of outer query levels into Params
+ 可能であれば、rangetableからサブリンクとサブクエリを引き上げる
+ qualを正規化する
+     WHERE句を最も有用な形式に単純化することを試みる。これには、
+     ネストされたAND/ORのフラット化や、ORの異なるブランチで重複している
+     句の検出が含まれる。
+ 定数式を単純化する
+ サブリンクを処理する
+ 外側クエリレベルのVarをParamに変換する
 --grouping_planner()
-  preprocess target list for non-SELECT queries
-  handle UNION/INTERSECT/EXCEPT, GROUP BY, HAVING, aggregates,
-	ORDER BY, DISTINCT, LIMIT
+  非SELECTクエリのターゲットリストを前処理する
+  UNION/INTERSECT/EXCEPT、GROUP BY、HAVING、集約、
+	ORDER BY、DISTINCT、LIMITを処理する
 ---query_planner()
-   make list of base relations used in query
-   split up the qual into restrictions (a=1) and joins (b=c)
-   find qual clauses that enable merge and hash joins
+   クエリで使用されるベースリレーションのリストを作成する
+   qualを制限条件（a=1）と結合条件（b=c）に分割する
+   マージ結合およびハッシュ結合を可能にするqual句を検出する
 ----make_one_rel()
      set_base_rel_pathlists()
-      find seqscan and all index paths for each base relation
-      find selectivity of columns used in joins
+      各ベースリレーションについてseqscanおよびすべてのインデックスパスを見つける
+      結合で使用される列の選択度を求める
      make_rel_from_joinlist()
-      hand off join subproblems to a plugin, GEQO, or standard_join_search()
+      結合のサブ問題をプラグイン、GEQO、またはstandard_join_search()に渡す
 ------standard_join_search()
-      call join_search_one_level() for each level of join tree needed
+      必要な結合ツリーの各レベルについてjoin_search_one_level()を呼び出す
       join_search_one_level():
-        For each joinrel of the prior level, do make_rels_by_clause_joins()
-        if it has join clauses, or make_rels_by_clauseless_joins() if not.
-        Also generate &quot;bushy plan&quot; joins between joinrels of lower levels.
-      Back at standard_join_search(), generate gather paths if needed for
-      each newly constructed joinrel, then apply set_cheapest() to extract
-      the cheapest path for it.
-      Loop back if this wasn&#x27;t the top join level.
-  Back at grouping_planner:
-  do grouping (GROUP BY) and aggregation
-  do window functions
-  make unique (DISTINCT)
-  do sorting (ORDER BY)
-  do limit (LIMIT/OFFSET)
-Back at planner():
-convert finished Path tree into a Plan tree
-do final cleanup after planning
-
-
-Optimizer Data Structures
--------------------------
-
-PlannerGlobal   - global information for a single planner invocation
-
-PlannerInfo     - information for planning a particular Query (we make
-                  a separate PlannerInfo node for each sub-Query)
-
-RelOptInfo      - a relation or joined relations
-
- RestrictInfo   - WHERE clauses, like &quot;x = 3&quot; or &quot;y = z&quot;
-                  (note the same structure is used for restriction and
-                   join clauses)
-
- Path           - every way to generate a RelOptInfo(sequential,index,joins)
-  A plain Path node can represent several simple plans, per its pathtype:
-    T_SeqScan   - sequential scan
-    T_SampleScan - tablesample scan
-    T_FunctionScan - function-in-FROM scan
-    T_TableFuncScan - table function scan
-    T_ValuesScan - VALUES scan
-    T_CteScan   - CTE (WITH) scan
-    T_NamedTuplestoreScan - ENR scan
-    T_WorkTableScan - scan worktable of a recursive CTE
-    T_Result    - childless Result plan node (used for FROM-less SELECT)
-  IndexPath     - index scan
-  BitmapHeapPath - top of a bitmapped index scan
-  TidPath       - scan by CTID
-  TidRangePath  - scan a contiguous range of CTIDs
-  SubqueryScanPath - scan a subquery-in-FROM
-  ForeignPath   - scan a foreign table, foreign join or foreign upper-relation
-  CustomPath    - for custom scan providers
-  AppendPath    - append multiple subpaths together
-  MergeAppendPath - merge multiple subpaths, preserving their common sort order
-  GroupResultPath - childless Result plan node (used for degenerate grouping)
-  MaterialPath  - a Material plan node
-  MemoizePath   - a Memoize plan node for caching tuples from sub-paths
-  GatherPath    - collect the results of parallel workers
-  GatherMergePath - collect parallel results, preserving their common sort order
-  ProjectionPath - a Result plan node with child (used for projection)
-  ProjectSetPath - a ProjectSet plan node applied to some sub-path
-  SortPath      - a Sort plan node applied to some sub-path
-  IncrementalSortPath - an IncrementalSort plan node applied to some sub-path
-  GroupPath     - a Group plan node applied to some sub-path
-  UniquePath    - a Unique plan node applied to some sub-path
-  AggPath       - an Agg plan node applied to some sub-path
-  GroupingSetsPath - an Agg plan node used to implement GROUPING SETS
-  MinMaxAggPath - a Result plan node with subplans performing MIN/MAX
-  WindowAggPath - a WindowAgg plan node applied to some sub-path
-  SetOpPath     - a SetOp plan node applied to two sub-paths
-  RecursiveUnionPath - a RecursiveUnion plan node applied to two sub-paths
-  LockRowsPath  - a LockRows plan node applied to some sub-path
-  ModifyTablePath - a ModifyTable plan node applied to some sub-path(s)
-  LimitPath     - a Limit plan node applied to some sub-path
-  NestPath      - nested-loop joins
-  MergePath     - merge joins
-  HashPath      - hash joins
-
- EquivalenceClass - a data structure representing a set of values known equal
-
- PathKey        - a data structure representing the sort ordering of a path
-
-The optimizer spends a good deal of its time worrying about the ordering
-of the tuples returned by a path.  The reason this is useful is that by
-knowing the sort ordering of a path, we may be able to use that path as
-the left or right input of a mergejoin and avoid an explicit sort step.
-Nestloops and hash joins don&#x27;t really care what the order of their inputs
-is, but mergejoin needs suitably ordered inputs.  Therefore, all paths
-generated during the optimization process are marked with their sort order
-(to the extent that it is known) for possible use by a higher-level merge.
-
-</pre></section><section class="document-translation-chunk pending" data-chunk-order="3"><h2>Chunk 4: translation pending</h2><p>This chunk has not been translated yet. Original text:</p><pre class="document-translation-text">It is also possible to avoid an explicit sort step to implement a user&#x27;s
-ORDER BY clause if the final path has the right ordering already, so the
-sort ordering is of interest even at the top level.  grouping_planner() will
-look for the cheapest path with a sort order matching the desired order,
-then compare its cost to the cost of using the cheapest-overall path and
-doing an explicit sort on that.
-
-When we are generating paths for a particular RelOptInfo, we discard a path
-if it is more expensive than another known path that has the same or better
-sort order.  We will never discard a path that is the only known way to
-achieve a given sort order (without an explicit sort, that is).  In this
-way, the next level up will have the maximum freedom to build mergejoins
-without sorting, since it can pick from any of the paths retained for its
-inputs.
-
-
-EquivalenceClasses
-------------------
-
-During the deconstruct_jointree() scan of the query&#x27;s qual clauses, we
-look for mergejoinable equality clauses A = B.  When we find one, we
-create an EquivalenceClass containing the expressions A and B to record
-that they are equal.  If we later find another equivalence clause B = C,
-we add C to the existing EquivalenceClass for {A B}; this may require
-merging two existing EquivalenceClasses.  At the end of the scan, we have
-sets of values that are known all transitively equal to each other.  We can
-therefore use a comparison of any pair of the values as a restriction or
-join clause (when these values are available at the scan or join, of
-course); furthermore, we need test only one such comparison, not all of
-them.  Therefore, equivalence clauses are removed from the standard qual
-distribution process.  Instead, when preparing a restriction or join clause
-list, we examine each EquivalenceClass to see if it can contribute a
-clause, and if so we select an appropriate pair of values to compare.  For
-example, if we are trying to join A&#x27;s relation to C&#x27;s, we can generate the
-clause A = C, even though this appeared nowhere explicitly in the original
-query.  This may allow us to explore join paths that otherwise would have
-been rejected as requiring Cartesian-product joins.
-
-Sometimes an EquivalenceClass may contain a pseudo-constant expression
-(i.e., one not containing Vars or Aggs of the current query level, nor
-volatile functions).  In this case we do not follow the policy of
-dynamically generating join clauses: instead, we dynamically generate
-restriction clauses &quot;var = const&quot; wherever one of the variable members of
-the class can first be computed.  For example, if we have A = B and B = 42,
-we effectively generate the restriction clauses A = 42 and B = 42, and then
-we need not bother with explicitly testing the join clause A = B when the
-relations are joined.  In effect, all the class members can be tested at
-relation-scan level and there&#x27;s never a need for join tests.
-
-The precise technical interpretation of an EquivalenceClass is that it
-asserts that at any plan node where more than one of its member values
-can be computed, output rows in which the values are not all equal may
-be discarded without affecting the query result.  (We require all levels
-of the plan to enforce EquivalenceClasses, hence a join need not recheck
-equality of values that were computable by one of its children.)
-
-Outer joins complicate this picture quite a bit, however.  While we could
-theoretically use mergejoinable equality clauses that appear in outer-join
-conditions as sources of EquivalenceClasses, there&#x27;s a serious difficulty:
-the resulting deductions are not valid everywhere.  For example, given
-
-	SELECT * FROM a LEFT JOIN b ON (a.x = b.y AND a.x = 42);
-
-we can safely derive b.y = 42 and use that in the scan of B, because B
-rows not having b.y = 42 will not contribute to the join result.  However,
-we cannot apply a.x = 42 at the scan of A, or we will remove rows that
-should appear in the join result.  We could apply a.x = 42 as an outer join
-condition (and then it would be unnecessary to also check a.x = b.y).
-This is not yet implemented, however.
-
-A related issue is that constants appearing below an outer join are
-less constant than they appear.  Ordinarily, if we find &quot;A = 1&quot; and
-&quot;B = 1&quot;, it&#x27;s okay to put A and B into the same EquivalenceClass.
-But consider
-
-	SELECT * FROM a
+        前のレベルの各joinrelについて、結合句がある場合はmake_rels_by_clause_joins()を
+        実行し、ない場合はmake_rels_by_clauseless_joins()を実行する。
+        また、下位レベルのjoinrel間の「ブッシー代数（bushy plan）」結合も生成する。
+      standard_join_search()に戻り、新しく構築された各joinrelに対して必要に応じて
+      gatherパスを生成し、set_cheapest()を適用してその最も安価なパスを抽出する。
+      これが最上位の結合レベルでなかった場合はループして戻る。
+  grouping_plannerに戻る:
+  グループ化（GROUP BY）と集約を実行する
+  ウィンドウ関数を実行する
+  一意化（DISTINCT）を行う
+  ソート（ORDER BY）を行う
+  リミット（LIMIT/OFFSET）を行う
+planner()に戻る:
+完成したPathツリーをPlanツリーに変換する
+プランニング後の最終クリーンアップを行う</p>
+<h2>オプティマイザのデータ構造</h2>
+<p class="markdown-preserve-lines">PlannerGlobal   - 1回のプランナ呼び出しに対するグローバル情報</p>
+<p class="markdown-preserve-lines">PlannerInfo     - 特定のQueryをプランニングするための情報（サブQueryごとに
+                  個別のPlannerInfoノードを作成する）</p>
+<p class="markdown-preserve-lines">RelOptInfo      - リレーションまたは結合されたリレーション</p>
+<p class="markdown-preserve-lines"> RestrictInfo   - 「x = 3」や「y = z」のようなWHERE句
+                  （制限句と結合句に同じ構造が使用されることに
+                   注意）</p>
+<p class="markdown-preserve-lines"> Path           - RelOptInfoを生成するすべての方法（シーケンシャル、インデックス、結合）
+  プレーンなPathノードは、そのpathtypeに応じていくつかの単純なプランを表すことができます。
+    T_SeqScan   - シーケンシャルスキャン
+    T_SampleScan - tablesampleスキャン
+    T_FunctionScan - FROM句内の関数スキャン
+    T_TableFuncScan - テーブル関数スキャン
+    T_ValuesScan - VALUESスキャン
+    T_CteScan   - CTE（WITH）スキャン
+    T_NamedTuplestoreScan - ENRスキャン
+    T_WorkTableScan - 再帰的CTEのworktableのスキャン
+    T_Result    - 子を持たないResultプランノード（FROM句のないSELECTに使用）
+  IndexPath     - インデックススキャン
+  BitmapHeapPath - ビットマップインデックススキャンの最上位
+  TidPath       - CTIDによるスキャン
+  TidRangePath  - CTIDの連続した範囲のスキャン
+  SubqueryScanPath - FROM句内のサブクエリのスキャン
+  ForeignPath   - 外部テーブル、外部結合、または外部上位リレーションのスキャン
+  CustomPath    - カスタムスキャンプロバイダ用
+  AppendPath    - 複数のサブパスを連結
+  MergeAppendPath - 共通のソート順序を維持しながら、複数のサブパスをマージ
+  GroupResultPath - 子を持たないResultプランノード（縮退したグループ化に使用）
+  MaterialPath  - Materialプランノード
+  MemoizePath   - サブパスからのタプルをキャッシュするためのMemoizeプランノード
+  GatherPath    - パラレルワーカーの結果を収集
+  GatherMergePath - 共通のソート順序を維持しながら、パラレル結果を収集
+  ProjectionPath - 子を持つResultプランノード（射影に使用）
+  ProjectSetPath - あるサブパスに適用されるProjectSetプランノード
+  SortPath      - あるサブパスに適用されるSortプランノード
+  IncrementalSortPath - あるサブパスに適用されるIncrementalSortプランノード
+  GroupPath     - あるサブパスに適用されるGroupプランノード
+  UniquePath    - あるサブパスに適用されるUniqueプランノード
+  AggPath       - あるサブパスに適用されるAggプランノード
+  GroupingSetsPath - GROUPING SETSを実装するために使用されるAggプランノード
+  MinMaxAggPath - MIN/MAXを実行するサブプランを持つResultプランノード
+  WindowAggPath - あるサブパスに適用されるWindowAggプランノード
+  SetOpPath     - 2つのサブパスに適用されるSetOpプランノード
+  RecursiveUnionPath - 2つのサブパスに適用されるRecursiveUnionプランノード
+  LockRowsPath  - あるサブパスに適用されるLockRowsプランノード
+  ModifyTablePath - 1つ以上のサブパスに適用されるModifyTableプランノード
+  LimitPath     - あるサブパスに適用されるLimitプランノード
+  NestPath      - ネステッドループ結合
+  MergePath     - マージ結合
+  HashPath      - ハッシュ結合</p>
+<p class="markdown-preserve-lines"> EquivalenceClass - 等しいことが分かっている値のセットを表すデータ構造</p>
+<p class="markdown-preserve-lines"> PathKey        - パスのソート順序を表すデータ構造</p>
+<p class="markdown-preserve-lines">オプティマイザは、パスによって返されるタプルの順序を検討することに
+多くの時間を費やします。これが有用である理由は、パスのソート順序を
+把握しておくことで、そのパスをマージ結合の左または右の入力として使用し、
+明示的なソート処理を回避できる可能性があるためです。ネステッドループや
+ハッシュ結合は入力の順序を実際には気にしませんが、マージ結合は適切に
+順序付けられた入力を必要とします。したがって、最適化プロセス中に
+生成されたすべてのパスには、（判明している範囲で）上位レベルのマージで
+利用できるようにソート順序がマークされます。</p></section><section class="document-translation-chunk translated" data-chunk-order="3"><p class="markdown-preserve-lines">最終的なパスがすでに適切な順序付けを持っている場合、ユーザーのORDER BY句を実装するための明示的なソート処理を回避することも可能なため、ソート順序はトップレベルにおいても重要です。grouping_planner()は、希望する順序と一致するソート順を持つ最も安価なパスを探し、そのコストを、全体で最も安価なパスを使用してそれに対して明示的なソートを行う場合のコストと比較します。</p>
+<p class="markdown-preserve-lines">特定のRelOptInfoに対してパスを生成している際、同じかより良いソート順を持つ既知の別のパスよりも高価である場合、そのパスを破棄します。指定されたソート順を実現する既知の唯一の手段であるパス（つまり明示的なソートを行わないもの）を破棄することは決してありません。これにより、次の上位レベルでは、その入力用に保持された任意のパスから選択できるため、ソートなしでマージ結合を構築するための最大の自由度が得られます。</p>
+<h2>EquivalenceClasses</h2>
+<p class="markdown-preserve-lines">クエリのqual句に対するdeconstruct_jointree()のスキャン中、マージ結合可能な等値比較句 A = B を探します。これが見つかると、式AとBを含むEquivalenceClassを作成して、それらが等しいことを記録します。その後、別の等価句 B = C が見つかった場合、{A B}の既存のEquivalenceClassにCを追加します。これには、2つの既存のEquivalenceClassをマージすることが必要になる場合があります。スキャンの終了時には、互いに推移的に等しいことがわかっている値の集合が得られます。したがって、（もちろんこれらの値がスキャンまたは結合で利用可能である場合）それらの値の任意のペアの比較を制限句または結合句として使用できます。さらに、それらのすべてではなく、そのような比較を1つだけテストすれば十分です。そのため、等価句は標準的なqual分配プロセスから除外されます。代わりに、制限句または結合句のリストを準備する際に、各EquivalenceClassを調べて句を提供できるかどうかを確認し、提供できる場合は比較する適切な値のペアを選択します。例えば、AのリレーションをCのリレーションに結合しようとしている場合、元のクエリのどこにも明示的に現れていなくても、句 A = C を生成できます。これにより、そうでなければ直積結合が必要であるとして拒否されていたはずの結合パスを探索できるようになる場合があります。</p>
+<p class="markdown-preserve-lines">EquivalenceClassには、擬似定数式（つまり、現在のクエリレベルのVarsやAggs、またvolatile関数を含まない式）が含まれる場合があります。この場合、結合句を動的に生成するというポリシーには従いません。代わりに、クラスの変数メンバーのいずれかが最初に計算できる場所で、制限句 &quot;var = const&quot; を動的に生成します。例えば、A = B および B = 42 がある場合、事実上、制限句 A = 42 および B = 42 を生成するため、リレーションが結合されるときに結合句 A = B を明示的にテストする必要はありません。実質的に、すべてのクラスメンバーはリレーションスキャンのレベルでテストでき、結合テストを行う必要は全くなくなります。</p>
+<p class="markdown-preserve-lines">EquivalenceClassの厳密な技術的解釈は、そのメンバー値のうち2つ以上を計算できる任意の計画ノードにおいて、それらの値がすべて等しいわけではない出力行は、クエリ結果に影響を与えることなく破棄できると主張することです。（計画のすべてのレベルでEquivalenceClassesを強制する必要があるため、結合側ではその子ノードのいずれかで計算可能であった値の等値性を再チェックする必要はありません。）</p>
+<p class="markdown-preserve-lines">しかし、外部結合はこの状況をかなり複雑にします。理論上は、外部結合条件に現れるマージ結合可能な等値句をEquivalenceClassesのソースとして使用できますが、重大な困難があります。得られる推論がどこででも有効であるとは限らないということです。例えば、以下のような場合を考えます。</p>
+<p class="markdown-preserve-lines">	SELECT * FROM a LEFT JOIN b ON (a.x = b.y AND a.x = 42);</p>
+<p class="markdown-preserve-lines">b.y = 42 を持たないBの行は結合結果に寄与しないため、b.y = 42 を安全に導出してBのスキャンで使用できます。しかし、Aのスキャンで a.x = 42 を適用することはできません。適用すると結合結果に現れるべき行が削除されてしまうためです。a.x = 42 を外部結合条件として適用することは可能です（その場合、a.x = b.y もチェックする必要はなくなります）。ただし、これはまだ実装されていません。</p>
+<p class="markdown-preserve-lines">関連する問題として、外部結合の下位に現れる定数は、見かけほど一定（定数）ではないという点があります。通常、&quot;A = 1&quot; と &quot;B = 1&quot; が見つかった場合、AとBを同じEquivalenceClassに入れても問題ありません。しかし、以下を考えてみてください。</p>
+<p class="markdown-preserve-lines">	SELECT * FROM a
 	  LEFT JOIN (SELECT * FROM b WHERE b.z = 1) b ON (a.x = b.y)
-	WHERE a.x = 1;
-
-It would be a serious error to conclude that a.x = b.z, so we cannot
-form a single EquivalenceClass {a.x b.z 1}.
-
-This leads to considering EquivalenceClasses as applying within &quot;join
-domains&quot;, which are sets of relations that are inner-joined to each other.
-(We can treat semijoins as if they were inner joins for this purpose.)
-There is a top-level join domain, and then each outer join in the query
-creates a new join domain comprising its nullable side.  Full joins create
-two join domains, one for each side.  EquivalenceClasses generated from
-WHERE are associated with the top-level join domain.  EquivalenceClasses
-generated from the ON clause of an outer join are associated with the
-domain created by that outer join.  EquivalenceClasses generated from the
-ON clause of an inner or semi join are associated with the syntactically
-most closely nested join domain.
-
-Having defined these domains, we can fix the not-so-constant-constants
-problem by considering that constants only match EquivalenceClass members
-when they come from clauses within the same join domain.  In the above
-example, this means we keep {a.x 1} and {b.z 1} as separate
-EquivalenceClasses and don&#x27;t erroneously merge them.  We don&#x27;t have to
-worry about this for Vars (or expressions containing Vars), because
-references to the &quot;same&quot; column from different join domains will have
-different varnullingrels and thus won&#x27;t be equal() anyway.
-
-In the future, the join-domain concept may allow us to treat mergejoinable
-outer-join conditions as sources of EquivalenceClasses.  The idea would be
-that conditions derived from such classes could only be enforced at scans
-or joins that are within the appropriate join domain.  This is not
-implemented yet, however, as the details are trickier than they appear.
-
-Another instructive example is:
-
-	SELECT *
+	WHERE a.x = 1;</p>
+<p class="markdown-preserve-lines">a.x = b.z であると結論付けるのは重大な誤りとなるため、単一のEquivalenceClass {a.x b.z 1} を形成することはできません。</p>
+<p class="markdown-preserve-lines">このことから、EquivalenceClassesは互いに内部結合されたリレーションの集合である「結合ドメイン (join domain)」内で適用されるものとして検討することになります。（この目的においては、準結合を内部結合であるかのように扱うことができます。）トップレベルの結合ドメインが存在し、クエリ内の各外部結合は、そのNULLになり得る側を構成要素とする新しい結合ドメインを作成します。完全結合は、両側それぞれに対して1つずつ、計2つの結合ドメインを作成します。WHEREから生成されたEquivalenceClassesは、トップレベルの結合ドメインに関連付けられます。外部結合のON句から生成されたEquivalenceClassesは、その外部結合によって作成されたドメインに関連付けられます。内部結合または準結合のON句から生成されたEquivalenceClassesは、構文上最も近くネストされた結合ドメインに関連付けられます。</p>
+<p class="markdown-preserve-lines">これらのドメインを定義したことで、定数が同一の結合ドメイン内の句に由来する場合にのみEquivalenceClassメンバーと一致するとみなすことにより、前述の「それほど一定ではない定数」の問題を解決できます。上記の例では、これは {a.x 1} と {b.z 1} を別々のEquivalenceClassとして保持し、誤ってマージしないことを意味します。Vars（またはVarsを含む式）については、異なる結合ドメインからの「同じ」列への参照は異なるvarnullingrelsを持つため、いずれにせよequal()にはならないことから、これを心配する必要はありません。</p>
+<p class="markdown-preserve-lines">将来的には、結合ドメインの概念によって、マージ結合可能な外部結合条件をEquivalenceClassesのソースとして扱えるようになる可能性があります。その考え方は、そのようなクラスから導出された条件は、適切な結合ドメイン内にあるスキャンまたは結合においてのみ強制できるというものです。ただし、詳細は見た目以上に複雑であるため、これはまだ実装されていません。</p>
+<p class="markdown-preserve-lines">もう1つの示唆に富む例は以下のとおりです。</p>
+<p class="markdown-preserve-lines">	SELECT *
 	  FROM a LEFT JOIN
 	       (SELECT * FROM b JOIN c ON b.y = c.z WHERE b.y = 10) ss
 	       ON a.x = ss.y
-	  ORDER BY ss.y;
-
-We can form the EquivalenceClass {b.y c.z 10} and thereby apply c.z = 10
-while scanning C, as well as b.y = 10 while scanning B, so that no clause
-needs to be checked at the inner join.  The left-join clause &quot;a.x = ss.y&quot;
-(really &quot;a.x = b.y&quot;) is not considered an equivalence clause, so we do
-not insert a.x into that same EquivalenceClass; if we did, we&#x27;d falsely
-conclude a.x = 10.  In the future though we might be able to do that,
-if we can keep from applying a.x = 10 at the scan of A, which in principle
-we could do by noting that the EquivalenceClass only applies within the
-{B,C} join domain.
-
-Also notice that ss.y in the ORDER BY is really b.y* (that is, the
-possibly-nulled form of b.y), so we will not confuse it with the b.y member
-of the lower EquivalenceClass.  Thus, we won&#x27;t mistakenly conclude that
-that ss.y is equal to a constant, which if true would lead us to think that
-sorting for the ORDER BY is unnecessary (see discussion of PathKeys below).
-Instead, there will be a separate EquivalenceClass containing only b.y*,
-which will form the basis for the PathKey describing the required sort
-order.
-
-Also consider this variant:
-
-	SELECT *
+	  ORDER BY ss.y;</p>
+<p class="markdown-preserve-lines">EquivalenceClass {b.y c.z 10} を形成し、それによってBのスキャン中に b.y = 10 を適用するだけでなく、Cのスキャン中に c.z = 10 を適用できるため、内部結合で句をチェックする必要がなくなります。左結合句 &quot;a.x = ss.y&quot;（実際には &quot;a.x = b.y&quot;）は等価句とはみなされないため、a.x をその同じEquivalenceClassには挿入しません。挿入した場合、a.x = 10 であると誤って結論付けてしまいます。ただし将来的には、Aのスキャンで a.x = 10 を適用しないようにできれば、そうすることが可能になるかもしれません。これは原理的には、そのEquivalenceClassが{B,C}結合ドメイン内でのみ適用される点に留意することで実現できます。</p>
+<p class="markdown-preserve-lines">また、ORDER BY内の ss.y は実際には b.y*（つまり、NULLになり得る形式のb.y）であるため、下位のEquivalenceClassの b.y メンバーと混同されることはありません。したがって、ss.y が定数と等しいと誤って結論付けることはなく、もし等しいとされた場合はORDER BYのためのソートが不要であると判断されてしまうことになります（後述のPathKeysの解説を参照）。代わりに、b.y* のみを含む個別のEquivalenceClassが存在し、これが要求されるソート順を記述するPathKeyの基礎となります。</p>
+<p class="markdown-preserve-lines">さらに、次のバリエーションを考えてみてください。</p>
+<p class="markdown-preserve-lines">	SELECT *
 	  FROM a LEFT JOIN
 	       (SELECT * FROM b JOIN c ON b.y = c.z WHERE b.y = 10) ss
 	       ON a.x = ss.y
-	  WHERE a.x = 42;
-
-We still form the EquivalenceClass {b.y c.z 10}, and additionally
-we have an EquivalenceClass {a.x 42} belonging to a different join domain.
-We cannot use &quot;a.x = b.y&quot; to merge these classes.  However, we can compare
-that outer join clause to the existing EquivalenceClasses and form the
-derived clause &quot;b.y = 42&quot;, which we can treat as a valid equivalence
-within the lower join domain (since no row of that domain not having
-b.y = 42 can contribute to the outer-join result).  That makes the lower
-EquivalenceClass {42 b.y c.z 10}, resulting in the contradiction 10 = 42,
-which lets the planner deduce that the B/C join need not be computed at
-all: the result of that whole join domain can be forced to empty.
-(This gets implemented as a gating Result filter, since more usually the
-potential contradiction involves Param values rather than just Consts, and
-thus it has to be checked at runtime.  We can use the join domain to
-determine the join level at which to place the gating condition.)
-
-There is an additional complication when re-ordering outer joins according
-to identity 3.  Recall that the two choices we consider for such joins are
-
-	A leftjoin (B leftjoin C on (Pbc)) on (Pab)
-	(A leftjoin B on (Pab)) leftjoin C on (Pb*c)
-
-where the star denotes varnullingrels markers on B&#x27;s Vars.  When Pbc
-is (or includes) a mergejoinable clause, we have something like
-
-	A leftjoin (B leftjoin C on (b.b = c.c)) on (Pab)
-	(A leftjoin B on (Pab)) leftjoin C on (b.b* = c.c)
-
-We could generate an EquivalenceClause linking b.b and c.c, but if we
-then also try to link b.b* and c.c, we end with a nonsensical conclusion
-that b.b and b.b* are equal (at least in some parts of the plan tree).
-In any case, the conclusions we could derive from such a thing would be
-largely duplicative.  Conditions involving b.b* can&#x27;t be computed below
-this join nest, while any conditions that can be computed would be
-duplicative of what we&#x27;d get from the b.b/c.c combination.  Therefore,
-we choose to generate an EquivalenceClause linking b.b and c.c, but
-&quot;b.b* = c.c&quot; is handled as just an ordinary clause.
-
-To aid in determining the sort ordering(s) that can work with a mergejoin,
-we mark each mergejoinable clause with the EquivalenceClasses of its left
-and right inputs.  For an equivalence clause, these are of course the same
-EquivalenceClass.  For a non-equivalence mergejoinable clause (such as an
-outer-join qualification), we generate two separate EquivalenceClasses for
-the left and right inputs.  This may result in creating single-item
-equivalence &quot;classes&quot;, though of course these are still subject to merging
-if other equivalence clauses are later found to bear on the same
-expressions.
-
-Another way that we may form a single-item EquivalenceClass is in creation
-of a PathKey to represent a desired sort order (see below).  This happens
-if an ORDER BY or GROUP BY key is not mentioned in any equivalence
-clause.  We need to reason about sort orders in such queries, and our
-representation of sort ordering is a PathKey which depends on an
-EquivalenceClass, so we have to make an EquivalenceClass.  This is a bit
-different from the above cases because such an EquivalenceClass might
-contain an aggregate function or volatile expression.  (A clause containing
-a volatile function will never be considered mergejoinable, even if its top
-operator is mergejoinable, so there is no way for a volatile expression to
-get into EquivalenceClasses otherwise.  Aggregates are disallowed in WHERE
-altogether, so will never be found in a mergejoinable clause.)  This is just
-a convenience to maintain a uniform PathKey representation: such an
-EquivalenceClass will never be merged with any other.  Note in particular
-that a single-item EquivalenceClass {a.x} is *not* meant to imply an
-assertion that a.x = a.x; the practical effect of this is that a.x could
-be NULL.
-
-</pre></section><section class="document-translation-chunk pending" data-chunk-order="4"><h2>Chunk 5: translation pending</h2><p>This chunk has not been translated yet. Original text:</p><pre class="document-translation-text">An EquivalenceClass also contains a list of btree opfamily OIDs, which
-determines what the equalities it represents actually &quot;mean&quot;.  All the
-equivalence clauses that contribute to an EquivalenceClass must have
-equality operators that belong to the same set of opfamilies.  (Note: most
-of the time, a particular equality operator belongs to only one family, but
-it&#x27;s possible that it belongs to more than one.  We keep track of all the
-families to ensure that we can make use of an index belonging to any one of
-the families for mergejoin purposes.)
-
-For the same sort of reason, an EquivalenceClass is also associated
-with a particular collation, if its datatype(s) care about collation.
-
-An EquivalenceClass can contain &quot;em_is_child&quot; members, which are copies
-of members that contain appendrel parent relation Vars, transposed to
-contain the equivalent child-relation variables or expressions.  These
-members are *not* full-fledged members of the EquivalenceClass and do not
-affect the class&#x27;s overall properties at all.  They are kept only to
-simplify matching of child-relation expressions to EquivalenceClasses.
-Most operations on EquivalenceClasses needn&#x27;t look at child members.
-
-
-PathKeys
---------
-
-The PathKeys data structure represents what is known about the sort order
-of the tuples generated by a particular Path.  A path&#x27;s pathkeys field is a
-list of PathKey nodes, where the n&#x27;th item represents the n&#x27;th sort key of
-the result.  Each PathKey contains these fields:
-
-	* a reference to an EquivalenceClass
-	* a btree opfamily OID (must match one of those in the EC)
-	* a sort direction (ascending or descending)
-	* a nulls-first-or-last flag
-
-The EquivalenceClass represents the value being sorted on.  Since the
-various members of an EquivalenceClass are known equal according to the
-opfamily, we can consider a path sorted by any one of them to be sorted by
-any other too; this is what justifies referencing the whole
-EquivalenceClass rather than just one member of it.
-
-In single/base relation RelOptInfo&#x27;s, the Paths represent various ways
-of scanning the relation and the resulting ordering of the tuples.
-Sequential scan Paths have NIL pathkeys, indicating no known ordering.
-Index scans have Path.pathkeys that represent the chosen index&#x27;s ordering,
-if any.  A single-key index would create a single-PathKey list, while a
-multi-column index generates a list with one element per key index column.
-Non-key columns specified in the INCLUDE clause of covering indexes don&#x27;t
-have corresponding PathKeys in the list, because they have no influence on
-index ordering.  (Actually, since an index can be scanned either forward or
-backward, there are two possible sort orders and two possible PathKey lists
-it can generate.)
-
-Note that a bitmap scan has NIL pathkeys since we can say nothing about
-the overall order of its result.  Also, an indexscan on an unordered type
-of index generates NIL pathkeys.  However, we can always create a pathkey
-by doing an explicit sort.  The pathkeys for a Sort plan&#x27;s output just
-represent the sort key fields and the ordering operators used.
-
-Things get more interesting when we consider joins.  Suppose we do a
-mergejoin between A and B using the mergeclause A.X = B.Y.  The output
-of the mergejoin is sorted by X --- but it is also sorted by Y.  Again,
-this can be represented by a PathKey referencing an EquivalenceClass
-containing both X and Y.
-
-With a little further thought, it becomes apparent that nestloop joins
-can also produce sorted output.  For example, if we do a nestloop join
-between outer relation A and inner relation B, then any pathkeys relevant
-to A are still valid for the join result: we have not altered the order of
-the tuples from A.  Even more interesting, if there was an equivalence clause
-A.X=B.Y, and A.X was a pathkey for the outer relation A, then we can assert
-that B.Y is a pathkey for the join result; X was ordered before and still
-is, and the joined values of Y are equal to the joined values of X, so Y
-must now be ordered too.  This is true even though we used neither an
-explicit sort nor a mergejoin on Y.  (Note: hash joins cannot be counted
-on to preserve the order of their outer relation, because the executor
-might decide to &quot;batch&quot; the join, so we always set pathkeys to NIL for
-a hashjoin path.)
-
-An outer join doesn&#x27;t preserve the ordering of its nullable input
-relation(s), because it might insert nulls at random points in the
-ordering.  We don&#x27;t need to think about this explicitly in the PathKey
-representation, because a PathKey representing a post-join variable
-will contain varnullingrel bits, making it not equal to a PathKey
-representing the pre-join value.
-
-In general, we can justify using EquivalenceClasses as the basis for
-pathkeys because, whenever we scan a relation containing multiple
-EquivalenceClass members or join two relations each containing
-EquivalenceClass members, we apply restriction or join clauses derived from
-the EquivalenceClass.  This guarantees that any two values listed in the
-EquivalenceClass are in fact equal in all tuples emitted by the scan or
-join, and therefore that if the tuples are sorted by one of the values,
-they can be considered sorted by any other as well.  It does not matter
-whether the test clause is used as a mergeclause, or merely enforced
-after-the-fact as a qpqual filter.
-
-Note that there is no particular difficulty in labeling a path&#x27;s sort
-order with a PathKey referencing an EquivalenceClass that contains
-variables not yet joined into the path&#x27;s output.  We can simply ignore
-such entries as not being relevant (yet).  This makes it possible to
-use the same EquivalenceClasses throughout the join planning process.
-In fact, by being careful not to generate multiple identical PathKey
-objects, we can reduce comparison of EquivalenceClasses and PathKeys
-to simple pointer comparison, which is a huge savings because add_path
-has to make a large number of PathKey comparisons in deciding whether
-competing Paths are equivalently sorted.
-
-Pathkeys are also useful to represent an ordering that we wish to achieve,
-since they are easily compared to the pathkeys of a potential candidate
-path.  So, SortGroupClause lists are turned into pathkeys lists for use
-inside the optimizer.
-
-An additional refinement we can make is to insist that canonical pathkey
-lists (sort orderings) do not mention the same EquivalenceClass more than
-once.  For example, in all these cases the second sort column is redundant,
-because it cannot distinguish values that are the same according to the
-first sort column:
+	  WHERE a.x = 42;</p>
+<p class="markdown-preserve-lines">この場合もEquivalenceClass {b.y c.z 10} を形成し、さらに別の結合ドメインに属するEquivalenceClass {a.x 42} も存在します。&quot;a.x = b.y&quot; を使用してこれらのクラスをマージすることはできません。しかし、その外部結合句を既存のEquivalenceClassesと比較して、派生句 &quot;b.y = 42&quot; を形成できます。これは、下位の結合ドメイン内で有効な等値関係として扱うことができます（そのドメインの行で b.y = 42 を持たないものは外部結合結果に寄与できないため）。これにより下位のEquivalenceClassは {42 b.y c.z 10} となり、10 = 42 という矛盾が生じるため、プランナはB/C結合を計算する必要がまったくないと推論できます。つまり、その結合ドメイン全体の結果を強制的に空にできます。（通常、潜在的な矛盾は単なるConstsだけでなくParam値を含むことが多く、したがって実行時にチェックする必要があるため、これはゲートResultフィルタとして実装されます。結合ドメインを使用して、ゲーティング条件を配置する結合レベルを決定できます。）</p>
+<p class="markdown-preserve-lines">identity 3に従って外部結合の順序を変更する場合、さらなる複雑さが生じます。このような結合に対して考慮する2つの選択肢が以下であったことを思い出してください。</p>
+<p class="markdown-preserve-lines">	A leftjoin (B leftjoin C on (Pbc)) on (Pab)
+	(A leftjoin B on (Pab)) leftjoin C on (Pb*c)</p>
+<p class="markdown-preserve-lines">ここで、アスタリスクはBのVarsに対するvarnullingrelsマーカーを表します。Pbcがマージ結合可能な句である（またはそれを含む）場合、以下のようになります。</p>
+<p class="markdown-preserve-lines">	A leftjoin (B leftjoin C on (b.b = c.c)) on (Pab)
+	(A leftjoin B on (Pab)) leftjoin C on (b.b* = c.c)</p>
+<p class="markdown-preserve-lines">b.b と c.c をリンクするEquivalenceClauseを生成することはできますが、その上で b.b* と c.c もリンクしようとすると、（少なくとも計画ツリーの一部の領域で）b.b と b.b* が等しいという無意味な結論に至ってしまいます。いずれにせよ、そのようなものから導き出せる結論は、大部分が重複したものになります。b.b* を含む条件はこの結合ネストより下位では計算できず、計算可能な条件はどれも b.b/c.c の組み合わせから得られるものと重複します。したがって、b.b と c.c をリンクするEquivalenceClauseを生成することを選択しますが、&quot;b.b* = c.c&quot; は単なる通常の句として処理されます。</p>
+<p class="markdown-preserve-lines">マージ結合で使用可能なソート順の決定を支援するために、各マージ結合可能句に左右の入力のEquivalenceClassesをマークします。等価句の場合、これらは当然同じEquivalenceClassになります。非等価のマージ結合可能句（外部結合の条件など）の場合、左右の入力に対して2つの別個のEquivalenceClassesを生成します。これにより、単一要素の等価「クラス」が作成される場合がありますが、後から同じ式に関連する他の等価句が見つかった場合には、当然それらもマージの対象となります。</p>
+<p class="markdown-preserve-lines">単一要素のEquivalenceClassが形成されるもう1つのケースは、希望するソート順を表すPathKeyを作成する場合です（後述）。これは、ORDER BYまたはGROUP BYのキーがどの等価句でも言及されていない場合に発生します。このようなクエリでソート順について推論する必要があり、ソート順の表現はEquivalenceClassに依存するPathKeyであるため、EquivalenceClassを作成する必要があります。このようなEquivalenceClassには集約関数やvolatile式が含まれる可能性があるため、これは上記のケースとは少し異なります。（volatile関数を含む句は、たとえその最上位演算子がマージ結合可能であってもマージ結合可能とみなされることは決してないため、そうでなければvolatile式がEquivalenceClassesに入る方法はありません。集約はWHEREで完全に禁止されているため、マージ結合可能句で見つかることも決してありません。）これは、統一されたPathKey表現を維持するための便宜上の措置にすぎず、このようなEquivalenceClassが他のクラスとマージされることは決してありません。特に、単一要素のEquivalenceClass {a.x} は、a.x = a.x というアサーションを意味するものでは*ない*ことに注意してください。これによる実際の影響として、a.x はNULLである可能性があります。</p></section><section class="document-translation-chunk translated" data-chunk-order="4"><p class="markdown-preserve-lines">An EquivalenceClassはまた、それが表す等価性が実際に何を「意味」するのかを決定するbtree opfamily OIDのリストも含んでいます。EquivalenceClassに寄与するすべての等価性句は、同じopfamilyのセットに属する等価演算子を持たなければなりません。（注意: ほとんどの場合、特定の等価演算子は1つのファミリーにのみ属しますが、複数に属することも可能です。マージ結合の目的でいずれかのファミリーに属するインデックスを利用できるように、すべてのファミリーを追跡します。）</p>
+<p class="markdown-preserve-lines">同じような理由で、データ型が照合順序を考慮するものである場合、EquivalenceClassは特定の照合順序にも関連付けられます。</p>
+<p class="markdown-preserve-lines">EquivalenceClassは「em_is_child」メンバーを含むことができます。これは、appendrelの親リレーションのVarを含むメンバーのコピーであり、対応する子リレーションの変数または式を含むように転置されたものです。これらのメンバーはEquivalenceClassの完全なメンバーでは*なく*、クラス全体のプロパティにはまったく影響しません。これらは、子リレーションの式とEquivalenceClassとのマッチングを簡素化するためだけに保持されます。EquivalenceClassに対するほとんどの操作では、子メンバーを参照する必要はありません。</p>
+<h2>PathKeys</h2>
+<p class="markdown-preserve-lines">PathKeysデータ構造は、特定のPathによって生成されるタプルのソート順について既知の情報を表します。パスのpathkeysフィールドはPathKeyノードのリストであり、n番目の項目は結果のn番目のソートキーを表します。各PathKeyには以下のフィールドが含まれます。</p>
+<ul>
+<li>a reference to an EquivalenceClass</li>
+<li>a btree opfamily OID (must match one of those in the EC)</li>
+<li>a sort direction (ascending or descending)</li>
+<li>a nulls-first-or-last flag</li>
+</ul>
+<p class="markdown-preserve-lines">EquivalenceClassは、ソート対象の値を表します。EquivalenceClassの様々なメンバーはopfamilyに従って等しいことが分かっているため、そのいずれかによってソートされたパスは他のいずれによってもソートされているとみなすことができます。これによって、EquivalenceClassの1つのメンバーだけではなく、EquivalenceClass全体を参照することが正当化されます。</p>
+<p class="markdown-preserve-lines">単一/ベースリレーションのRelOptInfoでは、Pathはリレーションをスキャンする様々な方法と、結果として得られるタプルの順序を表します。シーケンシャルスキャンのPathはNILのpathkeysを持ち、これは既知の順序がないことを示します。インデックススキャンは、選択されたインデックスの順序（存在する場合）を表すPath.pathkeysを持ちます。単一キーのインデックスは単一のPathKeyリストを作成し、複数列インデックスはキーインデックス列ごとに1つの要素を持つリストを生成します。カバリングインデックスのINCLUDE句で指定された非キー列は、インデックスの順序に影響を与えないため、リスト内に対応するPathKeyを持ちません。（実際には、インデックスは前方または後方のいずれにもスキャンできるため、生成可能なソート順およびPathKeyリストには2通りあります。）</p>
+<p class="markdown-preserve-lines">ビットマップスキャンは結果の全体的な順序について何も言えないため、NILのpathkeysを持つことに注意してください。また、順序付けされていないタイプのインデックスに対するindexscanもNILのpathkeysを生成します。ただし、明示的なソートを行うことで常にpathkeyを作成できます。Sortプランの出力のpathkeysは、単に使用されたソートキーフィールドと順序付け演算子を表します。</p>
+<p class="markdown-preserve-lines">結合を考慮すると、話はさらに面白くなります。mergeclause A.X = B.Y を使用してAとBの間でmergejoinを行うとします。mergejoinの出力はXによってソートされますが、Yによってもソートされます。これもまた、XとYの両方を含むEquivalenceClassを参照するPathKeyによって表現できます。</p>
+<p class="markdown-preserve-lines">もう少し深く考えると、nestloop結合もソートされた出力を生成できることが明らかになります。例えば、外部リレーションAと内部リレーションBの間でnestloop結合を行う場合、Aに関連する任意のpathkeyは結合結果に対しても有効なままです。Aからのタプルの順序は変更されていないからです。さらに興味深いことに、等価性句A.X=B.Yが存在し、A.Xが外部リレーションAのpathkeyであった場合、B.Yが結合結果のpathkeyであると主張できます。Xは以前から順序付けられており、現在もそうであり、結合されたYの値は結合されたXの値と等しいため、Yも同様に順序付けられていなければなりません。これは、Yに対する明示的なソートもmergejoinも使用していないにもかかわらず当てはまります。（注: ハッシュ結合は外部リレーションの順序を保持することを当てにできません。エグゼキュータが結合を「バッチ処理」することを決定する可能性があるためです。したがって、hashjoinパスに対しては常にpathkeysをNILに設定します。）</p>
+<p class="markdown-preserve-lines">外部結合は、NULLになり得る入力リレーションの順序を保持しません。順序の中のランダムな位置にNULLが挿入される可能性があるためです。結合後の変数を表すPathKeyにはvarnullingrelビットが含まれ、結合前の値を表すPathKeyと等しくなくなるため、PathKeyの表現においてこれを明示的に考慮する必要はありません。</p>
+<p class="markdown-preserve-lines">一般に、EquivalenceClassをpathkeysの基礎として使用することが正当化できます。なぜなら、複数のEquivalenceClassメンバーを含むリレーションをスキャンしたり、それぞれEquivalenceClassメンバーを含む2つのリレーションを結合したりする際には常に、EquivalenceClassから派生した制限句または結合句を適用するためです。これにより、EquivalenceClassにリストされている任意の2つの値が、スキャンまたは結合によって出力されるすべてのタプルにおいて実際に等しいことが保証され、したがってタプルがいずれかの値によってソートされている場合、他のいずれの値によってもソートされているとみなすことができます。テスト句がmergeclauseとして使用されるか、単に事後的にqpqualフィルタとして適用されるかは関係ありません。</p>
+<p class="markdown-preserve-lines">パスの出力にまだ結合されていない変数を含むEquivalenceClassを参照するPathKeyで、パスのソート順をラベル付けすることには特に難しさがないことに注意してください。そのようなエントリは（まだ）関連性がないものとして単純に無視できます。これにより、結合計画プロセス全体を通じて同じEquivalenceClassを使用することが可能になります。実際、複数の同一なPathKeyオブジェクトを生成しないよう注意することで、EquivalenceClassとPathKeyの比較を単純なポインタ比較に落とし込むことができます。add_pathは競合するPathが同等にソートされているかどうかを判断する際に多数のPathKey比較を行わなければならないため、これは大幅なコスト削減になります。</p>
+<p class="markdown-preserve-lines">Pathkeyは、潜在的な候補パスのpathkeysと簡単に比較できるため、達成したい順序付けを表すのにも役立ちます。したがって、SortGroupClauseリストはオプティマイザ内部で使用するためにpathkeysリストに変換されます。</p>
+<p class="markdown-preserve-lines">さらに改善できる点として、正規（canonical）のpathkeyリスト（ソート順）で同じEquivalenceClassを2回以上言及しないようにすることが挙げられます。例えば、以下のすべてのケースにおいて、2番目のソート列は冗長です。なぜなら、1番目のソート列に従って同じである値を区別できないからです。
 	SELECT ... ORDER BY x, x
 	SELECT ... ORDER BY x, x DESC
 	SELECT ... WHERE x = y ORDER BY x, y
-Although a user probably wouldn&#x27;t write &quot;ORDER BY x,x&quot; directly, such
-redundancies are more probable once equivalence classes have been
-considered.  Also, the system may generate redundant pathkey lists when
-computing the sort ordering needed for a mergejoin.  By eliminating the
-redundancy, we save time and improve planning, since the planner will more
-easily recognize equivalent orderings as being equivalent.
-
-Another interesting property is that if the underlying EquivalenceClass
-contains a constant, then the pathkey is completely redundant and need not
-be sorted by at all!  Every interesting row must contain the same value,
-so there&#x27;s no need to sort.  This might seem pointless because users
-are unlikely to write &quot;... WHERE x = 42 ORDER BY x&quot;, but it allows us to
-recognize when particular index columns are irrelevant to the sort order:
-if we have &quot;... WHERE x = 42 ORDER BY y&quot;, scanning an index on (x,y)
-produces correctly ordered data without a sort step.  We used to have very
-ugly ad-hoc code to recognize that in limited contexts, but discarding
-constant ECs from pathkeys makes it happen cleanly and automatically.
-
-
-Order of processing for EquivalenceClasses and PathKeys
--------------------------------------------------------
-
-As alluded to above, there is a specific sequence of phases in the
-processing of EquivalenceClasses and PathKeys during planning.  During the
-initial scanning of the query&#x27;s quals (deconstruct_jointree followed by
-reconsider_outer_join_clauses), we construct EquivalenceClasses based on
-mergejoinable clauses found in the quals.  At the end of this process,
-we know all we can know about equivalence of different variables, so
-subsequently there will be no further merging of EquivalenceClasses.
-At that point it is possible to consider the EquivalenceClasses as
-&quot;canonical&quot; and build canonical PathKeys that reference them.  At this
-time we construct PathKeys for the query&#x27;s ORDER BY and related clauses.
-(Any ordering expressions that do not appear elsewhere will result in
-the creation of new EquivalenceClasses, but this cannot result in merging
-existing classes, so canonical-ness is not lost.)
-
-Because all the EquivalenceClasses are known before we begin path
-generation, we can use them as a guide to which indexes are of interest:
-if an index&#x27;s column is not mentioned in any EquivalenceClass then that
-index&#x27;s sort order cannot possibly be helpful for the query.  This allows
-short-circuiting of much of the processing of create_index_paths() for
-irrelevant indexes.
-
-There are some cases where planner.c constructs additional
-EquivalenceClasses and PathKeys after query_planner has completed.
-In these cases, the extra ECs/PKs are needed to represent sort orders
-that were not considered during query_planner.  Such situations should be
-minimized since it is impossible for query_planner to return a plan
-producing such a sort order, meaning an explicit sort will always be needed.
-Currently this happens only for queries involving multiple window functions
-with different orderings, for which extra sorts are needed anyway.
-
-
-Parameterized Paths
--------------------
-
-The naive way to join two relations using a clause like WHERE A.X = B.Y
-is to generate a nestloop plan like this:
-
-	NestLoop
+ユーザーはおそらく直接「ORDER BY x,x」とは書かないでしょうが、等価クラスが考慮されると、そのような冗長性が発生する可能性が高くなります。また、システムはmergejoinに必要なソート順を計算する際に冗長なpathkeyリストを生成する場合があります。冗長性を排除することで、プランナが同等の順序を同等であるとより容易に認識できるようになるため、時間を節約し、プランニングを向上させることができます。</p>
+<p class="markdown-preserve-lines">もう1つの興味深い特性は、基礎となるEquivalenceClassに定数が含まれている場合、そのpathkeyは完全に冗長であり、まったくソートする必要がないということです。関心のあるすべての行が同じ値を含んでいなければならないため、ソートする必要がありません。ユーザーが「... WHERE x = 42 ORDER BY x」と書く可能性は低いため、これは無意味に見えるかもしれませんが、特定のインデックス列がソート順にとって無関係である場合を認識できるようになります。例えば「... WHERE x = 42 ORDER BY y」がある場合、(x,y)のインデックスをスキャンすると、ソートステップなしで正しく順序付けられたデータが生成されます。かつては限定されたコンテキストでそれを認識するための非常に扱いにくいアドホックなコードがありましたが、pathkeysから定数ECを破棄することで、これがすっきりと自動的に行われるようになります。</p>
+<h2>Order of processing for EquivalenceClasses and PathKeys</h2>
+<p class="markdown-preserve-lines">上で触れたように、プランニング中のEquivalenceClassおよびPathKeyの処理には特定のフェーズ順序があります。クエリのqualの初期スキャン（deconstruct_jointreeに続くreconsider_outer_join_clauses）の間に、qual内で見つかったmergejoin可能な句に基づいてEquivalenceClassを構築します。このプロセスの終了時には、異なる変数の等価性について把握できる限りのことがすべて分かるため、その後にEquivalenceClassがさらにマージされることはありません。その時点で、EquivalenceClassを「canonical」とみなし、それらを参照する正規のPathKeyを構築することが可能になります。この時点で、クエリのORDER BYおよび関連する句に対するPathKeyを構築します。（他の場所に出現しない順序付け式は新しいEquivalenceClassの作成につながりますが、これによって既存のクラスがマージされることはないため、正規性は失われません。）</p>
+<p class="markdown-preserve-lines">パス生成を開始する前にすべてのEquivalenceClassが既知であるため、関心のあるインデックスを判断するためのガイドとしてそれらを使用できます。インデックスの列がいずれのEquivalenceClassでも言及されていない場合、そのインデックスのソート順がクエリに役立つ可能性はありません。これにより、無関係なインデックスに対するcreate_index_paths()の処理の多くをショートサーキットできます。</p>
+<p class="markdown-preserve-lines">query_plannerが完了した後に、planner.cが追加のEquivalenceClassおよびPathKeyを構築するケースがいくつかあります。これらのケースでは、query_plannerの実行中に考慮されなかったソート順を表すために余分なEC/PKが必要になります。query_plannerがそのようなソート順を生成するプランを返すことは不可能であり、常に明示的なソートが必要になることを意味するため、このような状況は最小限に抑えるべきです。現在、これが発生するのは、異なる順序付けを持つ複数のウィンドウ関数を含むクエリの場合のみであり、いずれにせよ余分なソートが必要になります。</p>
+<h2>Parameterized Paths</h2>
+<p class="markdown-preserve-lines">WHERE A.X = B.Y のような句を使用して2つのリレーションを結合するナイーブな方法は、以下のようなnestloopプランを生成することです。</p>
+<p class="markdown-preserve-lines">	NestLoop
 		Filter: A.X = B.Y
 		-&gt; Seq Scan on A
-		-&gt; Seq Scan on B
-
-We can make this better by using a merge or hash join, but it still
-requires scanning all of both input relations.  If A is very small and B is
-very large, but there is an index on B.Y, it can be enormously better to do
-something like this:
-
-	NestLoop
+		-&gt; Seq Scan on B</p>
+<p class="markdown-preserve-lines">マージ結合またはハッシュ結合を使用することでこれを改善できますが、依然として両方の入力リレーションの全体をスキャンする必要があります。Aが非常に小さくBが非常に大きいものの、B.Yにインデックスがある場合、以下のような処理を行う方がはるかに優れている可能性があります。</p>
+<p class="markdown-preserve-lines">	NestLoop
 		-&gt; Seq Scan on A
 		-&gt; Index Scan using B_Y_IDX on B
-			Index Condition: B.Y = A.X
-
-Here, we are expecting that for each row scanned from A, the nestloop
-plan node will pass down the current value of A.X into the scan of B.
-That allows the indexscan to treat A.X as a constant for any one
-invocation, and thereby use it as an index key.  This is the only plan type
-that can avoid fetching all of B, and for small numbers of rows coming from
-A, that will dominate every other consideration.  (As A gets larger, this
-gets less attractive, and eventually a merge or hash join will win instead.
-So we have to cost out all the alternatives to decide what to do.)
-
-It can be useful for the parameter value to be passed down through
-intermediate layers of joins, for example:
-
-	NestLoop
+			Index Condition: B.Y = A.X</p>
+<p class="markdown-preserve-lines">ここでは、Aからスキャンされた各行に対して、nestloopプランノードがA.Xの現在値をBのスキャンへと渡すことを期待しています。これにより、indexscanは1回の呼び出しごとにA.Xを定数として扱うことができ、それによってインデックスキーとして使用できます。これはBのすべてをフェッチすることを回避できる唯一のプランタイプであり、Aからの行数が少ない場合、他のあらゆる考慮事項よりも圧倒的に有利になります。（Aが大きくなるにつれてこの利点は薄れ、最終的にはマージ結合またはハッシュ結合が優位に立ちます。したがって、何をすべきかを決定するためにすべての選択肢のコストを計算する必要があります。）</p>
+<p class="markdown-preserve-lines">例えば、パラメータ値が結合の中間層を通じて渡されると有用な場合があります。</p>
+<p class="markdown-preserve-lines">	NestLoop
 		-&gt; Seq Scan on A
 		Hash Join
 			Join Condition: B.Y = C.W
 			-&gt; Seq Scan on B
 			-&gt; Index Scan using C_Z_IDX on C
-				Index Condition: C.Z = A.X
-
-If all joins are plain inner joins then this is usually unnecessary,
-because it&#x27;s possible to reorder the joins so that a parameter is used
-immediately below the nestloop node that provides it.  But in the
-presence of outer joins, such join reordering may not be possible.
-
-Also, the bottom-level scan might require parameters from more than one
-other relation.  In principle we could join the other relations first
-so that all the parameters are supplied from a single nestloop level.
-But if those other relations have no join clause in common (which is
-common in star-schema queries for instance), the planner won&#x27;t consider
-joining them directly to each other.  In such a case we need to be able
-to create a plan like
-
-</pre></section><section class="document-translation-chunk pending" data-chunk-order="5"><h2>Chunk 6: translation pending</h2><p>This chunk has not been translated yet. Original text:</p><pre class="document-translation-text">    NestLoop
+				Index Condition: C.Z = A.X</p>
+<p class="markdown-preserve-lines">すべての結合がプレーンな内部結合である場合、パラメータを提供するnestloopノードの直下でパラメータが使用されるように結合の順序を変更できるため、通常これは不要です。しかし、外部結合が存在する場合、そのような結合順序の変更は不可能な場合があります。</p>
+<p class="markdown-preserve-lines">また、最下層のスキャンが複数の他のリレーションからのパラメータを必要とする場合があります。原理的には、すべてのパラメータが単一のnestloopレベルから供給されるように、他のリレーションを最初に結合することも可能です。しかし、それらの他のリレーションに共通の結合句がない場合（例えばスタースキーマのクエリで一般的です）、プランナはそれらを直接結合することを考慮しません。そのような場合、以下のようなプランを作成できるようにする必要があります。</p></section><section class="document-translation-chunk pending" data-chunk-order="5"><h2>Chunk 6: translation pending</h2><p>This chunk has not been translated yet. Original text:</p><pre class="document-translation-text">    NestLoop
         -&gt; Seq Scan on SmallTable1 A
         NestLoop
             -&gt; Seq Scan on SmallTable2 B

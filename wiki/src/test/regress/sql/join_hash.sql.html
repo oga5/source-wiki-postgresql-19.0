@@ -1,0 +1,65 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>src/test/regress/sql/join_hash.sql.md</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/test/regress/sql/join_hash.sql.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/test/regress/sql/join_hash.sql.html&quot;}, '*');">src/test/regress/sql/join_hash.sql</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLのハッシュ結合（Hash <a class="wiki-source-link" href="../../../../../source/src/include/nodes/plannodes.h.html#L982" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__Join.html&quot;}, '*');">Join</a>）エンジンの動作検証、メモリ管理（<a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/globals.c.html#L133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/init/globals.c.html&quot;}, '*');"><code>work_mem</code></a> や <a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/globals.c.html#L134" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/init/globals.c.html&quot;}, '*');"><code>hash_mem_multiplier</code></a>）、およびプラン生成の正確性をテストするための回帰テストスクリプトファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p>PostgreSQLの <code>src/test/regress/</code> テストスイートに属し、C言語で実装されたエグゼキューター（<code>execHash.c</code> や <a class="wiki-source-link" href="../../../../../source/src/backend/executor/nodeHash.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeHash.c.html&quot;}, '*');"><code>nodeHash.c</code></a> など）のハッシュ結合実装部に対する統合テストとして機能します。</p>
+<h2>責務</h2>
+<ul>
+<li><strong>プラン解析と検査</strong>: <code>EXPLAIN (ANALYZE, FORMAT &#x27;json&#x27;)</code> の出力から動的にハッシュバッチ数やバケット数を抽出する検証用PL/pgSQL関数の提供。</li>
+<li><strong>メモリ管理シナリオの網羅</strong>: 最適（Optimal）、良好（Good）、不良（Bad）、最悪（Ugly）の各メモリバジェット超過・調整ケースにおけるハッシュ結合の挙動テスト。</li>
+<li><strong>並行処理とモード検証</strong>: 並列非認識型（Parallel-oblivious）および並列認識型（Parallel-aware）ハッシュ結合、非リーダー参加時、フル外部結合（Full Outer <a class="wiki-source-link" href="../../../../../source/src/include/nodes/plannodes.h.html#L982" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__Join.html&quot;}, '*');">Join</a>）、およびリスカン（Rescan）処理の検証。</li>
+<li><strong>エッジケースの検証</strong>: 巨大タプル（Oversized tuple）、HOTステータスビットのクリア、サブプランやパラメータ付きハッシュキーを持つ結合順序および相関サブクエリの整合性テスト。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><strong>補助・解析関数</strong></li>
+<li><code>find_hash(node json)</code>: JSON形式のEXPLAINプランツリーを再帰的に走査し、<code>Node Type</code> が <code>Hash</code> であるノードを検出して返却します。</li>
+<li><code>hash_join_batches(query text)</code>: 指定されたクエリの <code>EXPLAIN (ANALYZE, FORMAT &#x27;json&#x27;)</code> を実行し、<code>find_hash</code> を用いてプラン内の初期ハッシュバッチ数（<code>Original Hash Batches</code>）と最終ハッシュバッチ数（<code>Hash Batches</code>）のテーブルを返します。</li>
+<li><strong>検証用テストテーブル</strong></li>
+<li><code>simple</code>: 均等に分散されたキーと正確な統計情報を持つ基準用テーブル。</li>
+<li><code>bigger_than_it_looks</code>: 実サイズより小く統計情報を見積もらた（アンダーステートされた）テーブル。</li>
+<li><code>extremely_skewed</code>: バッチ分割スキームを破壊する極端なデータスキューズを持つテーブル。</li>
+<li><code>wide</code>: 320,000バイト超の巨大タプルを含むテスト用テーブル。</li>
+<li><code>hjtest_matchbits_t1</code> / <code>hjtest_matchbits_t2</code>: HOT更新されたタプルのマッチビット再利用とクリアを検証するためのテーブル。</li>
+<li><code>hjtest_1</code> / <code>hjtest_2</code>: ハッシュキーの式参照およびサブプラン参照を検証するためのテーブル。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>1. <strong>テスト環境の構築</strong>:</p>
+<ul>
+<li><code>simple</code>, <code>bigger_than_it_levels</code>, <code>extremely_skewed</code>, <code>wide</code> などのテストテーブルを作成し、行数、スキューズ、並列ワーカー数、統計情報（<code>pg_class.reltuples</code>）を手動または自動で調整します。</li>
+<p>2. <strong>メモリ予算別シナリオの実行</strong>:</p>
+<li><code>savepoint settings</code> から <code>rollback to settings</code> までのブロックごとに、<a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/globals.c.html#L133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/init/globals.c.html&quot;}, '*');"><code>work_mem</code></a> や <a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/costsize.c.html#L163" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/optimizer/path/costsize.c.html&quot;}, '*');"><code>enable_parallel_hash</code></a> などのパラメータを変更します。</li>
+<li><code>explain (costs off)</code> および実際のクエリを実行して結果を取得します。</li>
+<li><code>hash_join_batches()</code> を呼び出して、プラン実行中にハッシュバッチ数が意図通りに増加したか（初期バッチと最終バッチの比較）を検証します。</li>
+<p>3. <strong>エッジケースと特殊パスの検証</strong>:</p>
+<li>フル外部結合における一致・不一致レコードの処理や、HOT更新されたタプルのマッチビットクリア不備によるNULL拡張漏れを防ぐ挙動を確認します。</li>
+<li>巨大タプルの処理時における <code>ExecParallelHashLoadTuple</code> や <a class="wiki-source-link" href="../../../../../source/src/backend/utils/sort/sharedtuplestore.c.html#L298" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__sort__sharedtuplestore_c__sts_puttuple.html&quot;}, '*');"><code>sts_puttuple</code></a> のマルチバッチ退避パスを通過させます。</li>
+<li>パラメータ（外部またはラテラル参照）を含む内側ハッシュキーの再利用抑制や、サブプランを含む結合条件の式参照位置の正確性を検証します。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li>PostgreSQLのPL/pgSQL言語サポート（関数定義で使用）。</li>
+<li><code>json</code> および <a class="wiki-source-link" href="../../../../../source/src/backend/utils/adt/jsonfuncs.c.html#L1009" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__jsonfuncs_c__json_extract_path.html&quot;}, '*');"><code>json_extract_path</code></a> などのJSON処理関数（EXPLAIN結果の解析で使用）。</li>
+<li>PostgreSQLのエグゼキューターおよびプランナーのハッシュ結合関連機能全般（<a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/costsize.c.html#L158" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/optimizer/path/costsize.c.html&quot;}, '*');"><code>enable_hashjoin</code></a>, <a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/costsize.c.html#L163" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/optimizer/path/costsize.c.html&quot;}, '*');"><code>enable_parallel_hash</code></a>, <a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/globals.c.html#L133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/init/globals.c.html&quot;}, '*');"><code>work_mem</code></a> 等の設定を介して駆動）。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/executor/nodeHash.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/executor/nodeHash.c.html&quot;}, '*');"><code>src/backend/executor/nodeHash.c</code></a>: ハッシュテーブルの構築、プローブ、バッチ管理、およびメモリ管理の本体。</li>
+<li><code>src/backend/executor/execHash.c</code>: 並列ハッシュ結合のサポートやタプルロード処理（<code>ExecParallelHashLoadTuple</code> 等）。</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/test/regress/expected/join_hash.out.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/test/regress/expected/join_hash.out.html&quot;}, '*');"><code>src/test/regress/expected/join_hash.out</code></a>: 本スクリプトの実行結果の期待値（ゴールデンファイル）。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>
