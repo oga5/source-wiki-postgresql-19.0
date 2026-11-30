@@ -1,0 +1,58 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>src/include/access/xlogdefs.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/access/xlogdefs.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/xlogdefs.h.html&quot;}, '*');">src/include/access/xlogdefs.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLの先行書き込みログ（WAL）管理で使用される基本的な型定義とマクロを提供するヘッダーファイルです。LSN（ログシーケンス番号）、タイムラインID、セグメント番号、およびWAL同期方式のデフォルト値を定義します。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/access</code> モジュールにおいて、WAL関連のヘッダー群（<a class="wiki-source-link" href="../../../../source/src/include/access/xlog.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/xlog.h.html&quot;}, '*');"><code>xlog.h</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/access/xlogreader.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/xlogreader.h.html&quot;}, '*');"><code>xlogreader.h</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/access/xloginsert.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/xloginsert.h.html&quot;}, '*');"><code>xloginsert.h</code></a> など）が依存する最下層のプリミティブ定義を提供します。循環依存を防ぐため、他の複雑な構造体に依存しない基本的な型（<code>XLogRecPtr</code> や <code>TimeLineID</code> 等）のみを切り出しています。</p>
+<h2>責務</h2>
+<ul>
+<li>64ビットのWALレコードポインタ（<code>XLogRecPtr</code> / LSN）と無効値判定マクロの定義。</li>
+<li>物理ログファイル番号（<a class="wiki-source-link" href="../../../../source/src/include/access/xlogdefs.h.html#L52" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogdefs_h__XLogSegNo.html&quot;}, '*');"><code>XLogSegNo</code></a>）およびタイムライン識別子（<code>TimeLineID</code>）の定義。</li>
+<li>レプリケーション起点ID（<code>ReplOriginId</code>）の定義によるヘッダー依存関係の軽減。</li>
+<li>プラットフォームに応じたデフォルトWAL同期方式（<a class="wiki-source-link" href="../../../../source/src/include/access/xlogdefs.h.html#L79" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/xlogdefs.h.html&quot;}, '*');"><code>DEFAULT_WAL_SYNC_METHOD</code></a>）の決定。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><code>typedef uint64 XLogRecPtr</code>: WAL上の位置を示す64ビットのレコードポインタ（LSN）。</li>
+<li><code>typedef uint32 TimeLineID</code>: データベースの分岐履歴を識別するタイムラインID。</li>
+<li><code>typedef uint64 XLogSegNo</code>: 物理的なWALセグメントファイルのシーケンス番号。</li>
+<li><code>typedef uint16 ReplOriginId</code>: レプリケーション起原を識別するためのID。</li>
+<li><code>LSN_FORMAT_ARGS(lsn)</code>: LSNを標準的なフォーマット（<code>%X/%08X</code>）で出力するためのマクロ。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>本ファイルはプリミティブな型定義とプリプロセッサマクロのみで構成されており、関数や制御フローは含まれません。データ構造のサイズや型（<code>uint64</code>, <code>uint32</code> 等）を他のWAL関連モジュールに静的に提供します。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>&lt;fcntl.h&gt;</code>: ファイルオープン用フラグ（<a class="wiki-source-link" href="../../../../source/src/include/port/win32_port.h.html#L346" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_port.h.html&quot;}, '*');"><code>O_DSYNC</code></a> 等）の取得。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/xlog.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/xlog.h.html&quot;}, '*');"><code>src/include/access/xlog.h</code></a>: 本ファイルの型を利用してWAL全体の制御を行うメインヘッダー。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/xlogreader.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/xlogreader.h.html&quot;}, '*');"><code>src/include/access/xlogreader.h</code></a>: WALレコードの読み取り処理で <code>XLogRecPtr</code> を多用するヘッダー。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/xlogdefs.h.html#L28" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/xlogdefs.h.html&quot;}, '*');"><code>InvalidXLogRecPtr</code></a>（値は <code>0</code>）はブートストラップ時の仕様により有効なLSNとしては使用されません。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/xlogdefs.h.html#L37" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/xlogdefs.h.html&quot;}, '*');"><code>FirstNormalUnloggedLSN</code></a>（<code>1000</code>）未満の値は、特定のアクセスメソッド（AM）における特殊な用途のために予約されています。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__access__xlogdefs_h__XLogRecPtr.html" target="wiki-view"><code>XLogRecPtr</code></a></li>
+<li><a href="../../../symbols/src__include__access__xlogdefs_h__XLogSegNo.html" target="wiki-view"><code>XLogSegNo</code></a></li>
+<li><a href="../../../symbols/src__include__access__xlogdefs_h__TimeLineID.html" target="wiki-view"><code>TimeLineID</code></a></li>
+<li><a href="../../../symbols/src__include__access__xlogdefs_h__ReplOriginId.html" target="wiki-view"><code>ReplOriginId</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

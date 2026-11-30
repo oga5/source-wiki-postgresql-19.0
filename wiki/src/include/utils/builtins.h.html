@@ -1,0 +1,51 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>src/include/utils/builtins.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/utils/builtins.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/builtins.h.html&quot;}, '*');">src/include/utils/builtins.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLの組み込み型（数値、真偽値、文字列、OID、ネットワーク型など）に対する低レベルな操作や変換関数を宣言するヘッダーファイルです。各バックエンドソースファイル（<a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/numutils.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/adt/numutils.c.html&quot;}, '*');"><code>numutils.c</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/varlena.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/adt/varlena.c.html&quot;}, '*');"><code>varlena.c</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/ruleutils.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/adt/ruleutils.c.html&quot;}, '*');"><code>ruleutils.c</code></a> など）で定義される関数のプロトタイプや、便利マクロを提供します。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/utils</code> モジュール内において、データ型固有の実装ファイルを跨ぐ共通関数を集約するインターフェースとして機能します。関数マネージャー（<a class="wiki-source-link" href="../../../../source/src/include/fmgr.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/fmgr.h.html&quot;}, '*');"><code>fmgr.h</code></a>）やノード定義に依存し、SQL関数や内部処理から利用される組み込み演算の呼び出し規約をブリッジします。</p>
+<h2>責務</h2>
+<ul>
+<li>組み込み型を操作する各種C関数（パース、変換、エスケープ、比較など）の外部宣言の提供。</li>
+<li>Cの文字列（<code>char*</code>）とPostgreSQLの内部テキスト表現（<code>text*</code> / <code>Datum</code>）を相互変換するマクロの定義。</li>
+<li>型名フォーマットや識別子クォーティングなど、SQL解析・生成時に共通利用される補助関数の公開。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/builtins.h.html#L98" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/builtins.h.html&quot;}, '*');"><code>CStringGetTextDatum</code></a> / <a class="wiki-source-link" href="../../../../source/src/include/utils/builtins.h.html#L99" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/builtins.h.html&quot;}, '*');"><code>TextDatumGetCString</code></a>: C文字列とPostgreSQLの <code>text</code> データム間を相互変換するマクロ。</li>
+<li><code>format_type_extended</code>: 型のOIDや修飾子（typemod）から、フラグ制御付きでSQL型名を文字列として構築する関数。</li>
+<li><code>pg_strtoint16</code> / <code>pg_strtoint32</code> / <code>pg_strtoint64</code>: 文字列を各サイズの整数へ安全にパースするユーティリティ。</li>
+<li><code>quote_identifier</code> / <code>quote_literal_cstr</code>: SQLインジェクションを防ぐための識別子およびリテラルのクォーティング関数。</li>
+<li><code>FORMAT_TYPE_*</code> マクロ群: <code>format_type_extended</code> の挙動を制御するビットフラグ。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>本ファイルは純粋なヘッダー（宣言のみ）であるため、直接的な制御フローは持ちません。データフローの観点では、呼び出し元（パーサーやエグゼキューター）がC言語のネイティブデータと <code>Datum</code> を変換する際や、型定義を文字列に復元してエラーメッセージやシステムカタログ表示に利用する際のインターフェース経路を定義しています。</p>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/fmgr.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/fmgr.h.html&quot;}, '*');"><code>fmgr.h</code></a>: 関数マネージャーの型定義および <code>PG_FUNCTION_ARGS</code> などのマクロ。</li>
+<li><code>nodes/nodes.h</code>: PostgreSQLのノード構造体基底定義。</li>
+<li><code>utils/fmgrprotos.h</code>: 組み込み関数の関数プロトタイプ群。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><code>src/backend/utils/adt/</code>: 本ヘッダーで宣言されている関数群（<a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/varlena.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/adt/varlena.c.html&quot;}, '*');"><code>varlena.c</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/numutils.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/adt/numutils.c.html&quot;}, '*');"><code>numutils.c</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/ruleutils.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/adt/ruleutils.c.html&quot;}, '*');"><code>ruleutils.c</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/format_type.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/adt/format_type.c.html&quot;}, '*');"><code>format_type.c</code></a> など）の実装が置かれているディレクトリ。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>各種 <code>*_safe</code> 関数（例: <a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/numutils.c.html#L387" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numutils_c__pg_strtoint32_safe.html&quot;}, '*');"><code>pg_strtoint32_safe</code></a>）は、エラーコンテキスト（<code>Node *escontext</code>）を受け取り、エラー発生時にクラッシュせず安全に処理を返す設計になっています。</li>
+<li>モジュール内の広範囲なC言語実装と密結合しているため、特定の型操作関数を変更する際は対応する <code>.c</code> ファイルと併せて参照してください。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

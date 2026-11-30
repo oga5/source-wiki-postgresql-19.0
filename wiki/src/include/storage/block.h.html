@@ -1,0 +1,58 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>src/include/storage/block.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/storage/block.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/block.h.html&quot;}, '*');">src/include/storage/block.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLのディスクブロック識別子と、それに関連する基本型およびインライン操作関数を定義するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/storage</code> サブシステムの一部として、バッファ管理、ストレージ管理、および各種アクセスメソッドが共通して依存する最下層のデータ構造を提供します。特に、メモリ上での演算用表現とディスク上でのコンパクトな表現を橋渡しします。</p>
+<h2>責務</h2>
+<ul>
+<li>ディスクブロック番号を表す <code>BlockNumber</code> 型と、その有効値・最大値マクロの定義。</li>
+<li>ディスク上のデータ構造向けに最適化されたブロック識別子 <a class="wiki-source-link" href="../../../../source/src/include/storage/block.h.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__block_h__BlockIdData.html&quot;}, '*');"><code>BlockIdData</code></a> (<a class="wiki-source-link" href="../../../../source/src/include/storage/block.h.html#L59" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__block_h__BlockId.html&quot;}, '*');"><code>BlockId</code></a>) の提供。</li>
+<li><code>BlockNumber</code> と <a class="wiki-source-link" href="../../../../source/src/include/storage/block.h.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__block_h__BlockIdData.html&quot;}, '*');"><code>BlockIdData</code></a> の相互変換、および妥当性検証を行うインライン支持関数の提供。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><code>BlockNumber</code>: ディスクブロックの連番を表す <code>uint32</code> 型。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/block.h.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__block_h__BlockIdData.html&quot;}, '*');"><code>BlockIdData</code></a>: オンディスク構造向けの 16<a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/varbit.c.html#L390" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bit.html&quot;}, '*');">bit</a> 分割型ブロック識別子（<a class="wiki-source-link" href="../../../../source/src/include/storage/block.h.html#L1" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/block.h.html&quot;}, '*');"><code>bi_hi</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/storage/block.h.html#L1" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/block.h.html&quot;}, '*');"><code>bi_lo</code></a>）。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/block.h.html#L70" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__block_h__BlockNumberIsValid.html&quot;}, '*');"><code>BlockNumberIsValid</code></a>: 指定されたブロック番号が有効（<a class="wiki-source-link" href="../../../../source/src/include/storage/block.h.html#L33" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/block.h.html&quot;}, '*');"><code>InvalidBlockNumber</code></a> でない）か判定するインライン関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/block.h.html#L80" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__block_h__BlockIdSet.html&quot;}, '*');"><code>BlockIdSet</code></a> / <a class="wiki-source-link" href="../../../../source/src/include/storage/block.h.html#L102" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__block_h__BlockIdGetBlockNumber.html&quot;}, '*');"><code>BlockIdGetBlockNumber</code></a>: <code>BlockNumber</code> と <a class="wiki-source-link" href="../../../../source/src/include/storage/block.h.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__block_h__BlockIdData.html&quot;}, '*');"><code>BlockIdData</code></a> の間の値の設定および抽出を行うインライン関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/block.h.html#L91" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__block_h__BlockIdEquals.html&quot;}, '*');"><code>BlockIdEquals</code></a>: 2つの <a class="wiki-source-link" href="../../../../source/src/include/storage/block.h.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__block_h__BlockIdData.html&quot;}, '*');"><code>BlockIdData</code></a> の値が等しいか比較するインライン関数。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>本ファイルは純粋な型定義とインラインヘルパー関数のみで構成されており、独自の制御フローやデータ処理のループは持ちません。データフローとしては、アクセスメソッド等のインメモリ演算で使われる <code>BlockNumber</code> が <a class="wiki-source-link" href="../../../../source/src/include/storage/block.h.html#L80" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__block_h__BlockIdSet.html&quot;}, '*');"><code>BlockIdSet</code></a> を経由してオンディスク用の <a class="wiki-source-link" href="../../../../source/src/include/storage/block.h.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__block_h__BlockIdData.html&quot;}, '*');"><code>BlockIdData</code></a> に分割・格納され、逆に <a class="wiki-source-link" href="../../../../source/src/include/storage/block.h.html#L102" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__block_h__BlockIdGetBlockNumber.html&quot;}, '*');"><code>BlockIdGetBlockNumber</code></a> を経由してメモリ上の <code>BlockNumber</code> に復元されます。</p>
+<h2>直接依存</h2>
+<p>ソースファイル内に直接の <code>#include</code> 依存関係はありません（標準的なプリミティブ型に依存します）。</p>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/buf.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/storage/buf.h.html&quot;}, '*');"><code>src/include/storage/buf.h</code></a>: バッファ関連の基本定義</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/bufmgr.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/storage/bufmgr.h.html&quot;}, '*');"><code>src/include/storage/bufmgr.h</code></a>: バッファマネージャーの定義（<a class="wiki-source-link" href="../../../../source/src/include/storage/block.h.html#L33" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/block.h.html&quot;}, '*');"><code>InvalidBlockNumber</code></a> と <a class="wiki-source-link" href="../../../../source/src/include/storage/bufmgr.h.html#L200" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/storage/bufmgr.h.html&quot;}, '*');"><code>P_NEW</code></a> の関係など）</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/itemptr.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/storage/itemptr.h.html&quot;}, '*');"><code>src/include/storage/itemptr.h</code></a>: <a class="wiki-source-link" href="../../../../source/src/include/storage/block.h.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__block_h__BlockIdData.html&quot;}, '*');"><code>BlockIdData</code></a> を内部に含むタプル識別子（ItemPointer）の定義</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/block.h.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__block_h__BlockIdData.html&quot;}, '*');"><code>BlockIdData</code></a> が上下 16<a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/varbit.c.html#L390" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__varbit_c__bit.html&quot;}, '*');">bit</a> に分割されているのは、構造体のサイズ削減とアライメント（<a class="wiki-source-link" href="../../../../source/src/include/c.h.html#L898" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>SHORTALIGN</code></a>）の維持を目的としており、ヒープやインデックスのタプルヘッダーサイズを抑える上で重要です。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__storage__block_h__BlockNumber.html" target="wiki-view"><code>BlockNumber</code></a></li>
+<li><a href="../../../symbols/src__include__storage__block_h__BlockIdData.html" target="wiki-view"><code>BlockIdData</code></a></li>
+<li><a href="../../../symbols/src__include__storage__block_h__BlockId.html" target="wiki-view"><code>BlockId</code></a></li>
+<li><a href="../../../symbols/src__include__storage__block_h__BlockNumberIsValid.html" target="wiki-view"><code>BlockNumberIsValid</code></a></li>
+<li><a href="../../../symbols/src__include__storage__block_h__BlockIdSet.html" target="wiki-view"><code>BlockIdSet</code></a></li>
+<li><a href="../../../symbols/src__include__storage__block_h__BlockIdEquals.html" target="wiki-view"><code>BlockIdEquals</code></a></li>
+<li><a href="../../../symbols/src__include__storage__block_h__BlockIdGetBlockNumber.html" target="wiki-view"><code>BlockIdGetBlockNumber</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

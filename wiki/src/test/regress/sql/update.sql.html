@@ -1,0 +1,48 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>src/test/regress/sql/update.sql.md</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/test/regress/sql/update.sql.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/test/regress/sql/update.sql.html&quot;}, '*');">src/test/regress/sql/update.sql</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLの <code>UPDATE</code> 構文および機能に関する回帰テストスイート。基本構文、ターゲットテーブルのエイリアス解決、複数カラムの同時代入、サブクエリ（相関・非相関）、TOAST列の更新、<code>ON CONFLICT DO UPDATE</code>（UPSERT）の各挙動を網羅する。さらに、パーティションテーブルにおける行移動（Row Movement）、RLS（行レベルセキュリティ）、ステートメント/ロウ・トリガー、およびシステム列の取得挙動を検証する。</p>
+<h2>モジュール内での役割</h2>
+<p>PostgreSQLの <code>src/test/regress/sql/</code> ディレクトリに位置し、SQLエンジンが処理する <code>UPDATE</code> コマンドの正確性と堅牢性を保証するテストケース集。実行結果は対応する期待値ファイル（<code>expected/update.out</code>）と比較され、プランナ、エグゼキュータ、パーティショニング、トリガー間の統合動作を検証する役割を持つ。</p>
+<h2>責務</h2>
+<ul>
+<li><strong>基本UPDATE構文の検証</strong>: デフォルト値の設定、ターゲット列の修飾エラー検出、<code>VALUES</code> 句からの更新、およびマルチセット句の挙動確認。</li>
+<li><strong>UPSERT (<code>ON CONFLICT DO UPDATE</code>) の検証</strong>: 単一・パーティションテーブルにおける非相関/相関サブクエリ、<code>EXCLUDED</code> 疑似リレーションの参照、およびシステム列（<code>tableoid</code>, <code>xmin</code>, <a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/heapam.c.html#L1" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/heap/heapam.c.html&quot;}, '*');"><code>xmax</code></a>）の取得確認。</li>
+<li><strong>パーティションテーブルの行移動（Row Movement）検証</strong>: 範囲・リスト・ハッシュ分割されたテーブルにおいて、パーティションキーの更新に伴うタプルルーティング（削除＋挿入の連鎖）の正常動作と制約違反エラーの検出。</li>
+<li><strong>セキュリティとトリガーの統合検証</strong>: アップデート可能なビューの <code>WITH CHECK OPTION</code>、行レベルセキュリティ（RLS）ポリシー（サブプランや全行参照を含む）、および旧・新テーブル参照（Transition Tables）やBefore/Afterトリガーの介入動作の検証。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>本ファイルはSQLスクリプトであり、以下の順序でデータベースオブジェクトの定義、データ操作、結果の検証、クリーンアップを実行するフローを持つ： 1. <strong>初期セットアップ</strong>: テスト用テーブル（<code>update_test</code>, <code>upsert_test</code> 等）の作成と初期データの投入。 2. <strong>構文・機能テストの順次実行</strong>:</p>
+<ul>
+<li><code>UPDATE</code> による単一/複数列の更新とエラーケース（データ型不一致、同一列の多重代入等）のトラップ確認。</li>
+<li><code>EXPLAIN</code> によるクエリプランの確認を挟みつつ、サブクエリやTOAST値を含む更新を実行。</li>
+<p>3. <strong>パーティションおよび高度な機能テスト</strong>:</p>
+<li>複雑な階層を持つパーティションテーブルとカスタム演算子クラスを用いた行移動のテスト。</li>
+<li>トリガー関数（PL/pgSQL）と連携したタプル変更、スキップ、およびトランジションテーブルの通知確認。</li>
+<li>RLSポリシーを適用したユーザー権限下での更新テスト。</li>
+<p>4. <strong>クリーンアップ</strong>: テストで使用したテーブル、ビュー、関数、ユーザーの削除。</p>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><strong>対象SQL構文</strong>: <code>UPDATE</code>, <code>INSERT ... ON CONFLICT DO UPDATE</code>, <code>CREATE TABLE ... PARTITION BY</code>, <code>CREATE POLICY</code>, <code>CREATE TRIGGER</code>.</li>
+<li><strong>PL/pgSQL</strong>: トリガー関数やカスタムハッシュ関数の定義に使用。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/test/regress/expected/update.out.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/test/regress/expected/update.out.html&quot;}, '*');"><code>src/test/regress/expected/update.out</code></a>: 本テストスクリプトの実行結果に対応する期待値出力。</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/executor/nodeModifyTable.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/nodeModifyTable.c.html&quot;}, '*');"><code>src/backend/executor/nodeModifyTable.c</code></a>: パーティション間の行移動やUPSERTを実際に実行するエグゼキュータの中核コード。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

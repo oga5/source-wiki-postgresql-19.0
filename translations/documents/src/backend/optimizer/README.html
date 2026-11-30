@@ -1,5 +1,5 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>src/backend/optimizer/README</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/backend/optimizer/README</code></p><p><a href="../../../../../source/src/backend/optimizer/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-incomplete">Translation in progress: 5/8 chunks complete. Pending chunks show their original text below.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><p class="markdown-preserve-lines">src/backend/optimizer/README</p>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>src/backend/optimizer/README</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/backend/optimizer/README</code></p><p><a href="../../../../../source/src/backend/optimizer/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-complete">Translation complete.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><p class="markdown-preserve-lines">src/backend/optimizer/README</p>
 <h1>オプティマイザ</h1>
 <p class="markdown-preserve-lines">これらのディレクトリは、パーサから返された Query 構造体を受け取り、エグゼキュータで使用される計画（plan）を生成します。/plan ディレクトリは実際の出力計画を生成し、/path コードはテーブルを結合するすべての可能な方法を生成し、/prep は特殊なケースに対するさまざまな前処理ステップを処理します。/util はユーティリティ関連です。/geqo は独立した「遺伝的アルゴリズムによる最適化（genetic optimization）」プランナです。これは、すべての可能な結合ツリーを網羅的に検討するのではなく、結合ツリー空間を準ランダムに探索します。（ただし、/geqo によって検討された各結合はパスを作成するために /path に渡されるため、GEQOモードであっても特定の結合ペアごとにすべての可能な実装パスを検討します。）</p>
 <h2>パスと結合ペア</h2>
@@ -380,516 +380,109 @@ planner()に戻る:
 			-&gt; Index Scan using C_Z_IDX on C
 				Index Condition: C.Z = A.X</p>
 <p class="markdown-preserve-lines">すべての結合がプレーンな内部結合である場合、パラメータを提供するnestloopノードの直下でパラメータが使用されるように結合の順序を変更できるため、通常これは不要です。しかし、外部結合が存在する場合、そのような結合順序の変更は不可能な場合があります。</p>
-<p class="markdown-preserve-lines">また、最下層のスキャンが複数の他のリレーションからのパラメータを必要とする場合があります。原理的には、すべてのパラメータが単一のnestloopレベルから供給されるように、他のリレーションを最初に結合することも可能です。しかし、それらの他のリレーションに共通の結合句がない場合（例えばスタースキーマのクエリで一般的です）、プランナはそれらを直接結合することを考慮しません。そのような場合、以下のようなプランを作成できるようにする必要があります。</p></section><section class="document-translation-chunk pending" data-chunk-order="5"><h2>Chunk 6: translation pending</h2><p>This chunk has not been translated yet. Original text:</p><pre class="document-translation-text">    NestLoop
+<p class="markdown-preserve-lines">また、最下層のスキャンが複数の他のリレーションからのパラメータを必要とする場合があります。原理的には、すべてのパラメータが単一のnestloopレベルから供給されるように、他のリレーションを最初に結合することも可能です。しかし、それらの他のリレーションに共通の結合句がない場合（例えばスタースキーマのクエリで一般的です）、プランナはそれらを直接結合することを考慮しません。そのような場合、以下のようなプランを作成できるようにする必要があります。</p></section><section class="document-translation-chunk translated" data-chunk-order="5"><p class="markdown-preserve-lines">NestLoop
         -&gt; Seq Scan on SmallTable1 A
         NestLoop
             -&gt; Seq Scan on SmallTable2 B
             -&gt; Index Scan using XYIndex on LargeTable C
-                 Index Condition: C.X = A.AID and C.Y = B.BID
-
-so we should be willing to pass down A.AID through a join even though
-there is no join order constraint forcing the plan to look like this.
-
-Before version 9.2, Postgres used ad-hoc methods for planning and
-executing nestloop queries of this kind, and those methods could not
-handle passing parameters down through multiple join levels.
-
-To plan such queries, we now use a notion of a &quot;parameterized path&quot;,
-which is a path that makes use of a join clause to a relation that&#x27;s not
-scanned by the path.  In the example two above, we would construct a
-path representing the possibility of doing this:
-
-	-&gt; Index Scan using C_Z_IDX on C
-		Index Condition: C.Z = A.X
-
-This path will be marked as being parameterized by relation A.  (Note that
-this is only one of the possible access paths for C; we&#x27;d still have a
-plain unparameterized seqscan, and perhaps other possibilities.)  The
-parameterization marker does not prevent joining the path to B, so one of
-the paths generated for the joinrel {B C} will represent
-
-	Hash Join
+                 Index Condition: C.X = A.AID and C.Y = B.BID</p>
+<p class="markdown-preserve-lines">したがって、プランをこのように強制する結合順序制約がない場合であっても、結合を通じて A.AID を下位に渡せるようにする必要があります。</p>
+<p class="markdown-preserve-lines">バージョン 9.2 より前では、Postgres はこの種の nestloop クエリのプランニングと実行にアドホックな手法を使用していましたが、それらの手法では複数の結合レベルを通じてパラメータを下位に渡す処理を扱えませんでした。</p>
+<p class="markdown-preserve-lines">このようなクエリをプランニングするために、現在では「パラメータ化パス（parameterized path）」という概念を使用しています。これは、そのパスによってスキャンされないリレーションに対する結合句を利用するパスです。上記の2つ目の例では、次のような処理を行う可能性を表すパスを構築します。</p>
+<p class="markdown-preserve-lines">	-&gt; Index Scan using C_Z_IDX on C
+		Index Condition: C.Z = A.X</p>
+<p class="markdown-preserve-lines">このパスには、リレーション A によってパラメータ化されているという印が付けられます。（これは C に対する可能なアクセスパスの1つにすぎないことに注意してください。通常のパラメータ化されていない seqscan や、おそらく他の可能性も保持されます。）パラメータ化の印が付いていてもパスを B と結合することは妨げられないため、joinrel {B C} に対して生成されるパスの1つは以下を表すことになります。</p>
+<p class="markdown-preserve-lines">	Hash Join
 		Join Condition: B.Y = C.W
 		-&gt; Seq Scan on B
 		-&gt; Index Scan using C_Z_IDX on C
-			Index Condition: C.Z = A.X
-
-This path is still marked as being parameterized by A.  When we attempt to
-join {B C} to A to form the complete join tree, such a path can only be
-used as the inner side of a nestloop join: it will be ignored for other
-possible join types.  So we will form a join path representing the query
-plan shown above, and it will compete in the usual way with paths built
-from non-parameterized scans.
-
-While all ordinary paths for a particular relation generate the same set
-of rows (since they must all apply the same set of restriction clauses),
-parameterized paths typically generate fewer rows than less-parameterized
-paths, since they have additional clauses to work with.  This means we
-must consider the number of rows generated as an additional figure of
-merit.  A path that costs more than another, but generates fewer rows,
-must be kept since the smaller number of rows might save work at some
-intermediate join level.  (It would not save anything if joined
-immediately to the source of the parameters.)
-
-To keep cost estimation rules relatively simple, we make an implementation
-restriction that all paths for a given relation of the same parameterization
-(i.e., the same set of outer relations supplying parameters) must have the
-same rowcount estimate.  This is justified by insisting that each such path
-apply *all* join clauses that are available with the named outer relations.
-Different paths might, for instance, choose different join clauses to use
-as index clauses; but they must then apply any other join clauses available
-from the same outer relations as filter conditions, so that the set of rows
-returned is held constant.  This restriction doesn&#x27;t degrade the quality of
-the finished plan: it amounts to saying that we should always push down
-movable join clauses to the lowest possible evaluation level, which is a
-good thing anyway.  The restriction is useful in particular to support
-pre-filtering of join paths in add_path_precheck.  Without this rule we
-could never reject a parameterized path in advance of computing its rowcount
-estimate, which would greatly reduce the value of the pre-filter mechanism.
-
-To limit planning time, we have to avoid generating an unreasonably large
-number of parameterized paths.  We do this by only generating parameterized
-relation scan paths for index scans, and then only for indexes for which
-suitable join clauses are available.  There are also heuristics in join
-planning that try to limit the number of parameterized paths considered.
-
-In particular, there&#x27;s been a deliberate policy decision to favor hash
-joins over merge joins for parameterized join steps (those occurring below
-a nestloop that provides parameters to the lower join&#x27;s inputs).  While we
-do not ignore merge joins entirely, joinpath.c does not fully explore the
-space of potential merge joins with parameterized inputs.  Also, add_path
-treats parameterized paths as having no pathkeys, so that they compete
-only on cost and rowcount; they don&#x27;t get preference for producing a
-special sort order.  This creates additional bias against merge joins,
-since we might discard a path that could have been useful for performing
-a merge without an explicit sort step.  Since a parameterized path must
-ultimately be used on the inside of a nestloop, where its sort order is
-uninteresting, these choices do not affect any requirement for the final
-output order of a query --- they only make it harder to use a merge join
-at a lower level.  The savings in planning work justifies that.
-
-Similarly, parameterized paths do not normally get preference in add_path
-for having cheap startup cost; that&#x27;s seldom of much value when on the
-inside of a nestloop, so it seems not worth keeping extra paths solely for
-that.  An exception occurs for parameterized paths for the RHS relation of
-a SEMI or ANTI join: in those cases, we can stop the inner scan after the
-first match, so it&#x27;s primarily startup not total cost that we care about.
-
-
-LATERAL subqueries
-------------------
-
-As of 9.3 we support SQL-standard LATERAL references from subqueries in
-FROM (and also functions in FROM).  The planner implements these by
-generating parameterized paths for any RTE that contains lateral
-references.  In such cases, *all* paths for that relation will be
-parameterized by at least the set of relations used in its lateral
-references.  (And in turn, join relations including such a subquery might
-not have any unparameterized paths.)  All the other comments made above for
-parameterized paths still apply, though; in particular, each such path is
-still expected to enforce any join clauses that can be pushed down to it,
-so that all paths of the same parameterization have the same rowcount.
-
-We also allow LATERAL subqueries to be flattened (pulled up into the parent
-query) by the optimizer, but only when this does not introduce lateral
-references into JOIN/ON quals that would refer to relations outside the
-lowest outer join at/above that qual.  The semantics of such a qual would
-be unclear.  Note that even with this restriction, pullup of a LATERAL
-subquery can result in creating PlaceHolderVars that contain lateral
-references to relations outside their syntactic scope.  We still evaluate
-such PHVs at their syntactic location or lower, but the presence of such a
-PHV in the quals or targetlist of a plan node requires that node to appear
-on the inside of a nestloop join relative to the rel(s) supplying the
-lateral reference.  (Perhaps now that that stuff works, we could relax the
-pullup restriction?)
-
-
-Security-level constraints on qual clauses
-------------------------------------------
-
-To support row-level security and security-barrier views efficiently,
-we mark qual clauses (RestrictInfo nodes) with a &quot;security_level&quot; field.
-The basic concept is that a qual with a lower security_level must be
-evaluated before one with a higher security_level.  This ensures that
-&quot;leaky&quot; quals that might expose sensitive data are not evaluated until
-after the security barrier quals that are supposed to filter out
-security-sensitive rows.  However, many qual conditions are &quot;leakproof&quot;,
-that is we trust the functions they use to not expose data.  To avoid
-unnecessarily inefficient plans, a leakproof qual is not delayed by
-security-level considerations, even if it has a higher syntactic
-security_level than another qual.
-
-In a query that contains no use of RLS or security-barrier views, all
-quals will have security_level zero, so that none of these restrictions
-kick in; we don&#x27;t even need to check leakproofness of qual conditions.
-
-If there are security-barrier quals, they get security_level zero (and
-possibly higher, if there are multiple layers of barriers).  Regular quals
-coming from the query text get a security_level one more than the highest
-level used for barrier quals.
-
-When new qual clauses are generated by EquivalenceClass processing,
-they must be assigned a security_level.  This is trickier than it seems.
-One&#x27;s first instinct is that it would be safe to use the largest level
-found among the source quals for the EquivalenceClass, but that isn&#x27;t
-safe at all, because it allows unwanted delays of security-barrier quals.
-Consider a barrier qual &quot;t.x = t.y&quot; plus a query qual &quot;t.x = constant&quot;,
-and suppose there is another query qual &quot;leaky_function(t.z)&quot; that
-we mustn&#x27;t evaluate before the barrier qual has been checked.
-We will have an EC {t.x, t.y, constant} which will lead us to replace
-the EC quals with &quot;t.x = constant AND t.y = constant&quot;.  (We do not want
-to give up that behavior, either, since the latter condition could allow
-use of an index on t.y, which we would never discover from the original
-quals.)  If these generated quals are assigned the same security_level as
-the query quals, then it&#x27;s possible for the leaky_function qual to be
-evaluated first, allowing leaky_function to see data from rows that
-possibly don&#x27;t pass the barrier condition.
-
-Instead, our handling of security levels with ECs works like this:
-* Quals are not accepted as source clauses for ECs in the first place
-unless they are leakproof or have security_level zero.
-* EC-derived quals are assigned the minimum (not maximum) security_level
-found among the EC&#x27;s source clauses.
-* If the maximum security_level found among the EC&#x27;s source clauses is
-above zero, then the equality operators selected for derived quals must
-be leakproof.  When no such operator can be found, the EC is treated as
-&quot;broken&quot; and we fall back to emitting its source clauses without any
-additional derived quals.
-
-These rules together ensure that an untrusted qual clause (one with
-security_level above zero) cannot cause an EC to generate a leaky derived
-clause.  This makes it safe to use the minimum not maximum security_level
-for derived clauses.  The rules could result in poor plans due to not
-being able to generate derived clauses at all, but the risk of that is
-small in practice because most btree equality operators are leakproof.
-Also, by making exceptions for level-zero quals, we ensure that there is
-no plan degradation when no barrier quals are present.
-
-Once we have security levels assigned to all clauses, enforcement
-of barrier-qual ordering restrictions boils down to two rules:
-
-* Table scan plan nodes must not select quals for early execution
-(for example, use them as index qualifiers in an indexscan) unless
-they are leakproof or have security_level no higher than any other
-qual that is due to be executed at the same plan node.  (Use the
-utility function restriction_is_securely_promotable() to check
-whether it&#x27;s okay to select a qual for early execution.)
-
-* Normal execution of a list of quals must execute them in an order
-that satisfies the same security rule, ie higher security_levels must
-be evaluated later unless leakproof.  (This is handled in a single place
-by order_qual_clauses() in createplan.c.)
-
-order_qual_clauses() uses a heuristic to decide exactly what to do with
-leakproof clauses.  Normally it sorts clauses by security_level then cost,
-being careful that the sort is stable so that we don&#x27;t reorder clauses
-without a clear reason.  But this could result in a very expensive qual
-being done before a cheaper one that is of higher security_level.
-If the cheaper qual is leaky we have no choice, but if it is leakproof
-we could put it first.  We choose to sort leakproof quals as if they
-have security_level zero, but only when their cost is less than 10X
-cpu_operator_cost; that restriction alleviates the opposite problem of
-doing expensive quals first just because they&#x27;re leakproof.
-
-</pre></section><section class="document-translation-chunk pending" data-chunk-order="6"><h2>Chunk 7: translation pending</h2><p>This chunk has not been translated yet. Original text:</p><pre class="document-translation-text">Additional rules will be needed to support safe handling of join quals
-when there is a mix of security levels among join quals; for example, it
-will be necessary to prevent leaky higher-security-level quals from being
-evaluated at a lower join level than other quals of lower security level.
-Currently there is no need to consider that since security-prioritized
-quals can only be single-table restriction quals coming from RLS policies
-or security-barrier views, and security-barrier view subqueries are never
-flattened into the parent query.  Hence enforcement of security-prioritized
-quals only happens at the table scan level.  With extra rules for safe
-handling of security levels among join quals, it should be possible to let
-security-barrier views be flattened into the parent query, allowing more
-flexibility of planning while still preserving required ordering of qual
-evaluation.  But that will come later.
-
-
-Post scan/join planning
------------------------
-
-So far we have discussed only scan/join planning, that is, implementation
-of the FROM and WHERE clauses of a SQL query.  But the planner must also
-determine how to deal with GROUP BY, aggregation, and other higher-level
-features of queries; and in many cases there are multiple ways to do these
-steps and thus opportunities for optimization choices.  These steps, like
-scan/join planning, are handled by constructing Paths representing the
-different ways to do a step, then choosing the cheapest Path.
-
-Since all Paths require a RelOptInfo as &quot;parent&quot;, we create RelOptInfos
-representing the outputs of these upper-level processing steps.  These
-RelOptInfos are mostly dummy, but their pathlist lists hold all the Paths
-considered useful for each step.  Currently, we may create these types of
-additional RelOptInfos during upper-level planning:
-
-UPPERREL_SETOP		result of UNION/INTERSECT/EXCEPT, if any
-UPPERREL_PARTIAL_GROUP_AGG	result of partial grouping/aggregation, if any
-UPPERREL_GROUP_AGG	result of grouping/aggregation, if any
-UPPERREL_WINDOW		result of window functions, if any
-UPPERREL_PARTIAL_DISTINCT	result of partial &quot;SELECT DISTINCT&quot;, if any
-UPPERREL_DISTINCT	result of &quot;SELECT DISTINCT&quot;, if any
-UPPERREL_ORDERED	result of ORDER BY, if any
-UPPERREL_FINAL		result of any remaining top-level actions
-
-UPPERREL_FINAL is used to represent any final processing steps, currently
-LockRows (SELECT FOR UPDATE), LIMIT/OFFSET, and ModifyTable.  There is no
-flexibility about the order in which these steps are done, and thus no need
-to subdivide this stage more finely.
-
-These &quot;upper relations&quot; are identified by the UPPERREL enum values shown
-above, plus a relids set, which allows there to be more than one upperrel
-of the same kind.  We use NULL for the relids if there&#x27;s no need for more
-than one upperrel of the same kind.  Currently, in fact, the relids set
-is vestigial because it&#x27;s always NULL, but that&#x27;s expected to change in
-the future.  For example, in planning set operations, we might need the
-relids to denote which subset of the leaf SELECTs has been combined in a
-particular group of Paths that are competing with each other.
-
-The result of subquery_planner() is always returned as a set of Paths
-stored in the UPPERREL_FINAL rel with NULL relids.  The other types of
-upperrels are created only if needed for the particular query.
-
-
-Parallel Query and Partial Paths
---------------------------------
-
-Parallel query involves dividing up the work that needs to be performed
-either by an entire query or some portion of the query in such a way that
-some of that work can be done by one or more worker processes, which are
-called parallel workers.  Parallel workers are a subtype of dynamic
-background workers; see src/backend/access/transam/README.parallel for a
-fuller description.  The academic literature on parallel query suggests
-that parallel execution strategies can be divided into essentially two
-categories: pipelined parallelism, where the execution of the query is
-divided into multiple stages and each stage is handled by a separate
-process; and partitioning parallelism, where the data is split between
-multiple processes and each process handles a subset of it.  The
-literature, however, suggests that gains from pipeline parallelism are
-often very limited due to the difficulty of avoiding pipeline stalls.
-Consequently, we do not currently attempt to generate query plans that
-use this technique.
-
-Instead, we focus on partitioning parallelism, which does not require
-that the underlying table be partitioned.  It only requires that (1)
-there is some method of dividing the data from at least one of the base
-tables involved in the relation across multiple processes, (2) allowing
-each process to handle its own portion of the data, and then (3)
-collecting the results.  Requirements (2) and (3) are satisfied by the
-executor node Gather (or GatherMerge), which launches any number of worker
-processes and executes its single child plan in all of them, and perhaps
-in the leader also, if the children aren&#x27;t generating enough data to keep
-the leader busy.  Requirement (1) is handled by the table scan node: when
-invoked with parallel_aware = true, this node will, in effect, partition
-the table on a block by block basis, returning a subset of the tuples from
-the relation in each worker where that scan node is executed.
-
-Just as we do for non-parallel access methods, we build Paths to
-represent access strategies that can be used in a parallel plan.  These
-are, in essence, the same strategies that are available in the
-non-parallel plan, but there is an important difference: a path that
-will run beneath a Gather node returns only a subset of the query
-results in each worker, not all of them.  To form a path that can
-actually be executed, the (rather large) cost of the Gather node must be
-accounted for.  For this reason among others, paths intended to run
-beneath a Gather node - which we call &quot;partial&quot; paths since they return
-only a subset of the results in each worker - must be kept separate from
-ordinary paths (see RelOptInfo&#x27;s partial_pathlist and the function
-add_partial_path).
-
-One of the keys to making parallel query effective is to run as much of
-the query in parallel as possible.  Therefore, we expect it to generally
-be desirable to postpone the Gather stage until as near to the top of the
-plan as possible.  Expanding the range of cases in which more work can be
-pushed below the Gather (and costing them accurately) is likely to keep us
-busy for a long time to come.
-
-Partitionwise joins
--------------------
-
-A join between two similarly partitioned tables can be broken down into joins
-between their matching partitions if there exists an equi-join condition
-between the partition keys of the joining tables. The equi-join between
-partition keys implies that all join partners for a given row in one
-partitioned table must be in the corresponding partition of the other
-partitioned table. Because of this the join between partitioned tables to be
-broken into joins between the matching partitions. The resultant join is
-partitioned in the same way as the joining relations, thus allowing an N-way
-join between similarly partitioned tables having equi-join condition between
-their partition keys to be broken down into N-way joins between their matching
-partitions. This technique of breaking down a join between partitioned tables
-into joins between their partitions is called partitionwise join. We will use
-term &quot;partitioned relation&quot; for either a partitioned table or a join between
-compatibly partitioned tables.
-
-Even if the joining relations don&#x27;t have exactly the same partition bounds,
-partitionwise join can still be applied by using an advanced
-partition-matching algorithm.  For both the joining relations, the algorithm
-checks whether every partition of one joining relation only matches one
-partition of the other joining relation at most.  In such a case the join
-between the joining relations can be broken down into joins between the
-matching partitions.  The join relation can then be considered partitioned.
-The algorithm produces the pairs of the matching partitions, plus the
-partition bounds for the join relation, to allow partitionwise join for
-computing the join.  The algorithm is implemented in partition_bounds_merge().
-For an N-way join relation considered partitioned this way, not every pair of
-joining relations can use partitionwise join.  For example:
-
-	(A leftjoin B on (Pab)) innerjoin C on (Pac)
-
-where A, B, and C are partitioned tables, and A has an extra partition
-compared to B and C.  When considering partitionwise join for the join {A B},
-the extra partition of A doesn&#x27;t have a matching partition on the nullable
-side, which is the case that the current implementation of partitionwise join
-can&#x27;t handle.  So {A B} is not considered partitioned, and the pair of {A B}
-and C considered for the 3-way join can&#x27;t use partitionwise join.  On the
-other hand, the pair of {A C} and B can use partitionwise join because {A C}
-is considered partitioned by eliminating the extra partition (see identity 1
-on outer join reordering).  Whether an N-way join can use partitionwise join
-is determined based on the first pair of joining relations that are both
-partitioned and can use partitionwise join.
-
-The partitioning properties of a partitioned relation are stored in its
-RelOptInfo.  The information about data types of partition keys are stored in
-PartitionSchemeData structure. The planner maintains a list of canonical
-partition schemes (distinct PartitionSchemeData objects) so that RelOptInfo of
-any two partitioned relations with same partitioning scheme point to the same
-PartitionSchemeData object.  This reduces memory consumed by
-PartitionSchemeData objects and makes it easy to compare the partition schemes
-of joining relations.
-
-Partitionwise aggregates/grouping
----------------------------------
-
-If the GROUP BY clause contains all of the partition keys, all the rows
-that belong to a given group must come from a single partition; therefore,
-aggregation can be done completely separately for each partition. Otherwise,
-partial aggregates can be computed for each partition, and then finalized
-after appending the results from the individual partitions.  This technique of
-breaking down aggregation or grouping over a partitioned relation into
-aggregation or grouping over its partitions is called partitionwise
-aggregation.  Especially when the partition keys match the GROUP BY clause,
-this can be significantly faster than the regular method.
-
-Eager aggregation
------------------
-
-Eager aggregation is a query optimization technique that partially
-pushes aggregation past a join, and finalizes it once all the
-relations are joined.  Eager aggregation may reduce the number of
-input rows to the join and thus could result in a better overall plan.
-
-To prove that the transformation is correct, let&#x27;s first consider the
-case where only inner joins are involved.  In this case, we partition
-the tables in the FROM clause into two groups: those that contain at
-least one aggregation column, and those that do not contain any
-aggregation columns.  Each group can be treated as a single relation
-formed by the Cartesian product of the tables within that group.
-Therefore, without loss of generality, we can assume that the FROM
-clause contains exactly two relations, R1 and R2, where R1 represents
-the relation containing all aggregation columns, and R2 represents the
-relation without any aggregation columns.
-
-Let the query be of the form:
-
-SELECT G, AGG(A)
+			Index Condition: C.Z = A.X</p>
+<p class="markdown-preserve-lines">このパスには依然として A によってパラメータ化されているという印が付けられています。完全な結合ツリーを形成するために {B C} を A と結合しようとする際、このようなパスは nestloop 結合の内側（inner side）としてのみ使用できます。他の結合タイプ候補に対しては無視されます。したがって、上記で示したクエリプランを表す結合パスが形成され、パラメータ化されていないスキャンから構築されたパスと通常の方法でコストを競合することになります。</p>
+<p class="markdown-preserve-lines">特定のリレーションに対する通常のパスはすべて同じ行セットを生成します（すべて同じ制限句のセットを適用する必要があるため）が、パラメータ化パスは利用できる句が追加されているため、通常はパラメータ化の度合いが低いパスよりも生成する行数が少なくなります。これは、生成される行数を評価基準（figure of merit）の1つとして追加で考慮しなければならないことを意味します。別のパスよりもコストが高いものの生成行数が少ないパスは、行数が少ないことで中間結合レベルでの作業量を削減できる可能性があるため、保持しなければなりません。（パラメータの供給元と即座に結合される場合は、何も削減されません。）</p>
+<p class="markdown-preserve-lines">コスト見積りルールを比較的シンプルに保つため、同じパラメータ化（すなわち、パラメータを供給する外部リレーションのセットが同じ）を持つ特定リレーションのすべてのパスは、行数見積もりが同一でなければならないという実装上の制約を設けています。これは、そのような各パスが指定された外部リレーションで利用可能な*すべての*結合句を適用することを義務付けることで正当化されます。例えば、異なるパスがインデックス句として使用する結合句を別々に選択することは可能ですが、返される行セットを一定に保つために、同じ外部リレーションから利用可能な他の結合句をフィルタ条件として適用しなければなりません。この制約は完成するプランの品質を低下させるものではありません。これは移動可能な結合句を常に評価可能な最も低いレベルにプッシュダウンすべきであると言っているのに等しく、いずれにしても望ましいことです。この制約は、特に add_path_precheck における結合パスの事前フィルタリングをサポートするのに有用です。このルールがなければ、行数見積もりを計算する前にパラメータ化パスを却下することができなくなり、事前フィルタ機構の価値が大幅に低下してしまいます。</p>
+<p class="markdown-preserve-lines">プランニング時間を抑えるため、パラメータ化パスが不合理に大量に生成されるのを防ぐ必要があります。これを行うため、パラメータ化リレーションスキャンパスの生成はインデックススキャンに対してのみ行い、それも適切な結合句が利用可能なインデックスに対してのみ行います。また、結合プランニングにも考慮されるパラメータ化パスの数を制限しようとするヒューリスティクスが存在します。</p>
+<p class="markdown-preserve-lines">特に、パラメータ化された結合ステップ（下位の結合の入力にパラメータを提供する nestloop の下位で発生するもの）に対しては、マージ結合よりもハッシュ結合を優先するという明確な方針決定がなされています。マージ結合を完全に無視するわけではありませんが、joinpath.c はパラメータ化された入力を持つマージ結合の可能性の空間を完全には探索しません。また、add_path はパラメータ化パスにパスキーがないものとして扱うため、それらはコストと行数のみで競合します。特定のソート順を生成することに対する優先権は得られません。これにより、明示的なソートステップなしでマージを実行するのに有用であったかもしれないパスが破棄される可能性があるため、マージ結合に対するバイアスがさらに生じます。パラメータ化パスは最終的に nestloop の内側で使用されなければならず、そこではソート順は重要ではないため、これらの選択はクエリの最終出力順序の要件には影響しません。下位レベルでマージ結合を使用することを困難にするだけです。プランニング作業の削減がそれを正当化します。</p>
+<p class="markdown-preserve-lines">同様に、通常 add_path においてパラメータ化パスは起動コストが安価であることによる優先権を得られません。nestloop の内側にある場合、それはほとんど価値がないため、その理由だけで余分なパスを保持する価値はないと考えられます。例外は SEMI 結合または ANTI 結合の RHS（右辺）リレーションに対するパラメータ化パスです。これらの場合、最初の一致の後に内側スキャンを停止できるため、重視されるのは総コストではなく主に起動コストになります。</p>
+<h2>LATERAL サブクエリ</h2>
+<p class="markdown-preserve-lines">9.3 以降、FROM 句内のサブクエリ（および FROM 句内の関数）からの標準 SQL の LATERAL 参照をサポートしています。プランナは、横断的（lateral）参照を含む任意の RTE に対してパラメータ化パスを生成することによってこれを実装します。このような場合、そのリレーションに対する*すべての*パスは、少なくともその横断的参照で使用されているリレーションのセットによってパラメータ化されます。（そして結果として、そのようなサブクエリを含む結合リレーションには、パラメータ化されていないパスがまったく存在しない場合があります。）ただし、パラメータ化パスに関して上記で述べた他のすべてのコメントは引き続き適用されます。特に、同一のパラメータ化を持つすべてのパスが同じ行数を持つように、そのような各パスはプッシュダウン可能なすべての結合句を適用することが期待されます。</p>
+<p class="markdown-preserve-lines">また、オプティマイザによる LATERAL サブクエリのフラット化（親クエリへの引き上げ、pull up）も許可していますが、これはその結合条件（qual）の直上またはそれより上位にある最も下位の外部結合の外側にあるリレーションを参照するような横断的参照を JOIN/ON 条件内に持ち込まない場合に限られます。そのような条件のセマンティクスは不明瞭になるためです。この制約があっても、LATERAL サブクエリの引き上げによって、構文スコープの外側にあるリレーションへの横断的参照を含む PlaceHolderVar が作成される結果になり得ることに注意してください。このような PHV は依然としてその構文上の位置またはそれより下位で評価されますが、プランノードの quals または targetlist にそのような PHV が存在する場合、横断的参照を供給するリレーションに対して、そのノードが nestloop 結合の内側に現れることが必要になります。（おそらく、その機能が動作するようになった現在では、引き上げの制約を緩和できるかもしれません。）</p>
+<h2>qual 句におけるセキュリティレベル制約</h2>
+<p class="markdown-preserve-lines">行単位セキュリティ（RLS）とセキュリティバリアビューを効率的にサポートするため、qual 句（RestrictInfo ノード）に &quot;security_level&quot; フィールドを付与します。基本的な概念は、より低い security_level を持つ qual は、より高い security_level を持つ qual よりも前に評価されなければならないというものです。これにより、機密データを公開してしまう可能性のある「漏洩しやすい（leaky）」qual が、機密性の高い行を除外することになっているセキュリティバリア qual よりも前に評価されないことが保証されます。しかし、多くの qual 条件は「リークプルーフ（leakproof）」です。つまり、それらが使用する関数はデータを公開しないと信頼されています。不必要に非効率なプランを避けるため、リークプルーフな qual は、別の qual よりも構文上の security_level が高い場合であっても、セキュリティレベルの考慮によって遅延されることはありません。</p>
+<p class="markdown-preserve-lines">RLS やセキュリティバリアビューがまったく使用されていないクエリでは、すべての quals の security_level はゼロになるため、これらの制限は一切発動しません。qual 条件のリークプルーフ性をチェックする必要すらありません。</p>
+<p class="markdown-preserve-lines">セキュリティバリア quals が存在する場合、それらには security_level ゼロ（バリアの層が複数ある場合はそれ以上）が割り当てられます。クエリテキストから直接得られる通常の quals には、バリア quals で使用されている最高レベルより1つ大きい security_level が割り当てられます。</p>
+<p class="markdown-preserve-lines">EquivalenceClass の処理によって新しい qual 句が生成される場合、それらには security_level を割り当てる必要があります。これは見た目よりも厄介です。直感的には、EquivalenceClass のソース quals の中で見つかった最大レベルを使用すれば安全であるように思えますが、それではまったく安全ではありません。セキュリティバリア quals の望ましくない遅延を許してしまうためです。バリア qual &quot;t.x = t.y&quot; とクエリ qual &quot;t.x = constant&quot; があり、バリア qual がチェックされる前に評価してはならない別のクエリ qual &quot;leaky_function(t.z)&quot; がある場合を考えてみてください。EC {t.x, t.y, constant} が生成され、これにより EC quals を &quot;t.x = constant AND t.y = constant&quot; で置き換えることになります。（後者の条件によって t.y のインデックスが使用可能になる可能性があるため、この振る舞いを諦めたくもありません。これは元の quals からは見つけられないものです。）もしこれらの生成された quals にクエリ quals と同じ security_level が割り当てられると、leaky_function qual が先に評価される可能性が生じ、leaky_function がバリア条件をパスしない可能性のある行のデータを参照できてしまいます。</p>
+<p class="markdown-preserve-lines">代わりに、EC におけるセキュリティレベルの扱いは以下のようになります。</p>
+<ul>
+<li>そもそも quals は、リークプルーフであるか security_level がゼロでない限り、EC のソース句として受け入れられません。</li>
+<li>EC から導出された quals には、EC のソース句の中で見つかった（最大値ではなく）最小値の security_level が割り当てられます。</li>
+<li>EC のソース句の中で見つかった最大 security_level がゼロより大きい場合、導出された quals 用に選択された等価演算子はリークプルーフでなければなりません。そのような演算子が見つからない場合、その EC は「壊れている（broken）」とみなされ、追加の導出句なしでソース句を出力することへとフォールバックします。</li>
+</ul>
+<p class="markdown-preserve-lines">これらのルールが合わさることで、信頼できない qual 句（security_level がゼロより大きいもの）によって EC が漏洩性のある導出句を生成してしまうことが確実に防がれます。これにより、導出句に対して最大値ではなく最小値の security_level を安全に使用できるようになります。これらのルールにより、導出句がまったく生成できないことによる質の悪いプランが生じる可能性がありますが、ほとんどの btree 等価演算子はリークプルーフであるため、実際にはそのリスクは小さいです。また、レベルゼロの quals に例外を設けることで、バリア quals が存在しない場合にプランの劣化が起きないことを保証しています。</p>
+<p class="markdown-preserve-lines">すべての句にセキュリティレベルが割り当てられると、バリア qual の順序制約の強制は以下の2つのルールに集約されます。</p>
+<ul>
+<li>テーブルスキャンを行うプランノードは、quals がリークプルーフであるか、同じプランノードで実行される予定の他のどの qual よりも高くない security_level を持っていない限り、早期実行のために qual を選択してはなりません（例えば、インデックススキャンのインデックス修飾子として使用するなど）。（qual を早期実行のために選択してよいかどうかを確認するには、ユーティリティ関数 restriction_is_securely_promotable() を使用してください。）</li>
+</ul>
+<ul>
+<li>quals のリストの通常の実行では、同じセキュリティルールを満たす順序でそれらを実行しなければなりません。すなわち、リークプルーフでない限り、より高い security_levels のものはより後に評価されなければなりません。（これは createplan.c 内の order_qual_clauses() によって1箇所で処理されます。）</li>
+</ul>
+<p class="markdown-preserve-lines">order_qual_clauses() は、ヒューリスティクスを使用してリークプルーフ句をどのように扱うかを厳密に決定します。通常は句を security_level、次いでコストの順にソートし、明確な理由なしに句の順序が入れ替わらないよう安定ソートとなるよう注意を払います。しかし、これにより、より高い security_level である安価な qual よりも前に、非常にコストの高い qual が実行されてしまう可能性があります。その安価な qual が漏洩性を持つ場合はどうしようもありませんが、もしリークプルーフであれば、それを最初に配置することができます。そこで、リークプルーフな quals については、そのコストが cpu_operator_cost の10倍未満である場合に限り、security_level がゼロであるかのようにソートすることにしています。この制限により、単にリークプルーフであるという理由だけで高コストな quals が先に実行されてしまうという逆の問題が緩和されます。</p></section><section class="document-translation-chunk translated" data-chunk-order="6"><p class="markdown-preserve-lines">join qualの間でセキュリティレベルが混在している場合に、それらを安全に処理できるようにするには追加のルールが必要になります。例えば、より高いセキュリティレベルを持つ漏洩性のあるqualが、より低いセキュリティレベルの他のqualよりも低い結合レベルで評価されるのを防ぐ必要があります。現時点では、セキュリティ優先のqualはRLSポリシーまたはセキュリティバリアビューに由来する単一テーブル制限qualしかあり得ず、セキュリティバリアビューのサブクエリは親クエリにフラット化されることがないため、これを考慮する必要はありません。したがって、セキュリティ優先のqualの適用はテーブルスキャンレベルでのみ行われます。join qual間のセキュリティレベルを安全に処理するための追加ルールがあれば、セキュリティバリアビューを親クエリにフラット化できるようになり、必要なqual評価順序を維持しながら計画作成の柔軟性を高めることができるはずです。ただし、これは将来の課題です。</p>
+<h2>Post scan/join planning</h2>
+<p class="markdown-preserve-lines">ここまでは、スキャン/結合の計画作成、すなわちSQLクエリのFROM句およびWHERE句の実装についてのみ説明してきました。しかし、プランナはGROUP BY、集約、およびクエリのその他のより上位レベルの機能をどのように処理するかも決定しなければなりません。多くの場合、これらのステップを実行する方法は複数あり、最適化の選択肢が生じます。これらのステップは、スキャン/結合の計画作成と同様に、ステップを実行するさまざまな方法を表すPathを構築し、最もコストの低いPathを選択することによって処理されます。</p>
+<p class="markdown-preserve-lines">すべてのPathは「親」としてRelOptInfoを必要とするため、これらの上位レベルの処理ステップの出力を表すRelOptInfoを作成します。これらのRelOptInfoはほとんどがダミーですが、そのpathlistリストには各ステップで有用と見なされたすべてのPathが保持されます。現在、上位レベルの計画作成中に作成される可能性のある追加のRelOptInfoのタイプは以下のとおりです。</p>
+<p class="markdown-preserve-lines">UPPERREL_SETOP		UNION/INTERSECT/EXCEPTの結果（存在する場合）
+UPPERREL_PARTIAL_GROUP_AGG	部分的なグループ化/集約の結果（存在する場合）
+UPPERREL_GROUP_AGG	グループ化/集約の結果（存在する場合）
+UPPERREL_WINDOW		ウィンドウ関数の結果（存在する場合）
+UPPERREL_PARTIAL_DISTINCT	部分的な「SELECT DISTINCT」の結果（存在する場合）
+UPPERREL_DISTINCT	「SELECT DISTINCT」の結果（存在する場合）
+UPPERREL_ORDERED	ORDER BYの結果（存在する場合）
+UPPERREL_FINAL		残りのトップレベルのアクションの結果</p>
+<p class="markdown-preserve-lines">UPPERREL_FINALは、最終的な処理ステップを表すために使用され、現在はLockRows（SELECT FOR UPDATE）、LIMIT/OFFSET、およびModifyTableです。これらのステップが実行される順序に柔軟性はなく、したがってこの段階をさらに細かく分割する必要はありません。</p>
+<p class="markdown-preserve-lines">これらの「上位リレーション」は、上記のUPPERREL列挙型の値と、同じ種類の上位リレーションを複数存在させることができるrelidsセットによって識別されます。同じ種類の上位リレーションが複数必要ない場合は、relidsにNULLを使用します。実際には、現在は常にNULLであるためrelidsセットは形骸化していますが、将来変更される予定です。例えば、集合操作の計画作成において、互いに競合している特定のPathグループでリーフSELECTのどのサブセットが結合されたかを示すためにrelidsが必要になる場合があります。</p>
+<p class="markdown-preserve-lines">subquery_planner()の結果は、常にNULLのrelidsを持つUPPERREL_FINALリレーションに格納されたPathのセットとして返されます。他の種類の上位リレーションは、特定のクエリで必要な場合にのみ作成されます。</p>
+<h2>Parallel Query and Partial Paths</h2>
+<p class="markdown-preserve-lines">パラレルクエリでは、クエリ全体またはクエリの一部で実行する必要がある作業を分割し、その作業の一部をパラレルワーカーと呼ばれる1つ以上のワーカープロセスで実行できるようにします。パラレルワーカーは動的バックグラウンドワーカーのサブタイプです。詳細な説明についてはsrc/backend/access/transam/README.parallelを参照してください。パラレルクエリに関する学術文献では、並列実行戦略は基本的に2つのカテゴリに分けられることが示唆されています。クエリの実行を複数のステージに分割し、各ステージを個別のプロセスで処理するパイプライン並列処理と、データを複数のプロセス間で分割し、各プロセスがそのサブセットを処理するパーティショニング並列処理です。しかし文献によると、パイプラインの停止（ストール）を回避することが困難であるため、パイプライン並列処理によるメリットは非常に限定的であることが多いとされています。そのため、現時点ではこの手法を使用するクエリプランの生成は試みていません。</p>
+<p class="markdown-preserve-lines">その代わり、基礎となるテーブルがパーティション化されている必要がないパーティショニング並列処理に焦点を当てています。これには、(1) リレーションに関係するベーステーブルの少なくとも1つからのデータを複数のプロセスに分散させる何らかの方法が存在し、(2) 各プロセスが自身のデータ部分を処理できるようにし、(3) その後で結果を収集することのみが必要です。要件(2)および(3)は、任意数のワーカープロセスを起動し、その単一の子プランをすべてのワーカーで（また、子がリーダーをビジー状態に保つのに十分なデータを生成していない場合はリーダーでも）実行するエグゼキュータノードGather（またはGatherMerge）によって満たされます。要件(1)はテーブルスキャンノードによって処理されます。parallel_aware = trueで呼び出されると、このノードは実質的にブロック単位でテーブルを分割し、そのスキャンノードが実行される各ワーカー内のリレーションからタプルのサブセットを返します。</p>
+<p class="markdown-preserve-lines">非並列のアクセスメソッドの場合と同様に、パラレルプランで使用できるアクセス戦略を表すPathを構築します。これらは本質的に非並列プランで利用可能なものと同じ戦略ですが、重要な違いがあります。それは、Gatherノードの下で実行されるパスは、各ワーカーにおいてクエリ結果のすべてではなくサブセットのみを返すという点です。実際に実行可能なパスを形成するには、Gatherノードの（かなり大きな）コストを考慮に入れる必要があります。この理由などから、各ワーカーで結果のサブセットのみを返すため「部分（partial）」パスと呼ばれる、Gatherノードの下で実行されることを意図したパスは、通常のパスとは区別して保持する必要があります（RelOptInfoのpartial_pathlistおよびadd_partial_path関数を参照）。</p>
+<p class="markdown-preserve-lines">パラレルクエリを効果的にするための鍵の1つは、クエリのできるだけ多くの部分を並列に実行することです。したがって、一般的にはGatherステージをプランのできるだけ上位に延期することが望ましいと考えられます。Gatherの下にプッシュできる作業の範囲を拡大すること（およびそれらのコストを正確に見積もること）は、今後も長い間取り組むべき課題となるでしょう。</p>
+<h2>Partitionwise joins</h2>
+<p class="markdown-preserve-lines">結合テーブルのパーティションキー間に等価結合条件が存在する場合、同様にパーティション化された2つのテーブル間の結合は、一致するパーティション間の結合に分解できます。パーティションキー間の等価結合は、一方のパーティションテーブルの特定の行に対するすべての結合相手が、もう一方のパーティションテーブルの対応するパーティション内に存在しなければならないことを意味します。このため、パーティションテーブル間の結合を一致するパーティション間の結合に分解することができます。結果として得られる結合は結合リレーションと同じ方法でパーティション化されるため、パーティションキー間に等価結合条件を持つ同様にパーティション化されたテーブル間のN方向結合を、一致するパーティション間のN方向結合に分解できます。パーティションテーブル間の結合をそのパーティション間の結合に分解するこの手法は、partitionwise join（パーティション単位の結合）と呼ばれます。ここでは、パーティションテーブルまたは互換性のあるパーティションテーブル間の結合のいずれかを指す用語として「パーティション化リレーション」を使用します。</p>
+<p class="markdown-preserve-lines">結合リレーションが完全に同一のパーティション境界を持たない場合でも、高度なパーティションマッチングアルゴリズムを使用することで、partitionwise joinを適用できます。このアルゴリズムは、双方の結合リレーションについて、一方の結合リレーションのすべてのパーティションが、もう一方の結合リレーションの高々1つのパーティションにのみ一致するかどうかをチェックします。そのような場合、結合リレーション間の結合は一致するパーティション間の結合に分解できます。これにより、結合リレーションはパーティション化されているとみなすことができます。アルゴリズムは、結合を計算するためのpartitionwise joinを可能にするために、一致するパーティションのペアと結合リレーションのパーティション境界を生成します。このアルゴリズムはpartition_bounds_merge()に実装されています。このようにパーティション化されているとみなされるN方向結合リレーションについて、結合リレーションのすべてのペアがpartitionwise joinを使用できるわけではありません。例えば以下のとおりです。</p>
+<p class="markdown-preserve-lines">	(A leftjoin B on (Pab)) innerjoin C on (Pac)</p>
+<p class="markdown-preserve-lines">ここで、A、B、Cはパーティションテーブルであり、AはBおよびCと比較して追加のパーティションを持っています。結合{A B}に対してpartitionwise joinを検討する場合、Aの追加パーティションにはNULL許容側に対応するパーティションがありません。これは、partitionwise joinの現在の実装では処理できないケースです。そのため、{A B}はパーティション化されているとはみなされず、3方向結合として検討される{A B}とCのペアはpartitionwise joinを使用できません。一方、{A C}とBのペアは、追加のパーティションを除外することで{A C}がパーティション化されているとみなされるため、partitionwise joinを使用できます（外部結合の並べ替えに関する等式1を参照）。N方向結合がpartitionwise joinを使用できるかどうかは、両方ともパーティション化されており、かつpartitionwise joinを使用できる最初の結合リレーションのペアに基づいて決定されます。</p>
+<p class="markdown-preserve-lines">パーティション化リレーションのパーティショニングプロパティは、そのRelOptInfoに格納されます。パーティションキーのデータ型に関する情報はPartitionSchemeData構造体に格納されます。プランナは正規のパーティションスキーム（一意のPartitionSchemeDataオブジェクト）のリストを維持管理し、同じパーティショニングスキームを持つ任意の2つのパーティション化リレーションのRelOptInfoが同じPartitionSchemeDataオブジェクトを指すようにします。これにより、PartitionSchemeDataオブジェクトによって消費されるメモリが削減され、結合リレーションのパーティションスキームの比較が容易になります。</p>
+<h2>Partitionwise aggregates/grouping</h2>
+<p class="markdown-preserve-lines">GROUP BY句にすべてのパーティションキーが含まれている場合、特定のグループに属するすべての行は単一のパーティションから取得される必要があるため、パーティションごとに完全に個別に集約を実行できます。そうでない場合は、パーティションごとに部分的な集約を計算し、個々のパーティションからの結果をアペンドした後に最終確定することができます。パーティション化リレーションに対する集約またはグループ化をそのパーティションに対する集約またはグループ化に分解するこの手法は、partitionwise aggregation（パーティション単位の集約）と呼ばれます。特にパーティションキーがGROUP BY句と一致する場合、通常の方法よりも大幅に高速になる可能性があります。</p>
+<h2>Eager aggregation</h2>
+<p class="markdown-preserve-lines">Eager aggregation（先行集約）は、集約を結合の手前に部分的にプッシュダウンし、すべてのリレーションが結合された後に最終確定するクエリ最適化手法です。先行集約によって結合への入力行数が削減され、その結果、全体としてより優れたプランが得られる可能性があります。</p>
+<p class="markdown-preserve-lines">この変換が正しいことを証明するために、まず内部結合のみが関係する場合を考えます。この場合、FROM句のテーブルを、少なくとも1つの集約列を含むテーブルと、集約列をまったく含まないテーブルの2つのグループに分割します。各グループは、そのグループ内のテーブルの直積によって形成される単一のリレーションとして扱うことができます。したがって、一般性を失うことなく、FROM句には正確に2つのリレーションR1とR2が含まれており、R1はすべての集約列を含むリレーションを表し、R2は集約列を一切含まないリレーションを表すと仮定できます。</p>
+<p class="markdown-preserve-lines">クエリが以下の形式であるとします。</p>
+<p class="markdown-preserve-lines">SELECT G, AGG(A)
 FROM R1 JOIN R2 ON J
-GROUP BY G;
-
-where G is the set of grouping keys that may include columns from R1
-and/or R2; AGG(A) is an aggregate function over columns A from R1; J
-is the join condition between R1 and R2.
-
-The transformation of eager aggregation is:
-
-    GROUP BY G, AGG(A) on (R1 JOIN R2 ON J)
-    =
-    GROUP BY G, AGG(agg_A) on ((GROUP BY G1, AGG(A) AS agg_A on R1) JOIN R2 ON J)
-
-This equivalence holds under the following conditions:
-
-</pre></section><section class="document-translation-chunk pending" data-chunk-order="7"><h2>Chunk 8: translation pending</h2><p>This chunk has not been translated yet. Original text:</p><pre class="document-translation-text">1) AGG is decomposable, meaning that it can be computed in two stages:
-a partial aggregation followed by a final aggregation;
-2) The set G1 used in the pre-aggregation of R1 includes:
-    * all columns from R1 that are part of the grouping keys G, and
-    * all columns from R1 that appear in the join condition J.
-3) The grouping operator for any column in G1 must be compatible with
-the operator used for that column in the join condition J.
-
-Since G1 includes all columns from R1 that appear in either the
-grouping keys G or the join condition J, all rows within each partial
-group have identical values for both the grouping keys and the
-join-relevant columns from R1, assuming compatible operators are used.
-As a result, the rows within a partial group are indistinguishable in
-terms of their contribution to the aggregation and their behavior in
-the join.  This ensures that all rows in the same partial group share
-the same &quot;destiny&quot;: they either all match or all fail to match a given
-row in R2.  Because the aggregate function AGG is decomposable,
-aggregating the partial results after the join yields the same final
-result as aggregating after the full join, thereby preserving query
-semantics.  Q.E.D.
-
-In the case where there are any outer joins, the situation becomes
-more complex due to join order constraints and the semantics of
-null-extension in outer joins.  If the relations that contain at least
-one aggregation column cannot be treated as a single relation because
-of the join order constraints, partial aggregation paths will not be
-generated, and thus the transformation is not applicable.  Otherwise,
-let R1 be the relation containing all aggregation columns, and R2, R3,
-... be the remaining relations.  From the inner join case, under the
-aforementioned conditions, we have the equivalence:
-
-    GROUP BY G, AGG(A) on (R1 JOIN R2 JOIN R3 ...)
-    =
-    GROUP BY G, AGG(agg_A) on ((GROUP BY G1, AGG(A) AS agg_A on R1) JOIN R2 JOIN R3 ...)
-
-To preserve correctness when outer joins are involved, we require an
-additional condition:
-
-4) R1 must not be on the nullable side of any outer join.
-
-This condition ensures that partial aggregation over R1 does not
-suppress any null-extended rows that would be introduced by outer
-joins.  If R1 is on the nullable side of an outer join, the
-NULL-extended rows produced by the outer join would not be available
-when we perform the partial aggregation, while with a
-non-eager-aggregation plan these rows are available for the top-level
-aggregation.  Pushing partial aggregation in this case may result in
-the rows being grouped differently than expected, or produce incorrect
-values from the aggregate functions.
-
-Semi joins and anti joins impose a similar restriction.  Such a join
-does not preserve its inner rows in the join output, so a partial
-aggregate computed on the inner side would not survive the join and
-could not be combined by the final aggregation.  We therefore do not
-push partial aggregation down to the inner side of a semi/anti join.
-(An anti join has a relid like any outer join, so its inner relation
-is already excluded by the outer-join condition above; the case
-specifically addressed here is a semi join, which has none.)
-
-During the construction of the join tree, we evaluate each base or
-join relation to determine if eager aggregation can be applied.  If
-feasible, we create a separate RelOptInfo called a &quot;grouped relation&quot;
-and generate grouped paths by adding sorted and hashed partial
-aggregation paths on top of the non-grouped paths.  To limit planning
-time, we consider only the cheapest or suitably-sorted non-grouped
-paths in this step.
-
-Another way to generate grouped paths is to join a grouped relation
-with a non-grouped relation.  Joining two grouped relations is
-currently not supported.
-
-To further limit planning time, we currently adopt a strategy where
-partial aggregation is pushed only to the lowest feasible level in the
-join tree where it provides a significant reduction in row count.
-This strategy also helps ensure that all grouped paths for the same
-grouped relation produce the same set of rows, which is important to
-support a fundamental assumption of the planner.
-
-If we have generated a grouped relation for the topmost join relation,
-we need to finalize its paths at the end.  The final paths will
-compete in the usual way with paths built from regular planning.
-</pre></section></div><script>
+GROUP BY G;</p>
+<p class="markdown-preserve-lines">ここで、GはR1および/またはR2からの列を含む可能性のあるグループ化キーのセット、AGG(A)はR1からの列Aに対する集約関数、JはR1とR2の間の結合条件です。</p>
+<p class="markdown-preserve-lines">先行集約の変換は以下のようになります。</p>
+<h1>GROUP BY G, AGG(A) on (R1 JOIN R2 ON J)</h1>
+<p class="markdown-preserve-lines">    GROUP BY G, AGG(agg_A) on ((GROUP BY G1, AGG(A) AS agg_A on R1) JOIN R2 ON J)</p>
+<p class="markdown-preserve-lines">この等価性は、以下の条件下で成り立ちます。</p></section><section class="document-translation-chunk translated" data-chunk-order="7"><p class="markdown-preserve-lines">1) AGG が分解可能であること。つまり、部分集約とそれに続く最終集約の2つの段階で計算できること。
+2) R1 の事前集約で使用される集合 G1 に以下が含まれていること:</p>
+<ul>
+<li>グループ化キー G の一部である R1 のすべての列、および</li>
+<li>結合条件 J に現れる R1 のすべての列。</li>
+<p class="markdown-preserve-lines">3) G1 内の任意の列に対するグループ化演算子は、結合条件 J でその列に使用される演算子と互換性がなければならないこと。</p>
+</ul>
+<p class="markdown-preserve-lines">互換性のある演算子が使用されていると仮定すると、G1 にはグループ化キー G または結合条件 J のいずれかに現れる R1 のすべての列が含まれるため、各部分グループ内のすべての行は、グループ化キーと R1 由来の結合関連列の両方について同一の値を持ちます。その結果、部分グループ内の行は、集約への寄与および結合における振る舞いの観点から区別できなくなります。これにより、同じ部分グループ内のすべての行が同じ「運命」を共有することが保証されます。すなわち、R2 の特定の行に対してすべて一致するか、すべて一致しないかのいずれかになります。集約関数 AGG は分解可能であるため、結合後に部分結果を集約しても、完全な結合後に集約した場合と同じ最終結果が得られ、クエリのセマンティクスが維持されます。証明終了（Q.E.D.）。</p>
+<p class="markdown-preserve-lines">外部結合が存在する場合、結合順序の制約や外部結合における NULL 拡張のセマンティクスのため、状況はより複雑になります。少なくとも1つの集約列を含むリレーションを結合順序の制約により単一のリレーションとして扱えない場合、部分集約パスは生成されず、したがってこの変換は適用できません。それ以外の場合、すべての集約列を含むリレーションを R1 とし、残りのリレーションを R2、R3、... とします。内部結合のケースから、前述の条件下で以下の等価性が成り立ちます:</p>
+<h1>GROUP BY G, AGG(A) on (R1 JOIN R2 JOIN R3 ...)</h1>
+<p class="markdown-preserve-lines">    GROUP BY G, AGG(agg_A) on ((GROUP BY G1, AGG(A) AS agg_A on R1) JOIN R2 JOIN R3 ...)</p>
+<p class="markdown-preserve-lines">外部結合が関係する場合に正当性を維持するため、追加の条件が必要となります:</p>
+<p class="markdown-preserve-lines">4) R1 はどの外部結合においても null 許容（nullable）側にあってはならないこと。</p>
+<p class="markdown-preserve-lines">この条件により、R1 に対する部分集約が、外部結合によって導入される NULL 拡張行を除外してしまわないことが保証されます。R1 が外部結合の null 許容側にある場合、外部結合によって生成される NULL 拡張行は部分集約を実行する時点では利用できませんが、eager aggregation（先行集約）を行わないプランではこれらの行を最上位の集約で利用できます。このケースで部分集約をプッシュダウンすると、行が意図しない形でグループ化されたり、集約関数から不正な値が生成されたりする可能性があります。</p>
+<p class="markdown-preserve-lines">セミ結合およびアンチ結合にも同様の制約が課されます。このような結合は結合出力において内側の行を保持しないため、内側で計算された部分集約は結合後に残存せず、最終集約で結合することができません。そのため、セミ結合／アンチ結合の内側に部分集約をプッシュダウンすることはありません。（アンチ結合には他の外部結合と同様に relid があるため、その内側リレーションは上記の外部結合の条件によってすでに除外されています。ここで明示的に扱っているケースは、relid を持たないセミ結合です。）</p>
+<p class="markdown-preserve-lines">結合ツリーの構築中、各ベースリレーションまたは結合リレーションを評価して、先行集約（eager aggregation）を適用できるかどうかを判断します。適用可能な場合は、「グループ化されたリレーション（grouped relation）」と呼ばれる独立した RelOptInfo を作成し、グループ化されていないパスの上にソート済みおよびハッシュ化された部分集約パスを追加することによって、グループ化されたパスを生成します。プランニング時間を制限するため、このステップでは最も低コストなパス、または適切にソートされた非グループ化パスのみを検討します。</p>
+<p class="markdown-preserve-lines">グループ化されたパスを生成するもう1つの方法は、グループ化されたリレーションとグループ化されていないリレーションを結合することです。2つのグループ化されたリレーションの結合は現在サポートされていません。</p>
+<p class="markdown-preserve-lines">プランニング時間をさらに制限するため、現在は部分集約を、行数の大幅な削減が得られる結合ツリー内の実行可能な最下位レベルにのみプッシュダウンするという戦略を採用しています。この戦略は、同じグループ化されたリレーションに対するすべてのグループ化されたパスが確実に同じ行セットを生成するようにするのにも役立ちます。これはプランナの基本的な前提を支える上で重要です。</p>
+<p class="markdown-preserve-lines">最上位の結合リレーションに対してグループ化されたリレーションを生成した場合、最後にそのパスを確定させる（finalize）必要があります。最終的なパスは、通常のプランニングから構築されたパスと通常の方法で競合します。</p></section></div><script>
 (function() {
   function notifyParent() {
     if (parent === window) return;

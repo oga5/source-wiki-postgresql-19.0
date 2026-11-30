@@ -20,8 +20,8 @@
   <section class="overview-stats" aria-label="Source statistics">
     <div><strong>2561</strong><span>Files</span></div>
     <div><strong>1804601</strong><span>Lines</span></div>
-    <div><strong>46404</strong><span>Symbols</span></div>
-    <div><strong>27113</strong><span>Functions</span></div>
+    <div><strong>46480</strong><span>Symbols</span></div>
+    <div><strong>27189</strong><span>Functions</span></div>
     <div><strong>4759</strong><span>Types</span></div>
     <div><strong>310</strong><span>Modules</span></div>
   </section>
@@ -32,54 +32,52 @@
   <section class="overview-section">
     <h2>Topics</h2>
     <ol class="call-flow-list"><li><a href="source/src/bin/pg_dump/pg_dump.c.html#L421" target="source-view" onclick="if (parent !== window) { parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;source&quot;: &quot;source/src/bin/pg_dump/pg_dump.c.html#L421&quot;}, '*'); return false; }">main</a><span>Source representative · src/bin/pg_dump/pg_dump.c:421</span><code>main -> BuildArchiveDependencies -> CloseArchive -> ConnectDatabaseAhx -> CreateArchive -> InitDumpOptions -> NewRestoreOptions -> ...</code></li><li><a href="source/src/backend/postmaster/postmaster.c.html#L495" target="source-view" onclick="if (parent !== window) { parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;source&quot;: &quot;source/src/backend/postmaster/postmaster.c.html#L495&quot;}, '*'); return false; }">PostmasterMain</a><span>Source representative · src/backend/postmaster/postmaster.c:495</span><code>PostmasterMain -> AddToDataDirLockFile -> ApplyLauncherRegister -> ChangeToDataDir -> CheckDateTokenTables -> CreateDataDirLockFile -> CreateOptsFile -> ...</code></li><li><a href="source/src/backend/tcop/postgres.c.html#L4277" target="source-view" onclick="if (parent !== window) { parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;source&quot;: &quot;source/src/backend/tcop/postgres.c.html#L4277&quot;}, '*'); return false; }">PostgresMain</a><span>Source representative · src/backend/tcop/postgres.c:4277</span><code>PostgresMain -> AbortCurrentTransaction -> AbortTransaction -> BaseInit -> BeginReportingGUCOptions -> DropPreparedStatement -> EmitErrorReport -> ...</code></li><li><a href="source/src/backend/access/transam/parallel.c.html#L1311" target="source-view" onclick="if (parent !== window) { parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;source&quot;: &quot;source/src/backend/access/transam/parallel.c.html#L1311&quot;}, '*'); return false; }">ParallelWorkerMain</a><span>Source representative · src/backend/access/transam/parallel.c:1311</span><code>ParallelWorkerMain -> AttachSerializableXact -> AttachSession -> BackgroundWorkerInitializeConnectionByOid -> BackgroundWorkerUnblockSignals -> BecomeLockGroupMember -> CommitTransactionCommand -> ...</code></li><li><a href="wiki/src/backend/access/heap/heapam.c.html" target="wiki-view">File: src/backend/access/heap/heapam.c</a><span>制御フローとデータフロー</span><ul>
-<li><strong>スキャンフロー</strong>: <code>heap_beginscan</code> がスキャン記述子を初期化し、<code>initscan</code> でブロック数とアクセストラテジーを決定。<code>heap_getnext</code> / <code>heap_getnextslot</code> がページバッファのピン留め・共有ロックを行いながら、<code>heapgettup</code> またはページ単位の <code>heapgettup_pagemode</code> で可視タプルを返却する。</li>
-<li><strong>更新・削除フロー</strong>: <code>heap_update</code> や <code>heap_delete</code> は、対象バッファの排他的ロックを取得し、<code>HeapTupleSatisfiesUpdate</code> で可視性を確認。競合がある場合は <code>MultiXactIdWait</code> や <code>XactLockTableWait</code> で待機し、変更後はクリティカルセクション内でページを更新、<code>log_heap_update</code> 等でWALを書き込み、バッファをダーティマークする。</li>
+<li><strong>スキャンフロー</strong>: <code>heap_beginscan</code> がスキャン記述子（<code>HeapScanDesc</code>）を初期化し、<code>initscan</code> でスキャン範囲や同期スキャン（SyncScan）を設定します。実体取得は <code>heap_getnext</code> からページ単位（<code>heapgettup_pagemode</code>）または行単位（<code>heapgettup</code>）のヘルパーに分岐し、<code>ReadStream</code> を介して効率的にバッファを読み込みます。</li>
+<li><strong>更新・削除フロー</strong>: <code>heap_update</code> や <code>heap_delete</code> は、対象バッファを排他ロックし、<code>HeapTupleSatisfiesUpdate</code> で可視性を確認します。並行トランザクションによる変更がある場合は <code>Do_MultiXactIdWait</code> 等で待機・リトライを行います。クリティカルセクション内でページを変更し、<code>XLogInsert</code> でWALを記録した後、バッファロックを解除してインバリデーションを発行します。</li>
+<li><strong>メモリ管理</strong>: 一時的なメモリ確保には <code>palloc</code>/<code>pfree</code> を使用し、タプル変形やレプリカアイデンティティの抽出時にはローカルメモリ上でタプルの構築・解放を行います。</li>
 </ul></li><li><a href="wiki/src/backend/executor/nodeHash.c.html" target="wiki-view">File: src/backend/executor/nodeHash.c</a><span>制御フローとデータフロー</span><p>1. <strong>初期化</strong>:</p>
 <ul>
-<li>計画時に計算された行数や幅をもとに、プランナと共通の <code>ExecChooseHashTableSize</code> でバケット数とバッチ数を算出する。</li>
-<li><code>ExecHashTableCreate</code> が呼ばれ、クエリ用メモリコンテキスト下に <code>hashCxt</code> と、その子としてタプル格納用の <code>batchCxt</code>, <code>spillCxt</code> を作成する。</li>
-<p>2. <strong>構築 (Build)</strong>:</p>
-<li><code>MultiExecHash</code> から <code>MultiExecPrivateHash</code>（または並列版）が起動される。</li>
-<li>子ノードからタプルをフェッチし、ハッシュ式を評価してハッシュ値を得る。</li>
-<li>スキュー最適化が有効な場合はスキューバケットへ挿入。それ以外は <code>ExecHashTableInsert</code> を呼び出し、現在のバッチ（<code>curbatch</code>）に一致すればメモリ上のチェイン構造にプッシュし、一致しなければ一時ファイルへ保存する。</li>
-<li>メモリ使用量が制限（<code>spaceAllowed</code>）を超えると、<code>ExecHashIncreaseNumBatches</code> が自動的にバッチ数を倍増させ、既存のインメモリタプルを再分配（リパーティション）する。</li>
-<p>3. <strong>走査 (Probe / Scan)</strong>:</p>
-<li>結合実行時に <code>nodeHashjoin.c</code> から <code>ExecScanHashBucket</code> が呼ばれ、ハッシュ値の合致するエントリを辿りながら結合条件（<code>hashclauses</code>）を評価する。</li>
-<li>外部結合のアンマッチ行出力時には <code>ExecScanHashTableForUnmatched</code> が使われ、マッチフラグが立っていない内側タプルを順次返す。</li>
-<p>4. <strong>終了</strong>: <code>ExecEndHash</code> を経て、関連するメモリコンテキストの削除や一時ファイルのクローズが行われる。</p>
-</ul></li><li><a href="wiki/src/backend/executor/nodeHashjoin.c.html" target="wiki-view">File: src/backend/executor/nodeHashjoin.c</a><span>制御フローとデータフロー</span><p>1. <strong>初期化フェーズ (<code>ExecInitHashJoin</code>)</strong>:</p>
+<li><code>ExecInitHash</code> が呼ばれ、<code>HashState</code> と式コンテキストが構築される。</li>
+<p>2. <strong>構築フェーズ (<code>MultiExecHash</code>)</strong>:</p>
+<li>非並列の場合 (<code>MultiExecPrivateHash</code>)：子ノードから <code>ExecProcNode</code> でタプルを順次取得し、式コンテキストでハッシュ値を評価する。</li>
+<li>スキュー対象であれば <code>ExecHashSkewTableInsert</code> へ、通常は <code>ExecHashTableInsert</code> へ渡す。</li>
+<li>メモリ消費量が <code>spaceAllowed</code> を超えるかバケット負荷が閾値を超えた場合、<code>ExecHashIncreaseNumBatches</code> や <code>ExecHashIncreaseNumBuckets</code> により動的に再配置またはディスク（<code>innerBatchFile</code>）へのスピルを行う。</li>
+<li>並列の場合 (<code>MultiExecParallelHash</code>)：<code>build_barrier</code>（バリア）を用いて他ワーカーと同期を取りながら、共有DSAメモリ上へ <code>ExecParallelHashTableInsert</code> を用いて協調的にタプルを挿入する。容量不足や負荷偏重時はバリア経由で全ワーカーが再分割（Repartition）を支援する。</li>
+<p>3. <strong>スキャンフェーズ (<code>nodeHashjoin.c</code> からの呼び出し)</strong>:</p>
+<li><code>ExecScanHashBucket</code> や <code>ExecScanHashTableForUnmatched</code> を通じて、バケットチェーンを辿りながら結合条件（<code>hashclauses</code>）の評価とマッチングを行う。</li>
+</ul></li><li><a href="wiki/src/backend/executor/nodeHashjoin.c.html" target="wiki-view">File: src/backend/executor/nodeHashjoin.c</a><span>制御フローとデータフロー</span><p>1. <strong>初期化 (<code>ExecInitHashJoin</code>)</strong>:</p>
 <ul>
-<li>結合種別（INNER, LEFT, RIGHT, FULL, ANTI, SEMI 等）を解析し、必要に応じてヌル拡張用のスロット（<code>hj_NullInnerTupleSlot</code> / <code>hj_NullOuterTupleSlot</code>）を割り当てる。</li>
-<li>結合キーに対するハッシュ関数（<code>ExecBuildHash32Expr</code>）を構築する。</li>
-<p>2. <strong>実行フェーズ (<code>ExecHashJoinImpl</code> の状態マシン)</strong>:</p>
-<li><code>HJ_BUILD_HASHTABLE</code>: インナー側プランを実行してハッシュテーブルを構築する（並列時はバリアで同期）。</li>
-<li><code>HJ_NEED_NEW_OUTER</code>: アウター側からタプルを取得し、ハッシュ値を計算する。現在のバッチに属さない場合は <code>ExecHashJoinSaveTuple</code> で一時ファイルへスピルする。</li>
-<li><code>HJ_SCAN_BUCKET</code>: ハッシュバケット（またはスキューバケット）をスキャンし、結合条件（<code>joinqual</code>）および非ハッシュ条件（<code>otherqual</code>）を評価してマッチしたタプルを射影・返却する。</li>
-<li><code>HJ_FILL_OUTER_TUPLE</code>, <code>HJ_FILL_INNER_TUPLES</code>, <code>HJ_FILL_OUTER/INNER_NULL_TUPLES</code>: 外部結合におけるマッチしなかったタプルやヌルキー付きタプルを補完・出力する。</li>
-<li><code>HJ_NEED_NEW_BATCH</code>: 現在のバッチが終了した場合、次バッチへ切り替えてインナー側をリロードする。</li>
-</ul></li><li><a href="wiki/src/backend/utils/adt/jsonfuncs.c.html" target="wiki-view">File: src/backend/utils/adt/jsonfuncs.c</a><span>制御フローとデータフロー</span><ul>
-<li><strong>パースとイベント駆動型走査</strong>: テキストベースのJSON関数（<code>json_get_*</code>, <code>json_each</code>, <code>json_strip_nulls</code> など）は、<code>makeJsonLexContext</code> でレキサーを初期化し、<code>pg_parse_json</code> に <code>JsonSemAction</code>（セマンティックアクションのコールバック群）を渡してドキュメントをストリーミング走査します。</li>
-<li><strong>JSONBの反復処理</strong>: JSONB関数（<code>jsonb_object_keys</code>, <code>jsonb_each</code>, <code>jsonb_set</code> など）は、<code>JsonbIteratorInit</code> と <code>JsonbIteratorNext</code> を用いてバイナリツリーを直接イテレートし、<code>WJB_KEY</code>, <code>WJB_VALUE</code>, <code>WJB_ELEM</code> などのトークンを処理します。</li>
-<li><strong>レコードポップレートの流れ</strong>: <code>json_populate_record</code> は、対象のコンポジット型から <code>TupleDesc</code> を取得し、JSONオブジェクトをハッシュ（<code>get_json_object_as_hash</code>）またはJSONBコンテナとして保持します。各列の属性名に対応する値を <code>populate_record_field</code> 経由で取得し、スカラー、配列、サブコンポジット、またはドメインの型I/O関数を安全に呼び出して（<code>InputFunctionCallSafe</code>）、最終的に <code>heap_form_tuple</code> でヒープタプルを構築します。</li>
-<li><strong>エラーハンドリング</strong>: <code>escontext</code>（<code>ErrorSaveContext</code>）が渡された場合、パースエラーや型変換エラーは <code>errsave</code> を通じてソフトエラーとして捕捉され、ハードクラッシュ（<code>ereport(ERROR)</code>）の代わりに処理が中断されます。</li>
-</ul></li><li><a href="wiki/src/include/fmgr.h.html" target="wiki-view">File: src/include/fmgr.h</a><span>制御フローとデータフロー</span><ul>
-<li><strong>関数呼び出しのフロー</strong>: </li>
-<p>1. 呼び出し側は事前に <code>fmgr_info()</code> を用いて対象関数の OID から <code>FmgrInfo</code> 構造体を初期化するか、<code>OidFunctionCallN</code> などのショートカット関数を使用します。 2. スタック上またはヒープ上に <code>FunctionCallInfoBaseData</code>（<code>LOCAL_FCINFO</code> マクロなどを使用）を確保し、<code>InitFunctionCallInfoData</code> で初期化、引数を <code>args</code> に設定します。 3. <code>FunctionCallInvoke(fcinfo)</code> マクロを介して、<code>flinfo-&gt;fn_addr(fcinfo)</code> が直接呼び出されます。 4. 被呼び出し側（<code>PG_FUNCTION_ARGS</code> で定義されたC関数）は、<code>PG_GETARG_xxx</code> マクロで引数を取り出し、演算結果を <code>PG_RETURN_xxx</code> マクロで返します。NULLの結果を返す場合は <code>PG_RETURN_NULL()</code> により <code>fcinfo-&gt;isnull = true</code> が設定されます。</p>
-<li><strong>メモリ管理とライフサイクル</strong>: </li>
-<li><code>FmgrInfo</code> の <code>fn_extra</code> や付随データは、指定された <code>fn_mcxt</code>（通常は呼び出し元のメモリコンテキスト、あるいは永続的なコンテキスト）上に割り当てられます。</li>
-<li>可変長型（varlena）のデータ処理では、必要に応じて <code>pg_detoast_datum</code> により palloc されたデトースト済みコピーが生成され、必要に応じて <code>PG_FREE_IF_COPY</code> で解放されます。</li>
-</ul></li><li><a href="wiki/src/include/lib/stringinfo.h.html" target="wiki-view">File: src/include/lib/stringinfo.h</a><span>制御フローとデータフロー</span><ul>
-<li>バッファの生成元（<code>makeStringInfo</code>, <code>initStringInfo</code> 等）に応じて、<code>palloc()</code> または既存バッファへの参照が割り当てられます。</li>
-<li>追記系関数（<code>appendStringInfo</code> 等）は、必要に応じて <code>enlargeStringInfo()</code> を呼び出してバッファサイズを動的に拡張します。</li>
-<li>読み取り専用バッファ (<code>maxlen == 0</code>) に対しては、追跡やリセット操作がアサーションによって制限されます。</li>
-</ul></li><li><a href="wiki/src/include/nodes/nodes.h.html" target="wiki-view">File: src/include/nodes/nodes.h</a><span>制御フローとデータフロー</span><p>このファイルは純粋な宣言とインライン関数・マクロで構成されているため、直接的な複雑な制御フローはありません。</p>
+<li>アウター・インナーの子ノードを初期化し、結合キーに対するハッシュ関数（<code>ExecBuildHash32Expr</code>）や、外結合用のNULLスロットを準備する。</li>
+<p>2. <strong>実行ループ (<code>ExecHashJoinImpl</code>)</strong>:</p>
+<li><code>hj_JoinState</code> の状態機械に従って処理を進める。</li>
+<li><strong><code>HJ_BUILD_HASHTABLE</code></strong>: インナー側を実行してハッシュテーブルを構築する（並列時は <code>MultiExecProcNode</code> を通じて協調構築）。多バッチの場合、アウター側も事前にパーティショニング（<code>ExecParallelHashJoinPartitionOuter</code> 等）する。</li>
+<li><strong><code>HJ_NEED_NEW_OUTER</code></strong>: アウター側からタプルを取得し、ハッシュ値を計算。現在のバッチに合致すればバケットスキャンへ進み、異なるバッチであれば対応する <code>outerBatchFile</code> に保存する。</li>
+<li><strong><code>HJ_SCAN_BUCKET</code></strong>: ハッシュバケット / スキューバケット内をスキャンし、結合条件（<code>joinqual</code>）およびフィルタ条件（<code>otherqual</code>）を評価してタプルを出力する。</li>
+<li><strong><code>HJ_FILL_OUTER_TUPLE</code> / <code>HJ_FILL_INNER_TUPLES</code> 等</strong>: 外部結合（LEFT/RIGHT/FULL/ANTI/SEMI）におけるマッチしなかったタプルやNULLキー付きタプルを補完・出力する。</li>
+<li><strong><code>HJ_NEED_NEW_BATCH</code></strong>: 現在のバッチが終了した場合、次のバッチに切り替え、インナー側のバッチファイルをハッシュテーブルに再ロードする。</li>
+<p>3. <strong>終了・再スキャン (<code>ExecEndHashJoin</code> / <code>ExecReScanHashJoin</code>)</strong>:</p>
+<li>単一バッチかつパラメータ変更がない場合はハッシュテーブルとマッチフラグをリセットして再利用。多バッチの場合やパラメータ変更時はハッシュテーブルを破棄して再構築する。</li>
+</ul></li><li><a href="wiki/src/backend/utils/adt/jsonfuncs.c.html" target="wiki-view">File: src/backend/utils/adt/jsonfuncs.c</a><span>制御フローとデータフロー</span><p>1. <strong>パースとセマンティックアクション</strong>: JSON 文字列に対する操作（<code>json_extract_path</code>, <code>json_each</code>, <code>json_populate_record</code> など）の大半は、共通の字句解析器（<code>JsonLexContext</code>）とコールバック群（<code>JsonSemAction</code>）を組み合わせ、コールバック関数（例: <code>get_object_field_start</code>, <code>hash_scalar</code> など）を介して状態（State）を更新するフローをとります。 2. <strong>JSONB との共通化</strong>: JSONB データに対する操作は、主に <code>JsonbIterator</code> と <code>JsonbIteratorNext</code> を用いた反復処理ベースで行われ、必要に応じて <code>JsonbValue</code> を介してデータを抽出・再構築します。 3. <strong>レコードポピュレート（<code>populate_record</code> / <code>populate_record_field</code>）</strong>:</p>
 <ul>
-<li><strong>データ生成フロー</strong>: <code>makeNode(Query)</code> などのマクロを起点として <code>newNode()</code> が呼び出され、<code>palloc0</code> によってメモリ領域の確保と <code>NodeTag</code> の初期化が行われます。</li>
-<li><strong>型安全チェックフロー</strong>: アサートが有効な環境下では、<code>castNode</code> が <code>castNodeImpl</code> を経由して実行時タグ検証 (<code>nodeTag(ptr) == type</code>) を行い、型違反を早期に検出します。</li>
-</ul></li><li><a href="wiki/src/include/nodes/pg_list.h.html" target="wiki-view">File: src/include/nodes/pg_list.h</a><span>制御フローとデータフロー</span><ul>
-<li><strong>走査制御</strong>: <code>foreach</code> などのマクロは、対応する <code>ForEachState</code> などの状態構造体をループ初期化時に構築し、条件評価部でインデックスのインクリメントとセルポインタの更新をインラインで展開する。これにより、オーバーヘッドを最小限に抑えつつ安全な走査を実現している。</li>
-<li><strong>データ抽出</strong>: リスト要素へのアクセスは、<code>list_nth_cell</code> や <code>list_last_cell</code> でセルを取得し、<code>lfirst</code> 系のマクロや <code>castNode</code> を通じて型安全なポインタや数値へ変換される。</li>
-<li><strong>メモリ管理</strong>: 空リストは常に <code>NULL</code>（<code>NIL</code>）として表現され、非空リストは固定ヘッダーと拡張可能な要素配列によって構成される。破壊的な変更を行う関数（<code>lappend</code> や <code>list_delete</code> など）は <code>pg_nodiscard</code> 属性が付与されており、戻り値の新しいリストポインタを捨てずに受け取る強制力を持つ。</li>
+<li>ターゲットの型（<code>ColumnIOData</code>）に応じてキャッシュを構築・参照します。</li>
+<li>JSON 側からキーに合致する値（<code>JsValue</code>）を取得し、スカラーであれば型入力関数（<code>InputFunctionCallSafe</code>）、配列や複合型であれば再帰的なコンテキスト処理（<code>populate_array</code>, <code>populate_composite</code>）へディスパッチします。</li>
+<p>4. <strong>エラーハンドリングとソフトエラー</strong>: <code>escontext</code>（<code>ErrorSaveContext</code>）が渡された場合、ハードエラーを発生させる代わりにソフトエラー（<code>SOFT_ERROR_OCCURRED</code>）として記録し、部分的な失敗やバリデーション（<code>jsonb_populate_record_valid</code> など）を安全に処理します。</p>
+</ul></li><li><a href="wiki/src/include/access/xlogdefs.h.html" target="wiki-view">File: src/include/access/xlogdefs.h</a><span>制御フローとデータフロー</span><p>本ファイルはプリミティブな型定義とプリプロセッサマクロのみで構成されており、関数や制御フローは含まれません。データ構造のサイズや型（<code>uint64</code>, <code>uint32</code> 等）を他のWAL関連モジュールに静的に提供します。</p></li><li><a href="wiki/src/include/c.h.html" target="wiki-view">File: src/include/c.h</a><span>制御フローとデータフロー</span><p>本ファイルはプリプロセッサマクロと型定義の集合であるため、直接的な実行時制御フローは持たない。ただし、以下のデータ・メモリ操作のフローを支えるコアロジックをインラインマクロとして実装している：</p>
+<ul>
+<li><strong><code>MemSet</code> / <code>MemSetAligned</code></strong>: 小さいアライメント済みの構造体（パースツリーノードなど）のゼロクリア時に、サイズが <code>MEMSET_LOOP_LIMIT</code> 以下であれば、標準ライブラリの <code>memset</code> 呼び出しオーバーヘッドを避け、<code>size_t</code> 単位のループで直接メモリをクリアする高速パスを提供する。条件不一致時は通常の <code>memset</code> へフォールバックする。</li>
+<li><strong>アライメント計算</strong>: <code>TYPEALIGN</code> マクロにより、任意のアライメント境界（<code>MAXIMUM_ALIGNOF</code>, <code>PG_CACHE_LINE_SIZE</code> など）への切り上げおよび切り捨て（<code>_DOWN</code>）を行い、硬件依存のエラーや性能低下を防ぐデータレイアウト配置を導出する。</li>
+</ul></li><li><a href="wiki/src/include/catalog/genbki.h.html" target="wiki-view">File: src/include/catalog/genbki.h</a><span>制御フローとデータフロー</span><p>本ファイルはコードの実体を持たず、すべてプリプロセッサマクロおよび C の型・変数定義インターフェースとして機能する。</p>
+<ul>
+<li><strong>データ構造のレイアウト</strong>: <code>BEGIN_CATALOG_STRUCT</code> と <code>END_CATALOG_STRUCT</code> は、環境（AIX かつ <code>ALIGNOF_DOUBLE &lt; ALIGNOF_INT64_T</code>）に応じて <code>_Pragma(&quot;pack(push,4)&quot;)</code> と <code>_Pragma(&quot;pack(pop)&quot;)</code> に展開され、タプルのデフォーム規則に合わせた構造体配置を強制する。</li>
+<li><strong>ビルド時解析フロー</strong>: カタログヘッダーを読み込む C コンパイラはマクロを無視・単純化し、<code>genbki.pl</code> は同じソースコードからメタデータを抽出して <code>.bki</code> ファイルや <code>_d.h</code> ヘッダーを生成する。</li>
+</ul></li><li><a href="wiki/src/include/fmgr.h.html" target="wiki-view">File: src/include/fmgr.h</a><span>制御フローとデータフロー</span><p>1. <strong>関数呼び出しの解決フェーズ</strong>:</p>
+<ul>
+<li>呼び出し側は事前に <code>fmgr_info(Oid, FmgrInfo *)</code> を呼び出し、システムカタログから関数の実体アドレス (<code>fn_addr</code>) や属性を取得して <code>FmgrInfo</code> を初期化する。</li>
+<p>2. <strong>引数の準備と実行フェーズ</strong>:</p>
+<li><code>LOCAL_FCINFO</code> マクロ等で <code>FunctionCallInfo</code> 領域を確保し、<code>InitFunctionCallInfoData</code> で初期化する。</li>
+<li><code>PG_GETARG_xxx</code> マクロ群により <code>fcinfo-&gt;args</code> から型安全に引数を取り出す（必要に応じて <code>PG_DETOAST_DATUM</code> でトーストデータを展開する）。</li>
+<li>関数本体は処理結果を <code>Datum</code> として返し、NULL の場合は <code>PG_RETURN_NULL()</code>（<code>isnull = true</code>）を設定する。</li>
+<li><code>FunctionCallInvoke(fcinfo)</code> マクロが <code>flinfo-&gt;fn_addr(fcinfo)</code> を経由して実関数を呼び出す。</li>
 </ul></li></ol>
   </section>
 </main><script>

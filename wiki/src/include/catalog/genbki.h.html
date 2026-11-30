@@ -1,0 +1,45 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>src/include/catalog/genbki.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/catalog/genbki.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/genbki.h.html&quot;}, '*');">src/include/catalog/genbki.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQL のシステムカタログヘッダーファイル（<a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_class.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/catalog/pg_class.h.html&quot;}, '*');"><code>pg_class.h</code></a> など）が C コンパイラでコンパイル可能であり、かつ <a class="wiki-source-link" href="../../../../source/src/backend/catalog/genbki.pl.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/genbki.pl.html&quot;}, '*');"><code>genbki.pl</code></a> スクリプトによってビルド時ブートストラップファイル（BKI ファイル）および関連ヘッダーにパースされるためのマクロ定義群を提供する。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/catalog</code> ディレクトリに属し、すべてのシステムカタログ定義の基盤となる宣言用ヘッダー。C コンパイラに対しては通常の構造体定義やダミーの外部変数として振る舞わせつつ、Perl スクリプトへのアノテーションとしての役割を二重に担う。</p>
+<h2>責務</h2>
+<ul>
+<li><strong>C構造体アライメントの調整</strong>: プラットフォーム依存（特に AIX）での型パディング問題に対応するため、構造体定義の開始と終了時にパッキング制御を行う。</li>
+<li><strong>カタログメタデータマクロの提供</strong>: <code>CATALOG()</code> や各属性修飾子（<a class="wiki-source-link" href="../../../../source/src/include/catalog/genbki.h.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/genbki.h.html&quot;}, '*');"><code>BKI_BOOTSTRAP</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/catalog/genbki.h.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/genbki.h.html&quot;}, '*');"><code>BKI_LOOKUP</code></a> 等）を C コンパイラ向けに空定義（または同等）として提供する。</li>
+<li><strong>インデックス・TOAST・外部キー宣言のプレースホルダー定義</strong>: <a class="wiki-source-link" href="../../../../source/src/backend/catalog/genbki.pl.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/genbki.pl.html&quot;}, '*');"><code>genbki.pl</code></a> が解釈する各種宣言を C 側が無視できるようにダミーの <a class="wiki-source-link" href="../../../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L54" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');"><code>extern</code></a> 宣言を与える。</li>
+<li><strong>クライアント露出ブロックの制御</strong>: バックエンド専用コードとクライアント共通コードの境界を <code>EXPOSE_TO_CLIENT_CODE</code> 等で制御する。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>本ファイルはコードの実体を持たず、すべてプリプロセッサマクロおよび C の型・変数定義インターフェースとして機能する。</p>
+<ul>
+<li><strong>データ構造のレイアウト</strong>: <a class="wiki-source-link" href="../../../../source/src/include/catalog/genbki.h.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/genbki.h.html&quot;}, '*');"><code>BEGIN_CATALOG_STRUCT</code></a> と <a class="wiki-source-link" href="../../../../source/src/include/catalog/genbki.h.html#L35" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/genbki.h.html&quot;}, '*');"><code>END_CATALOG_STRUCT</code></a> は、環境（AIX かつ <code>ALIGNOF_DOUBLE &lt; ALIGNOF_INT64_T</code>）に応じて <code>_Pragma(&quot;pack(push,4)&quot;)</code> と <code>_Pragma(&quot;pack(pop)&quot;)</code> に展開され、タプルのデフォーム規則に合わせた構造体配置を強制する。</li>
+<li><strong>ビルド時解析フロー</strong>: カタログヘッダーを読み込む C コンパイラはマクロを無視・単純化し、<a class="wiki-source-link" href="../../../../source/src/backend/catalog/genbki.pl.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/genbki.pl.html&quot;}, '*');"><code>genbki.pl</code></a> は同じソースコードからメタデータを抽出して <code>.bki</code> ファイルや <code>_d.h</code> ヘッダーを生成する。</li>
+</ul>
+<h2>直接依存</h2>
+<p>なし（純粋なヘッダーファイルであり、他のインクルードを持たない）。</p>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/genbki.pl.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/genbki.pl.html&quot;}, '*');"><code>src/backend/catalog/genbki.pl</code></a>: 本ヘッダー内のマクロや <code>CATALOG</code> 定義を解析して BKI ブートストラップファイルを生成するビルドスクリプト。</li>
+<li>各種カタログヘッダー (<a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_class.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/catalog/pg_class.h.html&quot;}, '*');"><code>src/include/catalog/pg_class.h</code></a> 等): <code>CATALOG()</code> や <code>BKI_*</code> マクロを使用するコンシューマファイル。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><strong>プラットフォーム固有の制約</strong>: AIX などにおける 64 ビット整数アライメントの差異を吸収するための <code>_Pragma</code> ハックが含まれている。</li>
+<li><strong>ダミー変数</strong>: <a class="wiki-source-link" href="../../../../source/src/include/catalog/genbki.h.html#L82" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/genbki.h.html&quot;}, '*');"><code>DECLARE_TOAST</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/catalog/genbki.h.html#L103" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/genbki.h.html&quot;}, '*');"><code>DECLARE_INDEX</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/catalog/genbki.h.html#L146" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/genbki.h.html&quot;}, '*');"><code>MAKE_SYSCACHE</code></a> などのマクロは、C コンパイラが構文エラーを起こさずにヘッダーを読み込めるよう、すべて <code>extern int no_such_variable</code> に展開される設計になっている。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

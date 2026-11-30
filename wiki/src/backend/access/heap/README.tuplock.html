@@ -1,0 +1,55 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>src/backend/access/heap/README.tuplock.md</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/README.tuplock.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/heap/README.tuplock.html&quot;}, '*');">src/backend/access/heap/README.tuplock</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLにおけるタプルレベルのロックメカニズム、MultiXactの仕組み、およびインプレース更新時の排他制御に関する設計ドキュメントです。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/backend/access/heap/</code> サブシステムの一部として、ヒープタプルに対する同時実行制御（Concurrency Control）のルールとデータ構造の定義を提供します。</p>
+<h2>責務</h2>
+<ul>
+<li>タプルヘッダー（XMAXおよびインフォマスク）を用いた軽量な1段階目のロック管理の定義</li>
+<li>標準ロックマネージャーを利用した飢餓防止のための2段階目の競合調停プロトコルの説明</li>
+<li>複数トランザクションによる同時ロックを表現する MultiXact の仕組みとライフサイクルの説明</li>
+<li>システムカタログ等のインプレース更新（Inplace Update）における特殊なロック要件の規定</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><code>XMAX</code>: ロックまたは更新を行ったトランザクションID（または<a class="wiki-source-link" href="../../../../../source/src/include/c.h.html#L752" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');">MultiXactId</a>）を保持する領域</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/c.h.html#L752" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>MultiXactId</code></a>: 複数のトランザクションが同時にタプルをロックしている状態を表現するための識別子</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/access/htup_details.h.html#L221" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/htup_details.h.html&quot;}, '*');"><code>HEAP_XMAX_LOCK_ONLY</code></a>: XMAXが更新ではなくロックのみに利用されていることを示すインフォマスクビット</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/access/htup_details.h.html#L325" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/htup_details.h.html&quot;}, '*');"><code>HEAP_KEYS_UPDATED</code></a>: キー列の変更や削除など、タプルキーに影響する操作が行われたことを示すインフォマスク2のビット</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li>タプルロック取得時、まず標準ロックマネージャー経由で <code>LockTuple()</code> を呼び出し、ウェイター間の順序制御と飢餓防止を行う。</li>
+<li>その後、タプルヘッダーの <code>XactLockTableWait()</code> または <code>MultiXactIdWait()</code> を介して待機し、完了後に自身のトランザクションIDをタプルのXMAXに設定する。</li>
+<li>解除時は <code>UnlockTuple()</code> を呼び出し、ロックマネージャーのロックを解放する。</li>
+<li>複数トランザクションが競合する場合は、XIDを <a class="wiki-source-link" href="../../../../../source/src/include/c.h.html#L752" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>MultiXactId</code></a> に昇格させ、<code>pg_multixact</code> に状態を永続化する。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li>ソースファイル内に直接のコード依存関係はありません（概念・プロトコルの解説ドキュメントです）。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/heap/heapam.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/heap/heapam.c.html&quot;}, '*');"><code>src/backend/access/heap/heapam.c</code></a>: ヒープアクセスメソッドの実装</li>
+<li><code>src/backend/storage/lmgr/</code>: 標準ロックマネージャー</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/access/transam/multixact.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/access/transam/multixact.c.html&quot;}, '*');"><code>src/backend/access/transam/multixact.c</code></a>: MultiXact の管理モジュール</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>本ファイルはソースコードではなく設計解説文書です。タプルロックの競合解決ルールやinfomaskのビット割り当てを理解するためのリファレンスとして機能します。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>
