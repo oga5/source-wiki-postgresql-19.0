@@ -39,6 +39,7 @@ html, body { height: 100%; margin: 0; font-family: sans-serif; color: var(--colo
 .viewer { --tree-width: 320px; display: grid; grid-template-columns: var(--tree-width) 6px 1fr; height: 100vh; }
 .overview-viewer { --tree-width: 320px; display: grid; grid-template-columns: var(--tree-width) 6px 1fr; height: 100vh; }
 .mobile-nav-toggle, .mobile-nav-close, .mobile-pane-toggle { display: none; }
+.overview-mobile-nav-toggle, .overview-mobile-nav-close, .overview-mobile-nav-backdrop { display: none; }
 .theme-toggle { width: 100%; margin: 0 0 14px; padding: 6px 8px; color: var(--color-text); background: var(--color-background); border: 1px solid var(--color-border); border-radius: 4px; cursor: pointer; text-align: left; }
 .theme-toggle:hover { background: var(--color-surface-hover); }
 .theme-toggle:focus-visible { outline: 2px solid var(--color-link); outline-offset: 2px; }
@@ -162,10 +163,59 @@ code, pre { font-family: ui-monospace, monospace; } pre { overflow: auto; }
   .source-header { padding: 8px; }
   .code-line { grid-template-columns: 3.8em 1fr; }
   .line-no { padding-right: 8px; }
-  .overview-viewer { display: block; height: 100vh; }
+  .overview-viewer { display: block; box-sizing: border-box; height: 100vh; padding-top: 44px; }
   .overview-viewer .splitter { display: none; }
-  .overview-tree-pane { position: fixed; z-index: 15; top: 8px; right: 8px; width: auto; padding: 0; overflow: visible; background: transparent; }
-  .overview-tree-pane > :not(.theme-toggle) { display: none; }
-  .overview-tree-pane .theme-toggle { width: auto; margin: 0; text-align: center; }
-  .overview-viewer #wiki-view { height: 100vh; }
+  .overview-mobile-nav-toggle {
+    display: block;
+    position: fixed;
+    z-index: 22;
+    top: 8px;
+    left: 8px;
+    min-height: 32px;
+    padding: 6px 12px;
+    color: var(--color-text);
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    font: inherit;
+    cursor: pointer;
+  }
+  .overview-mobile-nav-toggle:focus-visible, .overview-mobile-nav-close:focus-visible, .overview-mobile-nav-backdrop:focus-visible { outline: 2px solid var(--color-link); outline-offset: 2px; }
+  .overview-mobile-nav-backdrop {
+    position: fixed;
+    z-index: 20;
+    inset: 0;
+    padding: 0;
+    border: 0;
+    background: rgba(0, 0, 0, 0.45);
+  }
+  .overview-viewer.mobile-nav-open .overview-mobile-nav-backdrop { display: block; }
+  .overview-tree-pane {
+    position: fixed;
+    z-index: 21;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    box-sizing: border-box;
+    width: min(86vw, 340px);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 150ms ease, visibility 0s linear 150ms;
+    border-right: 1px solid var(--color-border);
+  }
+  .overview-viewer.mobile-nav-open .overview-tree-pane { transform: translateX(0); visibility: visible; transition-delay: 0s; }
+  .overview-mobile-nav-close {
+    display: block;
+    width: 100%;
+    margin: 0 0 14px;
+    padding: 6px 8px;
+    color: var(--color-text);
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .overview-viewer #wiki-view { height: calc(100vh - 44px); }
 }

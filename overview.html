@@ -1,7 +1,10 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="12"><title>postgresql-19.0</title><script src="theme.js"></script><link rel="stylesheet" href="styles.css"></head><body>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>postgresql-19.0</title><script src="theme.js"></script><link rel="stylesheet" href="styles.css"></head><body>
 <main class="overview-viewer">
-  <nav class="tree-pane overview-tree-pane">
+  <button class="overview-mobile-nav-toggle" type="button" aria-controls="overview-tree-pane" aria-expanded="false">Menu</button>
+  <button class="overview-mobile-nav-backdrop" type="button" aria-label="Close navigation menu"></button>
+  <nav class="tree-pane overview-tree-pane" id="overview-tree-pane" aria-label="Project navigation">
+    <button class="overview-mobile-nav-close" type="button">Close</button>
     <h1>postgresql-19.0</h1>
     <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" aria-pressed="false">Light theme</button>
     <section class="nav-section overview-nav">
@@ -24,6 +27,27 @@
 <script>
 (function() {
   const viewer = document.querySelector('.overview-viewer');
+  const navPane = document.querySelector('.overview-tree-pane');
+  const navToggle = document.querySelector('.overview-mobile-nav-toggle');
+  const navClose = document.querySelector('.overview-mobile-nav-close');
+  const navBackdrop = document.querySelector('.overview-mobile-nav-backdrop');
+  function setMobileNavOpen(isOpen) {
+    viewer.classList.toggle('mobile-nav-open', isOpen);
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+    if (isOpen) navClose.focus();
+    else navToggle.focus();
+  }
+  navToggle.addEventListener('click', () => setMobileNavOpen(true));
+  navClose.addEventListener('click', () => setMobileNavOpen(false));
+  navBackdrop.addEventListener('click', () => setMobileNavOpen(false));
+  navPane.addEventListener('click', (event) => {
+    if (event.target.closest('a')) setMobileNavOpen(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && viewer.classList.contains('mobile-nav-open')) {
+      setMobileNavOpen(false);
+    }
+  });
   function clamp(value, min, max) {
     if (max < min) return min;
     return Math.min(Math.max(value, min), max);
