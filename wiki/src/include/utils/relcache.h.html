@@ -1,0 +1,69 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/utils/relcache.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/utils/relcache.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/relcache.h.html&quot;}, '*');">src/include/utils/relcache.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLのリレーション記述子キャッシュ（リレーションキャッシュ、通称relcache）を管理するための公開インターフェースを定義するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<ul>
+<li><code>src/include/utils</code> サブシステムにおいて、データベースのテーブル、インデックス、ビューなどのスキーマメタデータをメモリ上に効率的に保持・提供する構造体と関数群を公開します。</li>
+<li>実体処理を行うバックエンド側の実装ファイル <a class="wiki-source-link" href="../../../../source/src/backend/utils/cache/relcache.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/cache/relcache.c.html&quot;}, '*');"><code>src/backend/utils/cache/relcache.c</code></a> と対をなします。</li>
+</ul>
+<h2>責務</h2>
+<ul>
+<li>リレーション構造体（<code>Relation</code> および <code>RelationPtr</code>）の型定義と公開。</li>
+<li>リレーションのオープン・クローズ、およびID検索を行うAPIの宣言。</li>
+<li>インデックス情報、外部キー、制約、属性ビットマップなどの付加的キャッシュ情報を取得する関数の提供。</li>
+<li>バックエンド起動時の初期化フェーズ関数およびキャッシュ無効化・フラッシュ機構の提供。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><code>struct RelationData *Relation</code>: リレーション記述子の不透明（または前方宣言された）ポインタ型。</li>
+<li><code>RelationIdGetRelation</code>: 指定されたOIDのリレーション記述子を取得・オープンする関数。</li>
+<li><code>RelationClose</code>: オープンしたリレーション記述子をクローズする関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/relcache.h.html#L67" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__relcache_h__IndexAttrBitmapKind.html&quot;}, '*');"><code>IndexAttrBitmapKind</code></a>: インデックス属性のどの列セット（主キー、一意キーなど）を取得するかを指定する列挙型。</li>
+<li><code>RelationCacheInitialize</code> 関連フェーズ: バックエンド起動時のリレーションキャッシュ初期化関数群。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li>クエリ処理やExecutorは <code>RelationIdGetRelation(relationId)</code> を呼び出してキャッシュから <code>Relation</code> 構造体を取得します。</li>
+<li>キャッシュに存在しない場合や無効化されている場合、<a class="wiki-source-link" href="../../../../source/src/backend/utils/cache/relcache.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/cache/relcache.c.html&quot;}, '*');"><code>relcache.c</code></a> がカタログ（<code>pg_class</code> や <a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_attribute.h.html#L1" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_attribute.h.html&quot;}, '*');"><code>pg_attribute</code></a> など）からメタデータを読み込み、<code>Relation</code> 構造体を構築します。</li>
+<li>処理終了後は <code>RelationClose(relation)</code> を呼び出して参照カウントをデクリメントします。</li>
+<li>DDL実行時やインヴァリデーションメッセージ受信時は、<a class="wiki-source-link" href="../../../../source/src/backend/utils/cache/relcache.c.html#L2985" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__relcache_c__RelationCacheInvalidateEntry.html&quot;}, '*');"><code>RelationCacheInvalidateEntry</code></a> や <a class="wiki-source-link" href="../../../../source/src/backend/utils/cache/relcache.c.html#L2940" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__relcache_c__RelationForgetRelation.html&quot;}, '*');"><code>RelationForgetRelation</code></a> を通じてキャッシュのエントリが破棄・再構築されます。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>access/tupdesc.h</code></li>
+<li><code>common/relpath.h</code></li>
+<li><code>nodes/bitmapset.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/cache/relcache.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/cache/relcache.c.html&quot;}, '*');"><code>src/backend/utils/cache/relcache.c</code></a>: リレーションキャッシュの実装本体。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/rel.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/rel.h.html&quot;}, '*');"><code>src/include/utils/rel.h</code></a>: リレーション記述子の内部フィールド定義などを扱う関連ヘッダー。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/syscache.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/syscache.h.html&quot;}, '*');"><code>src/include/utils/syscache.h</code></a>: システムカタログキャッシュを提供する協調モジュール。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>ヘッダー内の関数群はバックエンドのコアコンポーネントであり、直接的なSQL実行やプランナ、エクゼキューターから多用されます。</li>
+<li><code>pg_internal.init</code> （<a class="wiki-source-link" href="../../../../source/src/include/utils/relcache.h.html#L25" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/relcache.h.html&quot;}, '*');"><code>RELCACHE_INIT_FILENAME</code></a>）は、起動時間を短縮するためにブートストラップ時のリレーション定義を保存・再利用するために使われます。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__utils__relcache_h__Relation.html" target="wiki-view"><code>Relation</code></a></li>
+<li><a href="../../../symbols/src__include__utils__relcache_h__RelationPtr.html" target="wiki-view"><code>RelationPtr</code></a></li>
+<li><a href="../../../symbols/src__include__utils__relcache_h__AssertCouldGetRelation.html" target="wiki-view"><code>AssertCouldGetRelation</code></a></li>
+<li><a href="../../../symbols/src__include__utils__relcache_h__IndexAttrBitmapKind.html" target="wiki-view"><code>IndexAttrBitmapKind</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/access/attnum.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/access/attnum.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/attnum.h.html&quot;}, '*');">src/include/access/attnum.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLのテーブル列（属性）番号を表現するデータ型 <code>AttrNumber</code> と、その検証・変換を行うためのインラインマクロ群を定義するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/access</code> サブシステムのなかで、タプル構造やリレーション定義の基礎となる列識別子（アトリビュート番号）のプリミティブな表現を提供します。システム属性（負の番号）やユーザー定義属性（正の番号）を識別する共通の基盤として機能します。</p>
+<h2>責務</h2>
+<ul>
+<li>属性番号の型定義 (<code>AttrNumber</code>) と有効範囲の境界値（<a class="wiki-source-link" href="../../../../source/src/include/access/attnum.h.html#L23" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/attnum.h.html&quot;}, '*');"><code>InvalidAttrNumber</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/access/attnum.h.html#L24" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/attnum.h.html&quot;}, '*');"><code>MaxAttrNumber</code></a>）の定義。</li>
+<li>属性番号が有効か、またはユーザー定義属性であるかを判定する真偽値マクロの提供。</li>
+<li>属性番号と 0 基点の物理オフセット間の相互変換（<a class="wiki-source-link" href="../../../../source/src/include/access/attnum.h.html#L51" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/attnum.h.html&quot;}, '*');"><code>AttrNumberGetAttrOffset</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/access/attnum.h.html#L61" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/attnum.h.html&quot;}, '*');"><code>AttrOffsetGetAttrNumber</code></a>）。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><code>AttrNumber</code>: 属性番号を表す <code>int16</code> 型の <a class="wiki-source-link" href="../../../../source/src/include/nodes/nodes.h.html#L1" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__nodes_h__typedef.html&quot;}, '*');">typedef</a>。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/attnum.h.html#L23" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/attnum.h.html&quot;}, '*');"><code>InvalidAttrNumber</code></a>: 無効な属性番号を表す定数（<code>0</code>）。</li>
+<li><code>AttributeNumberIsValid(attributeNumber)</code>: 与えられた属性番号が有効（非ゼロ）か判定するマクロ。</li>
+<li><code>AttrNumberIsForUserDefinedAttr(attributeNumber)</code>: ユーザー定義属性（正の値）か判定するマクロ。</li>
+<li><code>AttrNumberGetAttrOffset(attNum)</code> / <code>AttrOffsetGetAttrNumber(attributeOffset)</code>: 属性番号とオフセット間の相互変換マクロ。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>本ファイルはコードの実体（関数）を持たず、マクロと型定義のみを提供します。 1. <strong>検証フロー</strong>: <code>AttributeNumberIsValid()</code> や <code>AttrNumberIsForUserDefinedAttr()</code> により、カタログ操作やタプル走査時に列番号の正当性を確認します。 2. <strong>変換フロー</strong>: <code>AttrNumberGetAttrOffset()</code> により、1基点のユーザー定義属性番号を内部配列用の 0 基点オフセットに変換します（内部で <a class="wiki-source-link" href="../../../../source/src/include/c.h.html#L950" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>AssertMacro</code></a> による範囲検証を含みます）。</p>
+<h2>直接依存</h2>
+<p>直接の <code>#include</code> 依存関係はありません。</p>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/sysattr.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/sysattr.h.html&quot;}, '*');"><code>src/include/access/sysattr.h</code></a>: システム属性（<code>SelfItemPtrAttributeNumber</code> など負の属性番号）の定義。本ファイルの型や検証マクロを利用します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/htup.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/htup.h.html&quot;}, '*');"><code>src/include/access/htup.h</code></a>: ヒープタプル構造体における属性の扱いに関連します。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>ユーザー定義属性番号は <code>1</code> から開始します。システム属性は負の値をとるため、<a class="wiki-source-link" href="../../../../source/src/include/access/attnum.h.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/attnum.h.html&quot;}, '*');"><code>AttrNumberIsForUserDefinedAttr</code></a> は負のシステム属性を弾く点に注意してください。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__access__attnum_h__AttrNumber.html" target="wiki-view"><code>AttrNumber</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>
