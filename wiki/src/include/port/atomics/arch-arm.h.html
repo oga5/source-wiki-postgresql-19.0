@@ -1,0 +1,45 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/port/atomics/arch-arm.h.md</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/include/port/atomics/arch-arm.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/atomics/arch-arm.h.html&quot;}, '*');">src/include/port/atomics/arch-arm.h</a></h1>
+<h2>概要</h2>
+<p><a class="wiki-source-link" href="../../../../../source/src/include/port/atomics/arch-arm.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/atomics/arch-arm.h.html&quot;}, '*');"><code>src/include/port/atomics/arch-arm.h</code></a> は、ARMアーキテクチャに特化したアトミック操作の制約と機能フラグを定義するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/port/atomics</code> サブシステムの一部として機能し、コンパイルターゲットがARMの場合におけるアトミック演算の挙動（特に32ビットと64ビットの差異）を調整します。単体でのインクルードは禁止されており、上位の <a class="wiki-source-link" href="../../../../../source/src/include/port/atomics.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/atomics.h.html&quot;}, '*');"><code>atomics.h</code></a> を経由して読み込まれます。</p>
+<h2>責務</h2>
+<ul>
+<li>ARM32環境において、低速なカーネルフォールバックに依存する64ビットアトミック操作を無効化する。</li>
+<li>ARM64（ARMv8以降）環境において、8バイト単一コピーアトミック性（single-copy atomicity）のサポートを宣言する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/port/atomics/arch-arm.h.html#L25" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/atomics/arch-arm.h.html&quot;}, '*');"><code>PG_DISABLE_64_BIT_ATOMICS</code></a>: ARM32環境において64ビットアトミック操作を無効化するためのマクロ。</li>
+<li><code>PG_HAVE_8BYTE_SINGLE_COPY_ATOMICITY</code>: ARM64環境において、アライメントされた8バイトの読み書きがアトミックであることを示すマクロ。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>本ファイルには実行コードや関数は含まれていません。コンパイル時のプリプロセッサ条件分岐（<code>__aarch64__</code> の有無）によって環境を判定し、アトミック操作に関するコンパイル時フラグ（マクロ）を切替えて上位の共通処理へ提供します。</p>
+<h2>直接依存</h2>
+<ul>
+<li>ソースコード内に直接のインクルード文はありません。</li>
+<li>前提条件として、インクルードガード用マクロ <a class="wiki-source-link" href="../../../../../source/src/include/port/atomics.h.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/atomics.h.html&quot;}, '*');"><code>INSIDE_ATOMICS_H</code></a> が定義されている必要があります。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/port/atomics/generic.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/atomics/generic.h.html&quot;}, '*');"><code>src/include/port/atomics/generic.h</code></a>: 本ファイルなどのアーキテクチャ別定義を取り込み、汎用的なアトミック操作インターフェースを構築する上位ファイル。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>本ファイルはインクルードガードを持たず、<code>#error</code> によって直接インクルードを弾く構造になっています。必ず <a class="wiki-source-link" href="../../../../../source/src/include/port/atomics.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/atomics.h.html&quot;}, '*');"><code>atomics.h</code></a> 経由で読み込んでください。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

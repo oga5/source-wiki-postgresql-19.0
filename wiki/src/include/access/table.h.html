@@ -1,0 +1,55 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/access/table.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/access/table.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/table.h.html&quot;}, '*');">src/include/access/table.h</a></h1>
+<h2>概要</h2>
+<p><a class="wiki-source-link" href="../../../../source/src/include/access/table.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/table.h.html&quot;}, '*');"><code>src/include/access/table.h</code></a> は、PostgreSQLのテーブルアクセスにおける汎用的なインターフェースを定義するヘッダーファイルです。インデックスなどの他のリレーション種別とは異なり、実データを持つテーブルやそれに類するオブジェクトのオープン・クローズ処理を抽象化します。</p>
+<h2>モジュール内での役割</h2>
+<ul>
+<li><code>src/include/access</code> モジュールの一部として、テーブルリレーションのライフサイクル管理の基礎を提供します。</li>
+<li>ペアとなる実装ファイル <a class="wiki-source-link" href="../../../../source/src/backend/access/table/table.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/access/table/table.c.html&quot;}, '*');"><code>src/backend/access/table/table.c</code></a> の公開ヘッダーとして機能し、呼び出し元がリレーションを安全にテーブルとして扱えるようにします。</li>
+</ul>
+<h2>責務</h2>
+<ul>
+<li>OIDやRangeVar（範囲変数）を指定してテーブルリレーションを開く関数の宣言。</li>
+<li>指定されたリレーションがテーブルとして扱える有効な種別（リレーション、ビュー、パーティションテーブルなど）であるかの検証を伴うオープン処理の提供。</li>
+<li>開いたテーブルリレーションのクローズおよびロック解放処理の提供。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/access/table/table.c.html#L39" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__table__table_c__table_open.html&quot;}, '*');"><code>table_open</code></a>: OIDとロックモードを指定してテーブルリレーションを開き、非テーブルの場合はエラーを発生させます。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/access/table/table.c.html#L59" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__table__table_c__try_table_open.html&quot;}, '*');"><code>try_table_open</code></a>: <a class="wiki-source-link" href="../../../../source/src/backend/access/table/table.c.html#L39" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__table__table_c__table_open.html&quot;}, '*');"><code>table_open</code></a> と同様ですが、存在しない場合にエラーとせず <code>NULL</code> を返します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/access/table/table.c.html#L82" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__table__table_c__table_openrv.html&quot;}, '*');"><code>table_openrv</code></a>: RangeVar構造体から名前解決を行ってテーブルを開きます。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/access/table/table.c.html#L102" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__table__table_c__table_openrv_extended.html&quot;}, '*');"><code>table_openrv_extended</code></a>: 存在しない場合の許容フラグ (<code>missing_ok</code>) を指定できる拡張版のオープン関数です。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/access/table/table.c.html#L125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__table__table_c__table_close.html&quot;}, '*');"><code>table_close</code></a>: テーブルリレーションを閉じ、必要に応じてロックを解放します。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>1. 呼び出し元が <a class="wiki-source-link" href="../../../../source/src/backend/access/table/table.c.html#L39" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__table__table_c__table_open.html&quot;}, '*');"><code>table_open</code></a> や <a class="wiki-source-link" href="../../../../source/src/backend/access/table/table.c.html#L82" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__table__table_c__table_openrv.html&quot;}, '*');"><code>table_openrv</code></a> などの関数を呼び出します。 2. ヘッダーで宣言された関数群は、裏側の <a class="wiki-source-link" href="../../../../source/src/backend/access/table/table.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/access/table/table.c.html&quot;}, '*');"><code>src/backend/access/table/table.c</code></a> 内で一般的な <a class="wiki-source-link" href="../../../../source/src/backend/access/common/relation.c.html#L47" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__relation_c__relation_open.html&quot;}, '*');"><code>relation_open</code></a> 系統の関数を呼び出してリレーションキャッシュから <code>Relation</code> 構造体を取得します。 3. 取得した <code>Relation</code> に対して <a class="wiki-source-link" href="../../../../source/src/backend/access/table/table.c.html#L138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__table__table_c__validate_relation_as_table.html&quot;}, '*');"><code>validate_relation_as_table</code></a> が内部で実行され、<code>relkind</code> がテーブル系（通常のテーブル、ビュー、シーケンス、外部テーブルなど）であるか検証されます。 4. 検証を通過した <code>Relation</code> ポインタが呼び出し元に返され、クローズ時には <a class="wiki-source-link" href="../../../../source/src/backend/access/table/table.c.html#L125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__table__table_c__table_close.html&quot;}, '*');"><code>table_close</code></a> を経由して <a class="wiki-source-link" href="../../../../source/src/backend/access/common/relation.c.html#L205" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__relation_c__relation_close.html&quot;}, '*');"><code>relation_close</code></a> が呼ばれます。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>nodes/primnodes.h</code>: <code>RangeVar</code> などのノード定義を利用するためにインクルードします。</li>
+<li><code>storage/lockdefs.h</code>: <code>LOCKMODE</code> 定義を利用します。</li>
+<li><code>utils/relcache.h</code>: リレーションキャッシュを表す <code>Relation</code> 型の定義を利用します。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/access/table/table.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/access/table/table.c.html&quot;}, '*');"><code>src/backend/access/table/table.c</code></a>: 本ヘッダーで宣言されている関数の実際のロジックを実装するペアファイルです。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tableam.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/tableam.h.html&quot;}, '*');"><code>src/include/access/tableam.h</code></a>: テーブルアクセス方法（AM）の低水準インターフェースを定義する関連ファイルです。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>本ファイルはテーブル特有のオープン・クローズのラッパーを提供しているため、インデックス操作 (<a class="wiki-source-link" href="../../../../source/src/backend/access/index/indexam.c.html#L133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__index__indexam_c__index_open.html&quot;}, '*');"><code>index_open</code></a> 等) と混同しないよう注意してください。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/access/table/table.c.html#L138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__table__table_c__validate_relation_as_table.html&quot;}, '*');"><code>validate_relation_as_table</code></a> による型チェックは、クエリ実行時やユーティリティ処理で不正なリレーション種別が渡るのを防ぐ重要なガードとなっています。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

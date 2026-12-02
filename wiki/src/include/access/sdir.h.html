@@ -1,0 +1,49 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/access/sdir.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/access/sdir.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/sdir.h.html&quot;}, '*');">src/include/access/sdir.h</a></h1>
+<h2>概要</h2>
+<p><a class="wiki-source-link" href="../../../../source/src/include/access/sdir.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/sdir.h.html&quot;}, '*');"><code>src/include/access/sdir.h</code></a> は、PostgreSQLにおけるテーブルおよびインデックスのスキャン方向（<a class="wiki-source-link" href="../../../../source/src/include/nodes/plannodes.h.html#L536" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__Scan.html&quot;}, '*');">Scan</a> Direction）を定義するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/access</code> モジュール群の一部として、アクセスメソッド（Heap、B-treeなど）やエグゼキューターが共通して依存するスキャン方向のプリミティブを提供します。他のアクセスメソッド関連ヘッダー（例: <a class="wiki-source-link" href="../../../../source/src/include/access/relscan.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/relscan.h.html&quot;}, '*');"><code>relscan.h</code></a> など）から利用されます。</p>
+<h2>責務</h2>
+<ul>
+<li>スキャン方向を表す列挙型 <code>ScanDirection</code> の定義。</li>
+<li>スキャン方向の妥当性検証マクロの提供。</li>
+<li>スキャン方向同士を組み合わせる演算や、特定の方向判定を行うインライン的マクロの提供。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><code>ScanDirection</code>: スキャン方向を表す列挙型。<code>BackwardScanDirection</code> (-1)、<code>NoMovementScanDirection</code> (0)、<code>ForwardScanDirection</code> (1) を定義。</li>
+<li><code>ScanDirectionCombine(a, b)</code>: 2つのスキャン方向の積を計算し、方向の合成効果を算出するマクロ。</li>
+<li><code>ScanDirectionIsValid(direction)</code>: 指定された方向が有効範囲内か判定するマクロ。</li>
+<li><code>ScanDirectionIsBackward(direction)</code> / <code>ScanDirectionIsForward(direction)</code> / <code>ScanDirectionIsNoMovement(direction)</code>: それぞれ特定の移動方向を判定するマクロ。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>本ファイルは型定義とマクロのみを提供するため、単体での制御フローやデータフローは持ちません。エグゼキューターや各種アクセスメソッドの走査ルーチンがこれらを参照し、タプルを順方向・逆方向にフェッチする際の条件分岐や状態管理に使用します。</p>
+<h2>直接依存</h2>
+<p>直接の <code>#include</code> 依存関係はありません。</p>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/relscan.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/relscan.h.html&quot;}, '*');"><code>src/include/access/relscan.h</code></a>: スキャン状態を管理する構造体の中で <code>ScanDirection</code> 型を利用する関連コード。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><code>ForwardScanDirection</code> を <code>+1</code>、<code>BackwardScanDirection</code> を <code>-1</code> に固定しているため、<a class="wiki-source-link" href="../../../../source/src/include/access/sdir.h.html#L36" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/sdir.h.html&quot;}, '*');"><code>ScanDirectionCombine</code></a> などの数学的なトリック（符号反転や一致判定）が成り立っています。値を変更する際は注意が必要です。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__access__sdir_h__ScanDirection.html" target="wiki-view"><code>ScanDirection</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

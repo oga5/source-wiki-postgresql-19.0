@@ -1,0 +1,53 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/utils/snapshot.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/utils/snapshot.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/snapshot.h.html&quot;}, '*');">src/include/utils/snapshot.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLにおけるトランザクションの可視性（Visibility）判定を制御するための、スナップショット構造体と関連型を定義するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/utils</code> モジュールの一部として、トランザクションマネージャーやストレージエンジンが参照する共通のデータ型を提供します。近隣の <a class="wiki-source-link" href="../../../../source/src/include/utils/snapmgr.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/snapmgr.h.html&quot;}, '*');"><code>snapmgr.h</code></a> などのスナップショット管理機能に対して、データ構造の基盤を定義しています。</p>
+<h2>責務</h2>
+<ul>
+<li>通常のMVCCから特殊なセマンティクス（<code>SNAPSHOT_SELF</code>, <code>SNAPSHOT_ANY</code>, <code>SNAPSHOT_DIRTY</code> 等）までを表現する <a class="wiki-source-link" href="../../../../source/src/include/utils/snapshot.h.html#L31" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__snapshot_h__SnapshotType.html&quot;}, '*');"><code>SnapshotType</code></a> 列挙型の定義。</li>
+<li>スナップショットの有効範囲やトランザクションIDの境界を保持する <a class="wiki-source-link" href="../../../../source/src/include/utils/snapshot.h.html#L138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__snapshot_h__SnapshotData.html&quot;}, '*');"><code>SnapshotData</code></a> 構造体および <code>Snapshot</code> エイリアスの提供。</li>
+<li>スナップショット管理用ヒープのためのリンクノード構造の統合。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/snapshot.h.html#L31" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__snapshot_h__SnapshotType.html&quot;}, '*');"><code>SnapshotType</code></a>: スナップショットの動作や可視性ルールを分類する列挙型。</li>
+<li><code>Snapshot</code>: <code>struct SnapshotData *</code> のポインタ型エイリアス。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/snapshot.h.html#L138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__snapshot_h__SnapshotData.html&quot;}, '*');"><code>SnapshotData</code></a>: トランザクションIDの範囲（<code>xmin</code>, <code>xmax</code>）、実行中トランザクション配列、参照カウンタなどを保持する中核構造体。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>本ファイルは型定義のみを提供するヘッダーであるため、直接的な制御フローは持ちません。データフローとしては、<a class="wiki-source-link" href="../../../../source/src/include/utils/snapmgr.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/snapmgr.h.html&quot;}, '*');"><code>snapmgr.h</code></a> 等で生成・管理された <a class="wiki-source-link" href="../../../../source/src/include/utils/snapshot.h.html#L138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__snapshot_h__SnapshotData.html&quot;}, '*');"><code>SnapshotData</code></a> インスタンスが、タプル可視性ルーチン（例: <a class="wiki-source-link" href="../../../../source/src/backend/access/heap/heapam_visibility.c.html#L938" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_visibility_c__HeapTupleSatisfiesMVCC.html&quot;}, '*');"><code>HeapTupleSatisfiesMVCC</code></a> や <a class="wiki-source-link" href="../../../../source/src/backend/access/heap/heapam_visibility.c.html#L758" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_visibility_c__HeapTupleSatisfiesDirty.html&quot;}, '*');"><code>HeapTupleSatisfiesDirty</code></a>）へ渡され、行の可視性判定の入力および出力（<code>SNAPSHOT_DIRTY</code> の場合の追加情報）として利用されます。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>lib/pairingheap.h</code>: 登録済みスナップショットの管理用ヒープ構造で使用。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/snapmgr.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/snapmgr.h.html&quot;}, '*');"><code>src/include/utils/snapmgr.h</code></a>: スナップショットの取得・スタック管理・ライフサイクルを担う関連ヘッダー。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/snapshot.h.html#L138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__snapshot_h__SnapshotData.html&quot;}, '*');"><code>SnapshotData</code></a> は複数の異なるスナップショット種別で共用されているため、将来的なリファクタリングで <code>NodeTag</code> による分離が検討されています。</li>
+<li>各 <a class="wiki-source-link" href="../../../../source/src/include/utils/snapshot.h.html#L31" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__snapshot_h__SnapshotType.html&quot;}, '*');"><code>SnapshotType</code></a> のコメントには、どのトランザクションの状態が可視とみなされるかの厳密な定義が記載されているため、可視性ルールの理解に最適です。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__utils__snapshot_h__SnapshotType.html" target="wiki-view"><code>SnapshotType</code></a></li>
+<li><a href="../../../symbols/src__include__utils__snapshot_h__Snapshot.html" target="wiki-view"><code>Snapshot</code></a></li>
+<li><a href="../../../symbols/src__include__utils__snapshot_h__SnapshotData.html" target="wiki-view"><code>SnapshotData</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

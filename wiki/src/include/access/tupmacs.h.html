@@ -1,0 +1,101 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/access/tupmacs.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/access/tupmacs.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/tupmacs.h.html&quot;}, '*');">src/include/access/tupmacs.h</a></h1>
+<h2>概要</h2>
+<p><a class="wiki-source-link" href="../../../../source/src/include/access/tupmacs.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/tupmacs.h.html&quot;}, '*');"><code>src/include/access/tupmacs.h</code></a> は、PostgreSQLのインデックス・タプルおよびヒープ・タプルの両方で共有される、属性のデフォーム、アライメント、およびNULL値ビットマップ操作のための低水準インライン関数とマクロ群を定義するヘッダーファイルです。可変長データ（TOAST / <a class="wiki-source-link" href="../../../../source/src/include/c.h.html#L781" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__c_h__varlena.html&quot;}, '*');">varlena</a>）や固定長データ（byval）へのアクセス、オフセット計算、オーバーフローチェックを集約しています。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/access</code> サブシステムのインライン・低水準レイヤーに位置し、<a class="wiki-source-link" href="../../../../source/src/include/access/htup.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/htup.h.html&quot;}, '*');"><code>htup.h</code></a> や <a class="wiki-source-link" href="../../../../source/src/include/access/itup.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/itup.h.html&quot;}, '*');"><code>itup.h</code></a>、その他タプル構造を解釈・構築するコード（タプル変形処理など）から直接インクルードされて使用されます。型定義やカタログ情報（<a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_attribute.h.html#L206" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__catalog__pg_attribute_h__Form_pg_attribute.html&quot;}, '*');"><code>Form_pg_attribute</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/access/tupdesc.h.html#L69" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tupdesc_h__CompactAttribute.html&quot;}, '*');"><code>CompactAttribute</code></a> 等）と実際のタプルバイナリデータをつなぐ計算ロジックを提供します。</p>
+<h2>責務</h2>
+<ul>
+<li><strong>NULL値管理</strong>: タプルのNULLビットマップから特定属性のNULL判定、およびビットマップ全体の論理配列への高速一括変換。</li>
+<li><strong>データ抽出と格納（Fetch / Store）</strong>: <code>attlen</code> と <code>attbyval</code> に基づく <code>Datum</code> 値の型安全な読み出し・書き込み。</li>
+<li><strong>アライメント計算</strong>: 物理的なオフセットおよびポインタに対する、型固有のアライメント（CHAR, SHORT, INT, DOUBLE 等）および可変長短縮形（Short Varlena）のハンドリング。</li>
+<li><strong>データ長加算</strong>: 属性長の安全な加算およびオーバーフロー検出。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<h3>NULL管理・ビットマップ操作</h3>
+<ul>
+<li><strong><a class="wiki-source-link" href="../../../../source/src/include/access/tupmacs.h.html#L28" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tupmacs_h__att_isnull.html&quot;}, '*');"><code>att_isnull</code></a></strong></li>
+<li><strong>定義</strong>: 行 28 (static <a class="wiki-source-link" href="../../../../source/src/include/c.h.html#L116" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');">inline</a> bool)</li>
+<li><strong>貢献</strong>: 指定された属性番号（<code>ATT</code>）がタプルのNULLビットマップ上でNULLかどうかを判定します（ビット0がNULL、1が非NULL）。</li>
+<li><strong><a class="wiki-source-link" href="../../../../source/src/include/access/tupmacs.h.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tupmacs_h__populate_isnull_array.html&quot;}, '*');"><code>populate_isnull_array</code></a></strong></li>
+<li><strong>定義</strong>: 行 43 (static <a class="wiki-source-link" href="../../../../source/src/include/c.h.html#L116" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');">inline</a> void)</li>
+<li><strong>貢献</strong>: 1バイト単位の反転NULLビットマップから <code>bool *isnull</code> 配列へ8要素ずつ効率的に一括変換します。32ビットのビット拡散マルチプライヤー（<a class="wiki-source-link" href="../../../../source/src/include/access/tupmacs.h.html#L59" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/tupmacs.h.html&quot;}, '*');"><code>SPREAD_BITS_MULTIPLIER_32</code></a>）を利用して最適化されています。</li>
+<li><strong><a class="wiki-source-link" href="../../../../source/src/include/access/tupmacs.h.html#L244" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tupmacs_h__first_null_attr.html&quot;}, '*');"><code>first_null_attr</code></a></strong></li>
+<li><strong>定義</strong>: 行 244 (static <a class="wiki-source-link" href="../../../../source/src/include/c.h.html#L116" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');">inline</a> int)</li>
+<li><strong>貢献</strong>: NULLビットマップをスキャンし、最初に出現するNULL属性の0-based属性番号を返します。右端の1ビットの位置を求めるビット演算ルーチンを活用します。</li>
+</ul>
+<h3>データ抽出・格納</h3>
+<ul>
+<li><strong><a class="wiki-source-link" href="../../../../source/src/include/access/tupmacs.h.html#L108" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tupmacs_h__fetch_att.html&quot;}, '*');"><code>fetch_att</code></a></strong></li>
+<li><strong>定義</strong>: 行 108 (static <a class="wiki-source-link" href="../../../../source/src/include/c.h.html#L116" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');">inline</a> Datum)</li>
+<li><strong>貢献</strong>: <code>attbyval</code> と <code>attlen</code> に従ってタプルデータポインタから値を抽出し、<code>Datum</code> 形式に拡張して返します。サポート外の長さに遭遇した場合はエラーを出力します。</li>
+<li><strong><a class="wiki-source-link" href="../../../../source/src/include/access/tupmacs.h.html#L137" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tupmacs_h__fetch_att_noerr.html&quot;}, '*');"><code>fetch_att_noerr</code></a></strong></li>
+<li><strong>定義</strong>: 行 137 (static <a class="wiki-source-link" href="../../../../source/src/include/c.h.html#L116" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');">inline</a> Datum)</li>
+<li><strong>貢献</strong>: <a class="wiki-source-link" href="../../../../source/src/include/access/tupmacs.h.html#L108" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tupmacs_h__fetch_att.html&quot;}, '*');"><code>fetch_att</code></a> と同様ですが、<a class="wiki-source-link" href="../../../../source/src/include/access/tupdesc.h.html#L69" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tupdesc_h__CompactAttribute.html&quot;}, '*');"><code>CompactAttribute</code></a> 等のように事前に長さ検証済みの安全なコンテキストで使用され、エラーチェックを省略してアラインメントとswitch分岐を行います。</li>
+<li><strong><a class="wiki-source-link" href="../../../../source/src/include/access/tupmacs.h.html#L486" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tupmacs_h__store_att_byval.html&quot;}, '*');"><code>store_att_byval</code></a></strong></li>
+<li><strong>定義</strong>: 行 486 (static <a class="wiki-source-link" href="../../../../source/src/include/c.h.html#L116" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');">inline</a> void)</li>
+<li><strong>貢献</strong>: <a class="wiki-source-link" href="../../../../source/src/include/access/tupmacs.h.html#L108" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tupmacs_h__fetch_att.html&quot;}, '*');"><code>fetch_att</code></a> の逆操作として、値渡し（byval）型の <code>Datum</code> を指定されたタプルデータアドレスに格納します。</li>
+</ul>
+<h3>アライメント・オフセット操作</h3>
+<ul>
+<li><strong><a class="wiki-source-link" href="../../../../source/src/include/access/tupmacs.h.html#L172" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tupmacs_h__align_fetch_then_add.html&quot;}, '*');"><code>align_fetch_then_add</code></a></strong></li>
+<li><strong>定義</strong>: 行 172 (static <a class="wiki-source-link" href="../../../../source/src/include/c.h.html#L116" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');">inline</a> Datum)</li>
+<li><strong>貢献</strong>: ポインタのアライメント調整、属性のフェッチ、および次属性へのオフセット加算を1つに統合した高頻度タプルデフォーム用ヘルパーです。</li>
+<li><strong><a class="wiki-source-link" href="../../../../source/src/include/access/tupmacs.h.html#L302" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tupmacs_h__typalign_to_alignby.html&quot;}, '*');"><code>typalign_to_alignby</code></a></strong></li>
+<li><strong>定義</strong>: 行 302 (static <a class="wiki-source-link" href="../../../../source/src/include/c.h.html#L116" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');">inline</a> uint8)</li>
+<li><strong>貢献</strong>: <a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_type.h.html#L306" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/catalog/pg_type.h.html&quot;}, '*');"><code>TYPALIGN_CHAR</code></a> などのカタログ定数を、実際の数値アライメントバイト数（<code>sizeof(char)</code>, <code>ALIGNOF_INT</code> など）へマッピングします。</li>
+<li><strong><a class="wiki-source-link" href="../../../../source/src/include/access/tupmacs.h.html#L459" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tupmacs_h__att_addlength_pointer_overflow.html&quot;}, '*');"><code>att_addlength_pointer_overflow</code></a></strong></li>
+<li><strong>定義</strong>: 行 459 (static <a class="wiki-source-link" href="../../../../source/src/include/c.h.html#L116" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');">inline</a> Size)</li>
+<li><strong>貢献</strong>: 属性サイズを加算した際のオーバーフローを <a class="wiki-source-link" href="../../../../source/src/include/common/int.h.html#L607" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__common__int_h__pg_add_size_overflow.html&quot;}, '*');"><code>pg_add_size_overflow</code></a> を使って検出しつつ、次のオフセット位置を計算します。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li>タプルから複数属性を順番に読み出す際、制御フローは以下のマクロおよび関数を反復的に呼び出します：</li>
+<p>1. <a class="wiki-source-link" href="../../../../source/src/include/access/tupmacs.h.html#L28" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tupmacs_h__att_isnull.html&quot;}, '*');"><code>att_isnull</code></a> または <a class="wiki-source-link" href="../../../../source/src/include/access/tupmacs.h.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tupmacs_h__populate_isnull_array.html&quot;}, '*');"><code>populate_isnull_array</code></a> で属性の有無を確認。 2. <a class="wiki-source-link" href="../../../../source/src/include/access/tupmacs.h.html#L373" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/tupmacs.h.html&quot;}, '*');"><code>att_align_pointer</code></a> / <a class="wiki-source-link" href="../../../../source/src/include/access/tupmacs.h.html#L384" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/tupmacs.h.html&quot;}, '*');"><code>att_pointer_alignby</code></a> （または統合された <a class="wiki-source-link" href="../../../../source/src/include/access/tupmacs.h.html#L172" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tupmacs_h__align_fetch_then_add.html&quot;}, '*');"><code>align_fetch_then_add</code></a>）により、現在のオフセットを適切なアライメント境界に合わせる（1バイトVarlenaの判定を含む）。 3. <a class="wiki-source-link" href="../../../../source/src/include/access/tupmacs.h.html#L108" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tupmacs_h__fetch_att.html&quot;}, '*');"><code>fetch_att</code></a> / <a class="wiki-source-link" href="../../../../source/src/include/access/tupmacs.h.html#L137" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tupmacs_h__fetch_att_noerr.html&quot;}, '*');"><code>fetch_att_noerr</code></a> を通じて実データを <code>Datum</code> として取得。 4. <a class="wiki-source-link" href="../../../../source/src/include/access/tupmacs.h.html#L437" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/tupmacs.h.html&quot;}, '*');"><code>att_addlength_pointer</code></a> または <a class="wiki-source-link" href="../../../../source/src/include/access/tupmacs.h.html#L459" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tupmacs_h__att_addlength_pointer_overflow.html&quot;}, '*');"><code>att_addlength_pointer_overflow</code></a> を使ってオフセットを属性長ぶん進める。</p>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>catalog/pg_type_d.h</code> (<code>TYPALIGN</code> マクロ等)</li>
+<li><code>common/int.h</code> (整数演算・オーバーフローチェック)</li>
+<li><code>port/pg_bitutils.h</code> (ビット操作・右端1ビット位置検出)</li>
+<li><code>port/pg_bswap.h</code> (バイトオーダー変換、ビッグエンディアン対応)</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/varatt.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/varatt.h.html&quot;}, '*');"><code>varatt.h</code></a> (可変長属性・VARATTマクロ群)</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/htup_details.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/htup_details.h.html&quot;}, '*');"><code>src/include/access/htup_details.h</code></a> (ヒープ・タプルの詳細レイアウト)</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/itup.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/itup.h.html&quot;}, '*');"><code>src/include/access/itup.h</code></a> (インデックス・タプルの詳細)</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tupdesc.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/tupdesc.h.html&quot;}, '*');"><code>src/include/access/tupdesc.h</code></a> (タプル記述子定義)</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><strong>エンディアン依存</strong>: <a class="wiki-source-link" href="../../../../source/src/include/access/tupmacs.h.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tupmacs_h__populate_isnull_array.html&quot;}, '*');"><code>populate_isnull_array</code></a> はビッグエンディアン環境において <a class="wiki-source-link" href="../../../../source/src/include/port/pg_bswap.h.html#L88" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__port__pg_bswap_h__pg_bswap64.html&quot;}, '*');"><code>pg_bswap64</code></a> を用いてバイトオーダーを補正します。</li>
+<li><strong>ポインタとオフセットの混用</strong>: 一部のマクロでは <code>cur_offset</code> として <code>char *</code> ポインタが渡されるケースがあり、<code>uintptr_t</code> キャストに依存しているため注意が必要です。</li>
+<li><strong>フロントエンド互換性</strong>: <code>#ifndef FRONTEND</code> ガードにより、一部の複雑なインライン関数やエラーログ（<a class="wiki-source-link" href="../../../../source/src/include/utils/elog.h.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/elog.h.html&quot;}, '*');"><code>elog</code></a>）はバックエンド専用に限定され、フロントエンド用にはコンパイルされません。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__access__tupmacs_h__att_isnull.html" target="wiki-view"><code>att_isnull</code></a></li>
+<li><a href="../../../symbols/src__include__access__tupmacs_h__populate_isnull_array.html" target="wiki-view"><code>populate_isnull_array</code></a></li>
+<li><a href="../../../symbols/src__include__access__tupmacs_h__fetch_att.html" target="wiki-view"><code>fetch_att</code></a></li>
+<li><a href="../../../symbols/src__include__access__tupmacs_h__fetch_att_noerr.html" target="wiki-view"><code>fetch_att_noerr</code></a></li>
+<li><a href="../../../symbols/src__include__access__tupmacs_h__align_fetch_then_add.html" target="wiki-view"><code>align_fetch_then_add</code></a></li>
+<li><a href="../../../symbols/src__include__access__tupmacs_h__first_null_attr.html" target="wiki-view"><code>first_null_attr</code></a></li>
+<li><a href="../../../symbols/src__include__access__tupmacs_h__typalign_to_alignby.html" target="wiki-view"><code>typalign_to_alignby</code></a></li>
+<li><a href="../../../symbols/src__include__access__tupmacs_h__att_addlength_pointer_overflow.html" target="wiki-view"><code>att_addlength_pointer_overflow</code></a></li>
+<li><a href="../../../symbols/src__include__access__tupmacs_h__store_att_byval.html" target="wiki-view"><code>store_att_byval</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

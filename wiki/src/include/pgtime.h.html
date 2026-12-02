@@ -1,0 +1,55 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/pgtime.h.md</title><script src="../../../theme.js"></script><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/src/include/pgtime.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgtime.h.html&quot;}, '*');">src/include/pgtime.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQL内部のタイムゾーンおよび時刻計算ライブラリのインターフェースを定義するヘッダーファイルです。標準Cライブラリの時刻関数群をラップ・拡張し、一貫した64ビット符号付き時刻型や、タイムゾーン処理用のデータ構造を提供します。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include</code> モジュールの一部として、データベース全体で利用される日時・タイムゾーン関連の共通型と関数宣言をカプセル化しています。実体は <code>src/timezone/</code> 配下の実装（<a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/timezone/localtime.c.html&quot;}, '*');"><code>localtime.c</code></a>、<a class="wiki-source-link" href="../../../source/src/timezone/strftime.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/timezone/strftime.c.html&quot;}, '*');"><code>strftime.c</code></a>、<a class="wiki-source-link" href="../../../source/src/timezone/pgtz.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/timezone/pgtz.c.html&quot;}, '*');"><code>pgtz.c</code></a> など）に依存しており、それらの外部公開APIとして機能します。</p>
+<h2>責務</h2>
+<ul>
+<li>64ビット符号付き時刻型 <a class="wiki-source-link" href="../../../source/src/include/pgtime.h.html#L23" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__pgtime_h__pg_time_t.html&quot;}, '*');"><code>pg_time_t</code></a> の定義。</li>
+<li>分解された日時を保持する <a class="wiki-source-link" href="../../../source/src/include/pgtime.h.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__pgtime_h__pg_tm.html&quot;}, '*');"><code>pg_tm</code></a> 構造体の定義（IANAタイムゾーンライブラリとPostgreSQL内部表現の差異に関する注意喚起を含む）。</li>
+<li>タイムゾーン情報を表す不透明構造体 <code>pg_tz</code> および <code>pg_tzenum</code> の宣言。</li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L1360" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__localtime_c__pg_localtime.html&quot;}, '*');"><code>pg_localtime</code></a>、<a class="wiki-source-link" href="../../../source/src/timezone/pgtz.c.html#L233" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__pgtz_c__pg_tzset.html&quot;}, '*');"><code>pg_tzset</code></a>、<a class="wiki-source-link" href="../../../source/src/timezone/strftime.c.html#L134" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__strftime_c__pg_strftime.html&quot;}, '*');"><code>pg_strftime</code></a> などのタイムゾーンおよび時刻変換関数のプロトタイプ宣言。</li>
+<li>セッションおよびログ用タイムゾーン変数の公開。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/include/pgtime.h.html#L23" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__pgtime_h__pg_time_t.html&quot;}, '*');"><code>pg_time_t</code></a>: 64ビット幅の符号付き整数による時刻表現。</li>
+<li><a class="wiki-source-link" href="../../../source/src/include/pgtime.h.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__pgtime_h__pg_tm.html&quot;}, '*');"><code>pg_tm</code></a>: 標準の <code>struct tm</code> に類似した分解時刻構造体。</li>
+<li><code>pg_tz</code>: タイムゾーン情報を保持する不透明構造体。</li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/pgtz.c.html#L233" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__pgtz_c__pg_tzset.html&quot;}, '*');"><code>pg_tzset</code></a>: 指定されたタイムゾーン名から <code>pg_tz</code> を取得する関数。</li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/pgtz.c.html#L28" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/timezone/pgtz.c.html&quot;}, '*');"><code>session_timezone</code></a> / <a class="wiki-source-link" href="../../../source/src/timezone/pgtz.c.html#L31" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/timezone/pgtz.c.html&quot;}, '*');"><code>log_timezone</code></a>: セッションおよびログ出力用のグローバルタイムゾーン変数。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>このファイルはヘッダーのため直接の制御フローを持ちませんが、一般的な利用フローは以下の通りです： 1. <code>pg_tzset()</code> やオフセット指定によって <code>pg_tz</code> オブジェクトを取得する。 2. <a class="wiki-source-link" href="../../../source/src/include/pgtime.h.html#L23" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__pgtime_h__pg_time_t.html&quot;}, '*');"><code>pg_time_t</code></a> 値を <code>pg_localtime()</code> に渡し、<a class="wiki-source-link" href="../../../source/src/include/pgtime.h.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__pgtime_h__pg_tm.html&quot;}, '*');"><code>pg_tm</code></a> 構造体（分解された時刻）に変換する。 3. 必要に応じて <code>pg_strftime()</code> を用いて <a class="wiki-source-link" href="../../../source/src/include/pgtime.h.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__pgtime_h__pg_tm.html&quot;}, '*');"><code>pg_tm</code></a> を文字列にフォーマットする。</p>
+<h2>直接依存</h2>
+<p>ソースファイル内に直接記述された <code>#include</code> は存在しません（ガードマクロ <a class="wiki-source-link" href="../../../source/src/include/pgtime.h.html#L14" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgtime.h.html&quot;}, '*');"><code>_PGTIME_H</code></a> のみ）。</p>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/timezone/localtime.c.html&quot;}, '*');"><code>src/timezone/localtime.c</code></a>: <a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L1360" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__localtime_c__pg_localtime.html&quot;}, '*');"><code>pg_localtime</code></a> や <a class="wiki-source-link" href="../../../source/src/timezone/localtime.c.html#L1405" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__localtime_c__pg_gmtime.html&quot;}, '*');"><code>pg_gmtime</code></a> などのローカル時刻変換の実装。</li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/strftime.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/timezone/strftime.c.html&quot;}, '*');"><code>src/timezone/strftime.c</code></a>: <a class="wiki-source-link" href="../../../source/src/timezone/strftime.c.html#L134" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__strftime_c__pg_strftime.html&quot;}, '*');"><code>pg_strftime</code></a> の実装。</li>
+<li><a class="wiki-source-link" href="../../../source/src/timezone/pgtz.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/timezone/pgtz.c.html&quot;}, '*');"><code>src/timezone/pgtz.c</code></a>: <a class="wiki-source-link" href="../../../source/src/timezone/pgtz.c.html#L233" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__timezone__pgtz_c__pg_tzset.html&quot;}, '*');"><code>pg_tzset</code></a> やタイムゾーン列挙処理の実装。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<p><a class="wiki-source-link" href="../../../source/src/include/pgtime.h.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__pgtime_h__pg_tm.html&quot;}, '*');"><code>pg_tm</code></a> の <code>tm_mon</code>（月）や <code>tm_year</code>（年）の基準値は、IANAタイムゾーンライブラリ（POSIX規約）に従っており、PostgreSQLの通常のdatetime関数群（1始まり、1BC起点）とは異なります。コード間で値を移動する際は補正が必要となるため注意してください。</p>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../symbols/src__include__pgtime_h__pg_time_t.html" target="wiki-view"><code>pg_time_t</code></a></li>
+<li><a href="../../symbols/src__include__pgtime_h__pg_tm.html" target="wiki-view"><code>pg_tm</code></a></li>
+<li><a href="../../symbols/src__include__pgtime_h__pg_tz.html" target="wiki-view"><code>pg_tz</code></a></li>
+<li><a href="../../symbols/src__include__pgtime_h__pg_tzenum.html" target="wiki-view"><code>pg_tzenum</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

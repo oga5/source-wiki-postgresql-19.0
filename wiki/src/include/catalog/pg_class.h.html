@@ -1,0 +1,57 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/catalog/pg_class.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_class.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_class.h.html&quot;}, '*');">src/include/catalog/pg_class.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQL のシステムカタログの一つである <code>pg_class</code>（リレーションカタログ）の構造定義と関連するマクロ、定数を提供するヘッダーファイルです。テーブル、インデックス、ビュー、シーケンスなどのリレーションメタデータを定義します。</p>
+<h2>モジュール内での役割</h2>
+<ul>
+<li><code>src/include/catalog</code> モジュールの一部として、データベース内の全リレーションの共通属性（ストレージ、型、所有者、アクセス方式など）を定義します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/Catalog.pm.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/Catalog.pm.html&quot;}, '*');"><code>Catalog.pm</code></a> パーサによって読み取られ、BKI 初期化データのスキーマ導出元として利用されます。</li>
+<li>クライアントコードおよびバックエンドコードに向けて、リレーション種別（<code>RELKIND_*</code>）や永続性（<code>RELPERSISTENCE_*</code>）などの判定マクロを提供します。</li>
+</ul>
+<h2>責務</h2>
+<ul>
+<li><code>FormData_pg_class</code> および <code>Form_pg_class</code> を用いた <code>pg_class</code> テーブルの物理構造の定義。</li>
+<li><code>pg_class_oid_index</code> や <code>pg_class_relname_nsp_index</code> などのシステムカタログ用インデックスおよびシスキャッシュの宣言。</li>
+<li>リレーション種別に応じた特性判定マクロ（<code>RELKIND_HAS_STORAGE</code>、<code>RELKIND_HAS_TABLE_AM</code> など）の提供。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><code>FormData_pg_class</code>: <code>pg_class</code> の1行分のタプル構造体（C構造体およびBKIカタログ定義）。</li>
+<li><code>RELKIND_*</code>: 通常のテーブル、インデックス、ビュー、シーケンスなどのリレーション種別を表す文字定数群。</li>
+<li><code>RELPERSISTENCE_*</code>: 永続テーブル、unlogged テーブル、一時テーブルの永続性種別。</li>
+<li><code>RELKIND_HAS_STORAGE(relkind)</code>: 物理ストレージを持つリレーション種別を判定するマクロ。</li>
+<li><code>errdetail_relkind_not_supported(char relkind)</code>: サポートされていないリレーション種別に対するエラー詳細を構築する関数。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li>ヘッダーファイルであるため直接的な実行フローは持ちませんが、バックエンドの各モジュールが <a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_class.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_class.h.html&quot;}, '*');"><code>pg_class.h</code></a> のマクロや構造体定義を取り込むことで、リレーションキャッシュ（relcache）やオプティマイザがリレーションの特性（ストレージの有無、アクセスメソッド等）を判定するデータフローの基礎となります。</li>
+<li>ペアとなるソースファイル <a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_class.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/pg_class.c.html&quot;}, '*');"><code>src/backend/catalog/pg_class.c</code></a> では、<a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_class.c.html#L23" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_class_c__errdetail_relkind_not_supported.html&quot;}, '*');"><code>errdetail_relkind_not_supported</code></a> を実装し、特定の操作が許可されていないリレーション種別に応じたエラーメッセージの詳細を生成します。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>catalog/genbki.h</code>: BKIカタログ生成マクロ群。</li>
+<li><code>catalog/pg_class_d.h</code>: <code>pg_class</code> に関連するOid定義やシンボル定義。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_class.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/pg_class.c.html&quot;}, '*');"><code>src/backend/catalog/pg_class.c</code></a>: リレーション操作やエラー詳細生成を行うペアのCソースファイル。</li>
+<li><code>src/include/catalog/pg_class_d.h</code>: 自動生成される関連定数定義ファイル。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>可変長フィールド（<code>relacl</code>, <code>reloptions</code>, <code>relpartbound</code>）は <code>#ifdef CATALOG_VARLEN</code> 内に定義されており、リフレッシュされたリキャッシュエントリの固定長部分（<code>FormData_pg_class</code>）とは区別されます。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

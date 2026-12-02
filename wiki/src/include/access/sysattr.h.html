@@ -1,0 +1,47 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/access/sysattr.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/access/sysattr.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/sysattr.h.html&quot;}, '*');">src/include/access/sysattr.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLのシステム定義列（システム属性）の属性番号を定義するヘッダーファイルです。ヒープタプルやシステムカタログに暗黙的に付与されるメタデータ列の識別子を提供します。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/access</code> アクセスメソッドサブシステムの一部として、行（タプル）構造やストレージ管理に関連する低レベルな識別子を定義します。関連する <a class="wiki-source-link" href="../../../../source/src/include/access/attnum.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/attnum.h.html&quot;}, '*');"><code>attnum.h</code></a> や <a class="wiki-source-link" href="../../../../source/src/include/access/htup.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/htup.h.html&quot;}, '*');"><code>htup.h</code></a> などのヘッダー群と協調してタプルのレイアウトを支えます。</p>
+<h2>責務</h2>
+<ul>
+<li>各システム属性（行ポインタやトランザクションIDなど）に割り当てる固定の負の属性番号をマクロとして定義する。</li>
+<li>ユーザー定義列の正の属性番号と明確に区別するための境界値（無効値）を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/sysattr.h.html#L21" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/sysattr.h.html&quot;}, '*');"><code>SelfItemPointerAttributeNumber</code></a>: テーブル内の物理位置（CTID、<code>xmin</code>/<code>xmax</code> 等の行ポインタ）を表す属性番号（<code>-1</code>）。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/sysattr.h.html#L22" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/sysattr.h.html&quot;}, '*');"><code>MinTransactionIdAttributeNumber</code></a> / <a class="wiki-source-link" href="../../../../source/src/include/access/sysattr.h.html#L24" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/sysattr.h.html&quot;}, '*');"><code>MaxTransactionIdAttributeNumber</code></a>: タプルの作成および消去トランザクションIDを表す属性番号（<code>-2</code>, <code>-4</code>）。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/sysattr.h.html#L23" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/sysattr.h.html&quot;}, '*');"><code>MinCommandIdAttributeNumber</code></a> / <a class="wiki-source-link" href="../../../../source/src/include/access/sysattr.h.html#L25" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/sysattr.h.html&quot;}, '*');"><code>MaxCommandIdAttributeNumber</code></a>: コマンドIDを表す属性番号（<code>-3</code>, <code>-5</code>）。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/sysattr.h.html#L26" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/sysattr.h.html&quot;}, '*');"><code>TableOidAttributeNumber</code></a>: タプルが属するリレーションのOIDを表す属性番号（<code>-6</code>）。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/sysattr.h.html#L27" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/sysattr.h.html&quot;}, '*');"><code>FirstLowInvalidHeapAttributeNumber</code></a>: システム属性の最小値の下限を示す境界値（<code>-7</code>）。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>本ファイルはマクロ定義のみを提供するため、直接的な制御フローやデータフローは持ちません。パーサ、オプティマイザ、およびエグゼキュータがタプルヘッダーからシステム列を参照する際に、ここで定義された定数がインデックスとして利用されます。</p>
+<h2>直接依存</h2>
+<p>このファイルには直接インクルードされている他のソースファイルはありません。</p>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/attnum.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/attnum.h.html&quot;}, '*');"><code>src/include/access/attnum.h</code></a>: 属性番号の型定義や関連マクロを提供します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/htup_details.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/htup_details.h.html&quot;}, '*');"><code>src/include/access/htup_details.h</code></a>: ヒープタプルの内部構造とシステム属性の配置を定義します。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>システム属性はすべて負の数で表現され、通常のユーザー定義列（1から始まる正の数）とは明確に分離されています。</li>
+<li>ここで定義される番号はPostgreSQLのストレージ形式の互換性に直接関わるため、変更には厳密な互換性考慮が必要です。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

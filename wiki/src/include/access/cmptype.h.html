@@ -12,9 +12,9 @@
 <h2>重要なシンボル</h2>
 <ul>
 <li><code>enum CompareType</code>: 演算子の基本セマンティクス（大小比較、等価、非等価、オーバーラップ、包含など）を定義する列挙型。</li>
-<li><a class="wiki-source-link" href="../../../../source/src/include/access/cmptype.h.html#L1" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/cmptype.h.html&quot;}, '*');"><code>COMPARE_INVALID</code></a>: 未定義または無効な比較種別（値は <code>0</code>）。</li>
-<li><a class="wiki-source-link" href="../../../../source/src/include/access/cmptype.h.html#L1" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/cmptype.h.html&quot;}, '*');"><code>COMPARE_LT</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/access/cmptype.h.html#L1" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/cmptype.h.html&quot;}, '*');"><code>COMPARE_LE</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/access/cmptype.h.html#L1" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/cmptype.h.html&quot;}, '*');"><code>COMPARE_EQ</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/access/cmptype.h.html#L1" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/cmptype.h.html&quot;}, '*');"><code>COMPARE_GE</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/access/cmptype.h.html#L1" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/cmptype.h.html&quot;}, '*');"><code>COMPARE_GT</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/access/cmptype.h.html#L1" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/cmptype.h.html&quot;}, '*');"><code>COMPARE_NE</code></a>: 従来のBツリー戦略番号に対応する基本的な比較演算子セマンティクス。</li>
-<li><a class="wiki-source-link" href="../../../../source/src/include/access/cmptype.h.html#L1" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/cmptype.h.html&quot;}, '*');"><code>COMPARE_OVERLAP</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/access/cmptype.h.html#L1" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/cmptype.h.html&quot;}, '*');"><code>COMPARE_CONTAINED_BY</code></a>: 範囲型などで使用される拡張された包含・重複関係のセマンティクス。</li>
+<li><code>COMPARE_INVALID</code>: 未定義または無効な比較種別（値は <code>0</code>）。</li>
+<li><code>COMPARE_LT</code>, <code>COMPARE_LE</code>, <code>COMPARE_EQ</code>, <code>COMPARE_GE</code>, <code>COMPARE_GT</code>, <code>COMPARE_NE</code>: 従来のBツリー戦略番号に対応する基本的な比較演算子セマンティクス。</li>
+<li><code>COMPARE_OVERLAP</code>, <code>COMPARE_CONTAINED_BY</code>: 範囲型などで使用される拡張された包含・重複関係のセマンティクス。</li>
 </ul>
 <h2>制御フローとデータフロー</h2>
 <p>本ファイルは型定義のみを提供するため、直接的な実行コードや制御フローは含みません。</p>
@@ -27,12 +27,12 @@
 </ul>
 <h2>関連コード</h2>
 <ul>
-<li><a class="wiki-source-link" href="../../../../source/src/include/access/stratnum.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/stratnum.h.html&quot;}, '*');"><code>src/include/access/stratnum.h</code></a>: Bツリーやその他のインデックスアクセスマソッドの戦略番号を定義する関連ファイル。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/stratnum.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/stratnum.h.html&quot;}, '*');"><code>src/include/access/stratnum.h</code></a>: Bツリーやその他のインデックスアクセスマソッドの戦略番号を定義する関連ファイル。</li>
 <li><a class="wiki-source-link" href="../../../../source/src/include/access/skey.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/skey.h.html&quot;}, '*');"><code>src/include/access/skey.h</code></a>: スキャンキーの処理に関連し、比較セマンティクスを利用する可能性のあるコンポーネント。</li>
 </ul>
 <h2>読者向けメモ</h2>
 <ul>
-<li>現在の実装では、<code>CompareType</code> の値の多くが従来のBツリーの戦略番号（<a class="wiki-source-link" href="../../../../source/src/include/access/stratnum.h.html#L29" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/stratnum.h.html&quot;}, '*');">BTLessStrategyNumber</a>など）に一致するように割り当てられていますが、将来的に他のアクセスマソッドへの拡張を見据えた抽象化レイヤーとなっています。</li>
+<li>現在の実装では、<code>CompareType</code> の値の多くが従来のBツリーの戦略番号（<a class="wiki-source-link" href="../../../../source/src/include/access/stratnum.h.html#L29" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/stratnum.h.html&quot;}, '*');">BTLessStrategyNumber</a>など）に一致するように割り当てられていますが、将来的に他のアクセスマソッドへの拡張を見据えた抽象化レイヤーとなっています。</li>
 </ul>
 <h2>シンボルページ</h2>
 <ul>

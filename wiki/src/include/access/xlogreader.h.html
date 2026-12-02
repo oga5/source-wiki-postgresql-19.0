@@ -1,0 +1,81 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/access/xlogreader.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/access/xlogreader.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/xlogreader.h.html&quot;}, '*');">src/include/access/xlogreader.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLの汎用WAL（Write-Ahead Log）読み込み・デコード機構の定義ファイルです。バックエンドとフロントエンド（pg_waldumpなど）の両方からコンパイル・利用できるように設計されており、ディスクやストリームからのWALセグメント読み込み、ページ単位の検証、レコードの分解（ブロック参照やメインデータへの展開）、非同期/先読み（read-ahead）の制御構造を提供します。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/access</code> モジュール内において、WALレコードの解析と走査をカプセル化する中心的な役割を担います。実際の読み込み処理やヘルパー関数の実装はペアとなる <a class="wiki-source-link" href="../../../../source/src/backend/access/transam/xlogreader.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/access/transam/xlogreader.c.html&quot;}, '*');"><code>src/backend/access/transam/xlogreader.c</code></a> に存在し、本ヘッダーはそれらを呼び出すための公開インターフェースおよびデータ構造を定義しています。</p>
+<h2>責務</h2>
+<ul>
+<li>WALセグメントおよびオープンファイルの管理構造体の定義 (<a class="wiki-source-link" href="../../../../source/src/include/access/xlogreader.h.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogreader_h__WALOpenSegment.html&quot;}, '*');"><code>WALOpenSegment</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/access/xlogreader.h.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogreader_h__WALSegmentContext.html&quot;}, '*');"><code>WALSegmentContext</code></a>)。</li>
+<li>読み込みコールバック (<code>XLogPageReadCB</code>, <code>WALSegmentOpenCB</code>, <code>WALSegmentCloseCB</code>) を束ねる操作用ルーチン構造体の提供。</li>
+<li>WALレコードおよび影響を受けるブロック（フルページイメージ等）のデコード済み表現の定義 (<a class="wiki-source-link" href="../../../../source/src/include/access/xlogreader.h.html#L155" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogreader_h__DecodedXLogRecord.html&quot;}, '*');"><code>DecodedXLogRecord</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/access/xlogreader.h.html#L119" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogreader_h__DecodedBkpBlock.html&quot;}, '*');"><code>DecodedBkpBlock</code></a>)。</li>
+<li>状態管理、エラーバッファ、デコード用キュー/バッファを保持する大域的な状態構造体 <a class="wiki-source-link" href="../../../../source/src/include/access/xlogreader.h.html#L59" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogreader_h__XLogReaderState.html&quot;}, '*');"><code>XLogReaderState</code></a> の定義。</li>
+<li>WALレコードのフィールド（LSN、トランザクションID、ブロック参照など）にアクセスするための公開マクロおよび関数群の提供。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<h3>セグメント管理関連</h3>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/xlogreader.h.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogreader_h__WALOpenSegment.html&quot;}, '*');"><code>WALOpenSegment</code></a>: 現在開いているWALセグメントのファイルディスクリプタ、セグメント番号 (<code>ws_segno</code>)、タイムラインID (<code>ws_tli</code>) を保持します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/xlogreader.h.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogreader_h__WALSegmentContext.html&quot;}, '*');"><code>WALSegmentContext</code></a>: WALディレクトリのパスとセグメントサイズ (<code>ws_segsize</code>) という静的なコンテキスト情報を保持します。</li>
+</ul>
+<h3>リーダー状態とコールバック関連</h3>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/xlogreader.h.html#L59" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogreader_h__XLogReaderState.html&quot;}, '*');"><code>XLogReaderState</code></a>: 読み込み位置、デコードバッファ、デコード済みレコードキュー、エラーメッセージバッファ、および操作用ルーチンを統括するメインのコンテキスト構造体です。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/xlogreader.h.html#L72" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogreader_h__XLogReaderRoutine.html&quot;}, '*');"><code>XLogReaderRoutine</code></a>: ページ読み込み (<code>page_read</code>)、セグメントオープン (<code>segment_open</code>)、セグメントクローズ (<code>segment_close</code>) の各コールバック関数ポインタを保持する構造体です。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/xlogreader.h.html#L349" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogreader_h__XLogPageReadResult.html&quot;}, '*');"><code>XLogPageReadResult</code></a>: ページ読み込み結果を表す列挙型 (<code>XLREAD_SUCCESS</code>, <code>XLREAD_FAIL</code>, <code>XLREAD_WOULDBLOCK</code>)。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/xlogreader.h.html#L382" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogreader_h__WALReadError.html&quot;}, '*');"><code>WALReadError</code></a>: <code>pg_pread</code> 失敗時のエラー情報（<code>errno</code>、試行オフセット、要求/読込バイト数、対象セグメント）を保持する構造体です。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/xlogreader.h.html#L323" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogreader_h__XLogReaderHasQueuedRecordOrError.html&quot;}, '*');"><code>XLogReaderHasQueuedRecordOrError</code></a>: デコード済みレコードのキューに残りがあるか、あるいは遅延されたエラーが存在するかを判定するインライン関数です。</li>
+</ul>
+<h3>基本型とデコード表現</h3>
+<ul>
+<li><code>XLogRecPtr</code>: WAL内のバイトオフセットを表す 64 ビット整数ポインタ型 (<code>uint64</code>)。</li>
+<li><code>TimeLineID</code>: タイムライン識別子 (<code>uint32</code>)。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/xlogreader.h.html#L119" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogreader_h__DecodedBkpBlock.html&quot;}, '*');"><code>DecodedBkpBlock</code></a>: WALレコードが参照する個別ブロックの変更情報（リレーションロケータ、ブロック番号、フルページイメージ、rmgr固有データなど）を保持します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/xlogreader.h.html#L155" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogreader_h__DecodedXLogRecord.html&quot;}, '*');"><code>DecodedXLogRecord</code></a>: 連続したメモリ領域に展開されたWALレコードの完全なデコード表現。メインデータへのポインタや柔軟な配列 (<code>blocks</code>) を内包します。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>1. <strong>初期化</strong>: 呼び出し元が <a class="wiki-source-link" href="../../../../source/src/backend/access/transam/xlogreader.c.html#L107" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogreader_c__XLogReaderAllocate.html&quot;}, '*');"><code>XLogReaderAllocate</code></a> を呼び出して <a class="wiki-source-link" href="../../../../source/src/include/access/xlogreader.h.html#L59" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogreader_h__XLogReaderState.html&quot;}, '*');"><code>XLogReaderState</code></a> を取得し、必要に応じて <a class="wiki-source-link" href="../../../../source/src/backend/access/transam/xlogreader.c.html#L91" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogreader_c__XLogReaderSetDecodeBuffer.html&quot;}, '*');"><code>XLogReaderSetDecodeBuffer</code></a> で先読み用のサーキュラーバッファを指定します。 2. <strong>位置決め</strong>: <a class="wiki-source-link" href="../../../../source/src/backend/access/transam/xlogreader.c.html#L235" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogreader_c__XLogBeginRead.html&quot;}, '*');"><code>XLogBeginRead</code></a> または <a class="wiki-source-link" href="../../../../source/src/backend/access/transam/xlogreader.c.html#L1403" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogreader_c__XLogFindNextRecord.html&quot;}, '*');"><code>XLogFindNextRecord</code></a> を使用して、読み込みを開始するLSN (<code>XLogRecPtr</code>) をリーダーに設定します。 3. <strong>読み込みとデコード</strong>: <a class="wiki-source-link" href="../../../../source/src/backend/access/transam/xlogreader.c.html#L393" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogreader_c__XLogReadRecord.html&quot;}, '*');"><code>XLogReadRecord</code></a> または <a class="wiki-source-link" href="../../../../source/src/backend/access/transam/xlogreader.c.html#L329" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogreader_c__XLogNextRecord.html&quot;}, '*');"><code>XLogNextRecord</code></a> をループして呼び出します。リーダーは必要に応じて <code>routine.page_read</code> コールバックを呼び出して <code>readBuf</code> にページデータをフェッチし、レコードヘッダーの検証とデコードを行って <a class="wiki-source-link" href="../../../../source/src/include/access/xlogreader.h.html#L155" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogreader_h__DecodedXLogRecord.html&quot;}, '*');"><code>DecodedXLogRecord</code></a> を返します。 4. <strong>データアクセス</strong>: 返されたレコードに対して、<a class="wiki-source-link" href="../../../../source/src/include/access/xlogreader.h.html#L408" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/xlogreader.h.html&quot;}, '*');"><code>XLogRecGetTotalLen</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/access/xlogreader.h.html#L415" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/xlogreader.h.html&quot;}, '*');"><code>XLogRecGetData</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/access/xlogreader.h.html#L419" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/xlogreader.h.html&quot;}, '*');"><code>XLogRecGetBlock</code></a> などのマクロを用いてデータやブロック参照へ安全にアクセスします。 5. <strong>解放</strong>: 読み込み完了後、<a class="wiki-source-link" href="../../../../source/src/backend/access/transam/xlogreader.c.html#L162" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogreader_c__XLogReaderFree.html&quot;}, '*');"><code>XLogReaderFree</code></a> によって確保されたリソースが解放されます。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>access/transam.h</code> (バックエンドビルド時)</li>
+<li><code>access/xlogrecord.h</code></li>
+<li><code>storage/buf.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/access/transam/xlogreader.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/access/transam/xlogreader.c.html&quot;}, '*');"><code>src/backend/access/transam/xlogreader.c</code></a>: 本ヘッダーで宣言されているすべての関数およびロジックの実装ファイル。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/xlog_internal.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/xlog_internal.h.html&quot;}, '*');"><code>src/include/access/xlog_internal.h</code></a>: WALの内部構造やページヘッダー定義。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><strong>メモリ管理</strong>: <a class="wiki-source-link" href="../../../../source/src/include/access/xlogreader.h.html#L59" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogreader_h__XLogReaderState.html&quot;}, '*');"><code>XLogReaderState</code></a> およびそのバッファ群は、バックエンド内では <code>palloc_extended</code> を通じて動的に割り当てられます。フロントエンドコードでもコンパイル可能なように設計されているため、内部でサーバー固有の <a class="wiki-source-link" href="../../../../source/src/include/utils/elog.h.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/elog.h.html&quot;}, '*');"><code>ereport</code></a> は使用されず、エラーはバッファ（<code>errormsg_buf</code>）経由で返されます。</li>
+<li><strong>インラインマクロ</strong>: デコード済みレコードのフィールド（<code>xl_tot_len</code>, <code>xl_xid</code> 等）へのアクセスは、直接構造体を触るのではなく <code>XLogRecGet*</code> マクロを経由することが強制されています。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__access__xlogreader_h__WALOpenSegment.html" target="wiki-view"><code>WALOpenSegment</code></a></li>
+<li><a href="../../../symbols/src__include__access__xlogreader_h__WALSegmentContext.html" target="wiki-view"><code>WALSegmentContext</code></a></li>
+<li><a href="../../../symbols/src__include__access__xlogreader_h__XLogReaderState.html" target="wiki-view"><code>XLogReaderState</code></a></li>
+<li><a href="../../../symbols/src__include__access__xlogreader_h__XLogRecPtr.html" target="wiki-view"><code>XLogRecPtr</code></a></li>
+<li><a href="../../../symbols/src__include__access__xlogreader_h__TimeLineID.html" target="wiki-view"><code>TimeLineID</code></a></li>
+<li><a href="../../../symbols/src__include__access__xlogreader_h__XLogReaderRoutine.html" target="wiki-view"><code>XLogReaderRoutine</code></a></li>
+<li><a href="../../../symbols/src__include__access__xlogreader_h__DecodedBkpBlock.html" target="wiki-view"><code>DecodedBkpBlock</code></a></li>
+<li><a href="../../../symbols/src__include__access__xlogreader_h__DecodedXLogRecord.html" target="wiki-view"><code>DecodedXLogRecord</code></a></li>
+<li><a href="../../../symbols/src__include__access__xlogreader_h__XLogReaderHasQueuedRecordOrError.html" target="wiki-view"><code>XLogReaderHasQueuedRecordOrError</code></a></li>
+<li><a href="../../../symbols/src__include__access__xlogreader_h__XLogPageReadResult.html" target="wiki-view"><code>XLogPageReadResult</code></a></li>
+<li><a href="../../../symbols/src__include__access__xlogreader_h__WALReadError.html" target="wiki-view"><code>WALReadError</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

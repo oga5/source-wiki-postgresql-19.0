@@ -1,0 +1,60 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/port/atomics/fallback.h.md</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/include/port/atomics/fallback.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/atomics/fallback.h.html&quot;}, '*');">src/include/port/atomics/fallback.h</a></h1>
+<h2>概要</h2>
+<p>64ビット不可算演算（アトミック操作）をネイティブサポートしていないプラットフォーム向けに、フォールバック（シミュレーション）機能を提供するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<ul>
+<li><code>src/include/port/atomics</code> サブシステムの一部として動作します。</li>
+<li>ネイティブの 64 ビットアトミック (<code>PG_HAVE_ATOMIC_U64_SUPPORT</code>) が利用できない環境において、セマフォ等を用いた代替実装の定義を補います。</li>
+<li>直接のインクルードガードを持たず、親である <a class="wiki-source-link" href="../../../../../source/src/include/port/atomics.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/atomics.h.html&quot;}, '*');"><code>atomics.h</code></a> 経由でのみインクルードされる設計になっています。</li>
+</ul>
+<h2>責務</h2>
+<ul>
+<li>プラットフォーム側で 64 ビットアトミックが未定義の場合に <a class="wiki-source-link" href="../../../../../source/src/include/port/atomics/fallback.h.html#L23" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/atomics/fallback.h.html&quot;}, '*');"><code>PG_HAVE_ATOMIC_U64_SIMULATION</code></a> を有効化する。</li>
+<li>64 ビットアトミック操作用の構造体 <code>pg_atomic_uint64</code> を定義する。</li>
+<li>初期化、比較・交換、加算フェッチなどの 64 ビットアトミック実装用マクロおよび関数シグネチャを宣言する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><code>struct pg_atomic_uint64</code>: セマフォ (<code>sema</code>) と volatile な 64 ビット値 (<a class="wiki-source-link" href="../../../../../source/src/interfaces/ecpg/compatlib/informix.c.html#L687" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/interfaces/ecpg/compatlib/informix.c.html&quot;}, '*');"><code>value</code></a>) を保持するシミュレーション用のデータ構造。</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/port/atomics/fallback.h.html#L23" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/atomics/fallback.h.html&quot;}, '*');"><code>PG_HAVE_ATOMIC_U64_SIMULATION</code></a>: 64 ビットアトミックがシミュレーションによって提供されていることを示すマクロ。</li>
+<li><code>PG_HAVE_ATOMIC_INIT_U64</code> / <code>PG_HAVE_ATOMIC_COMPARE_EXCHANGE_U64</code> / <code>PG_HAVE_ATOMIC_FETCH_ADD_U64</code>: 各種 64 ビット操作の機能マクロと対応する実装関数の宣言。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/port/atomics.h.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/atomics.h.html&quot;}, '*');"><code>INSIDE_ATOMICS_H</code></a> マクロが定義されていない場合、コンパイルエラーを発生させて直接インクルードを阻止します。</li>
+<li><code>PG_HAVE_ATOMIC_U64_SUPPORT</code> が未定義の環境でのみ条件付きで評価され、型定義と関数群のシグネチャを公開します。</li>
+<li>実際のロジック（セマフォ制御など）はこのファイル内には実装されておらず、関数宣言 (<code>_impl</code>) を通じて外部のソースファイルに処理を委譲します。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li>ソースファイル内に直接記述された <code>#include</code> は存在しません（親側の制御に依存します）。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/port/atomics/generic.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/atomics/generic.h.html&quot;}, '*');"><code>src/include/port/atomics/generic.h</code></a>: 本ファイルを含むアトミック操作の抽象化レイヤーの全体像。</li>
+<li>その他アーキテクチャ依存のヘッダーファイル（<a class="wiki-source-link" href="../../../../../source/src/include/port/atomics/arch-x86.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/atomics/arch-x86.h.html&quot;}, '*');"><code>arch-x86.h</code></a>, <a class="wiki-source-link" href="../../../../../source/src/include/port/atomics/arch-arm.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/atomics/arch-arm.h.html&quot;}, '*');"><code>arch-arm.h</code></a> 等）: ネイティブサポートを提供する並列的な実装群。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>単体でのインクルードは意図されておらず、必ず <a class="wiki-source-link" href="../../../../../source/src/include/port/atomics.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/atomics.h.html&quot;}, '*');"><code>atomics.h</code></a> を経由して読み込む必要があります。</li>
+<li>シミュレーション実装であるため、ネイティブアトミックと比較して性能低下（オーバーヘッド）が発生する点に注意してください。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__include__port__atomics__fallback_h__pg_atomic_uint64.html" target="wiki-view"><code>pg_atomic_uint64</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

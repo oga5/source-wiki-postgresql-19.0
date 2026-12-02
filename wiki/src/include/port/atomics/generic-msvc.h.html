@@ -1,0 +1,76 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/port/atomics/generic-msvc.h.md</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/include/port/atomics/generic-msvc.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/atomics/generic-msvc.h.html&quot;}, '*');">src/include/port/atomics/generic-msvc.h</a></h1>
+<h2>概要</h2>
+<p>MSVC (Microsoft Visual C++) コンパイラ環境向けのポータブルなアトミック操作の実装を提供します。Windows プラットフォームにおける 32ビットおよび 64ビットの原子操作をコンパイラ組み込み関数（Intrinsics）および Win32 の Interlocked API を介して定義します。</p>
+<h2>モジュール内での役割</h2>
+<p><a class="wiki-source-link" href="../../../../../source/src/include/port/atomics/generic.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/atomics/generic.h.html&quot;}, '*');"><code>src/include/port/atomics/generic.h</code></a> からインクルードされるバックエンド実装ファイルの一つとして機能します。直接単体でインクルードすることは禁じられており、<a class="wiki-source-link" href="../../../../../source/src/include/port/atomics.h.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/atomics.h.html&quot;}, '*');"><code>INSIDE_ATOMICS_H</code></a> マクロによるガードが行われます。</p>
+<h2>責務</h2>
+<ul>
+<li><strong>コンパイラ・メモリバリアの提供</strong>: <code>_ReadWriteBarrier()</code> および <code>MemoryBarrier()</code> を用いたバリアの実装。</li>
+<li><strong>アトミックデータ型の定義</strong>: <code>pg_atomic_uint32</code> および <code>pg_atomic_uint64</code>（8バイトアライメント）の定義。</li>
+<li><strong>U32 アトミック演算の実装</strong>: <code>Interlocked</code> 系 API を用いた 32ビットの比較交換、値交換、加算フェッチの実装。</li>
+<li><strong>U64 アトミック演算の実装</strong>: 64ビットの比較交換（および <code>_WIN64</code> 環境における値交換、加算フェッチ）の実装。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<h3>データ構造</h3>
+<ul>
+<li><strong><code>pg_atomic_uint32</code></strong>: 32ビットの <code>volatile uint32</code> 値を内包するアトミック用構造体。</li>
+<li><strong><code>pg_atomic_uint64</code></strong>: 64ビットの <code>volatile uint64</code> 値を内包し、<code>alignas(8)</code> による 8バイト境界アライメントが強制される構造体。</li>
+</ul>
+<h3>32ビットアトミック操作</h3>
+<ul>
+<li><strong><code>pg_atomic_compare_exchange_u32_impl</code></strong>: <code>InterlockedCompareExchange</code> を利用し、期待値との一致を確認してアトミックに値を置換する関数。不一致時は <code>expected</code> を現在の値に更新する。</li>
+<li><strong><code>pg_atomic_exchange_u32_impl</code></strong>: <code>InterlockedExchange</code> を利用し、指定されたポインタの値を新しい値で無条件に置換しつつ、古い値を返す関数。</li>
+<li><strong><code>pg_atomic_fetch_add_u32_impl</code></strong>: <code>InterlockedExchangeAdd</code> を利用し、指定された値（加算分）をアトミックに加算し、加算前の元の値を返す関数。</li>
+</ul>
+<h3>64ビットアトミック操作</h3>
+<ul>
+<li><strong><code>pg_atomic_compare_exchange_u64_impl</code></strong>: <code>_InterlockedCompareExchange64</code> 組み込み関数を利用した 64ビット版の比較・交換関数。</li>
+<li><strong><code>pg_atomic_exchange_u64_impl</code></strong>: <code>_WIN64</code> ビルド時のみ有効。<code>_InterlockedExchange64</code> を利用した 64ビット版の値置換関数。</li>
+<li><strong><code>pg_atomic_fetch_add_u64_impl</code></strong>: <code>_WIN64</code> ビルド時のみ有効。<code>_InterlockedExchangeAdd64</code> を利用した 64ビット版の加算フェッチ関数。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li>すべての操作はインライン関数として実装され、ポインタ経由で渡された <code>pg_atomic_uint32</code> / <code>pg_atomic_uint64</code> の <a class="wiki-source-link" href="../../../../../source/src/interfaces/ecpg/compatlib/informix.c.html#L687" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/interfaces/ecpg/compatlib/informix.c.html&quot;}, '*');"><code>value</code></a> フィールド（<code>volatile</code> 修飾付）に対して直接 Win32 組み込み関数を実行します。</li>
+<li>比較・交換系関数（<code>pg_atomic_compare_exchange_u32_impl</code>, <code>pg_atomic_compare_exchange_u64_impl</code>）では、操作前の値と <code>expected</code> のポインタが指す値を比較し、成否のブール値を返すと同時に、不一致の場合は <code>expected</code> に現在の値を書き戻す制御フローを持ちます。</li>
+<li>64ビットの交換・加算関数群は <code>_WIN64</code> マクロの条件分岐により、64ビット環境でのみコンパイル・提供されます。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>&lt;intrin.h&gt;</code>: MSVC のコンパイラ組み込み関数群を利用するためにインクルードされます。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/port/atomics/generic.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/atomics/generic.h.html&quot;}, '*');"><code>src/include/port/atomics/generic.h</code></a>: 本ファイルを統括し、適切な条件で読み込む親ヘッダー。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><strong>インクルード制約</strong>: 単体でのインクルードを防ぐため、<a class="wiki-source-link" href="../../../../../source/src/include/port/atomics.h.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/atomics.h.html&quot;}, '*');"><code>INSIDE_ATOMICS_H</code></a> が定義されていない場合はエラーとなります。</li>
+<li><strong>プラットフォーム制約</strong>: 64ビットの一部操作（<code>pg_atomic_exchange_u64_impl</code>, <code>pg_atomic_fetch_add_u64_impl</code>）は <code>_WIN64</code> が定義された 64ビットビルドでのみサポートされます。</li>
+<li><strong>メモリレイアウト</strong>: <code>pg_atomic_uint64</code> は <code>alignas(8)</code> により正しくアライメントされ、ハードウェアレベルの効率的なアトミックアクセスを保証します。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__include__port__atomics__generic-msvc_h__pg_atomic_uint32.html" target="wiki-view"><code>pg_atomic_uint32</code></a></li>
+<li><a href="../../../../symbols/src__include__port__atomics__generic-msvc_h__pg_atomic_uint64.html" target="wiki-view"><code>pg_atomic_uint64</code></a></li>
+<li><a href="../../../../symbols/src__include__port__atomics__generic-msvc_h__pg_atomic_compare_exchange_u32_impl.html" target="wiki-view"><code>pg_atomic_compare_exchange_u32_impl</code></a></li>
+<li><a href="../../../../symbols/src__include__port__atomics__generic-msvc_h__pg_atomic_exchange_u32_impl.html" target="wiki-view"><code>pg_atomic_exchange_u32_impl</code></a></li>
+<li><a href="../../../../symbols/src__include__port__atomics__generic-msvc_h__pg_atomic_fetch_add_u32_impl.html" target="wiki-view"><code>pg_atomic_fetch_add_u32_impl</code></a></li>
+<li><a href="../../../../symbols/src__include__port__atomics__generic-msvc_h__pg_atomic_compare_exchange_u64_impl.html" target="wiki-view"><code>pg_atomic_compare_exchange_u64_impl</code></a></li>
+<li><a href="../../../../symbols/src__include__port__atomics__generic-msvc_h__pg_atomic_exchange_u64_impl.html" target="wiki-view"><code>pg_atomic_exchange_u64_impl</code></a></li>
+<li><a href="../../../../symbols/src__include__port__atomics__generic-msvc_h__pg_atomic_fetch_add_u64_impl.html" target="wiki-view"><code>pg_atomic_fetch_add_u64_impl</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/replication/logicalctl.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/replication/logicalctl.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/replication/logicalctl.h.html&quot;}, '*');">src/include/replication/logicalctl.h</a></h1>
+<h2>概要</h2>
+<p>論理デコーディングの有効化および無効化ステータスをオンラインで動的に制御するための関数群を宣言するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><a class="wiki-source-link" href="../../../../source/src/backend/replication/logical/logicalctl.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/replication/logical/logicalctl.c.html&quot;}, '*');"><code>src/backend/replication/logical/logicalctl.c</code></a> とペアをなし、<a class="wiki-source-link" href="../../../../source/src/backend/access/transam/xlog.c.html#L136" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/access/transam/xlog.c.html&quot;}, '*');"><code>wal_level</code></a> が <code>replica</code> の設定下において、論理レプリケーションスロットの存在有無に応じた動的な論理デコーディングの有効化・無効化インターフェースをレプリケーションサブシステムに提供します。</p>
+<h2>責務</h2>
+<ul>
+<li>論理デコーディングの有効状態およびWALへの論理情報書き込み状態を判定する API の提供。</li>
+<li>スロット作成やリカバリ完了時における論理デコーディングの有効化制御。</li>
+<li>チェックpointerプロセス等を介した非同期、または必要に応じた同期的な無効化制御の宣言。</li>
+<li>スタンバイサーバにおけるリカバリ中の論理デコーディングステータス同期のサポート。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/logical/logicalctl.c.html#L229" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__logicalctl_c__IsLogicalDecodingEnabled.html&quot;}, '*');"><code>IsLogicalDecodingEnabled</code></a>: 現在論理デコーディングが有効かどうかを判定します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/logical/logicalctl.c.html#L270" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__logicalctl_c__IsXLogLogicalInfoEnabled.html&quot;}, '*');"><code>IsXLogLogicalInfoEnabled</code></a>: WALへの論理デコーディング情報の書き込みが有効かどうかを判定します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/logical/logicalctl.c.html#L344" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__logicalctl_c__EnsureLogicalDecodingEnabled.html&quot;}, '*');"><code>EnsureLogicalDecodingEnabled</code></a>: 必要に応じて論理デコーディングを有効化します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/logical/logicalctl.c.html#L528" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__logicalctl_c__RequestDisableLogicalDecoding.html&quot;}, '*');"><code>RequestDisableLogicalDecoding</code></a> / <a class="wiki-source-link" href="../../../../source/src/backend/replication/logical/logicalctl.c.html#L594" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__logicalctl_c__DisableLogicalDecoding.html&quot;}, '*');"><code>DisableLogicalDecoding</code></a>: 論理デコーディングの無効化要求および実行を行います。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/logical/logicalctl.c.html#L671" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__logicalctl_c__UpdateLogicalDecodingStatusEndOfRecovery.html&quot;}, '*');"><code>UpdateLogicalDecodingStatusEndOfRecovery</code></a>: リカバリ終了時の論理デコーディングステータスを更新します。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li>動的制御では、まずWALへの論理情報書き込み（<a class="wiki-source-link" href="../../../../source/src/backend/utils/misc/guc_tables.c.html#L650" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/misc/guc_tables.c.html&quot;}, '*');">effective_wal_level</a>）を有効化し、全プロセスの同期を確認した後に論理デコーディング本体を有効化します。</li>
+<li>無効化は主にチェックpointerプロセス経由で非同期に行われ、競合状態を防ぎます。</li>
+<li>スタンバイでは <a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_control.h.html#L84" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/catalog/pg_control.h.html&quot;}, '*');"><code>XLOG_LOGICAL_DECODING_STATUS_CHANGE</code></a> レコードのリプレイによってステータスが更新されます。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>access/xlogdefs.h</code>: <code>XLogRecPtr</code> などのWAL関連の型定義。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/logical/logicalctl.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/replication/logical/logicalctl.c.html&quot;}, '*');"><code>src/backend/replication/logical/logicalctl.c</code></a>: ペアとなる実装ファイル。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/replication/slot.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/replication/slot.h.html&quot;}, '*');"><code>src/include/replication/slot.h</code></a>: 論理レプリケーションスロットの管理ヘッダー。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><code>wal_level = &#x27;replica&#x27;</code> の環境下で、スロットの有無によって動的に論理デコーディングの可用性を切り替えるための核心的な制御APIが集まっています。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

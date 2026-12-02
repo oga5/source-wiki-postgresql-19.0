@@ -1,0 +1,62 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/storage/dsm.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/storage/dsm.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/dsm.h.html&quot;}, '*');">src/include/storage/dsm.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLの動的共有メモリ（Dynamic Shared Memory: DSM）セグメントを管理するための公開インターフェースを定義するヘッダーファイルです。低レベルな実装レイヤーである <a class="wiki-source-link" href="../../../../source/src/include/storage/dsm_impl.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/dsm_impl.h.html&quot;}, '*');"><code>dsm_impl.h</code></a> をラップし、自動的なクリーンアップやリソースオーナーとの統合機能を提供します。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/storage</code> モジュールの一部として、プロセス間で共有される動的メモリ領域のライフサイクル管理を担います。実態の処理コードであるバックエンド側の <a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/dsm.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/storage/ipc/dsm.c.html&quot;}, '*');"><code>src/backend/storage/ipc/dsm.c</code></a> と対をなし、外部モジュールから利用される型定義と関数プロトタイプを公開します。</p>
+<h2>責務</h2>
+<ul>
+<li>動的共有メモリセグメントの作成、アタッチ、デタッチに関する公開APIの提供。</li>
+<li>セグメントおよびマッピングのピン留め（永続化）機能の定義。</li>
+<li>リソースオーナー解放時の自動クリーンアップや、デタッチ時コールバック機構の公開。</li>
+<li>ポストマスターの起動・シャトルダウン時におけるDSM制御機能の宣言。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><code>dsm_segment</code>: バックエンド側でDSMセグメントのローカル状態を追跡する不透明（または前方宣言された）構造体。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/dsm.h.html#L20" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/dsm.h.html&quot;}, '*');"><code>DSM_CREATE_NULL_IF_MAXSEGMENTS</code></a>: 最大セグメント数に達した際にエラーではなくNULLを返すためのフラグマクロ。</li>
+<li><code>PGShmemHeader</code>: 共有メモリヘッダー構造体の前方宣言。</li>
+<li><code>Datum</code>: コールバック関数等で利用される汎用データ型。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li>外部モジュールが <code>dsm_create()</code> または <code>dsm_attach()</code> を呼び出すことでセグメントの作成やアタッチが行われます。</li>
+<li>操作されたセグメントはバックエンドのローカルリストに登録され、リソースオーナー（<a class="wiki-source-link" href="../../../../source/src/include/utils/resowner.h.html#L27" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__resowner_h__ResourceOwner.html&quot;}, '*');"><code>ResourceOwner</code></a>）のライフサイクルに紐付けられます。</li>
+<li>リソースオーナーが破棄されると、自動的にデタッチ処理が走り、マッピングやセグメントの参照カウンタが減算されます。</li>
+<li><code>dsm_detach()</code> やバックエンドの終了時に、登録された <a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/dsm.c.html#L1139" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__dsm_c__on_dsm_detach.html&quot;}, '*');"><code>on_dsm_detach</code></a> コールバックが順次実行されます。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>storage/dsm_impl.h</code>: 低レベルなDSM実装プリミティブを取り込むために直接インクルードされています。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/dsm.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/storage/ipc/dsm.c.html&quot;}, '*');"><code>src/backend/storage/ipc/dsm.c</code></a>: 本ヘッダーで宣言された関数の実体を実装するペアファイル。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/dsm_registry.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/storage/dsm_registry.h.html&quot;}, '*');"><code>src/include/storage/dsm_registry.h</code></a>: DSM上に名前付き領域を構築するためのレジストリ関連機能。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/shm_toc.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/storage/shm_toc.h.html&quot;}, '*');"><code>src/include/storage/shm_toc.h</code></a>: DSMセグメント内での複数オブジェクト管理（Table of Contents）を行う関連コード。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>本ファイルはインターフェース定義のみであり、実際のメモリ割り当てやOS固有のmmap/shm処理はペアファイルである <a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/dsm.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/storage/ipc/dsm.c.html&quot;}, '*');"><code>dsm.c</code></a> および <a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/dsm_impl.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/storage/ipc/dsm_impl.c.html&quot;}, '*');"><code>dsm_impl.c</code></a> にカプセル化されています。</li>
+<li><code>dsm_pin_mapping()</code> を使用しない限り、マッピングは作成されたリソースオーナーの生存期間に制限される点に注意してください。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__storage__dsm_h__dsm_segment.html" target="wiki-view"><code>dsm_segment</code></a></li>
+<li><a href="../../../symbols/src__include__storage__dsm_h__PGShmemHeader.html" target="wiki-view"><code>PGShmemHeader</code></a></li>
+<li><a href="../../../symbols/src__include__storage__dsm_h__Datum.html" target="wiki-view"><code>Datum</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

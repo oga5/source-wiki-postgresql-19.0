@@ -20,8 +20,8 @@
   <section class="overview-stats" aria-label="Source statistics">
     <div><strong>2561</strong><span>Files</span></div>
     <div><strong>1804601</strong><span>Lines</span></div>
-    <div><strong>46600</strong><span>Symbols</span></div>
-    <div><strong>27309</strong><span>Functions</span></div>
+    <div><strong>46316</strong><span>Symbols</span></div>
+    <div><strong>27025</strong><span>Functions</span></div>
     <div><strong>4759</strong><span>Types</span></div>
     <div><strong>310</strong><span>Modules</span></div>
   </section>
@@ -65,10 +65,11 @@
 </ul></li><li><a href="wiki/src/include/access/attnum.h.html" target="wiki-view">File: src/include/access/attnum.h</a><span>制御フローとデータフロー</span><p>本ファイルはコードの実体（関数）を持たず、マクロと型定義のみを提供します。 1. <strong>検証フロー</strong>: <code>AttributeNumberIsValid()</code> や <code>AttrNumberIsForUserDefinedAttr()</code> により、カタログ操作やタプル走査時に列番号の正当性を確認します。 2. <strong>変換フロー</strong>: <code>AttrNumberGetAttrOffset()</code> により、1基点のユーザー定義属性番号を内部配列用の 0 基点オフセットに変換します（内部で <code>AssertMacro</code> による範囲検証を含みます）。</p></li><li><a href="wiki/src/include/access/cmptype.h.html" target="wiki-view">File: src/include/access/cmptype.h</a><span>制御フローとデータフロー</span><p>本ファイルは型定義のみを提供するため、直接的な実行コードや制御フローは含みません。</p>
 <ul>
 <li><strong>データフロー</strong>: クエリ解析や最適化の段階（例：<code>RowCompareExpr</code> の処理）で、特定の演算子OIDから対応する <code>CompareType</code> が導出され、インデックススキャンや式評価の動作を決定するために参照されます。</li>
-</ul></li><li><a href="wiki/src/include/access/htup.h.html" target="wiki-view">File: src/include/access/htup.h</a><span>制御フローとデータフロー</span><p>本ファイルはデータ構造とインターフェースの定義のみを含んでおり、直接的な制御フローは持ちません。データフローとしては、ヒープアクセスメソッド（<code>heapam.c</code> 等）やタプル操作ルーチンにおいて、<code>HeapTuple</code> がディスクバッファ上のデータや <code>palloc</code> で割り当てられたメモリ領域を指す参照として利用されます。</p></li><li><a href="wiki/src/include/access/transam.h.html" target="wiki-view">File: src/include/access/transam.h</a><span>制御フローとデータフロー</span><ul>
-<li><strong>XID比較フロー</strong>: <code>TransactionIdPrecedes</code> などの比較関数は、引数が <code>FirstNormalTransactionId</code> 未満の特殊IDである場合は単純な大小比較を行い、双方とも通常XIDの場合は <code>(int32)(id1 - id2) &lt; 0</code> という符号付き差分によるラップアラウンド安全な比較を実行します。</li>
-<li><strong>フルXID進行フロー</strong>: <code>FullTransactionIdAdvance</code> / <code>FullTransactionIdRetreat</code> は値をインクリメント・デクリメントした後、32ビット下位部分が特殊XIDの範囲（<code>FirstNormalTransactionId</code> 未満）に落ち込んだ場合に、それを踏み越える（スキップする）ループを実行します。</li>
-<li><strong>共有変数アクセス</strong>: バックエンドは <code>TransamVariables</code> ポインタを経由して <code>TransamVariablesData</code> を参照し、各フィールドに応じたLWLocksを獲得してXID/OIDの割り当てや上限チェックを行います。</li>
+</ul></li><li><a href="wiki/src/include/access/htup.h.html" target="wiki-view">File: src/include/access/htup.h</a><span>制御フローとデータフロー</span><p>本ファイルはデータ構造とインターフェースの定義のみを含んでおり、直接的な制御フローは持ちません。データフローとしては、ヒープアクセスメソッド（<code>heapam.c</code> 等）やタプル操作ルーチンにおいて、<code>HeapTuple</code> がディスクバッファ上のデータや <code>palloc</code> で割り当てられたメモリ領域を指す参照として利用されます。</p></li><li><a href="wiki/src/include/access/htup_details.h.html" target="wiki-view">File: src/include/access/htup_details.h</a><span>制御フローとデータフロー</span><ul>
+<li><strong>属性抽出のフロー (<code>heap_getattr</code> / <code>fastgetattr</code>)</strong>:</li>
+<p>1. 呼び出し元が <code>HeapTuple</code> と属性番号 <code>attnum</code> を渡す。 2. システム属性（<code>attnum &lt;= 0</code>）の場合は <code>heap_getsysattr</code> にフォールバックする。 3. ユーザー属性の場合、NULL が存在しない（<code>HeapTupleNoNulls</code>）かつキャッシュオフセットが有効であれば、<code>TupleDescCompactAttr</code> を経由して <code>fetchatt</code> で直接データを取得する（<code>fastgetattr</code>）。 4. キャッシュが無効な場合や NULL ビットマップの検査が必要な場合は <code>nocachegetattr</code> を呼び出して実データを算出する。</p>
+<li><strong>データ表現のオーバーレイ</strong>:</li>
+<p>インメモリの Datum 形式とディスク上のヒープタプル形式は <code>HeapTupleHeaderData</code> の先頭共用体（<code>t_choice</code>）を共有しており、挿入時にトランザクション情報が Datum フィールドを上書きする構造になっています。</p>
 </ul></li></ol>
   </section>
 </main><script>

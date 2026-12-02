@@ -1,0 +1,72 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/miscadmin.h.md</title><script src="../../../theme.js"></script><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');">src/include/miscadmin.h</a></h1>
+<h2>概要</h2>
+<p><a class="wiki-source-link" href="../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>src/include/miscadmin.h</code></a> は、PostgreSQLのバックエンド全体で共通して使用される、一般管理機能・初期化処理・処理モード・リソース制限・割込み制御に関するマクロ、型定義、およびグローバル変数の宣言を集約したヘッダーファイルである。歴史的に <code>globals.h</code>、<code>pdir.h</code>、<code>pinit.h</code>、<code>pmod.h</code> に散らばっていた定義を統合したものであり、バックエンドのライフサイクル管理や安全な割り込み処理の基盤を提供する。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include</code> モジュール群において、本ファイルはプロセスの実行状態（<a class="wiki-source-link" href="../../../source/src/include/miscadmin.h.html#L472" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__miscadmin_h__ProcessingMode.html&quot;}, '*');"><code>ProcessingMode</code></a> や <a class="wiki-source-link" href="../../../source/src/include/miscadmin.h.html#L340" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__miscadmin_h__BackendType.html&quot;}, '*');"><code>BackendType</code></a>）やシステム全体の共有/ローカルな動作環境を定義する中心的な役割を果たす。周辺の <a class="wiki-source-link" href="../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a> や <a class="wiki-source-link" href="../../../source/src/include/c.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>c.h</code></a> と並び、ほぼ全てのバックエンドソースから参照される根幹のインターフェースである。</p>
+<h2>責務</h2>
+<ul>
+<li><strong>割込みとクリティカルセクションの管理</strong>: 非同期シグナル（<code>SIGINT</code>, <code>SIGTERM</code> 等）によるフラグ設定と、安全な位置での <code>CHECK_FOR_INTERRUPTS()</code> によるディスパッチ機構、およびネスト可能なホールド制御を提供する。</li>
+<li><strong>グローバル変数とプロセスの属性定義</strong>: データディレクトリのパス、メモリ制限（<a class="wiki-source-link" href="../../../source/src/backend/utils/init/globals.c.html#L133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/init/globals.c.html&quot;}, '*');"><code>work_mem</code></a> 等）、日付・時間フォーマット、およびプロセス固有の識別情報を外部公開する。</li>
+<li><strong>バックエンド種別と処理モードの管理</strong>: プロセスが通常のバックエンドか、補助プロセス（アーカイバ、チェクポインター等）かを識別する <a class="wiki-source-link" href="../../../source/src/include/miscadmin.h.html#L340" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__miscadmin_h__BackendType.html&quot;}, '*');"><code>BackendType</code></a> と、システムの起動段階を表す <a class="wiki-source-link" href="../../../source/src/include/miscadmin.h.html#L472" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__miscadmin_h__ProcessingMode.html&quot;}, '*');"><code>ProcessingMode</code></a> を定義する。</li>
+<li><strong>スタック深さの監視と制御</strong>: 再帰呼び出しなどによるスタックオーバーフローを防ぐためのガード機構を提供する。</li>
+<li><strong>初期化とセッション管理</strong>: バックエンド起動時の初期化関数や接続・ユーザー認可状態の管理を行う。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<h3>割込み・処理モード・バックエンド種別</h3>
+<ul>
+<li><code>enum BackendType</code>: バックエンドの種別（通常バックエンド、各種補助プロセス、ロガーなど）を列挙する。プロセス種別判定マクロ（<a class="wiki-source-link" href="../../../source/src/include/miscadmin.h.html#L384" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>AmRegularBackendProcess</code></a>, <a class="wiki-source-link" href="../../../source/src/include/miscadmin.h.html#L393" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>AmCheckpointerProcess</code></a> など）の基礎となる。</li>
+<li><code>enum ProcessingMode</code>: システムの処理段階（<code>BootstrapProcessing</code>, <code>InitProcessing</code>, <code>NormalProcessing</code>）を定義し、現在のモードに基づく動作の切り替えを可能にする。</li>
+</ul>
+<h3>スタック・メモリ・接続制御</h3>
+<ul>
+<li><code>typedef pg_stack_base_t</code>: スタックのベースアドレスを表す型（<code>char *</code>）。スタック深さの計測に使用される。</li>
+<li><code>typedef ConnectionWarningFilter</code>: 接続警告のフィルタリングを行う関数ポインタ型。</li>
+<li><code>typedef shmem_request_hook_type</code>: 共有メモリ要求のフック関数ポインタ型。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li><strong>割込み処理フロー</strong>: </li>
+<p>1. シグナルハンドラが <a class="wiki-source-link" href="../../../source/src/backend/utils/init/globals.c.html#L32" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/init/globals.c.html&quot;}, '*');"><code>InterruptPending</code></a> などの volatile フラグをセットする。 2. 実行中のコードが定期的に <code>CHECK_FOR_INTERRUPTS()</code> マクロを呼び出す。 3. 条件（<code>INTERRUPTS_PENDING_CONDITION()</code>）が真で、かつホールドカウンタやクリティカルセクション内でない場合（<code>INTERRUPTS_CAN_BE_PROCESSED()</code>）、<code>ProcessInterrupts()</code>（<code>tcop/postgres.c</code>）が呼び出され、クリーンアップや終了処理が安全に実行される。</p>
+<li><strong>クリティカルセクション</strong>: </li>
+<p><code>START_CRIT_SECTION()</code> と <code>END_CRIT_SECTION()</code> により <a class="wiki-source-link" href="../../../source/src/backend/utils/init/globals.c.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/init/globals.c.html&quot;}, '*');"><code>CritSectionCount</code></a> を増減させる。この区間内では <code>ereport(ERROR)</code> が <a class="wiki-source-link" href="../../../source/src/include/utils/elog.h.html#L58" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/elog.h.html&quot;}, '*');"><code>PANIC</code></a> に昇格し、システム全体の安全性を担保する。</p>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>&lt;signal.h&gt;</code>: シグナル関連の基本定義</li>
+<li><code>&quot;datatype/timestamp.h&quot;</code>: <code>TimestampTz</code> 型の定義</li>
+<li><code>&quot;pgtime.h&quot;</code>: <a class="wiki-source-link" href="../../../source/src/include/pgtime.h.html#L23" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__pgtime_h__pg_time_t.html&quot;}, '*');"><code>pg_time_t</code></a> 型の定義</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../source/src/backend/utils/init/globals.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/init/globals.c.html&quot;}, '*');"><code>src/backend/utils/init/globals.c</code></a>: 宣言されているグローバル変数の実体定義</li>
+<li><a class="wiki-source-link" href="../../../source/src/backend/tcop/postgres.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/tcop/postgres.c.html&quot;}, '*');"><code>src/backend/tcop/postgres.c</code></a>: <code>ProcessInterrupts()</code> の実装</li>
+<li><a class="wiki-source-link" href="../../../source/src/backend/utils/misc/stack_depth.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/misc/stack_depth.c.html&quot;}, '*');"><code>src/backend/utils/misc/stack_depth.c</code></a>: スタック深さチェックの実装</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><strong>メモリ所有権とライフスタイル</strong>: ここで宣言される多くの変数（<a class="wiki-source-link" href="../../../source/src/backend/utils/init/globals.c.html#L73" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/init/globals.c.html&quot;}, '*');"><code>DataDir</code></a>, <code>MyProcPort</code> など）はプロセスローカルまたは共有メモリ上に存在し、バックエンドの生存期間中維持される。</li>
+<li><strong>volatile 修飾</strong>: シグナルハンドラによって非同期に書き換えられるフラグ（<a class="wiki-source-link" href="../../../source/src/backend/utils/init/globals.c.html#L32" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/init/globals.c.html&quot;}, '*');"><code>InterruptPending</code></a> など）には <code>volatile sig_atomic_t</code> が付与されているため、コンパイラの最適化による読み飛ばしに注意すること。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../symbols/src__include__miscadmin_h__pg_stack_base_t.html" target="wiki-view"><code>pg_stack_base_t</code></a></li>
+<li><a href="../../symbols/src__include__miscadmin_h__BackendType.html" target="wiki-view"><code>BackendType</code></a></li>
+<li><a href="../../symbols/src__include__miscadmin_h__ProcessingMode.html" target="wiki-view"><code>ProcessingMode</code></a></li>
+<li><a href="../../symbols/src__include__miscadmin_h__ConnectionWarningFilter.html" target="wiki-view"><code>ConnectionWarningFilter</code></a></li>
+<li><a href="../../symbols/src__include__miscadmin_h__shmem_request_hook_type.html" target="wiki-view"><code>shmem_request_hook_type</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

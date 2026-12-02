@@ -1,0 +1,49 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/utils/reltrigger.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/utils/reltrigger.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/reltrigger.h.html&quot;}, '*');">src/include/utils/reltrigger.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLのリレーション（テーブル）に関連付けられるトリガー定義のデータ構造を提供するヘッダーファイルです。依存関係の循環を防ぎつつリレーション定義へ組み込めるよう、トリガー機構本体の定義から分離されています。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/utils</code> モジュールに属し、主に <a class="wiki-source-link" href="../../../../source/src/include/utils/rel.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/rel.h.html&quot;}, '*');"><code>src/include/utils/rel.h</code></a> などのリレーションキャッシュ関連ファイルからインクルードされます。トリガー定義の基本型を公開することで、ストレージやリレーション管理層と実行時のトリガー評価層を仲立ちします。</p>
+<h2>責務</h2>
+<ul>
+<li>リレーションに定義された個々のトリガー情報を保持する <a class="wiki-source-link" href="../../../../source/src/include/utils/reltrigger.h.html#L23" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__reltrigger_h__Trigger.html&quot;}, '*');"><code>Trigger</code></a> 構造体の定義。</li>
+<li>リレーションが持つ全トリガーの配列と、イベント種別ごとの有無を素早く判定するための高速化フラグ群をまとめた <a class="wiki-source-link" href="../../../../source/src/include/utils/reltrigger.h.html#L47" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__reltrigger_h__TriggerDesc.html&quot;}, '*');"><code>TriggerDesc</code></a> 構造体の定義。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><code>struct Trigger</code>: <code>pg_trigger</code> カタログの行情報を保持し、トリガーのOID、関数OID、実行タイミング、引数、移行テーブル名などを格納する構造体。</li>
+<li><code>struct TriggerDesc</code>: リガー配列へのポインタ、トリガー総数、およびINSERT/UPDATE/DELETE/TRUNCATEの各タイミングやOLD/NEWテーブル指定の有無を示す真偽値フラグ群を保持する構造体。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>本ファイルはデータ構造の定義のみを提供するため、直接的な制御フローや実行関数は含まれません。データフローとしては、リレーションキャッシュの構築時にシステムカタログからトリガー情報が読み込まれ、本ファイルの <a class="wiki-source-link" href="../../../../source/src/include/utils/reltrigger.h.html#L47" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__reltrigger_h__TriggerDesc.html&quot;}, '*');"><code>TriggerDesc</code></a> および <a class="wiki-source-link" href="../../../../source/src/include/utils/reltrigger.h.html#L23" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__reltrigger_h__Trigger.html&quot;}, '*');"><code>Trigger</code></a> 構造体に格納された後、SQL実行時のトリガー発火判定や実行エンジンに渡されます。</p>
+<h2>直接依存</h2>
+<p>このファイルには直接インクルードされている外部ヘッダーはありません。</p>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/rel.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/rel.h.html&quot;}, '*');"><code>src/include/utils/rel.h</code></a>: 本ファイルの構造体をリレーション記述子（<code>Relation</code>）の一部として保持する主要なファイル。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/commands/trigger.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/commands/trigger.h.html&quot;}, '*');"><code>src/include/commands/trigger.h</code></a>: トリガーの実行や管理を行う本体のコード群。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>本ファイルの構造体は本来 <a class="wiki-source-link" href="../../../../source/src/include/commands/trigger.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/commands/trigger.h.html&quot;}, '*');"><code>trigger.h</code></a> に属するべきものですが、<a class="wiki-source-link" href="../../../../source/src/include/utils/rel.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/rel.h.html&quot;}, '*');"><code>rel.h</code></a> からクリーンに参照できるようにこの独立したヘッダーに配置されています。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/reltrigger.h.html#L47" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__reltrigger_h__TriggerDesc.html&quot;}, '*');"><code>TriggerDesc</code></a> 内の多数の真偽値フラグは、特定のトリガーイベントが存在しない場合に配列全体の探索をスキップするための最適化用途で使用されます。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__utils__reltrigger_h__Trigger.html" target="wiki-view"><code>Trigger</code></a></li>
+<li><a href="../../../symbols/src__include__utils__reltrigger_h__TriggerDesc.html" target="wiki-view"><code>TriggerDesc</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

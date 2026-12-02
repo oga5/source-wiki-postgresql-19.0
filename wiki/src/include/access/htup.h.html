@@ -3,11 +3,11 @@
 <h2>概要</h2>
 <p>PostgreSQLのヒープタプル（heap tuple）表現に関する基本データ構造と、関連する型定義・マクロを提供するヘッダーファイルです。メモリ上でのタプル管理とヘッダー構造体の型宣言を定義します。</p>
 <h2>モジュール内での役割</h2>
-<p><code>src/include/access</code> モジュールにおいて、ヒープアクセスの基礎となるタプル構造体を定義しています。詳細なヘッダー構造の定義を持つ <a class="wiki-source-link" href="../../../../source/src/include/access/htup_details.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/htup_details.h.html&quot;}, '*');"><code>htup_details.h</code></a> に対する軽量な前方宣言および基本インターフェースの役割を果たします。</p>
+<p><code>src/include/access</code> モジュールにおいて、ヒープアクセスの基礎となるタプル構造体を定義しています。詳細なヘッダー構造の定義を持つ <a class="wiki-source-link" href="../../../../source/src/include/access/htup_details.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/htup_details.h.html&quot;}, '*');"><code>htup_details.h</code></a> に対する軽量な前方宣言および基本インターフェースの役割を果たします。</p>
 <h2>責務</h2>
 <ul>
 <li>インメモリ上のタプル管理構造体である <a class="wiki-source-link" href="../../../../source/src/include/access/htup.h.html#L62" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__htup_h__HeapTupleData.html&quot;}, '*');"><code>HeapTupleData</code></a> およびそのポインタ型 <code>HeapTuple</code> の定義。</li>
-<li><a class="wiki-source-link" href="../../../../source/src/include/access/htup_details.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/htup_details.h.html&quot;}, '*');"><code>htup_details.h</code></a> で定義される <code>HeapTupleHeaderData</code> および <code>MinimalTupleData</code> の前方宣言。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/htup_details.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/htup_details.h.html&quot;}, '*');"><code>htup_details.h</code></a> で定義される <code>HeapTupleHeaderData</code> および <code>MinimalTupleData</code> の前方宣言。</li>
 <li>タプルの有効性を検証する基本マクロ（<a class="wiki-source-link" href="../../../../source/src/include/access/htup.h.html#L78" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/htup.h.html&quot;}, '*');"><code>HeapTupleIsValid</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/access/htup.h.html#L73" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/htup.h.html&quot;}, '*');"><code>HEAPTUPLESIZE</code></a>）の提供。</li>
 <li>コマンドIDやトランザクションID取得のためのアクセサ関数プロトタイプの宣言。</li>
 </ul>
@@ -27,7 +27,7 @@
 </ul>
 <h2>関連コード</h2>
 <ul>
-<li><a class="wiki-source-link" href="../../../../source/src/include/access/htup_details.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/htup_details.h.html&quot;}, '*');"><code>src/include/access/htup_details.h</code></a>: <code>HeapTupleHeaderData</code> などの詳細な構造体定義が含まれるファイル。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/htup_details.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/htup_details.h.html&quot;}, '*');"><code>src/include/access/htup_details.h</code></a>: <code>HeapTupleHeaderData</code> などの詳細な構造体定義が含まれるファイル。</li>
 <li><a class="wiki-source-link" href="../../../../source/src/backend/access/heap/heapam.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/access/heap/heapam.c.html&quot;}, '*');"><code>src/backend/access/heap/heapam.c</code></a>: タプルアクセスや更新処理で本ファイルの構造体やアクセサを利用する主要なソースコード。</li>
 </ul>
 <h2>読者向けメモ</h2>

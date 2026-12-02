@@ -15,7 +15,7 @@
 <h2>入力と出力</h2>
 <ul>
 <li>引数: <code>const char *pattern</code>, <code>const char *string</code></li>
-<li>戻り値: <a class="wiki-source-link" href="../../source/src/include/postgres.h.html#L1" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>bool</code></a></li>
+<li>戻り値: <code>bool</code></li>
 </ul>
 <h2>前提条件と不変条件</h2>
 <p>まだ解析していません。</p>
@@ -32,7 +32,7 @@
 <li>呼び出しサイト: <code>strlen</code> at <code>src/interfaces/libpq/fe-secure-common.c:47:17</code> (unresolved), <code>strlen</code> at <code>src/interfaces/libpq/fe-secure-common.c:48:17</code> (unresolved), <a class="wiki-source-link" href="../../source/src/port/pgstrcasecmp.c.html#L31" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__pgstrcasecmp_c__pg_strcasecmp.html&quot;}, '*');"><code>pg_strcasecmp</code></a> at <code>src/interfaces/libpq/fe-secure-common.c:63:6</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__port__pgstrcasecmp_c__pg_strcasecmp.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__pgstrcasecmp_c__pg_strcasecmp.html&quot;, &quot;source&quot;: &quot;source/src/port/pgstrcasecmp.c.html#L31&quot;}, '*');"><code>symbol:src/port/pgstrcasecmp.c#pg_strcasecmp</code></a>), <code>strchr</code> at <code>src/interfaces/libpq/fe-secure-common.c:70:6</code> (unresolved)</li>
 </ul>
 <h2>関連データ構造</h2>
-<p><code>rule</code>, <code>string</code>, <code>String</code></p>
+<p><code>rule</code>, <code>string</code>, <a class="wiki-source-link" href="../../source/src/include/nodes/value.h.html#L63" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__value_h__String.html&quot;}, '*');"><code>String</code></a></p>
 <h2>ソース抜粋</h2>
 <pre><code>static bool
 wildcard_certificate_match(const char *pattern, const char *string)

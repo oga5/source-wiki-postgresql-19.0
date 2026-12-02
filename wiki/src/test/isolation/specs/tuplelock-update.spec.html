@@ -1,7 +1,7 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/test/isolation/specs/tuplelock-update.spec.md</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/test/isolation/specs/tuplelock-update.spec.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/test/isolation/specs/tuplelock-update.spec.html&quot;}, '*');">src/test/isolation/specs/tuplelock-update.spec</a></h1>
 <h2>概要</h2>
-<p>PostgreSQLのアイソレーションテスト（isolation tester）用の仕様ファイルです。複数セッション間におけるタプルロック（<code>FOR KEY SHARE</code>）と並行する<a class="wiki-source-link" href="../../../../../source/src/include/nodes/parsenodes.h.html#L1" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/parsenodes.h.html&quot;}, '*');">UPDATE</a>操作の競合や、アドバイザリロックを介した実行順序の制御を検証します。</p>
+<p>PostgreSQLのアイソレーションテスト（isolation tester）用の仕様ファイルです。複数セッション間におけるタプルロック（<code>FOR KEY SHARE</code>）と並行するUPDATE操作の競合や、アドバイザリロックを介した実行順序の制御を検証します。</p>
 <h2>モジュール内での役割</h2>
 <p><code>src/test/isolation/specs/</code> ディレクトリに配置されるテスト定義ファイルの1つです。<code>pg_isolation_tester</code> によって解析され、C言語のテストランナーコードに変換されることで、特定の並行実行シナリオ（デッドロックやロック待ちの挙動）の再現性テストとして機能します。</p>
 <h2>責務</h2>
@@ -9,17 +9,17 @@
 <li>テスト対象となる共有テーブル <code>pktab</code> の初期化（<a class="wiki-source-link" href="../../../../../source/src/bin/pg_upgrade/pg_upgrade.c.html#L361" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_upgrade__pg_upgrade_c__setup.html&quot;}, '*');"><code>setup</code></a>）と破棄（<code>teardown</code>）の定義。</li>
 <li>4つの独立したセッション（<code>s1</code> 〜 <code>s4</code>）におけるSQLステップの定義。</li>
 <li>アドバイザリロックを用いたセッション間の厳密な実行順序・同期制御の確立。</li>
-<li><code>FOR KEY SHARE</code> ロックと <a class="wiki-source-link" href="../../../../../source/src/include/nodes/parsenodes.h.html#L1" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/parsenodes.h.html&quot;}, '*');"><code>UPDATE</code></a> 操作の競合シナリオを網羅する順列（<code>permutation</code>）の提供。</li>
+<li><code>FOR KEY SHARE</code> ロックと <code>UPDATE</code> 操作の競合シナリオを網羅する順列（<code>permutation</code>）の提供。</li>
 </ul>
 <h2>重要なシンボル</h2>
 <ul>
 <li><code>pktab</code>: プライマリキー付きのテスト用テーブル。タプルロックの競合対象。</li>
 <li><code>s1_grablock</code>: <code>FOR KEY SHARE</code> によってタプルロックを獲得するステップ。</li>
-<li><code>s2_update</code> / <code>s3_update</code> / <code>s4_update</code>: アドバイザリロックの共有取得を条件に含み、ブロックを引き起こす<a class="wiki-source-link" href="../../../../../source/src/include/nodes/parsenodes.h.html#L1" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/parsenodes.h.html&quot;}, '*');">UPDATE</a>ステップ。</li>
+<li><code>s2_update</code> / <code>s3_update</code> / <code>s4_update</code>: アドバイザリロックの共有取得を条件に含み、ブロックを引き起こすUPDATEステップ。</li>
 <li><code>permutation</code>: テスト全体で実行するステップの順序と、<code>blocker</code> 注釈（例: <code>s1_advunlock1(s2_update)</code>）による同期ポイントの定義。</li>
 </ul>
 <h2>制御フローとデータフロー</h2>
-<p>1. <a class="wiki-source-link" href="../../../../../source/src/bin/pg_upgrade/pg_upgrade.c.html#L361" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_upgrade__pg_upgrade_c__setup.html&quot;}, '*');"><code>setup</code></a> により <code>pktab</code> が作成され、初期行 <code>(1, DEFAULT)</code> が挿入されます。 2. セッション <code>s1</code> が <code>s1_advlock</code> で複数のアドバイザリロックを取得します。 3. セッション <code>s2</code>, <code>s3</code>, <code>s4</code> がそれぞれの <code>_update</code> ステップを実行し、アドバイザリロックの取得待ち（またはロック競合）状態に入ります。 4. <code>s1</code> が <code>s1_chain</code>、<code>s1_begin</code> を経て <code>s1_grablock</code> でタプルに <code>FOR KEY SHARE</code> ロックを獲得します。 5. <code>s1</code> がアドバイザリロックを順次解放（<code>s1_advunlock1</code>, <code>2</code>, <code>3</code>）し、その際に <code>blocker</code> 注釈によって各セッションの<a class="wiki-source-link" href="../../../../../source/src/include/nodes/parsenodes.h.html#L1" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/parsenodes.h.html&quot;}, '*');">UPDATE</a>完了を確実に同期・待機させながらコミットに至ります。</p>
+<p>1. <a class="wiki-source-link" href="../../../../../source/src/bin/pg_upgrade/pg_upgrade.c.html#L361" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__bin__pg_upgrade__pg_upgrade_c__setup.html&quot;}, '*');"><code>setup</code></a> により <code>pktab</code> が作成され、初期行 <code>(1, DEFAULT)</code> が挿入されます。 2. セッション <code>s1</code> が <code>s1_advlock</code> で複数のアドバイザリロックを取得します。 3. セッション <code>s2</code>, <code>s3</code>, <code>s4</code> がそれぞれの <code>_update</code> ステップを実行し、アドバイザリロックの取得待ち（またはロック競合）状態に入ります。 4. <code>s1</code> が <code>s1_chain</code>、<code>s1_begin</code> を経て <code>s1_grablock</code> でタプルに <code>FOR KEY SHARE</code> ロックを獲得します。 5. <code>s1</code> がアドバイザリロックを順次解放（<code>s1_advunlock1</code>, <code>2</code>, <code>3</code>）し、その際に <code>blocker</code> 注釈によって各セッションのUPDATE完了を確実に同期・待機させながらコミットに至ります。</p>
 <h2>直接依存</h2>
 <p>ソースファイル内に直接的なC言語のインクルードや外部ファイル依存はありません。PostgreSQLのSQL構文、アイソレーションテスター固有のDSL（<code>session</code>, <code>step</code>, <code>permutation</code>, ブロック注釈）、およびアドバイザリロック関数（<code>pg_advisory_lock</code>, <code>pg_advisory_lock_shared</code> 等）に依存しています。</p>
 <h2>関連コード</h2>

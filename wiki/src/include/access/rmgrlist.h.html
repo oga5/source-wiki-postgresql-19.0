@@ -1,0 +1,45 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/access/rmgrlist.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/access/rmgrlist.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/rmgrlist.h.html&quot;}, '*');">src/include/access/rmgrlist.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLのWAL（Write-Ahead Log）レコードを処理するリソースマネージャ（rmgr）の一覧を定義するソースファイルです。XLOGやトランザクション、各インデックスアクセスメソッド（Btree, GINなど）に対応するrmgrを一元管理します。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/access</code> サブシステムの一部として、WALのリカバリや再生処理に必要なリソースマネージャのメタデータを定義します。<a class="wiki-source-link" href="../../../../source/src/include/access/rmgr.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/rmgr.h.html&quot;}, '*');"><code>rmgr.h</code></a> などの親ファイルから複数回インクルードされ、<code>PG_RMGR</code> マクロの展開方法を変えることで、ID、名称、コールバック関数群の配列を構築するために使用されます。</p>
+<h2>責務</h2>
+<ul>
+<li>各種リソースマネージャ（XLOG、Heap、Btree等）の登録順序と数値ID（<code>RM_XLOG_ID</code> など）の紐付けを保持する。</li>
+<li>リソースマネージャごとのコールバック関数（redo, desc, identify, startup, cleanup, mask, decode）の対応関係を定義する。</li>
+<li>新規リソースマネージャの追加時に既存IDが変わらないよう、リスト末尾への追加ルールを明示する。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li>このファイル自体には実行可能なCコードの関数は含まれていません。</li>
+<li>インクルード元のファイル（<a class="wiki-source-link" href="../../../../source/src/include/access/rmgr.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/rmgr.h.html&quot;}, '*');"><code>rmgr.h</code></a> 等）で <code>PG_RMGR</code> マクロを定義した状態でインクルードされることで、静的なrmgrリストの配列や列挙型データを生成するデータフローのソースとして機能します。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li>ソースファイル内に <code>#include</code> プレプロセッサ指令はありません（意図的にガードを持たず、複数回のインクルードを許容する設計になっています）。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/rmgr.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/rmgr.h.html&quot;}, '*');"><code>src/include/access/rmgr.h</code></a>: このリストをインクルードしてrmgrの定義や列挙型を構築するメインヘッダ。</li>
+<li>各種アクセスメソッドおよびサブシステムのソース（例: <a class="wiki-source-link" href="../../../../source/src/include/access/xlog.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/xlog.h.html&quot;}, '*');"><code>xlog.h</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/access/xact.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/xact.h.html&quot;}, '*');"><code>xact.h</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/access/nbtree.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/nbtree.h.html&quot;}, '*');"><code>nbtree.h</code></a> 等）: 各rmgrが参照するコールバック関数（<a class="wiki-source-link" href="../../../../source/src/backend/access/transam/xlog.c.html#L8431" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlog_c__xlog_redo.html&quot;}, '*');"><code>xlog_redo</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/access/heap/heapam_xlog.c.html#L1299" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__heap__heapam_xlog_c__heap_redo.html&quot;}, '*');"><code>heap_redo</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/access/nbtree/nbtxlog.c.html#L1080" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__nbtree__nbtxlog_c__btree_mask.html&quot;}, '*');"><code>btree_mask</code></a> など）を宣言・実装しています。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>ファイル内に <code>#ifndef</code> ガードが存在しないのは、同じファイルを異なるマクロ定義で複数回インクルードして利用するためです。</li>
+<li>リストの順序を変更するとWALレコードの数値IDが変わり互換性が損なわれるため、新しいエントリは必ずファイルの末尾に追加する必要があります。また、変更時には <a class="wiki-source-link" href="../../../../source/src/include/access/xlog_internal.h.html#L35" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/xlog_internal.h.html&quot;}, '*');"><code>XLOG_PAGE_MAGIC</code></a> の見直しが必要になる場合があります。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

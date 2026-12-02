@@ -1,0 +1,57 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/catalog/objectaddress.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/catalog/objectaddress.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/objectaddress.h.html&quot;}, '*');">src/include/catalog/objectaddress.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLのデータベース内のあらゆるオブジェクト（リポジトリ、関数、型、制約など）を普遍的に識別するための構造体 <code>ObjectAddress</code> と、それに関連する操作関数を提供するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/catalog</code> サブシステムの一部として、システムカタログ間で共通のオブジェクト参照表現を提供します。個別のカタログ定義（<a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_class.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_class.h.html&quot;}, '*');"><code>pg_class.h</code></a> や <a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_proc.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/catalog/pg_proc.h.html&quot;}, '*');"><code>pg_proc.h</code></a> など）に依存せず、横断的なオブジェクト処理や依存関係管理の基礎となります。</p>
+<h2>責務</h2>
+<ul>
+<li>任意のデータベースオブジェクトを一意に指し示す基本データ構造（<code>ObjectAddress</code>）の定義。</li>
+<li>オブジェクトのアドレス初期化や構築を行うインラインマクロの提供。</li>
+<li>構文木や名前からオブジェクトのアドレスを解決する関数の宣言。</li>
+<li>カタログのOidやメタデータをプロパティベースで取得するヘルパー関数の宣言。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><code>struct ObjectAddress</code>: カタログID (<code>classId</code>)、オブジェクトID (<code>objectId</code>)、サブID (<code>objectSubId</code>) を保持し、任意のオブジェクトを特定する基本構造体。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/catalog/objectaddress.h.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/objectaddress.h.html&quot;}, '*');"><code>ObjectAddressSet</code></a> / <a class="wiki-source-link" href="../../../../source/src/include/catalog/objectaddress.h.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/objectaddress.h.html&quot;}, '*');"><code>ObjectAddressSubSet</code></a>: <code>ObjectAddress</code> のフィールドを効率的に初期化するためのマクロ。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/objectaddress.c.html#L929" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__objectaddress_c__get_object_address.html&quot;}, '*');"><code>get_object_address</code></a>: 指定されたオブジェクト表現（構文木やレンジ変数）から、対応する <code>ObjectAddress</code> を解決して取得する関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/objectaddress.c.html#L2961" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__objectaddress_c__getObjectDescription.html&quot;}, '*');"><code>getObjectDescription</code></a>: オブジェクトアドレスから人間に読みやすい説明文字列を生成する関数。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>1. パーサーやコマンド処理から、構文ノードや <code>RangeVar</code> を引数に取って <a class="wiki-source-link" href="../../../../source/src/backend/catalog/objectaddress.c.html#L929" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__objectaddress_c__get_object_address.html&quot;}, '*');"><code>get_object_address</code></a> が呼び出されます。 2. <a class="wiki-source-link" href="../../../../source/src/backend/catalog/objectaddress.c.html#L929" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__objectaddress_c__get_object_address.html&quot;}, '*');"><code>get_object_address</code></a> は内部で対象のカタログやシステムキャッシュを参照し、具体的な <code>classId</code> と <code>objectId</code> を解決して <code>ObjectAddress</code> を構築します。 3. 構築された <code>ObjectAddress</code> は、所有権の確認 (<a class="wiki-source-link" href="../../../../source/src/backend/catalog/objectaddress.c.html#L2439" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__objectaddress_c__check_object_ownership.html&quot;}, '*');"><code>check_object_ownership</code></a>) や依存関係の登録、ドロップ処理、イベントトリガーなどの下流処理へ渡されます。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>access/htup.h</code>: ヒューパプル操作の基本定義。</li>
+<li><code>catalog/syscache_ids.h</code>: システムキャッシュ識別子の定義。</li>
+<li><code>nodes/parsenodes.h</code>: パーサノード（<code>Node</code> や <code>RangeVar</code>）の定義。</li>
+<li><code>storage/lockdefs.h</code>: ロックモード定数の定義。</li>
+<li><code>utils/relcache.h</code>: リレーションキャッシュの定義。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/objectaddress.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/objectaddress.c.html&quot;}, '*');"><code>src/backend/catalog/objectaddress.c</code></a>: ヘッダーで宣言された関数の実装および <a class="wiki-source-link" href="../../../../source/src/backend/catalog/objectaddress.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__objectaddress_c__ObjectPropertyType.html&quot;}, '*');"><code>ObjectPropertyType</code></a> などのメタデータ配列を保持する実体ファイル。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><code>objectSubId</code> が <code>0</code> の場合はオブジェクト全体を指し、非ゼロの場合はテーブルのカラムなどの下位要素を指します。</li>
+<li>オブジェクトアドレスの解決にはカタログへのアクセスやロックが伴う場合があるため、パフォーマンスやロック順序に注意して利用してください。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__catalog__objectaddress_h__ObjectAddress.html" target="wiki-view"><code>ObjectAddress</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

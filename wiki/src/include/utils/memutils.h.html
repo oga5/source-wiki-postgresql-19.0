@@ -1,0 +1,64 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/utils/memutils.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/utils/memutils.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/memutils.h.html&quot;}, '*');">src/include/utils/memutils.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLのメモリ管理サブシステムにおいて、<a class="wiki-source-link" href="../../../../source/src/include/utils/palloc.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/palloc.h.html&quot;}, '*');"><code>palloc.h</code></a> に収まらない比較的高度なメモリコンテキスト API やアロケーション制限、最適化されたユーティリティ関数を宣言するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/utils/</code> ディレクトリ配下に位置し、メモリーコンテキストの生成・操作・統計情報取得、および各種アロケータ（<a class="wiki-source-link" href="../../../../source/src/backend/utils/mmgr/aset.c.html#L173" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSet.html&quot;}, '*');">AllocSet</a>, Slab, Generation, Bump）の境界やデフォルトパラメータを提供する中核インターフェースとして機能します。</p>
+<h2>責務</h2>
+<ul>
+<li>メモリ割り当てサイズの上限 (<code>MaxAllocSize</code>, <a class="wiki-source-link" href="../../../../source/src/include/utils/memutils.h.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/memutils.h.html&quot;}, '*');"><code>MaxAllocHugeSize</code></a>) とその妥当性検証マクロの定義。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/mmgr/mcxt.c.html#L167" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/mmgr/mcxt.c.html&quot;}, '*');"><code>TopMemoryContext</code></a> や <a class="wiki-source-link" href="../../../../source/src/backend/utils/mmgr/mcxt.c.html#L168" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/mmgr/mcxt.c.html&quot;}, '*');"><code>ErrorContext</code></a> などの標準トップレベルメモリコンテキストの外部公開。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/mmgr/mcxt.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/mmgr/mcxt.c.html&quot;}, '*');"><code>mcxt.c</code></a>、<a class="wiki-source-link" href="../../../../source/src/backend/utils/mmgr/aset.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/mmgr/aset.c.html&quot;}, '*');"><code>aset.c</code></a>、<a class="wiki-source-link" href="../../../../source/src/backend/utils/mmgr/slab.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/mmgr/slab.c.html&quot;}, '*');"><code>slab.c</code></a>、<a class="wiki-source-link" href="../../../../source/src/backend/utils/mmgr/generation.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/mmgr/generation.c.html&quot;}, '*');"><code>generation.c</code></a>、<a class="wiki-source-link" href="../../../../source/src/backend/utils/mmgr/bump.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/mmgr/bump.c.html&quot;}, '*');"><code>bump.c</code></a> が提供するコンテキスト操作関数の宣言。</li>
+<li>アロケータ向けの推奨パラメータサイズや、メモリ領域が全てゼロであるかを高速判定するインライン関数 (<a class="wiki-source-link" href="../../../../source/src/include/utils/memutils.h.html#L218" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__memutils_h__pg_memory_is_all_zeros.html&quot;}, '*');"><code>pg_memory_is_all_zeros</code></a>) の提供。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<h3>アロケーション制限とマクロ</h3>
+<ul>
+<li><strong><code>MaxAllocSize</code></strong>: 通常の <code>palloc()</code> で許可される最大サイズ（1ギガバイト - 1バイト）。</li>
+<li><strong><a class="wiki-source-link" href="../../../../source/src/include/utils/memutils.h.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/memutils.h.html&quot;}, '*');"><code>MaxAllocHugeSize</code></a></strong>: <code>MemoryContextAllocHuge()</code> で許可される巨大割り当ての上限（<code>SIZE_MAX / 2</code>）。</li>
+<li><strong><a class="wiki-source-link" href="../../../../source/src/include/utils/memutils.h.html#L42" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/memutils.h.html&quot;}, '*');"><code>AllocSizeIsValid</code></a> / <a class="wiki-source-link" href="../../../../source/src/include/utils/memutils.h.html#L49" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/memutils.h.html&quot;}, '*');"><code>AllocHugeSizeIsValid</code></a></strong>: 指定サイズがそれぞれの上限を超えていないかを検証するマクロ。</li>
+</ul>
+<h3>グローバルメモリコンテキスト</h3>
+<ul>
+<li><strong><a class="wiki-source-link" href="../../../../source/src/backend/utils/mmgr/mcxt.c.html#L167" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/mmgr/mcxt.c.html&quot;}, '*');"><code>TopMemoryContext</code></a></strong>: 全てのメモリコンテキストの根底に位置する最上位コンテキスト。</li>
+<li><strong><a class="wiki-source-link" href="../../../../source/src/backend/utils/mmgr/mcxt.c.html#L168" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/mmgr/mcxt.c.html&quot;}, '*');"><code>ErrorContext</code></a></strong>: エラー発生時のクリーンアップ処理など、メモリ不足時でも安全に動作させるために確保される専用コンテキスト。</li>
+</ul>
+<h3>ゼロクリア検証ユーティリティ</h3>
+<ul>
+<li><strong><a class="wiki-source-link" href="../../../../source/src/include/utils/memutils.h.html#L218" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__memutils_h__pg_memory_is_all_zeros.html&quot;}, '*');"><code>pg_memory_is_all_zeros</code></a></strong>: 指定されたメモリ領域 (<code>ptr</code>, <code>len</code>) がすべて <code>0</code> で埋められているかを高速に検証するインライン関数。サイズやアライメントに応じてバイト単位、<code>size_t</code> 単位、およびビット単位の論理和による SIMD 促進フェーズを切り替えます。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>1. <strong>コンテキスト生成フロー</strong>: <a class="wiki-source-link" href="../../../../source/src/include/utils/memutils.h.html#L124" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/memutils.h.html&quot;}, '*');"><code>AllocSetContextCreate</code></a> マクロ（あるいは <a class="wiki-source-link" href="../../../../source/src/backend/utils/mmgr/slab.c.html#L321" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__slab_c__SlabContextCreate.html&quot;}, '*');"><code>SlabContextCreate</code></a> や <a class="wiki-source-link" href="../../../../source/src/backend/utils/mmgr/generation.c.html#L161" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__generation_c__GenerationContextCreate.html&quot;}, '*');"><code>GenerationContextCreate</code></a>）を呼び出し、コンテキスト名が定数文字列であるかの静的アサートを通過後、内部の生成関数（<a class="wiki-source-link" href="../../../../source/src/backend/utils/mmgr/aset.c.html#L384" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSetContextCreateInternal.html&quot;}, '*');"><code>AllocSetContextCreateInternal</code></a> など）へ処理を委譲して新しいメモリコンテキスト階層を構築します。 2. <strong>ゼロ比較フロー</strong>: <a class="wiki-source-link" href="../../../../source/src/include/utils/memutils.h.html#L218" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__memutils_h__pg_memory_is_all_zeros.html&quot;}, '*');"><code>pg_memory_is_all_zeros</code></a> は、<code>len &lt; sizeof(size_t)</code> の場合はバイト単位で走査し、中規模以上の場合はポインタのアライメント調整を行った上で、<code>size_t</code> 単位または最大 8 × <code>size_t</code> の一括比較（非短絡評価のビット単位 <code>|</code> 演算）を実行して非ゼロバイトを効率的に検出します。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>nodes/memnodes.h</code>: メモリコンテキストの基本データ構造や型定義を供給。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><code>src/backend/utils/mmcxt/mcxt.c</code>: メモリコンテキスト共通処理の実装。</li>
+<li><code>src/backend/utils/mmcxt/aset.h</code> / <a class="wiki-source-link" href="../../../../source/src/backend/utils/mmgr/aset.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/mmgr/aset.c.html&quot;}, '*');"><code>aset.c</code></a>: 標準的な <a class="wiki-source-link" href="../../../../source/src/backend/utils/mmgr/aset.c.html#L173" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSet.html&quot;}, '*');">AllocSet</a> アロケータの実装。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/palloc.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/palloc.h.html&quot;}, '*');"><code>src/include/utils/palloc.h</code></a>: 基本的な <code>palloc</code>/<code>pfree</code> インターフェース。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><strong>メモリ安全性</strong>: <a class="wiki-source-link" href="../../../../source/src/include/utils/memutils.h.html#L218" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__memutils_h__pg_memory_is_all_zeros.html&quot;}, '*');"><code>pg_memory_is_all_zeros</code></a> の呼び出し側は、引数 <code>ptr</code> が <code>NULL</code> でないことを保証しなければなりません。バッファ境界を超えた読み取りを防ぐため、アライメント端数や短小サイズは厳密にバイト単位のループへフォールバックします。</li>
+<li><strong>コンテキスト名</strong>: <a class="wiki-source-link" href="../../../../source/src/include/utils/memutils.h.html#L124" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/memutils.h.html&quot;}, '*');"><code>AllocSetContextCreate</code></a> マクロは、変数文字列をコンテキスト名として使うことをビルド時に禁止（<code>__builtin_constant_p</code> を使用）しており、動的識別子には <a class="wiki-source-link" href="../../../../source/src/backend/utils/mmgr/mcxt.c.html#L663" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__mcxt_c__MemoryContextSetIdentifier.html&quot;}, '*');"><code>MemoryContextSetIdentifier</code></a> の使用が強制されます。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__utils__memutils_h__pg_memory_is_all_zeros.html" target="wiki-view"><code>pg_memory_is_all_zeros</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

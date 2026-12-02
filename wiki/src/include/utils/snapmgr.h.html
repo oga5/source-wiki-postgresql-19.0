@@ -1,0 +1,61 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/utils/snapmgr.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/utils/snapmgr.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/snapmgr.h.html&quot;}, '*');">src/include/utils/snapmgr.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLのトランザクションおよびタプル可視性判定で利用するスナップショットの管理機構を提供するヘッダーファイルです。対となる実体ファイルは <a class="wiki-source-link" href="../../../../source/src/backend/utils/time/snapmgr.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/time/snapmgr.c.html&quot;}, '*');"><code>src/backend/utils/time/snapmgr.c</code></a> です。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/utils</code> モジュールの一部として、トランザクション管理(<code>access/transam.h</code>)やリソースオーナー(<code>utils/resowner.h</code>)、リレーションキャッシュ(<code>utils/relcache.h</code>)と連携し、可視性チェックの前提となるスナップショットのライフサイクルと状態を定義します。</p>
+<h2>責務</h2>
+<ul>
+<li>トランザクションスナップショット、カタログスナップショット、特殊スナップショット（<a class="wiki-source-link" href="../../../../source/src/include/utils/snapmgr.h.html#L32" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/snapmgr.h.html&quot;}, '*');"><code>SnapshotSelf</code></a>、<a class="wiki-source-link" href="../../../../source/src/include/utils/snapmgr.h.html#L33" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/snapmgr.h.html&quot;}, '*');"><code>SnapshotAny</code></a>など）の定義および取得関数の宣言。</li>
+<li>アクティブスナップショットスタックの操作（Push/Pop/Get）によるクエリ実行中のコンテキスト管理。</li>
+<li>リソースオーナーによる登録・登録解除メカニズムを通じたスナップショットの寿命管理。</li>
+<li>グローバル可視性テスト（<code>GlobalVisState</code>）や論理デコード用タイムトラベル支援のインタフェース提供。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>マクロ: <a class="wiki-source-link" href="../../../../source/src/include/utils/snapmgr.h.html#L32" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/snapmgr.h.html&quot;}, '*');"><code>SnapshotSelf</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/utils/snapmgr.h.html#L33" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/snapmgr.h.html&quot;}, '*');"><code>SnapshotAny</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/utils/snapmgr.h.html#L59" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/snapmgr.h.html&quot;}, '*');"><code>IsMVCCSnapshot</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/utils/snapmgr.h.html#L67" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/snapmgr.h.html&quot;}, '*');"><code>IsHistoricMVCCSnapshot</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/utils/snapmgr.h.html#L74" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/snapmgr.h.html&quot;}, '*');"><code>IsMVCCLikeSnapshot</code></a></li>
+<li>初期化マクロ: <a class="wiki-source-link" href="../../../../source/src/include/utils/snapmgr.h.html#L42" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/snapmgr.h.html&quot;}, '*');"><code>InitDirtySnapshot</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/utils/snapmgr.h.html#L50" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/snapmgr.h.html&quot;}, '*');"><code>InitNonVacuumableSnapshot</code></a></li>
+<li>構造体: <code>GlobalVisState</code></li>
+<li>主要関数: <a class="wiki-source-link" href="../../../../source/src/backend/utils/time/snapmgr.c.html#L271" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__time__snapmgr_c__GetTransactionSnapshot.html&quot;}, '*');"><code>GetTransactionSnapshot</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/utils/time/snapmgr.c.html#L681" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__time__snapmgr_c__PushActiveSnapshot.html&quot;}, '*');"><code>PushActiveSnapshot</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/utils/time/snapmgr.c.html#L774" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__time__snapmgr_c__PopActiveSnapshot.html&quot;}, '*');"><code>PopActiveSnapshot</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/utils/time/snapmgr.c.html#L799" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__time__snapmgr_c__GetActiveSnapshot.html&quot;}, '*');"><code>GetActiveSnapshot</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/utils/time/snapmgr.c.html#L823" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__time__snapmgr_c__RegisterSnapshot.html&quot;}, '*');"><code>RegisterSnapshot</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/utils/time/snapmgr.c.html#L865" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__time__snapmgr_c__UnregisterSnapshot.html&quot;}, '*');"><code>UnregisterSnapshot</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li>クエリ実行開始時にトランザクションスナップショットを取得し、<code>PushActiveSnapshot()</code> を用いてアクティブスナップショットスタックの先頭に積みます。</li>
+<li>クエリやポータルの切り替えに応じてスタックへのプッシュとポップが繰り返され、現在の可視性判定には <code>GetActiveSnapshot()</code> が参照されます。</li>
+<li>スナップショットの参照が不要になった際、<code>UnregisterSnapshot()</code> や対応するリソースオーナーのクリーンアップによってメモリが解放されます。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>access/transam.h</code></li>
+<li><code>utils/relcache.h</code></li>
+<li><code>utils/resowner.h</code></li>
+<li><code>utils/snapshot.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/time/snapmgr.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/time/snapmgr.c.html&quot;}, '*');"><code>src/backend/utils/time/snapmgr.c</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/snapshot.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/snapshot.h.html&quot;}, '*');"><code>src/include/utils/snapshot.h</code></a></li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>静的に割り当てられたスナップショットは、後続の関数呼び出しで上書きされる恐れがあるため、長寿命で使う場合は必ず <code>PushActiveSnapshot()</code> や <code>RegisterSnapshot()</code> でコピーを確保してください。</li>
+<li><code>GlobalVisState</code> に関連する関数群はテーマ的に <a class="wiki-source-link" href="../../../../source/src/include/utils/snapmgr.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/snapmgr.h.html&quot;}, '*');"><code>snapmgr.h</code></a> に属しますが、実装は <a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/procarray.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/storage/ipc/procarray.c.html&quot;}, '*');"><code>procarray.c</code></a> に存在します。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__utils__snapmgr_h__GlobalVisState.html" target="wiki-view"><code>GlobalVisState</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

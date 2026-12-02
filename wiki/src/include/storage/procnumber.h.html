@@ -1,0 +1,55 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/storage/procnumber.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/storage/procnumber.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/procnumber.h.html&quot;}, '*');">src/include/storage/procnumber.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLのバックエンドプロセスおよび補助プロセスを一意に識別するためのプロセス番号（<code>ProcNumber</code>）の型定義と、最大バックエンド数に関するマクロ定義を提供するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/storage</code> サブシステムの一部として、プロセス管理やバッファ管理、共有メモリ関連のコンポーネントに対して基本的な識別子を提供します。プロセス配列（<code>PGPROC</code>配列）のインデックスとして機能します。</p>
+<h2>責務</h2>
+<ul>
+<li>アクティブなプロセスを識別する基本型 <code>ProcNumber</code> の定義。</li>
+<li>無効なプロセス番号を表す定数（<a class="wiki-source-link" href="../../../../source/src/include/storage/procnumber.h.html#L26" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/procnumber.h.html&quot;}, '*');"><code>INVALID_PROC_NUMBER</code></a>）の提供。</li>
+<li>同時実行可能な最大バックエンド数を制御するビット幅と最大値の制限の定義。</li>
+<li>現在のプロセスや並列セッションリーダーのプロセス番号を保持するグローバル変数の宣言。</li>
+<li>一時リレーションで使用すべきプロセス番号を決定するマクロ（<a class="wiki-source-link" href="../../../../source/src/include/storage/procnumber.h.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/procnumber.h.html&quot;}, '*');"><code>ProcNumberForTempRelations</code></a>）の提供。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><code>ProcNumber</code>: プロセス配列のインデックスを表す <code>int</code> 型のtypedef。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/procnumber.h.html#L26" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/procnumber.h.html&quot;}, '*');"><code>INVALID_PROC_NUMBER</code></a>: プロセスが割り当てられていない状態を示す <code>-1</code>。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/procnumber.h.html#L39" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/procnumber.h.html&quot;}, '*');"><code>MAX_BACKENDS</code></a>: バッファ参照カウントなどの制約に基づく最大バックエンド数（$2^{18}-1$）。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/init/globals.c.html#L92" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/init/globals.c.html&quot;}, '*');"><code>MyProcNumber</code></a>: 自プロセスのプロセス番号を保持する外部変数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/init/globals.c.html#L94" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/init/globals.c.html&quot;}, '*');"><code>ParallelLeaderProcNumber</code></a>: 並列ワーカーにおけるセッションリーダーのプロセス番号。</li>
+<li><code>ProcNumberForTempRelations()</code>: 自プロセスまたはリーダーのプロセス番号を返すインラインのマクロ。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>実行コードではなく定義ファイルであるため独自の制御フローを持ちませんが、データフロー上の基点となります。 1. バックエンドの起動時および認証後に、プロセス配列への登録と同時に <a class="wiki-source-link" href="../../../../source/src/backend/utils/init/globals.c.html#L92" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/init/globals.c.html&quot;}, '*');"><code>MyProcNumber</code></a> が割り当てられます。 2. バッファ参照カウントや無効化メッセージ（<a class="wiki-source-link" href="../../../../source/src/backend/utils/cache/inval.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/cache/inval.c.html&quot;}, '*');"><code>inval.c</code></a>）などのサブシステムが、プロセスを迅速かつコンパクトに識別するためにこの番号を参照します。 3. 並列クエリ実行時は、<code>ProcNumberForTempRelations()</code> を通じてワーカーがリーダーのプロセス番号を取得し、一時リレーションの領域共有を行います。</p>
+<h2>直接依存</h2>
+<p>直接インクルードしている他のファイルはありません。純粋な型定義とマクロ、外部変数宣言のみで構成されています。</p>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/proc.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/storage/proc.h.html&quot;}, '*');"><code>src/include/storage/proc.h</code></a>: プロセス構造体（<code>PGPROC</code>）の定義を含み、<code>ProcNumber</code> とプロセスの実体を結びつけます。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/buf_internals.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/storage/buf_internals.h.html&quot;}, '*');"><code>src/include/storage/buf_internals.h</code></a>: バッファ参照カウントにおけるビット幅の制約（<a class="wiki-source-link" href="../../../../source/src/include/storage/procnumber.h.html#L38" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/procnumber.h.html&quot;}, '*');"><code>MAX_BACKENDS_BITS</code></a>）の由来となったファイルです。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><code>ProcNumber</code> はプロセス終了時に即座に再利用されるため、永続的な識別子としては使用できません。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/procnumber.h.html#L38" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/procnumber.h.html&quot;}, '*');"><code>MAX_BACKENDS_BITS</code></a> が 18 に制限されているのは、バッファヘッダ内のビットレイアウトや 3 バイト整数の制約に由来しています。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__storage__procnumber_h__ProcNumber.html" target="wiki-view"><code>ProcNumber</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

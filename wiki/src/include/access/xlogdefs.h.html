@@ -3,7 +3,7 @@
 <h2>概要</h2>
 <p>PostgreSQLの先行書き込みログ（WAL）管理で使用される基本的な型定義とマクロを提供するヘッダーファイルです。LSN（ログシーケンス番号）、タイムラインID、セグメント番号、およびWAL同期方式のデフォルト値を定義します。</p>
 <h2>モジュール内での役割</h2>
-<p><code>src/include/access</code> モジュールにおいて、WAL関連のヘッダー群（<a class="wiki-source-link" href="../../../../source/src/include/access/xlog.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/xlog.h.html&quot;}, '*');"><code>xlog.h</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/access/xlogreader.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/xlogreader.h.html&quot;}, '*');"><code>xlogreader.h</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/access/xloginsert.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/xloginsert.h.html&quot;}, '*');"><code>xloginsert.h</code></a> など）が依存する最下層のプリミティブ定義を提供します。循環依存を防ぐため、他の複雑な構造体に依存しない基本的な型（<code>XLogRecPtr</code> や <code>TimeLineID</code> 等）のみを切り出しています。</p>
+<p><code>src/include/access</code> モジュールにおいて、WAL関連のヘッダー群（<a class="wiki-source-link" href="../../../../source/src/include/access/xlog.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/xlog.h.html&quot;}, '*');"><code>xlog.h</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/access/xlogreader.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/xlogreader.h.html&quot;}, '*');"><code>xlogreader.h</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/access/xloginsert.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/xloginsert.h.html&quot;}, '*');"><code>xloginsert.h</code></a> など）が依存する最下層のプリミティブ定義を提供します。循環依存を防ぐため、他の複雑な構造体に依存しない基本的な型（<code>XLogRecPtr</code> や <code>TimeLineID</code> 等）のみを切り出しています。</p>
 <h2>責務</h2>
 <ul>
 <li>64ビットのWALレコードポインタ（<code>XLogRecPtr</code> / LSN）と無効値判定マクロの定義。</li>
@@ -27,8 +27,8 @@
 </ul>
 <h2>関連コード</h2>
 <ul>
-<li><a class="wiki-source-link" href="../../../../source/src/include/access/xlog.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/xlog.h.html&quot;}, '*');"><code>src/include/access/xlog.h</code></a>: 本ファイルの型を利用してWAL全体の制御を行うメインヘッダー。</li>
-<li><a class="wiki-source-link" href="../../../../source/src/include/access/xlogreader.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/xlogreader.h.html&quot;}, '*');"><code>src/include/access/xlogreader.h</code></a>: WALレコードの読み取り処理で <code>XLogRecPtr</code> を多用するヘッダー。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/xlog.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/xlog.h.html&quot;}, '*');"><code>src/include/access/xlog.h</code></a>: 本ファイルの型を利用してWAL全体の制御を行うメインヘッダー。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/xlogreader.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/xlogreader.h.html&quot;}, '*');"><code>src/include/access/xlogreader.h</code></a>: WALレコードの読み取り処理で <code>XLogRecPtr</code> を多用するヘッダー。</li>
 </ul>
 <h2>読者向けメモ</h2>
 <ul>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/access/xlogrecord.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/access/xlogrecord.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/xlogrecord.h.html&quot;}, '*');">src/include/access/xlogrecord.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLのWAL（Write-Ahead Log）レコードのバイナリレイアウト、ヘッダー構造、および関連する定数・マクロ定義を提供するヘッダーファイルです。ディスクやWALファイル上に書き込まれるレコードの構造と、メモリ上でレコードを解釈・構築するためのルールを定義しています。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/access</code> モジュールおよびアクセス手法・リカバリサブシステムの一部として、トランザクションログ（WAL）の共通フォーマットを規定します。<a class="wiki-source-link" href="../../../../source/src/include/access/xlog.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/xlog.h.html&quot;}, '*');"><code>xlog.h</code></a>、<a class="wiki-source-link" href="../../../../source/src/include/access/xlogreader.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/xlogreader.h.html&quot;}, '*');"><code>xlogreader.h</code></a>、<a class="wiki-source-link" href="../../../../source/src/include/access/xloginsert.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/xloginsert.h.html&quot;}, '*');"><code>xloginsert.h</code></a> などのWAL書き込み・読み込みインフラストラクチャが参照する最も基礎的なデータ構造を提供します。</p>
+<h2>責務</h2>
+<ul>
+<li>WALレコード全体の固定ヘッダー（<a class="wiki-source-link" href="../../../../source/src/include/access/xlogrecord.h.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogrecord_h__XLogRecord.html&quot;}, '*');"><code>XLogRecord</code></a>）のレイアウト定義。</li>
+<li>ブロック参照を伴うWALレコードのためのブロックヘッダー（<a class="wiki-source-link" href="../../../../source/src/include/access/xlogrecord.h.html#L103" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogrecord_h__XLogRecordBlockHeader.html&quot;}, '*');"><code>XLogRecordBlockHeader</code></a>）、イメージヘッダー（<a class="wiki-source-link" href="../../../../source/src/include/access/xlogrecord.h.html#L141" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogrecord_h__XLogRecordBlockImageHeader.html&quot;}, '*');"><code>XLogRecordBlockImageHeader</code></a>）、圧縮ヘッダー（<a class="wiki-source-link" href="../../../../source/src/include/access/xlogrecord.h.html#L173" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogrecord_h__XLogRecordBlockCompressHeader.html&quot;}, '*');"><code>XLogRecordBlockCompressHeader</code></a>）の構造定義。</li>
+<li>リソースマネージャ（rmgr）固有の非ブロックデータやメインデータを表すデータヘッダー（Short/Long）の文書化と定義。</li>
+<li>フルページイメージの圧縮方法（PGLZ, LZ4, ZSTD）や、穴（hole）の有無を示すフラグ・マスクの提供。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<h3>レコード全体およびフラグ</h3>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/xlogrecord.h.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogrecord_h__XLogRecord.html&quot;}, '*');"><code>XLogRecord</code></a>: WALレコードの固定サイズの全体ヘッダー。総長、トランザクションID、直前のレコードへのポインタ、フラグ、リソースマネージャID、CRCを含む。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/xlogrecord.h.html#L62" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/xlogrecord.h.html&quot;}, '*');"><code>XLR_INFO_MASK</code></a> / <a class="wiki-source-link" href="../../../../source/src/include/access/xlogrecord.h.html#L63" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/xlogrecord.h.html&quot;}, '*');"><code>XLR_RMGR_INFO_MASK</code></a>: <code>xl_info</code> フィールド内のフラグ領域を分割・管理するためのビットマスク。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/xlogrecord.h.html#L82" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/xlogrecord.h.html&quot;}, '*');"><code>XLR_SPECIAL_REL_UPDATE</code></a>: リレーションファイルに対する特殊な更新を示すフラグ。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/xlogrecord.h.html#L91" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/xlogrecord.h.html&quot;}, '*');"><code>XLR_CHECK_CONSISTENCY</code></a>: リプレイ時の整合性チェック（フルページ書き込みの強制）を有効にするフラグ。</li>
+</ul>
+<h3>ブロックおよびデータヘッダー</h3>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/xlogrecord.h.html#L103" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogrecord_h__XLogRecordBlockHeader.html&quot;}, '*');"><code>XLogRecordBlockHeader</code></a>: WALレコードに添付されるブロックデータのヘッダー。ブロック参照ID、フォーク・フラグ、ペイロード長を保持する（<strong>非整列（unaligned）</strong>で配置される）。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/xlogrecord.h.html#L141" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogrecord_h__XLogRecordBlockImageHeader.html&quot;}, '*');"><code>XLogRecordBlockImageHeader</code></a>: フルページイメージが保存される場合に追加されるヘッダー。イメージのバイト長、穴（hole）のオフセット、圧縮情報等を保持する。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/xlogrecord.h.html#L173" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogrecord_h__XLogRecordBlockCompressHeader.html&quot;}, '*');"><code>XLogRecordBlockCompressHeader</code></a>: ページイメージに穴があり、かつ圧縮されている場合に追加される、穴の長さを保持するヘッダー。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/xlogrecord.h.html#L213" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogrecord_h__XLogRecordDataHeaderShort.html&quot;}, '*');"><code>XLogRecordDataHeaderShort</code></a>: 256バイト未満のメインデータペイロードを表す短いヘッダー（文書化目的）。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/xlogrecord.h.html#L221" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogrecord_h__XLogRecordDataHeaderLong.html&quot;}, '*');"><code>XLogRecordDataHeaderLong</code></a>: より大きなメインデータペイロードを表す長いヘッダー（文書化目的）。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>本ファイルは純粋なデータ構造とマクロの定義ファイルであるため、直接的な関数ロジックは持ちません。しかし、データフロー上、WALレコードは以下の順序でメモリおよびWALファイル上に連続してレイアウトされる規約（インバリアント）を強制します。</p>
+<p>1. 固定長ヘッダー (<a class="wiki-source-link" href="../../../../source/src/include/access/xlogrecord.h.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogrecord_h__XLogRecord.html&quot;}, '*');"><code>XLogRecord</code></a>) － 常に <a class="wiki-source-link" href="../../../../source/src/include/c.h.html#L902" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>MAXALIGN</code></a> 境界で開始。 2. 0個以上のブロックヘッダー群 (<a class="wiki-source-link" href="../../../../source/src/include/access/xlogrecord.h.html#L103" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogrecord_h__XLogRecordBlockHeader.html&quot;}, '*');"><code>XLogRecordBlockHeader</code></a> とそれに続くオプションのイメージ／圧縮ヘッダー、位置情報、ブロック番号)。 3. データヘッダー (<code>XLogRecordDataHeader[Short|Long]</code> または予約済みブロックID)。 4. 各ブロックのペイロードデータおよびフルページイメージ。 5. メインデータ（rmgr固有のペイロード）。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>access/rmgr.h</code>: リソースマネージャID (<a class="wiki-source-link" href="../../../../source/src/include/access/rmgr.h.html#L11" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__rmgr_h__RmgrId.html&quot;}, '*');"><code>RmgrId</code></a>) の定義。</li>
+<li><code>access/xlogdefs.h</code>: WAL関連の基本型（<code>XLogRecPtr</code> 等）の定義。</li>
+<li><code>port/pg_crc32c.h</code>: CRC32C計算のための型 (<a class="wiki-source-link" href="../../../../source/src/include/port/pg_crc32c.h.html#L38" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__port__pg_crc32c_h__pg_crc32c.html&quot;}, '*');"><code>pg_crc32c</code></a>) の定義。</li>
+<li><code>storage/block.h</code>: ブロック番号 (<code>BlockNumber</code>) の定義。</li>
+<li><code>storage/relfilelocator.h</code>: リレーションファイルロケータ (<code>RelFileLocator</code>) の定義。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/xlogreader.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/xlogreader.h.html&quot;}, '*');"><code>src/include/access/xlogreader.h</code></a>: ここで定義されたレコード構造を順次読み込み、パースするためのインターフェース。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/xloginsert.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/xloginsert.h.html&quot;}, '*');"><code>src/include/access/xloginsert.h</code></a>: ここで定義された構造に沿ってWALレコードを組み立て、書き込むためのインターフェース。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/rmgr.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/rmgr.h.html&quot;}, '*');"><code>src/include/access/rmgr.h</code></a>: <code>xl_rmid</code> によって参照されるリソースマネージャの一覧。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><strong>アラインメントの注意</strong>: <a class="wiki-source-link" href="../../../../source/src/include/access/xlogrecord.h.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogrecord_h__XLogRecord.html&quot;}, '*');"><code>XLogRecord</code></a> 自体は <a class="wiki-source-link" href="../../../../source/src/include/c.h.html#L902" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>MAXALIGN</code></a> 境界に配置されますが、それに続く <a class="wiki-source-link" href="../../../../source/src/include/access/xlogrecord.h.html#L103" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogrecord_h__XLogRecordBlockHeader.html&quot;}, '*');"><code>XLogRecordBlockHeader</code></a> などのヘッダー群はアラインメントされていません。そのため、操作する際は一度整列されたローカルストレージにコピーする必要があります。</li>
+<li><strong>フルページイメージの最適化</strong>: ページ内のゼロバイトからなる「穴（hole）」や圧縮データ（PGLZ, LZ4, ZSTD）は、ストレージおよびWALの容量を節約するために切り詰められて格納されます。CRCの計算対象からも穴は除外されます。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__access__xlogrecord_h__XLogRecord.html" target="wiki-view"><code>XLogRecord</code></a></li>
+<li><a href="../../../symbols/src__include__access__xlogrecord_h__XLogRecordBlockHeader.html" target="wiki-view"><code>XLogRecordBlockHeader</code></a></li>
+<li><a href="../../../symbols/src__include__access__xlogrecord_h__XLogRecordBlockImageHeader.html" target="wiki-view"><code>XLogRecordBlockImageHeader</code></a></li>
+<li><a href="../../../symbols/src__include__access__xlogrecord_h__XLogRecordBlockCompressHeader.html" target="wiki-view"><code>XLogRecordBlockCompressHeader</code></a></li>
+<li><a href="../../../symbols/src__include__access__xlogrecord_h__XLogRecordDataHeaderShort.html" target="wiki-view"><code>XLogRecordDataHeaderShort</code></a></li>
+<li><a href="../../../symbols/src__include__access__xlogrecord_h__XLogRecordDataHeaderLong.html" target="wiki-view"><code>XLogRecordDataHeaderLong</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>
