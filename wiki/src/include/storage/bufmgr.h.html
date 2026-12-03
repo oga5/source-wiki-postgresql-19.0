@@ -1,0 +1,92 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/storage/bufmgr.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/storage/bufmgr.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/bufmgr.h.html&quot;}, '*');">src/include/storage/bufmgr.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLのバッファマネージャの公開インターフェースを定義するヘッダーファイルです。共有バッファおよびローカルバッファの取得、解放、ピン留め、コンテンツロック、および非同期I/Oやリレーションの拡張に関連する主要な型、マクロ、関数プロトタイプを提供します。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/storage</code> モジュール内に位置し、ストレージサブシステムの中心である <a class="wiki-source-link" href="../../../../source/src/backend/storage/buffer/bufmgr.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/storage/buffer/bufmgr.c.html&quot;}, '*');"><code>bufmgr.c</code></a>、<a class="wiki-source-link" href="../../../../source/src/backend/storage/buffer/localbuf.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/storage/buffer/localbuf.c.html&quot;}, '*');"><code>localbuf.c</code></a>、<a class="wiki-source-link" href="../../../../source/src/backend/storage/buffer/freelist.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/storage/buffer/freelist.c.html&quot;}, '*');"><code>freelist.c</code></a> などのバックエンド実装と、アクセスメソッドや実行エンジンなどの上位レイヤーをつなぐ契約を定義します。</p>
+<h2>責務</h2>
+<ul>
+<li>バッファ管理機能（バッファの割当、読み込みモード、アクセストラテジー）の設定型を提供する。</li>
+<li>リレーション識別子とストレージマネージャを統合的に扱うための <a class="wiki-source-link" href="../../../../source/src/include/storage/bufmgr.h.html#L107" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__bufmgr_h__BufferManagerRelation.html&quot;}, '*');"><code>BufferManagerRelation</code></a> 構造体とマクロを提供する。</li>
+<li>非同期I/Oおよび一括バッファ操作を制御する <a class="wiki-source-link" href="../../../../source/src/include/storage/bufmgr.h.html#L131" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__bufmgr_h__ReadBuffersOperation.html&quot;}, '*');"><code>ReadBuffersOperation</code></a> 構造体を定義する。</li>
+<li>バッファのピン留め・コンテンツロックモード（共有、排他など）のインターフェースを公開する。</li>
+<li>フロントエンドとバックエンドの双方で利用される基本インライン関数（<a class="wiki-source-link" href="../../../../source/src/include/storage/bufmgr.h.html#L418" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__bufmgr_h__BufferIsValid.html&quot;}, '*');"><code>BufferIsValid</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/storage/bufmgr.h.html#L434" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__bufmgr_h__BufferGetBlock.html&quot;}, '*');"><code>BufferGetBlock</code></a> 等）を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<h3>基本データ型とマクロ</h3>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/bufmgr.h.html#L26" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__bufmgr_h__Block.html&quot;}, '*');"><code>Block</code></a>: メモリ上のブロック（ページ）イメージを指すポインター型 (<code>void *</code>)。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/bufmgr.h.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__bufmgr_h__BufferAccessStrategyType.html&quot;}, '*');"><code>BufferAccessStrategyType</code></a>: バッファ置換アルゴリズムに影響を与えるアクセス戦略の種類（<code>BAS_NORMAL</code>, <code>BAS_BULKREAD</code>, <code>BAS_BULKWRITE</code>, <code>BAS_VACUUM</code>）。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/bufmgr.h.html#L44" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__bufmgr_h__ReadBufferMode.html&quot;}, '*');"><code>ReadBufferMode</code></a>: <code>ReadBufferExtended()</code> 等での読み込み動作モード（通常、ゼロ初期化つきロック、エラー時ゼロ埋めなど）。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/bufmgr.h.html#L59" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__bufmgr_h__PrefetchBufferResult.html&quot;}, '*');"><code>PrefetchBufferResult</code></a>: プリフェッチの結果を表し、ヒットしたバッファと非同期I/Oが開始されたかを示す。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/bufmgr.h.html#L68" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__bufmgr_h__ExtendBufferedFlags.html&quot;}, '*');"><code>ExtendBufferedFlags</code></a>: リレーション拡張時の動作（拡張ロックのスキップ、リカバリ中フラグ、フォーク作成など）を制御するビットフラグ。</li>
+</ul>
+<h3>リレーションおよびI/O操作の抽象化</h3>
+<ul>
+<li><code>SMgrRelation</code>: ストレージマネージャリレーションデータ構造体の前方宣言。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/bufmgr.h.html#L107" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__bufmgr_h__BufferManagerRelation.html&quot;}, '*');"><code>BufferManagerRelation</code></a>: 通常操作とリカバリ操作で同一の関数を再利用するため、<code>Relation</code> または <code>SMgrRelation</code> + 永続性フラグのいずれかでリレーションを保持する構造体。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/bufmgr.h.html#L131" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__bufmgr_h__ReadBuffersOperation.html&quot;}, '*');"><code>ReadBuffersOperation</code></a>: 複数ブロックの読み込みや非同期I/O (<a class="wiki-source-link" href="../../../../source/src/backend/storage/buffer/bufmgr.c.html#L1619" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__bufmgr_c__StartReadBuffers.html&quot;}, '*');"><code>StartReadBuffers</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/storage/buffer/bufmgr.c.html#L1760" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__bufmgr_c__WaitReadBuffers.html&quot;}, '*');"><code>WaitReadBuffers</code></a>) の間で通信・状態保持を行うための構造体。</li>
+<li><code>WritebackContext</code>: バッファ書き出し時のコンテキスト情報の਼前方宣言。</li>
+</ul>
+<h3>バッファロックおよび操作関数</h3>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/bufmgr.h.html#L205" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__bufmgr_h__BufferLockMode.html&quot;}, '*');"><code>BufferLockMode</code></a>: バッファコンテンツのロックモード（<code>BUFFER_LOCK_UNLOCK</code>, <code>BUFFER_LOCK_SHARE</code>, <code>BUFFER_LOCK_SHARE_EXCLUSIVE</code>, <code>BUFFER_LOCK_EXCLUSIVE</code>）。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/bufmgr.h.html#L333" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__bufmgr_h__LockBuffer.html&quot;}, '*');"><code>LockBuffer</code></a>: <code>BUFFER_LOCK_UNLOCK</code> の場合は <a class="wiki-source-link" href="../../../../source/src/backend/storage/buffer/bufmgr.c.html#L6586" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__bufmgr_c__UnlockBuffer.html&quot;}, '*');"><code>UnlockBuffer</code></a> にフォールバックし、それ以外は <a class="wiki-source-link" href="../../../../source/src/backend/storage/buffer/bufmgr.c.html#L6602" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__buffer__bufmgr_c__LockBufferInternal.html&quot;}, '*');"><code>LockBufferInternal</code></a> を呼び出すインライン関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/bufmgr.h.html#L418" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__bufmgr_h__BufferIsValid.html&quot;}, '*');"><code>BufferIsValid</code></a>: 指定されたバッファ番号が有効（有効範囲内かつ <a class="wiki-source-link" href="../../../../source/src/include/storage/buf.h.html#L25" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/buf.h.html&quot;}, '*');"><code>InvalidBuffer</code></a> でない）か検証するインライン関数。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li><strong>バッファ取得フロー</strong>: 上位レイヤーが <code>ReadBuffer()</code> または <code>ReadBufferExtended()</code> を呼び出すと、バッファプール内からの検索、またはフリーリストからのビクティム選定が行われ、該当ページがピン留めされて返されます。</li>
+<li><strong>一括・非同期I/Oフロー</strong>: <code>StartReadBuffers()</code> が複数ブロックのI/Oを安全に初期化・開始し、必要に応じて <code>WaitReadBuffers()</code> によって完了を待機します。</li>
+<li><strong>インラインバッファ解決</strong>: <code>BufferGetBlock()</code> や <code>BufferGetPage()</code> は、バッファ番号がローカルバッファか共有バッファかを判定し、それぞれ <a class="wiki-source-link" href="../../../../source/src/backend/storage/buffer/localbuf.c.html#L48" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/storage/buffer/localbuf.c.html&quot;}, '*');"><code>LocalBufferBlockPointers</code></a> または <code>BufferBlocks</code> から該当ブロックのメモリアドレスを直接計算して返します。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>port/pg_iovec.h</code></li>
+<li><code>storage/aio_types.h</code></li>
+<li><code>storage/block.h</code></li>
+<li><code>storage/buf.h</code></li>
+<li><code>storage/bufpage.h</code></li>
+<li><code>storage/relfilelocator.h</code></li>
+<li><code>utils/relcache.h</code></li>
+<li><code>utils/snapmgr.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/storage/buffer/bufmgr.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/storage/buffer/bufmgr.c.html&quot;}, '*');"><code>src/backend/storage/buffer/bufmgr.c</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/buf_internals.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/storage/buf_internals.h.html&quot;}, '*');"><code>src/include/storage/buf_internals.h</code></a></li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/bufmgr.h.html#L418" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__bufmgr_h__BufferIsValid.html&quot;}, '*');"><code>BufferIsValid</code></a> などのインライン関数は、一部のフロントエンドプログラム（<code>pg_waldump</code> など）からもインクルードされるため、<code>#ifndef FRONTEND</code> ガードによって保護されています。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/bufmgr.h.html#L333" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__bufmgr_h__LockBuffer.html&quot;}, '*');"><code>LockBuffer</code></a> はパフォーマンス最適化のため、定数モードの分岐をインライン関数側で最適化する設計になっています。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__storage__bufmgr_h__Block.html" target="wiki-view"><code>Block</code></a></li>
+<li><a href="../../../symbols/src__include__storage__bufmgr_h__BufferAccessStrategyType.html" target="wiki-view"><code>BufferAccessStrategyType</code></a></li>
+<li><a href="../../../symbols/src__include__storage__bufmgr_h__ReadBufferMode.html" target="wiki-view"><code>ReadBufferMode</code></a></li>
+<li><a href="../../../symbols/src__include__storage__bufmgr_h__PrefetchBufferResult.html" target="wiki-view"><code>PrefetchBufferResult</code></a></li>
+<li><a href="../../../symbols/src__include__storage__bufmgr_h__ExtendBufferedFlags.html" target="wiki-view"><code>ExtendBufferedFlags</code></a></li>
+<li><a href="../../../symbols/src__include__storage__bufmgr_h__SMgrRelation.html" target="wiki-view"><code>SMgrRelation</code></a></li>
+<li><a href="../../../symbols/src__include__storage__bufmgr_h__BufferManagerRelation.html" target="wiki-view"><code>BufferManagerRelation</code></a></li>
+<li><a href="../../../symbols/src__include__storage__bufmgr_h__ReadBuffersOperation.html" target="wiki-view"><code>ReadBuffersOperation</code></a></li>
+<li><a href="../../../symbols/src__include__storage__bufmgr_h__WritebackContext.html" target="wiki-view"><code>WritebackContext</code></a></li>
+<li><a href="../../../symbols/src__include__storage__bufmgr_h__BufferLockMode.html" target="wiki-view"><code>BufferLockMode</code></a></li>
+<li><a href="../../../symbols/src__include__storage__bufmgr_h__LockBuffer.html" target="wiki-view"><code>LockBuffer</code></a></li>
+<li><a href="../../../symbols/src__include__storage__bufmgr_h__BufferIsValid.html" target="wiki-view"><code>BufferIsValid</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

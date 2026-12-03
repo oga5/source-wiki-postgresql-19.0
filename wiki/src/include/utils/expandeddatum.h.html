@@ -1,0 +1,60 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/utils/expandeddatum.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/utils/expandeddatum.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/expandeddatum.h.html&quot;}, '*');">src/include/utils/expandeddatum.h</a></h1>
+<h2>概要</h2>
+<p>メモリ上での演算に最適化された「拡張（expanded）」データ表現（配列やレコードなど）の基盤構造とインターフェースを提供するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<ul>
+<li><code>src/include/utils</code> サブシステムの一部として、ディスク上の平坦化（flattened）表現とメモリ上の拡張表現を仲立ちします。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/expandeddatum.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/adt/expandeddatum.c.html&quot;}, '*');"><code>src/backend/utils/adt/expandeddatum.c</code></a> とペアをなし、データ型固有の拡張オブジェクト共通のヘッダー定義や操作関数を公開します。</li>
+</ul>
+<h2>責務</h2>
+<ul>
+<li>拡張オブジェクトの共通ヘッダー構造体（<code>ExpandedObjectHeader</code>）およびメソッドインターフェース（<a class="wiki-source-link" href="../../../../source/src/include/utils/expandeddatum.h.html#L74" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__expandeddatum_h__ExpandedObjectMethods.html&quot;}, '*');"><code>ExpandedObjectMethods</code></a>）の定義。</li>
+<li>読み取り専用（R/O）および読み書き可能（R/W）なTOASTポインタの管理とアクセス用マクロの提供。</li>
+<li>メモリコンテキストによるオブジェクトのライフサイクル管理やフラット化処理の抽象化。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><code>ExpandedObjectHeader</code>: 拡張オブジェクトの共通ヘッダー。メモリコンテキストやR/W・R/Oポインタを保持する。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/expandeddatum.h.html#L74" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__expandeddatum_h__ExpandedObjectMethods.html&quot;}, '*');"><code>ExpandedObjectMethods</code></a>: 拡張オブジェクトが実装すべきメソッド（サイズ計算やフラット化）の関数ポインタ構造体。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/expandeddatum.h.html#L138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__expandeddatum_h__EOHPGetRWDatum.html&quot;}, '*');"><code>EOHPGetRWDatum</code></a> / <a class="wiki-source-link" href="../../../../source/src/include/utils/expandeddatum.h.html#L144" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__expandeddatum_h__EOHPGetRODatum.html&quot;}, '*');"><code>EOHPGetRODatum</code></a>: 拡張オブジェクトヘッダーからR/WまたはR/Oの <code>Datum</code> を取得するインライン関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/expandeddatum.h.html#L151" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/expandeddatum.h.html&quot;}, '*');"><code>DatumIsReadWriteExpandedObject</code></a> / <a class="wiki-source-link" href="../../../../source/src/include/utils/expandeddatum.h.html#L155" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/expandeddatum.h.html&quot;}, '*');"><code>MakeExpandedObjectReadOnly</code></a>: 拡張オブジェクトの可変性チェックおよびR/O化を行うマクロ。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>1. <strong>オブジェクト生成・初期化</strong>: 関数内で拡張オブジェクトを生成し、専用のメモリコンテキストに割り当てた上で <code>EOH_init_header()</code> によりヘッダーと標準TOASTポインタを初期化します。 2. <strong>ポインタ取得と演算</strong>: 呼び出し元は <code>DatumGetEOHP()</code> 等で <code>Datum</code> から <code>ExpandedObjectHeader *</code> を抽出し、メモリ上でインプレースの変更を行います。 3. <strong>フラット化</strong>: ディスクへの書き込みやタプル構築が必要になった際、<code>EOH_get_flat_size()</code> と <code>EOH_flatten_into()</code> を介してオンディスク用の連続したバイト列へ変換されます。</p>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/varatt.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/varatt.h.html&quot;}, '*');"><code>varatt.h</code></a>: 可変長属性（<a class="wiki-source-link" href="../../../../source/src/include/c.h.html#L781" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__c_h__varlena.html&quot;}, '*');">varlena</a>）およびTOASTポインタ関連のマクロ定義</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/expandeddatum.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/adt/expandeddatum.c.html&quot;}, '*');"><code>src/backend/utils/adt/expandeddatum.c</code></a>: ペアとなる実装ファイル</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/expandedrecord.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/expandedrecord.h.html&quot;}, '*');"><code>src/include/utils/expandedrecord.h</code></a>: レコード型等における拡張表現の具象化コード</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>拡張オブジェクトは寿命の短いセッション内での演算を想定しており、通常のpallocよりも重い構造ですが、大規模なコンテナの頻繁な再コピーを防ぐトレードオフとして機能します。</li>
+<li>変更操作を行う関数はR/Wポインタを受け取る必要があり、失敗時の部分破損を防ぐ実装上の注意が必要です。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__utils__expandeddatum_h__ExpandedObjectHeader.html" target="wiki-view"><code>ExpandedObjectHeader</code></a></li>
+<li><a href="../../../symbols/src__include__utils__expandeddatum_h__Size.html" target="wiki-view"><code>Size</code></a></li>
+<li><a href="../../../symbols/src__include__utils__expandeddatum_h__ExpandedObjectMethods.html" target="wiki-view"><code>ExpandedObjectMethods</code></a></li>
+<li><a href="../../../symbols/src__include__utils__expandeddatum_h__EOHPGetRWDatum.html" target="wiki-view"><code>EOHPGetRWDatum</code></a></li>
+<li><a href="../../../symbols/src__include__utils__expandeddatum_h__EOHPGetRODatum.html" target="wiki-view"><code>EOHPGetRODatum</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

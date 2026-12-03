@@ -1,0 +1,57 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/storage/procsignal.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/storage/procsignal.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/procsignal.h.html&quot;}, '*');">src/include/storage/procsignal.h</a></h1>
+<h2>概要</h2>
+<p><a class="wiki-source-link" href="../../../../source/src/include/storage/procsignal.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/procsignal.h.html&quot;}, '*');"><code>src/include/storage/procsignal.h</code></a> は、PostgreSQLのバックエンドプロセスや補助プロセス間における非同期シグナル（主に <a class="wiki-source-link" href="../../../../source/src/include/port/win32_port.h.html#L170" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_port.h.html&quot;}, '*');"><code>SIGUSR1</code></a>）の多重化と配信を管理するインターフェースを定義するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/storage</code> サブシステムにおいて、プロセス間の通信（IPC）およびシグナル処理の基盤を提供します。対となる実装ファイル <a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/procsignal.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/storage/ipc/procsignal.c.html&quot;}, '*');"><code>src/backend/storage/ipc/procsignal.c</code></a> と連携し、グローバルな共有メモリ上のシグナルスロット管理やバリア同期の型定義を行います。</p>
+<h2>責務</h2>
+<ul>
+<li>プロセス間シグナルの契機となる理由（<a class="wiki-source-link" href="../../../../source/src/include/storage/procsignal.h.html#L30" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__procsignal_h__ProcSignalReason.html&quot;}, '*');"><code>ProcSignalReason</code></a>）の列挙子定義。</li>
+<li>グローバルバリアの種類（<a class="wiki-source-link" href="../../../../source/src/include/storage/procsignal.h.html#L48" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__procsignal_h__ProcSignalBarrierType.html&quot;}, '*');"><code>ProcSignalBarrierType</code></a>）の定義。</li>
+<li>プロセスシグナル初期化、送信、バリア制御のための公開関数のプロトタイプ宣言。</li>
+<li>バックエンドプロセス間で共有される <code>ProcSignalHeader</code> 構造体の前方宣言。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/procsignal.h.html#L30" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__procsignal_h__ProcSignalReason.html&quot;}, '*');"><code>ProcSignalReason</code></a>: キャッチアップ割り込みやパラレルメッセージなど、<a class="wiki-source-link" href="../../../../source/src/include/port/win32_port.h.html#L170" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_port.h.html&quot;}, '*');"><code>SIGUSR1</code></a> を多重化するためのシグナル理由の列挙型。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/procsignal.h.html#L48" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__procsignal_h__ProcSignalBarrierType.html&quot;}, '*');"><code>ProcSignalBarrierType</code></a>: 全バックエンドに対するグローバルバリア操作（ファイルクローズやXLog情報更新など）の種類。</li>
+<li><code>ProcSignalHeader</code>: プロセスシグナルスロット群を管理する共有メモリ上のヘッダー構造体（詳細は <a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/procsignal.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/storage/ipc/procsignal.c.html&quot;}, '*');"><code>procsignal.c</code></a> に隠蔽）。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/procsignal.c.html#L294" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__procsignal_c__SendProcSignal.html&quot;}, '*');"><code>SendProcSignal</code></a>: 指定されたプロセスまたはProcNumberに対して特定のシグナル理由を送信する関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/procsignal.c.html#L366" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__procsignal_c__EmitProcSignalBarrier.html&quot;}, '*');"><code>EmitProcSignalBarrier</code></a> / <a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/procsignal.c.html#L434" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__procsignal_c__WaitForProcSignalBarrier.html&quot;}, '*');"><code>WaitForProcSignalBarrier</code></a>: 全プロセスが特定の状態に到達したことを同期・確認するためのバリア関数。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>1. シグナル送信側が <a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/procsignal.c.html#L294" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__procsignal_c__SendProcSignal.html&quot;}, '*');"><code>SendProcSignal</code></a> またはバリア関連関数を呼び出す。 2. 宛先プロセスの共有メモリ上スロットにあるフラグやバリア世代（Generation）が更新され、ターゲットへ <a class="wiki-source-link" href="../../../../source/src/include/port/win32_port.h.html#L170" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_port.h.html&quot;}, '*');"><code>SIGUSR1</code></a> が送信される。 3. 受信側のシグナルハンドラー（<a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/procsignal.c.html#L687" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__procsignal_c__procsignal_sigusr1_handler.html&quot;}, '*');"><code>procsignal_sigusr1_handler</code></a>）が割り込みを受け取り、フラグに応じた処理を実行する。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>storage/procnumber.h</code>: プロセス番号（<code>ProcNumber</code>）の型定義を利用するためにインクルード。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/procsignal.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/storage/ipc/procsignal.c.html&quot;}, '*');"><code>src/backend/storage/ipc/procsignal.c</code></a>: プロセスシグナル機構の実体とシグナルハンドラーを実装する対のソースファイル。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/proc.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/storage/proc.h.html&quot;}, '*');"><code>src/include/storage/proc.h</code></a>: プロセス管理およびプロセス構造体の定義。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>同一のシグナル理由が短時間に複数回発生した場合、受信側は1回しか検知しない可能性があるため、厳密なカウンタが必要な用途には適していません。</li>
+<li><code>ProcSignalHeader</code> の内部構造はカプセル化されており、直接アクセスせず提供される関数経由で操作します。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__storage__procsignal_h__ProcSignalReason.html" target="wiki-view"><code>ProcSignalReason</code></a></li>
+<li><a href="../../../symbols/src__include__storage__procsignal_h__ProcSignalBarrierType.html" target="wiki-view"><code>ProcSignalBarrierType</code></a></li>
+<li><a href="../../../symbols/src__include__storage__procsignal_h__ProcSignalHeader.html" target="wiki-view"><code>ProcSignalHeader</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

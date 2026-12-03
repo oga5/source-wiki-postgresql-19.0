@@ -1,0 +1,71 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/utils/backend_status.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/utils/backend_status.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/backend_status.h.html&quot;}, '*');">src/include/utils/backend_status.h</a></h1>
+<h2>概要</h2>
+<p>バックエンドプロセスの状態、実行中クエリ、SSL/GSS接続情報、および進捗状況を共有メモリ経由でレポート・参照するためのデータ構造とマクロ定義を提供します。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/utils</code> モジュールにおいて、バックエンドアクティビティの監視および統計情報収集基盤のコアヘッダーとして機能します。ペアとなる <a class="wiki-source-link" href="../../../../source/src/backend/utils/activity/backend_status.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/activity/backend_status.c.html&quot;}, '*');"><code>src/backend/utils/activity/backend_status.c</code></a> と協調し、他のサブシステム（<code>pgstat</code> や <a class="wiki-source-link" href="../../../../source/src/tools/pg_bsd_indent/indent_codes.h.html#L68" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/tools/pg_bsd_indent/indent_codes.h.html&quot;}, '*');"><code>storage</code></a> など）にバックエンドの状態型や操作マクロを公開します。</p>
+<h2>責務</h2>
+<ul>
+<li>バックエンドの実行状態（<a class="wiki-source-link" href="../../../../source/src/include/utils/backend_status.h.html#L24" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__backend_status_h__BackendState.html&quot;}, '*');"><code>BackendState</code></a>）の定義。</li>
+<li>共有メモリ上でアトミックに読み書きするためのロックフリーな変更カウンタ（<code>st_changecount</code>）および制御マクロの提供。</li>
+<li>SSL/GSS接続情報、クエリ文字列、進捗パラメータを保持する <a class="wiki-source-link" href="../../../../source/src/include/utils/backend_status.h.html#L98" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__backend_status_h__PgBackendStatus.html&quot;}, '*');"><code>PgBackendStatus</code></a> 構造体の定義。</li>
+<li>ローカルメモリ上で拡張情報を扱うための <a class="wiki-source-link" href="../../../../source/src/include/utils/backend_status.h.html#L249" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__backend_status_h__LocalPgBackendStatus.html&quot;}, '*');"><code>LocalPgBackendStatus</code></a> 構造体の定義。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/backend_status.h.html#L24" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__backend_status_h__BackendState.html&quot;}, '*');"><code>BackendState</code></a>: バックエンドの実行状態（アイドル、実行中、トランザクション内など）を表す列挙型。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/backend_status.h.html#L98" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__backend_status_h__PgBackendStatus.html&quot;}, '*');"><code>PgBackendStatus</code></a>: 各バックエンドが共有メモリ上に維持する活動状態メイン構造体。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/backend_status.h.html#L249" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__backend_status_h__LocalPgBackendStatus.html&quot;}, '*');"><code>LocalPgBackendStatus</code></a>: スナップショットやビュー構築用にローカルメモリで拡張情報を保持する構造体。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/backend_status.h.html#L209" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/backend_status.h.html&quot;}, '*');"><code>PGSTAT_BEGIN_WRITE_ACTIVITY</code></a> / <a class="wiki-source-link" href="../../../../source/src/include/utils/backend_status.h.html#L216" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/backend_status.h.html&quot;}, '*');"><code>PGSTAT_END_WRITE_ACTIVITY</code></a>: 書き込み時のクリティカルセクションとメモリバリアを制御するマクロ。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>1. <strong>書き込み側（バックエンド自身）</strong>:</p>
+<ul>
+<li><code>PGSTAT_BEGIN_WRITE_ACTIVITY(beentry)</code> を呼び出し、クリティカルセクションを開始して <code>st_changecount</code> をインクリメント（奇数化）する。</li>
+<li>状態変数（<code>st_state</code>, <code>st_activity_raw</code> 等）を更新する。</li>
+<li><code>PGSTAT_END_WRITE_ACTIVITY(beentry)</code> で <code>st_changecount</code> を再度インクリメント（偶数化）し、クリティカルセクションを終了する。エラーが発生した場合は <a class="wiki-source-link" href="../../../../source/src/include/utils/elog.h.html#L58" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/elog.h.html&quot;}, '*');"><code>PANIC</code></a> となりデータベースが再起動される。</li>
+<p>2. <strong>読み取り側（統計ビュー等）</strong>:</p>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/backend_status.h.html#L224" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/backend_status.h.html&quot;}, '*');"><code>pgstat_begin_read_activity</code></a> で変更前のカウンタ値を取得する。</li>
+<li>共有メモリ上のエントリをローカルメモリへコピーする。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/backend_status.h.html#L230" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/backend_status.h.html&quot;}, '*');"><code>pgstat_end_read_activity</code></a> と <a class="wiki-source-link" href="../../../../source/src/include/utils/backend_status.h.html#L236" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/backend_status.h.html&quot;}, '*');"><code>pgstat_read_activity_complete</code></a> により、読み取り前後のカウンタ値が一致し、かつ偶数（書き込み中でない）であることを検証する。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>datatype/timestamp.h</code></li>
+<li><code>libpq/pqcomm.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>storage/procnumber.h</code></li>
+<li><code>utils/backend_progress.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/activity/backend_status.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/activity/backend_status.c.html&quot;}, '*');"><code>src/backend/utils/activity/backend_status.c</code></a>: 共有メモリの初期化や各種レポート関数の実体を実装するペアファイル。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/backend_progress.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/backend_progress.h.html&quot;}, '*');"><code>src/include/utils/backend_progress.h</code></a>: コマンド進捗状況のトラッキングに関する定義。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>書き込みマクロ内でエラーが発生すると <a class="wiki-source-link" href="../../../../source/src/include/utils/elog.h.html#L58" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/elog.h.html&quot;}, '*');"><code>PANIC</code></a> に昇格するため、クリティカルセクション内の処理は極めて短く、直線的でなければなりません。</li>
+<li>読み取り側は競合時にループして再試行するため、ビジーウェイトが発生する点に注意してください。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__utils__backend_status_h__BackendState.html" target="wiki-view"><code>BackendState</code></a></li>
+<li><a href="../../../symbols/src__include__utils__backend_status_h__PgBackendSSLStatus.html" target="wiki-view"><code>PgBackendSSLStatus</code></a></li>
+<li><a href="../../../symbols/src__include__utils__backend_status_h__PgBackendGSSStatus.html" target="wiki-view"><code>PgBackendGSSStatus</code></a></li>
+<li><a href="../../../symbols/src__include__utils__backend_status_h__PgBackendStatus.html" target="wiki-view"><code>PgBackendStatus</code></a></li>
+<li><a href="../../../symbols/src__include__utils__backend_status_h__LocalPgBackendStatus.html" target="wiki-view"><code>LocalPgBackendStatus</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

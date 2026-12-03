@@ -1,0 +1,84 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/utils/partcache.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/utils/partcache.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/partcache.h.html&quot;}, '*');">src/include/utils/partcache.h</a></h1>
+<h2>概要</h2>
+<p><a class="wiki-source-link" href="../../../../source/src/include/utils/partcache.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/partcache.h.html&quot;}, '*');"><code>src/include/utils/partcache.h</code></a> は、PostgreSQLのパーティション化されたリレーション（テーブル）に関するパーティションキー情報と、それを操作するためのインライン関数群を提供するヘッダーファイルです。対応する実体ファイル <a class="wiki-source-link" href="../../../../source/src/backend/utils/cache/partcache.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/cache/partcache.c.html&quot;}, '*');"><code>src/backend/utils/cache/partcache.c</code></a> と連携し、リレーションキャッシュ（relcache）内にパーティション構造のメタデータを保持・提供します。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/utils</code> モジュール内において、本ヘッダーはパーティションキャッシュサブシステムの位置づけを持ちます。<a class="wiki-source-link" href="../../../../source/src/include/utils/relcache.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/relcache.h.html&quot;}, '*');"><code>relcache.h</code></a> や <code>partitioning/partdefs.h</code> などの基盤定義に依存しつつ、オプティマイザやエグゼキュータに対してパーティションキーの構造や属性情報へアクセスする共通インターフェースを提供します。</p>
+<h2>責務</h2>
+<ul>
+<li>パーティションキーの内部表現構造体 <a class="wiki-source-link" href="../../../../source/src/include/utils/partcache.h.html#L25" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__partcache_h__PartitionKeyData.html&quot;}, '*');"><code>PartitionKeyData</code></a> の定義。</li>
+<li>パーティション戦略や属性数、式、型情報を安全に取得するためのインライン照会関数群の提供。</li>
+<li>リレーションキャッシュに紐付くパーティションメタデータへのアクセスの抽象化。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<h3>データ構造</h3>
+<ul>
+<li><code>struct PartitionKeyData</code>（定義行 25）:</li>
+<p>パーティションキーの全メタデータを保持する構造体です。パーティション戦略（<code>strategy</code>）、キー列の数（<code>partnatts</code>）、属性番号の配列（<code>partattrs</code>）、パーティション式のリスト（<code>partexprs</code>）、演算子ファミリーやサポート関数、および各属性の型情報（Oid、typmod、照合順序、バイパス方式など）を所有します。</p>
+</ul>
+<h3>インライン照会関数（全体情報）</h3>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/partcache.h.html#L58" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__partcache_h__get_partition_strategy.html&quot;}, '*');"><code>get_partition_strategy</code></a>（定義行 58）:</li>
+<p><a class="wiki-source-link" href="../../../../source/src/include/partitioning/partdefs.h.html#L18" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__partitioning__partdefs_h__PartitionKey.html&quot;}, '*');"><code>PartitionKey</code></a> からパーティション戦略（リスト、レンジ、ハッシュなど）を取得します。</p>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/partcache.h.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__partcache_h__get_partition_natts.html&quot;}, '*');"><code>get_partition_natts</code></a>（定義行 64）:</li>
+<p>パーティションキーに含まれる列（または式）の総数を取得します。</p>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/partcache.h.html#L70" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__partcache_h__get_partition_exprs.html&quot;}, '*');"><code>get_partition_exprs</code></a>（定義行 70）:</li>
+<p>パーティションキーが式を含む場合に、その式のリストを取得します。</p>
+</ul>
+<h3>インライン照会関数（カラム個別情報）</h3>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/partcache.h.html#L79" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__partcache_h__get_partition_col_attnum.html&quot;}, '*');"><code>get_partition_col_attnum</code></a>（定義行 79）:</li>
+<p>指定されたインデックスのパーティション列の属性番号（アトリビュート番号）を取得します。式の場合は 0 が返されます。</p>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/partcache.h.html#L85" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__partcache_h__get_partition_col_typid.html&quot;}, '*');"><code>get_partition_col_typid</code></a>（定義行 85）:</li>
+<p>指定されたパーティション列のデータ型の OID を取得します。</p>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/partcache.h.html#L91" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__partcache_h__get_partition_col_typmod.html&quot;}, '*');"><code>get_partition_col_typmod</code></a>（定義行 91）:</li>
+<p>指定されたパーティション列の型修飾子（typmod）を取得します。</p>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/partcache.h.html#L97" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__partcache_h__get_partition_col_collation.html&quot;}, '*');"><code>get_partition_col_collation</code></a>（定義行 97）:</li>
+<p>指定されたパーティション列の照合順序（コレーション）の OID を取得します。</p>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>本ファイル自体は主にデータ構造の定義と軽量なインラインアクセサを提供するため、複雑な制御フローはありません。 1. 呼び出し元（オプティマイザやプランナ）が <code>RelationGetPartitionKey(rel)</code> を通じてキャッシュ済みの <a class="wiki-source-link" href="../../../../source/src/include/partitioning/partdefs.h.html#L18" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__partitioning__partdefs_h__PartitionKey.html&quot;}, '*');"><code>PartitionKey</code></a> を取得します。 2. 取得した <a class="wiki-source-link" href="../../../../source/src/include/partitioning/partdefs.h.html#L18" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__partitioning__partdefs_h__PartitionKey.html&quot;}, '*');"><code>PartitionKey</code></a> ポインタを引数として本ファイルのインライン関数（<a class="wiki-source-link" href="../../../../source/src/include/utils/partcache.h.html#L58" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__partcache_h__get_partition_strategy.html&quot;}, '*');"><code>get_partition_strategy</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/utils/partcache.h.html#L85" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__partcache_h__get_partition_col_typid.html&quot;}, '*');"><code>get_partition_col_typid</code></a> など）を呼び出し、O(1) のオーバーヘッドで特定のメタデータを直接参照します。 3. データ構造自体の構築やメモリ管理（<a class="wiki-source-link" href="../../../../source/src/backend/utils/mmgr/mcxt.c.html#L170" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/mmgr/mcxt.c.html&quot;}, '*');"><code>CacheMemoryContext</code></a> 配下での独立したコンテキスト管理）は <a class="wiki-source-link" href="../../../../source/src/backend/utils/cache/partcache.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/cache/partcache.c.html&quot;}, '*');"><code>partcache.c</code></a> 側の責務となります。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>access/attnum.h</code>: アトリビュート番号型（<code>AttrNumber</code>）の定義。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/fmgr.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/fmgr.h.html&quot;}, '*');"><code>fmgr.h</code></a>: 関数マネージャおよび <code>FmgrInfo</code> の定義。</li>
+<li><code>nodes/parsenodes.h</code>: パーズツリーノードの定義。</li>
+<li><code>nodes/pg_list.h</code>: リスト構造の定義。</li>
+<li><code>nodes/primnodes.h</code>: プリミティブノード（<a class="wiki-source-link" href="../../../../source/src/include/nodes/primnodes.h.html#L189" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__Expr.html&quot;}, '*');"><code>Expr</code></a> 等）の定義。</li>
+<li><code>partitioning/partdefs.h</code>: パーティション戦略等の定数定義。</li>
+<li><code>utils/relcache.h</code>: リレーションキャッシュ構造体（<code>Relation</code>）の定義。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/cache/partcache.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/cache/partcache.c.html&quot;}, '*');"><code>src/backend/utils/cache/partcache.c</code></a>: パーティションキーの構築やメモリ管理、キャッシュ構築の本体。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/rel.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/rel.h.html&quot;}, '*');"><code>src/include/utils/rel.h</code></a>: リレーション定義。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><strong>メモリ所有権とライフタイム</strong>: <a class="wiki-source-link" href="../../../../source/src/include/partitioning/partdefs.h.html#L18" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__partitioning__partdefs_h__PartitionKey.html&quot;}, '*');"><code>PartitionKey</code></a> が指すメモリはリレーションキャッシュのエントリ（またはそれに付随する専用のメモリコンテキスト）によって所有されます。リレーションが開かれている間は安全にポインタを保持できますが、リレーションクローズやキャッシュクリア時のライフタイム規則に注意してください。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__utils__partcache_h__PartitionKeyData.html" target="wiki-view"><code>PartitionKeyData</code></a></li>
+<li><a href="../../../symbols/src__include__utils__partcache_h__get_partition_strategy.html" target="wiki-view"><code>get_partition_strategy</code></a></li>
+<li><a href="../../../symbols/src__include__utils__partcache_h__get_partition_natts.html" target="wiki-view"><code>get_partition_natts</code></a></li>
+<li><a href="../../../symbols/src__include__utils__partcache_h__get_partition_exprs.html" target="wiki-view"><code>get_partition_exprs</code></a></li>
+<li><a href="../../../symbols/src__include__utils__partcache_h__get_partition_col_attnum.html" target="wiki-view"><code>get_partition_col_attnum</code></a></li>
+<li><a href="../../../symbols/src__include__utils__partcache_h__get_partition_col_typid.html" target="wiki-view"><code>get_partition_col_typid</code></a></li>
+<li><a href="../../../symbols/src__include__utils__partcache_h__get_partition_col_typmod.html" target="wiki-view"><code>get_partition_col_typmod</code></a></li>
+<li><a href="../../../symbols/src__include__utils__partcache_h__get_partition_col_collation.html" target="wiki-view"><code>get_partition_col_collation</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

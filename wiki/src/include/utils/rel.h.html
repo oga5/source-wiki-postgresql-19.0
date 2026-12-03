@@ -1,0 +1,99 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/utils/rel.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/utils/rel.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/rel.h.html&quot;}, '*');">src/include/utils/rel.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLのバックエンド全体でリレーション（テーブル、ビュー、インデックス、シーケンス、TOAST、マテリアライズドビューなど）のメタデータをメモリ上で表現するリレーションキャッシュ（relcache）エントリの構造体、マクロ、およびインライン関数定義を提供するヘッダーファイルである。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/utils/</code> モジュールおよびリレーションキャッシュサブシステム（<code>utils/cache/relcache.c</code> 等）の根幹をなす。アクセスレイヤー、カタログラッパー、ストレージマネージャ、プランナ、エクゼュータが参照する <code>Relation</code>（<a class="wiki-source-link" href="../../../../source/src/include/utils/rel.h.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__rel_h__RelationData.html&quot;}, '*');"><code>RelationData</code></a> のポインタ）のデータ構造を定義し、リレーションの属性、物理識別子、パーティション情報、ロック、およびストレージ構造への結合点を提供する。</p>
+<h2>責務</h2>
+<ul>
+<li>リレーションの物理および論理識別子（<code>RelFileLocator</code>、OID、領域）の保持。</li>
+<li>リレーションの型定義（ヒープ、インデックス、ビュー、パーティション）に対応するオプションやキャッシュ構造の提供。</li>
+<li>キャッシュのライフサイクル管理に必要な参照カウンタ、サブトランザクション管理用 ID（<code>rd_createSubid</code> や <code>rd_newRelfilelocatorSubid</code> 等）の保持。</li>
+<li>ストレージマネージャ（<code>SMgrRelation</code>）のライフサイクルを制御するインラインアクセサの提供。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<h3>識別子とロック</h3>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/rel.h.html#L38" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__rel_h__LockRelId.html&quot;}, '*');"><code>LockRelId</code></a>: リレーションに対するロックを識別するための、データベース OID とリレーション OID のペア。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/rel.h.html#L44" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__rel_h__LockInfoData.html&quot;}, '*');"><code>LockInfoData</code></a>: ロックマネージャへ渡すための <a class="wiki-source-link" href="../../../../source/src/include/utils/rel.h.html#L38" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__rel_h__LockRelId.html&quot;}, '*');"><code>LockRelId</code></a> をラップした構造体。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/rel.h.html#L49" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__rel_h__LockInfo.html&quot;}, '*');"><code>LockInfo</code></a>: <a class="wiki-source-link" href="../../../../source/src/include/utils/rel.h.html#L44" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__rel_h__LockInfoData.html&quot;}, '*');"><code>LockInfoData</code></a> へのポインタ型。</li>
+</ul>
+<h3>リレーション定義の中核</h3>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/rel.h.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__rel_h__RelationData.html&quot;}, '*');"><code>RelationData</code></a>: リレーションキャッシュエントリの実体。物理ロケータ、参照カウンタ、<code>pg_class</code> タプル、タプルデスク、インデックスリスト、パーティション構造、アクセスメソッド（TableAM / IndexAM）ハンドラなど、リレーションに関するあらゆるキャッシュ情報を統合する巨大な構造体。</li>
+</ul>
+<h3>外部キーとオプション情報</h3>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/rel.h.html#L273" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__rel_h__ForeignKeyCacheInfo.html&quot;}, '*');"><code>ForeignKeyCacheInfo</code></a>: プランナ最適化および制約チェック用にキャッシュされる外部キー制約のフラットな構造体。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/rel.h.html#L311" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__rel_h__AutoVacOpts.html&quot;}, '*');"><code>AutoVacOpts</code></a>: 自動バキューム（autovacuum）固有のパラメータ（閾値、コスト制限、倍率など）を保持する構造体。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/rel.h.html#L336" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__rel_h__StdRdOptIndexCleanup.html&quot;}, '*');"><code>StdRdOptIndexCleanup</code></a>: 標準ヒープオプションにおけるインデックスバキュームのクリーンアップ挙動（AUTO / OFF / ON）を決定する列挙型。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/rel.h.html#L343" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__rel_h__StdRdOptions.html&quot;}, '*');"><code>StdRdOptions</code></a>: ヒープリレーションの <code>reloptions</code>（充填率、バキューム設定、並列ワーカー数など）をパースした結果を格納する構造体。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/rel.h.html#L415" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__rel_h__ViewOptCheckOption.html&quot;}, '*');"><code>ViewOptCheckOption</code></a>: ビューの <code>CHECK OPTION</code> の種別（NOT_SET, LOCAL, CASCADED）を表す列挙型。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/rel.h.html#L426" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__rel_h__ViewOptions.html&quot;}, '*');"><code>ViewOptions</code></a>: ビューの <code>reloptions</code>（security_barrier, security_invoker, check_option）を格納する構造体。</li>
+</ul>
+<h3>ストレージアクセサ関数</h3>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/rel.h.html#L577" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__rel_h__RelationGetSmgr.html&quot;}, '*');"><code>RelationGetSmgr</code></a>: リレーションのストレージマネージャハンドル（<code>SMgrRelation</code>）を取得する。未オープン（<code>NULL</code>）の場合は <a class="wiki-source-link" href="../../../../source/src/backend/storage/smgr/smgr.c.html#L239" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__smgr__smgr_c__smgropen.html&quot;}, '*');"><code>smgropen</code></a> でオープンし、ピン留めを行う。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/rel.h.html#L592" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__rel_h__RelationCloseSmgr.html&quot;}, '*');"><code>RelationCloseSmgr</code></a>: リレーションのストレージマネージャハンドルをアンピンし、クローズして <code>NULL</code> にリセットする。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li><strong>ストレージオープンの遅延評価</strong>: <a class="wiki-source-link" href="../../../../source/src/include/utils/rel.h.html#L577" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__rel_h__RelationGetSmgr.html&quot;}, '*');"><code>RelationGetSmgr</code></a> は <code>rel-&gt;rd_smgr</code> が <code>NULL</code> の場合にのみ <code>smgropen()</code> を呼び出し、ファイル記述子やバッファキャッシュとの結びつきを遅延初期化する。</li>
+<li><strong>WAL 必要性の判定</strong>: <code>RelationNeedsWAL()</code> マクロは、永続性（<code>RELPERSISTENCE_PERMANENT</code>）、現在の <a class="wiki-source-link" href="../../../../source/src/backend/access/transam/xlog.c.html#L136" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/access/transam/xlog.c.html&quot;}, '*');"><code>wal_level</code></a>（<code>XLogIsNeeded()</code>）、およびトランザクション内での作成・切詰めのサブトランザクション ID（<code>rd_createSubid</code>, <code>rd_firstRelfilelocatorSubid</code>）を検査して、トランザクションログの書き込みが必要かを決定する。</li>
+<li><strong>リレーション属性とオプションの読み出し</strong>: 各種インラインマクロ（<a class="wiki-source-link" href="../../../../source/src/include/utils/rel.h.html#L376" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/rel.h.html&quot;}, '*');"><code>RelationGetFillFactor</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/utils/rel.h.html#L368" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/rel.h.html&quot;}, '*');"><code>RelationGetToastTupleTarget</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/utils/rel.h.html#L439" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/rel.h.html&quot;}, '*');"><code>RelationIsSecurityView</code></a> 等）は、<code>rd_options</code> バイト配列が存在する場合に <a class="wiki-source-link" href="../../../../source/src/include/utils/rel.h.html#L343" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__rel_h__StdRdOptions.html&quot;}, '*');"><code>StdRdOptions</code></a> または <a class="wiki-source-link" href="../../../../source/src/include/utils/rel.h.html#L426" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__rel_h__ViewOptions.html&quot;}, '*');"><code>ViewOptions</code></a> にキャストして設定値を抽出する。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>access/tupdesc.h</code></li>
+<li><code>access/xlog.h</code></li>
+<li><code>catalog/catalog.h</code></li>
+<li><code>catalog/pg_class.h</code></li>
+<li><code>catalog/pg_index.h</code></li>
+<li><code>catalog/pg_publication.h</code></li>
+<li><code>nodes/bitmapset.h</code></li>
+<li><code>partitioning/partdefs.h</code></li>
+<li><code>rewrite/prs2lock.h</code></li>
+<li><code>storage/block.h</code></li>
+<li><code>storage/relfilelocator.h</code></li>
+<li><code>storage/smgr.h</code></li>
+<li><code>utils/relcache.h</code></li>
+<li><code>utils/reltrigger.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/cache/relcache.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/cache/relcache.c.html&quot;}, '*');"><code>src/backend/utils/cache/relcache.c</code></a>: <a class="wiki-source-link" href="../../../../source/src/include/utils/rel.h.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__rel_h__RelationData.html&quot;}, '*');"><code>RelationData</code></a> のアロケーション、構築、無効化メッセージ処理、リファレンスカウント操作の実装元。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><strong>メモリ所有権</strong>: <a class="wiki-source-link" href="../../../../source/src/include/utils/rel.h.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__rel_h__RelationData.html&quot;}, '*');"><code>RelationData</code></a> およびその内部の各種補助キャッシュポインタ（<code>rd_amcache</code>, <code>rd_fdwroutine</code>, 各種コンテキスト）は原則として <a class="wiki-source-link" href="../../../../source/src/backend/utils/mmgr/mcxt.c.html#L170" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/mmgr/mcxt.c.html&quot;}, '*');"><code>CacheMemoryContext</code></a> または専用のプライベートメモリコンテキスト上で確保され、リレーションキャッシュのインバリデーション時に一括解放またはリセットされる。</li>
+<li><strong>インラインマクロのマクロ評価注意</strong>: 多くのマクロ（例: <a class="wiki-source-link" href="../../../../source/src/include/utils/rel.h.html#L376" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/rel.h.html&quot;}, '*');"><code>RelationGetFillFactor</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/utils/rel.h.html#L659" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/rel.h.html&quot;}, '*');"><code>RELATION_IS_LOCAL</code></a>）は引数を複数回評価（multiple eval）するため、副作用を持つ式を引数に渡さないよう注意が必要である。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__utils__rel_h__LockRelId.html" target="wiki-view"><code>LockRelId</code></a></li>
+<li><a href="../../../symbols/src__include__utils__rel_h__LockInfoData.html" target="wiki-view"><code>LockInfoData</code></a></li>
+<li><a href="../../../symbols/src__include__utils__rel_h__LockInfo.html" target="wiki-view"><code>LockInfo</code></a></li>
+<li><a href="../../../symbols/src__include__utils__rel_h__RelationData.html" target="wiki-view"><code>RelationData</code></a></li>
+<li><a href="../../../symbols/src__include__utils__rel_h__ForeignKeyCacheInfo.html" target="wiki-view"><code>ForeignKeyCacheInfo</code></a></li>
+<li><a href="../../../symbols/src__include__utils__rel_h__AutoVacOpts.html" target="wiki-view"><code>AutoVacOpts</code></a></li>
+<li><a href="../../../symbols/src__include__utils__rel_h__StdRdOptIndexCleanup.html" target="wiki-view"><code>StdRdOptIndexCleanup</code></a></li>
+<li><a href="../../../symbols/src__include__utils__rel_h__StdRdOptions.html" target="wiki-view"><code>StdRdOptions</code></a></li>
+<li><a href="../../../symbols/src__include__utils__rel_h__ViewOptCheckOption.html" target="wiki-view"><code>ViewOptCheckOption</code></a></li>
+<li><a href="../../../symbols/src__include__utils__rel_h__ViewOptions.html" target="wiki-view"><code>ViewOptions</code></a></li>
+<li><a href="../../../symbols/src__include__utils__rel_h__RelationGetSmgr.html" target="wiki-view"><code>RelationGetSmgr</code></a></li>
+<li><a href="../../../symbols/src__include__utils__rel_h__RelationCloseSmgr.html" target="wiki-view"><code>RelationCloseSmgr</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

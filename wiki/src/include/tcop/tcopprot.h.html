@@ -1,0 +1,56 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/tcop/tcopprot.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/tcop/tcopprot.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/tcop/tcopprot.h.html&quot;}, '*');">src/include/tcop/tcopprot.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLのバックエンドの核心部である <a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/tcop/postgres.c.html&quot;}, '*');"><code>postgres.c</code></a> のプロトタイプ宣言や、関連するグローバル変数、データ構造、およびマクロ定義を提供するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/tcop</code> モジュール（Traffic Cop）の一部として、バックエンドのメイン処理ループやクエリ処理パイプライン（パース、書き換え、分析、計画作成）に関する公開インターフェースを定義し、他サブシステムへ接続口を提供します。</p>
+<h2>責務</h2>
+<ul>
+<li>クエリのライフサイクル（パース・書き換え・解析・計画）を統括する関数のプロトタイプ宣言。</li>
+<li>バックエンドのシグナルハンドラおよび割り込み処理関数の定義。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/tcop/postgres.c.html&quot;}, '*');"><code>postgres.c</code></a> の起動、初期化、スイッチ処理、メインエントリーポイントの公開。</li>
+<li>ログ出力レベル（<a class="wiki-source-link" href="../../../../source/src/include/tcop/tcopprot.h.html#L32" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__tcop__tcopprot_h__LogStmtLevel.html&quot;}, '*');"><code>LogStmtLevel</code></a>）やリレーション種別制限フラグなどの設定用定数の定義。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/tcop/tcopprot.h.html#L32" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__tcop__tcopprot_h__LogStmtLevel.html&quot;}, '*');"><code>LogStmtLevel</code></a>: ステートメントのロギング方針（<code>LOGSTMT_NONE</code>, <code>LOGSTMT_DDL</code>, <code>LOGSTMT_MOD</code>, <code>LOGSTMT_ALL</code>）を決定する列挙型。</li>
+<li><code>ExplainState</code>: <a class="wiki-source-link" href="../../../../source/src/include/commands/explain_state.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/commands/explain_state.h.html&quot;}, '*');"><code>explain_state.h</code></a> で定義される実行計画解説状態の前方宣言。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L4277" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__PostgresMain.html&quot;}, '*');"><code>PostgresMain</code></a>: 通常モードにおけるバックエンドのメインエントリ関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L615" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__pg_parse_query.html&quot;}, '*');"><code>pg_parse_query</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L720" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__pg_analyze_and_rewrite_varparams.html&quot;}, '*');"><code>pg_analyze_and_rewrite_varparams</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L898" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__pg_plan_query.html&quot;}, '*');"><code>pg_plan_query</code></a>: クエリ処理パイプラインの主要な関数群。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>当ファイル自体はヘッダーファイルのため直接的な実行フローを持ちませんが、<a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/tcop/postgres.c.html&quot;}, '*');"><code>postgres.c</code></a> をはじめとするバックエンド処理において以下のデータフローを仲介します： 1. クエリ文字列 (<code>query_string</code>) が <a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L615" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__pg_parse_query.html&quot;}, '*');"><code>pg_parse_query</code></a> に渡され、パースツリーのリストを生成する。 2. パーツリーおよび解析関数群 (<code>pg_analyze_and_rewrite_*</code>) を経由して <code>Query</code> ツリーへ変換される。 3. <a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html#L898" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__postgres_c__pg_plan_query.html&quot;}, '*');"><code>pg_plan_query</code></a> により <code>Query</code> ツリーから <code>PlannedStmt</code>（実行計画）へ変換される。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>nodes/params.h</code></li>
+<li><code>nodes/plannodes.h</code></li>
+<li><code>storage/procsignal.h</code></li>
+<li><code>utils/guc.h</code></li>
+<li><code>utils/queryenvironment.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/tcop/postgres.c.html&quot;}, '*');"><code>src/backend/tcop/postgres.c</code></a>: 当ファイルで宣言された関数や変数が実装される本体。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/tcop/utility.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/tcop/utility.h.html&quot;}, '*');"><code>src/include/tcop/utility.h</code></a>: ユーティリティ文実行関連の定義。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<p>バックエンド全体の処理フロー（接続からクエリ実行、終了まで）を追う際の全体像を把握するため、真っ直ぐに目を通すべき重要なヘッダーファイルの一つです。</p>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__tcop__tcopprot_h__ExplainState.html" target="wiki-view"><code>ExplainState</code></a></li>
+<li><a href="../../../symbols/src__include__tcop__tcopprot_h__LogStmtLevel.html" target="wiki-view"><code>LogStmtLevel</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

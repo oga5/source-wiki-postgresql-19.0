@@ -1,0 +1,48 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/rewrite/rewriteHandler.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/rewrite/rewriteHandler.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/rewrite/rewriteHandler.h.html&quot;}, '*');">src/include/rewrite/rewriteHandler.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLのクエリ書き換えシステム（Query Rewriter）の主要な外部インターフェースを提供するヘッダーファイルです。パーサーが出力したパースツリーに対してルール適用やビューの展開、列のデフォルト値・生成列の構築を行う関数の宣言を公開しています。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/rewrite</code> モジュール内において、書き換えエンジンの中心的な処理エントリポイントを定義するファイルです。実処理の大半は対となる実装ファイル <a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/rewrite/rewriteHandler.c.html&quot;}, '*');"><code>src/backend/rewrite/rewriteHandler.c</code></a> に委譲されており、このヘッダーは外部サブシステム（オプティマイザや実行エンジンなど）へ公開するAPIシグネチャを規定しています。</p>
+<h2>責務</h2>
+<ul>
+<li>クエリ全体の書き換え処理を実行する関数の公開 (<a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html#L4682" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteHandler_c__QueryRewrite.html&quot;}, '*');"><code>QueryRewrite</code></a>)</li>
+<li>クエリ関連リレーションに対する適切なロック取得関数の公開 (<a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html#L146" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__rewrite__rewriteHandler_c__AcquireRewriteLocks.html&quot;}, '*');"><code>AcquireRewriteLocks</code></a>)</li>
+<li>ビューの判定、更新可能性チェック、およびビュークエリ取得関数の公開</li>
+<li>列のデフォルト値や生成列（Generated Columns）式を構築・展開する関数の提供</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><code>QueryRewrite(Query *parsetree)</code>: パースツリーを受け取り、ルールを適用して書き換え済みのクエリリストを返します。</li>
+<li><code>AcquireRewriteLocks(Query *parsetree, bool forExecute, bool forUpdatePushedDown)</code>: クエリ内で参照されるリレーション群に必要なロックを取得します。</li>
+<li><code>get_view_query(Relation view)</code>: ビューのリレーションから対応する内部クエリを取得します。</li>
+<li><code>relation_is_updatable(...)</code>: 指定されたリレーション（またはビュー）が更新可能かどうかを判定します。</li>
+<li><code>build_column_default(Relation rel, int attrno)</code> / <code>build_generation_expression(...)</code>: 列のデフォルト値や生成列の式を構築します。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>本ファイルはヘッダーであるため直接的な制御フローは持ちませんが、通常は以下の流れの起点となります。 1. パーサーから渡された <code>Query</code> ツリーが <code>QueryRewrite()</code> に入力されます。 2. 内部で <code>AcquireRewriteLocks()</code> によりスキーマ変更を防ぐためのロックが取得されます。 3. ルールやビューの展開、生成列の処理を経て、最適化フェーズへ引き渡される <code>Query</code> リストが生成されます。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>nodes/parsenodes.h</code>: パースツリーや <code>Query</code> 構造体の定義</li>
+<li><code>utils/relcache.h</code>: リレーションキャッシュ (<code>Relation</code>) の定義</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/rewrite/rewriteHandler.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/rewrite/rewriteHandler.c.html&quot;}, '*');"><code>src/backend/rewrite/rewriteHandler.c</code></a>: 本ヘッダーで宣言された関数の実体を実装するペアファイル</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/rewrite/rewriteDefine.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/rewrite/rewriteDefine.h.html&quot;}, '*');"><code>src/include/rewrite/rewriteDefine.h</code></a>: ルール定義に関するインターフェース</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/rewrite/rowsecurity.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/rewrite/rowsecurity.h.html&quot;}, '*');"><code>src/include/rewrite/rowsecurity.h</code></a>: 行セキュリティ（RLS）関連の処理補助</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

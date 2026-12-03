@@ -1,0 +1,61 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/port/pg_iovec.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/port/pg_iovec.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/pg_iovec.h.html&quot;}, '*');">src/include/port/pg_iovec.h</a></h1>
+<h2>概要</h2>
+<p><a class="wiki-source-link" href="../../../../source/src/include/port/pg_iovec.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/pg_iovec.h.html&quot;}, '*');"><code>src/include/port/pg_iovec.h</code></a> は、プラットフォーム間の差異を隠蔽し、ベクトル化された I/O（分散・集約 I/O）機能を提供する移植性ヘッダーです。標準の <code>&lt;sys/uio.h&gt;</code> の代替として機能します。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/port</code> モジュールの一部として、Windows を含む多様な環境で不足しがちな POSIX 互換のデータ構造や関数ラッパーを提供し、ファイル入出力処理のプラットフォーム非依存性を担保します。</p>
+<h2>責務</h2>
+<ul>
+<li>プラットフォーム固有の <code>struct iovec</code> 定義の欠落を補う（Windows環境向けなど）。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/pg_iovec.h.html#L39" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/pg_iovec.h.html&quot;}, '*');"><code>IOV_MAX</code></a> が未定義の環境向けにフォールバック値を提供し、スタックバッファ等で安全に扱える <a class="wiki-source-link" href="../../../../source/src/include/port/pg_iovec.h.html#L47" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/pg_iovec.h.html&quot;}, '*');"><code>PG_IOV_MAX</code></a> を定義する。</li>
+<li>ネイティブの <code>preadv</code>/<code>pwritev</code> が利用できない環境向けに、通常の <code>pread</code>/<code>pwrite</code> を組み合わせたフォールバック実装（インライン関数）を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><code>struct iovec</code>: ベクトル I/O 用のバッファ構造体（ポインタと長さを保持）。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/pg_iovec.h.html#L39" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/pg_iovec.h.html&quot;}, '*');"><code>IOV_MAX</code></a> / <a class="wiki-source-link" href="../../../../source/src/include/port/pg_iovec.h.html#L47" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/pg_iovec.h.html&quot;}, '*');"><code>PG_IOV_MAX</code></a>: 一度のシステムコールで処理できるベクトルの最大数制限。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/pg_iovec.h.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__port__pg_iovec_h__pg_preadv.html&quot;}, '*');"><code>pg_preadv</code></a>: オフセットを指定した分散読み込みを行うインライン関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/pg_iovec.h.html#L92" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__port__pg_iovec_h__pg_pwritev.html&quot;}, '*');"><code>pg_pwritev</code></a>: オフセットを指定した集約書き込みを行うインライン関数。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>1. <strong>プラットフォーム判定</strong>: <a class="wiki-source-link" href="../../../../source/src/include/port/win32.h.html#L9" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/port/win32.h.html&quot;}, '*');"><code>WIN32</code></a> の定義有無により、<code>&lt;sys/uio.h&gt;</code> をインクルードするか、独自に <code>struct iovec</code> を定義する。 2. <strong>定数の決定</strong>: システムの <a class="wiki-source-link" href="../../../../source/src/include/port/pg_iovec.h.html#L39" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/pg_iovec.h.html&quot;}, '*');"><code>IOV_MAX</code></a> を確認し、未定義時は <code>16</code> にフォールバックした上で、安全上限 <a class="wiki-source-link" href="../../../../source/src/include/port/pg_iovec.h.html#L47" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/pg_iovec.h.html&quot;}, '*');"><code>PG_IOV_MAX</code></a>（最大 128）を算出する。 3. <strong>I/O 実行分岐</strong>:</p>
+<ul>
+<li><code>HAVE_DECL_PREADV</code> / <code>HAVE_DECL_PWRITEV</code> が有効な場合、ネイティブの <code>preadv</code>/<code>pwritev</code>（または <code>iovcnt == 1</code> の場合は単一の <code>pread</code>/<code>pwrite</code>）を呼び出す。</li>
+<li>未定義の場合、ループ内で <code>pg_pread</code>/<code>pg_pwrite</code> を順次呼び出し、読み書きしたバイト数とオフセットを進めながら結果を集計する。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>&lt;limits.h&gt;</code></li>
+<li><code>&lt;sys/uio.h&gt;</code>（非 <a class="wiki-source-link" href="../../../../source/src/include/port/win32.h.html#L9" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/port/win32.h.html&quot;}, '*');">WIN32</a> 環境）</li>
+<li><code>&lt;unistd.h&gt;</code>（非 <a class="wiki-source-link" href="../../../../source/src/include/port/win32.h.html#L9" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/port/win32.h.html&quot;}, '*');">WIN32</a> 環境）</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/port/win32_port.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_port.h.html&quot;}, '*');"><code>src/include/port/win32_port.h</code></a>: Windows 環境におけるポート層の定義。</li>
+<li><code>src/include/port</code>: その他各種プラットフォーム固有の抽象化ヘッダー群。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>Windows 環境では <a class="wiki-source-link" href="../../../../source/src/include/port/pg_iovec.h.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__port__pg_iovec_h__pg_preadv.html&quot;}, '*');"><code>pg_preadv</code></a> および <a class="wiki-source-link" href="../../../../source/src/include/port/pg_iovec.h.html#L92" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__port__pg_iovec_h__pg_pwritev.html&quot;}, '*');"><code>pg_pwritev</code></a> の実行によって現在のファイル位置が変化する副作用があるため、利用時は注意が必要です。</li>
+<li>単一の <a class="wiki-source-link" href="../../../../source/src/include/port/pg_iovec.h.html#L25" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__port__pg_iovec_h__iovec.html&quot;}, '*');">iovec</a> (<code>iovcnt == 1</code>) が渡された場合、カーネル引数のコピーオーバーヘッドを避けるため最適化パスが選択されます。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__port__pg_iovec_h__iovec.html" target="wiki-view"><code>iovec</code></a></li>
+<li><a href="../../../symbols/src__include__port__pg_iovec_h__pg_preadv.html" target="wiki-view"><code>pg_preadv</code></a></li>
+<li><a href="../../../symbols/src__include__port__pg_iovec_h__pg_pwritev.html" target="wiki-view"><code>pg_pwritev</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

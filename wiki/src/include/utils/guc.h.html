@@ -1,0 +1,91 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/utils/guc.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/utils/guc.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/guc.h.html&quot;}, '*');">src/include/utils/guc.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLのグランド・ユニファイド・コンフィギュレーション（GUC）サブシステムにおける、公開インターフェースとデータ構造を定義するヘッダーファイルである。設定ファイル（<code>postgresql.conf</code>）、コマンドライン引数、<a class="wiki-source-link" href="../../../../source/src/backend/regex/regc_lex.c.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/regex/regc_lex.c.html&quot;}, '*');"><code>SET</code></a>コマンド、およびカスタム変数を統一的に管理するための型、マクロ、関数宣言を提供している。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/utils/</code> モジュールに属し、バックエンド全体で使用される設定パラメータの管理基盤を公開する。実態の処理を行う <a class="wiki-source-link" href="../../../../source/src/backend/utils/misc/guc.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/misc/guc.c.html&quot;}, '*');"><code>src/backend/utils/misc/guc.c</code></a> や、ビルトイン変数の配列を保持する <a class="wiki-source-link" href="../../../../source/src/include/utils/guc_tables.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/guc_tables.h.html&quot;}, '*');"><code>guc_tables.h</code></a>、フック関数を提供する <a class="wiki-source-link" href="../../../../source/src/include/utils/guc_hooks.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/guc_hooks.h.html&quot;}, '*');"><code>guc_hooks.h</code></a> と密接に連携する。</p>
+<h2>責務</h2>
+<ul>
+<li>GUC変数の適用コンテキスト（<a class="wiki-source-link" href="../../../../source/src/include/utils/guc.h.html#L71" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__guc_h__GucContext.html&quot;}, '*');"><code>GucContext</code></a>）と設定ソース（<a class="wiki-source-link" href="../../../../source/src/include/utils/guc.h.html#L111" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__guc_h__GucSource.html&quot;}, '*');"><code>GucSource</code></a>）の定義。</li>
+<li>設定ファイル解析結果を保持するデータ構造（<a class="wiki-source-link" href="../../../../source/src/include/utils/guc.h.html#L139" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__guc_h__ConfigVariable.html&quot;}, '*');"><code>ConfigVariable</code></a>）および列挙型エントリ（<a class="wiki-source-link" href="../../../../source/src/include/utils/guc.h.html#L173" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__guc_h__config_enum_entry.html&quot;}, '*');"><code>config_enum_entry</code></a>）の提供。</li>
+<li>各種データ型（Bool, Int, Real, <a class="wiki-source-link" href="../../../../source/src/include/nodes/value.h.html#L63" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__value_h__String.html&quot;}, '*');">String</a>, Enum）に対応するチェック・代入・参照フック関数のシグネチャ定義。</li>
+<li>GUCフラグマクロ（単位マスクや動作制限フラグ）およびカスタム変数定義関数の公開。</li>
+<li>外部モジュールから設定値にアクセス・変更するための一連の公開関数の宣言。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<h3>コンテキストとソース</h3>
+<ul>
+<li><strong><code>enum GucContext</code></strong>: 変数がいつ・どこで変更可能か（例: <code>PGC_POSTMASTER</code>, <code>PGC_SIGHUP</code>, <code>PGC_USERSET</code>）を定義する。</li>
+<li><strong><code>enum GucSource</code></strong>: 設定の由来（例: <code>PGC_S_DEFAULT</code>, <code>PGC_S_FILE</code>, <code>PGC_S_SESSION</code>）を表す。優先順位の判定に使用される。</li>
+</ul>
+<h3>設定データ構造</h3>
+<ul>
+<li><strong><code>struct ConfigVariable</code></strong>: 設定ファイル（<code>postgresql.conf</code> 等）のパース結果を名前・値・エラー情報の連結リストとして保持する。</li>
+<li><strong><code>struct config_handle</code></strong>: 内部的な設定変数へのハンドルの不透明ポインタ型（<a class="wiki-source-link" href="../../../../source/src/include/utils/guc_tables.h.html#L250" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__guc_tables_h__config_generic.html&quot;}, '*');"><code>config_generic</code></a> のエイリアス）。</li>
+<li><strong><code>struct config_enum_entry</code></strong>: 列挙型GUC変数において、有効な文字列名と対応する整数値、および非表示フラグのペアを定義する。</li>
+</ul>
+<h3>フック関数の型定義</h3>
+<ul>
+<li><strong><code>typedef GucBoolAssignHook</code></strong>: ブール型GUC変数の値が変更された際に呼び出される代入フックのシグネチャ。</li>
+<li><strong><code>typedef GucIntAssignHook</code></strong>: 整数型GUC変数の代入フックのシグネチャ。</li>
+<li><strong><code>typedef GucRealAssignHook</code></strong>: 浮動小数点型GUC変数の代入フックのシグネチャ。</li>
+<li><strong><code>typedef GucStringAssignHook</code></strong>: 文字列型GUC変数の代入フックのシグネチャ。</li>
+<li><strong><code>typedef GucEnumAssignHook</code></strong>: 列挙型GUC変数の代入フックのシグネチャ。</li>
+<li><strong><code>typedef GucShowHook</code></strong>: 変数の現在の値を表示用文字列として返すフックのシグネチャ。</li>
+</ul>
+<h3>アクションと操作</h3>
+<ul>
+<li><strong><code>enum GucAction</code></strong>: <a class="wiki-source-link" href="../../../../source/src/backend/utils/misc/guc.c.html#L3247" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_c__set_config_option.html&quot;}, '*');"><code>set_config_option</code></a> における動作の種類（通常設定、ローカル設定、関数内設定など）を指定する。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li><strong>設定ファイルの読み込み</strong>: <code>ParseConfigFile</code> や <code>ParseConfigFp</code> がファイル群をパースし、<a class="wiki-source-link" href="../../../../source/src/include/utils/guc.h.html#L139" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__guc_h__ConfigVariable.html&quot;}, '*');"><code>ConfigVariable</code></a> 構造体のリストを構築して返す。</li>
+<li><strong>値の設定と検証</strong>: <a class="wiki-source-link" href="../../../../source/src/backend/utils/misc/guc.c.html#L4233" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_c__SetConfigOption.html&quot;}, '*');"><code>SetConfigOption</code></a> または <a class="wiki-source-link" href="../../../../source/src/backend/utils/misc/guc.c.html#L3247" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_c__set_config_option.html&quot;}, '*');"><code>set_config_option</code></a> が呼び出されると、現在の <a class="wiki-source-link" href="../../../../source/src/include/utils/guc.h.html#L71" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__guc_h__GucContext.html&quot;}, '*');"><code>GucContext</code></a> および <a class="wiki-source-link" href="../../../../source/src/include/utils/guc.h.html#L111" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__guc_h__GucSource.html&quot;}, '*');"><code>GucSource</code></a> の優先順位を検証し、各変数の定義されたチェックフックを経て代入フックを実行する。</li>
+<li><strong>カスタム変数</strong>: 拡張モジュールなどは <a class="wiki-source-link" href="../../../../source/src/backend/utils/misc/guc.c.html#L5072" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_c__DefineCustomIntVariable.html&quot;}, '*');"><code>DefineCustomIntVariable</code></a> などの関数を使用して、動的に独自のGUC変数を登録できる。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>nodes/parsenodes.h</code>: パーサーノード構造体の定義。</li>
+<li><code>tcop/dest.h</code>: コマンド結果の送信先（<a class="wiki-source-link" href="../../../../source/src/include/tcop/dest.h.html#L113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__tcop__dest_h__DestReceiver.html&quot;}, '*');"><code>DestReceiver</code></a>）の定義。</li>
+<li><code>utils/array.h</code>: PostgreSQL配列型の操作定義（GUC配列変換用）。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/misc/guc.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/misc/guc.c.html&quot;}, '*');"><code>src/backend/utils/misc/guc.c</code></a>: GUCサブシステムの中核実装。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/guc_tables.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/guc_tables.h.html&quot;}, '*');"><code>src/include/utils/guc_tables.h</code></a>: ビルトインGUC変数のテーブル定義。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/guc_hooks.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/guc_hooks.h.html&quot;}, '*');"><code>src/include/utils/guc_hooks.h</code></a>: 変数ごとのチェック・代入フック宣言。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/guc.h.html#L111" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__guc_h__GucSource.html&quot;}, '*');"><code>GucSource</code></a> の値の順序や大小関係は、設定値が上書きされるかどうかの判定に直接利用されるため厳密である。</li>
+<li>メモリ割り当てには <a class="wiki-source-link" href="../../../../source/src/backend/utils/misc/guc.c.html#L636" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_c__guc_malloc.html&quot;}, '*');"><code>guc_malloc</code></a> / <a class="wiki-source-link" href="../../../../source/src/backend/utils/misc/guc.c.html#L687" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_c__guc_free.html&quot;}, '*');"><code>guc_free</code></a> が使用され、設定ファイル解析時のメモリライフサイクルは適切に管理される必要がある。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__utils__guc_h__GucContext.html" target="wiki-view"><code>GucContext</code></a></li>
+<li><a href="../../../symbols/src__include__utils__guc_h__GucSource.html" target="wiki-view"><code>GucSource</code></a></li>
+<li><a href="../../../symbols/src__include__utils__guc_h__ConfigVariable.html" target="wiki-view"><code>ConfigVariable</code></a></li>
+<li><a href="../../../symbols/src__include__utils__guc_h__config_handle.html" target="wiki-view"><code>config_handle</code></a></li>
+<li><a href="../../../symbols/src__include__utils__guc_h__config_enum_entry.html" target="wiki-view"><code>config_enum_entry</code></a></li>
+<li><a href="../../../symbols/src__include__utils__guc_h__GucBoolAssignHook.html" target="wiki-view"><code>GucBoolAssignHook</code></a></li>
+<li><a href="../../../symbols/src__include__utils__guc_h__GucIntAssignHook.html" target="wiki-view"><code>GucIntAssignHook</code></a></li>
+<li><a href="../../../symbols/src__include__utils__guc_h__GucRealAssignHook.html" target="wiki-view"><code>GucRealAssignHook</code></a></li>
+<li><a href="../../../symbols/src__include__utils__guc_h__GucStringAssignHook.html" target="wiki-view"><code>GucStringAssignHook</code></a></li>
+<li><a href="../../../symbols/src__include__utils__guc_h__GucEnumAssignHook.html" target="wiki-view"><code>GucEnumAssignHook</code></a></li>
+<li><a href="../../../symbols/src__include__utils__guc_h__GucShowHook.html" target="wiki-view"><code>GucShowHook</code></a></li>
+<li><a href="../../../symbols/src__include__utils__guc_h__GucAction.html" target="wiki-view"><code>GucAction</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

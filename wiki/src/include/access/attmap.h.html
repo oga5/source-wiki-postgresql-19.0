@@ -1,0 +1,55 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/access/attmap.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/access/attmap.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/attmap.h.html&quot;}, '*');">src/include/access/attmap.h</a></h1>
+<h2>概要</h2>
+<p><a class="wiki-source-link" href="../../../../source/src/include/access/attmap.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/attmap.h.html&quot;}, '*');"><code>src/include/access/attmap.h</code></a> は、PostgreSQL における属性マッピング（Attribute Mapping）のデータ構造と関連関数の宣言を提供するヘッダーファイルです。入力と出力の <code>TupleDesc</code> 間で属性番号を対応づける仕組みを定義しています。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/access</code> モジュールの一部として、テーブルの行型（Tuple Descriptor）同士を比較し、カラム順序の相違や削除済みカラムを考慮した変換を行うための基盤を提供します。実体や実装関数はペアファイルである <a class="wiki-source-link" href="../../../../source/src/backend/access/common/attmap.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/access/common/attmap.c.html&quot;}, '*');"><code>src/backend/access/common/attmap.c</code></a> に定義されています。</p>
+<h2>責務</h2>
+<ul>
+<li>入出力を比較して属性番号の対応を保持する <code>AttrMap</code> 構造体の定義。</li>
+<li>アロケーション、メモリ解放、および名前や位置ベースでの属性マップ構築を行う関数の公開。</li>
+<li>継承やパーティションツリー、およびタプル変換処理（<a class="wiki-source-link" href="../../../../source/src/backend/access/common/tupconvert.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/access/common/tupconvert.c.html&quot;}, '*');"><code>tupconvert.c</code></a> 等）に対する共通マッピングインターフェースの提供。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><code>struct AttrMap</code>: 属性マッピングを保持する構造体。<code>attnums</code> 配列とマップ長 <code>maplen</code> を持つ。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/access/common/attmap.c.html#L39" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__attmap_c__make_attrmap.html&quot;}, '*');"><code>make_attrmap</code></a>: 指定した長さに応じて <code>AttrMap</code> をアロケートする関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/access/common/attmap.c.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__attmap_c__free_attrmap.html&quot;}, '*');"><code>free_attrmap</code></a>: 確保された <code>AttrMap</code> のメモリを解放する関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/access/common/attmap.c.html#L74" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__attmap_c__build_attrmap_by_position.html&quot;}, '*');"><code>build_attrmap_by_position</code></a>: 位置情報に基づいて属性マップを構築する関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/access/common/attmap.c.html#L174" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__attmap_c__build_attrmap_by_name.html&quot;}, '*');"><code>build_attrmap_by_name</code></a>: 名前ベースで属性マップを構築する関数。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>本ヘッダー自体は定義のみを提供するため制御フローを持ちませんが、ペアファイルである <a class="wiki-source-link" href="../../../../source/src/backend/access/common/attmap.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/access/common/attmap.c.html&quot;}, '*');"><code>attmap.c</code></a> および <a class="wiki-source-link" href="../../../../source/src/backend/access/common/tupconvert.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/access/common/tupconvert.c.html&quot;}, '*');"><code>tupconvert.c</code></a> などの呼び出し元において以下のフローで利用されます。 1. <a class="wiki-source-link" href="../../../../source/src/backend/access/common/attmap.c.html#L39" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__attmap_c__make_attrmap.html&quot;}, '*');"><code>make_attrmap</code></a> または各種 <code>build_attrmap_*</code> 関数により、入力および出力の <code>TupleDesc</code> をもとに <code>AttrMap</code> が構築される。 2. 生成されたマップを参照し、行データ（タプル）の各属性番号を変換・マッピングして処理が進められる。 3. 不要になったマップは <a class="wiki-source-link" href="../../../../source/src/backend/access/common/attmap.c.html#L55" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__common__attmap_c__free_attrmap.html&quot;}, '*');"><code>free_attrmap</code></a> を通じて破棄される。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>access/attnum.h</code>: 属性番号（<code>AttrNumber</code>）の定義。</li>
+<li><code>access/tupdesc.h</code>: タプル記述子（<code>TupleDesc</code>）の定義。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/access/common/attmap.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/access/common/attmap.c.html&quot;}, '*');"><code>src/backend/access/common/attmap.c</code></a>: <a class="wiki-source-link" href="../../../../source/src/include/access/attmap.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/attmap.h.html&quot;}, '*');"><code>attmap.h</code></a> で宣言された関数の実体を実装するペアファイル。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/tupconvert.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/tupconvert.h.html&quot;}, '*');"><code>src/include/access/tupconvert.h</code></a>: タプル変換ルーチンから直接利用される関連モジュール。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>削除済みカラム（dropped columns）が存在する場合、対応する <code>attnums</code> の要素は <code>0</code> に設定されます。</li>
+<li><code>maplen</code> は通常、出力側の <code>TupleDesc</code> の属性数に対応します。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__access__attmap_h__AttrMap.html" target="wiki-view"><code>AttrMap</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

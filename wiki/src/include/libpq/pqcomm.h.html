@@ -1,0 +1,75 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/libpq/pqcomm.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/libpq/pqcomm.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/libpq/pqcomm.h.html&quot;}, '*');">src/include/libpq/pqcomm.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLのバックエンドとフロントエンドの間で共有される、通信関連の共通定義を提供するヘッダーファイルです。ソケットアドレス構造体、プロトコルバージョンマクロ、認証要求やキャンセル要求のパケット形式を定義し、ネットワーク通信の低レイヤーインターフェースの基礎を形成します。歴史的経緯から、同名の <a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/libpq/pqcomm.c.html&quot;}, '*');"><code>pqcomm.c</code></a> のルーチンではなく <a class="wiki-source-link" href="../../../../source/src/include/libpq/libpq.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/libpq/libpq.h.html&quot;}, '*');"><code>libpq.h</code></a> が宣言に対応する点に注意が必要です。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/libpq</code> モジュール内において、ネットワーク抽象化とプロトコル仕様の共通基盤として機能します。直接依存する <a class="wiki-source-link" href="../../../../source/src/include/libpq/protocol.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/libpq/protocol.h.html&quot;}, '*');"><code>protocol.h</code></a> と連携し、クライアント・サーバー間の接続確立、SSL/GSSAPIネゴシエーション、キャンセルリクエストなどの通信プロトコルの解釈に必要な定数・型を提供します。</p>
+<h2>責務</h2>
+<ul>
+<li><strong>ソケットアドレス管理</strong>: IPv4/IPv6およびUNIXドメインソケットを抽象化する共通のデータ構造 (<a class="wiki-source-link" href="../../../../source/src/include/libpq/pqcomm.h.html#L30" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__libpq__pqcomm_h__SockAddr.html&quot;}, '*');"><code>SockAddr</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/libpq/pqcomm.h.html#L36" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__libpq__pqcomm_h__AddrInfo.html&quot;}, '*');"><code>AddrInfo</code></a>) を定義する。</li>
+<li><strong>UNIXドメインソケットパス生成</strong>: 指定されたポートとディレクトリからソケットファイルのパスを構築するマクロ (<a class="wiki-source-link" href="../../../../source/src/include/libpq/pqcomm.h.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/libpq/pqcomm.h.html&quot;}, '*');"><code>UNIXSOCK_PATH</code></a>) および長さを検証する仕組みを提供する。</li>
+<li><strong>プロトコルバージョン管理</strong>: フロントエンド・バックエンド間のプロトコルバージョン（メジャー/マイナー）の抽出、構築、およびサポート範囲（最早・最新・GREASE・予約値）を定義する。</li>
+<li><strong>特殊リクエストの定義</strong>: キャンセルリクエスト、SSL/GSSAPIネゴシエーションコード、およびパケット長や起動パケットの制限を定義する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<h3>ソケット構造体とアドレス処理</h3>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/libpq/pqcomm.h.html#L30" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__libpq__pqcomm_h__SockAddr.html&quot;}, '*');"><code>SockAddr</code></a>: <code>struct sockaddr_storage</code> とその長さを保持する <code>socklen_t salen</code> をラップする構造体。ネットワーク層非依存のアドレス格納に使用されます。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/libpq/pqcomm.h.html#L36" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__libpq__pqcomm_h__AddrInfo.html&quot;}, '*');"><code>AddrInfo</code></a>: アドレスファミリー（<code>family</code>）と <a class="wiki-source-link" href="../../../../source/src/include/libpq/pqcomm.h.html#L30" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__libpq__pqcomm_h__SockAddr.html&quot;}, '*');"><code>SockAddr</code></a> を組み合わせてアドレス情報を管理する構造体。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/libpq/pqcomm.h.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__libpq__pqcomm_h__is_unixsock_path.html&quot;}, '*');"><code>is_unixsock_path</code></a>: パス文字列が絶対パスであるか、または <code>@</code> で始まる（抽象名前空間ソケット等）かを判定するインライン関数。</li>
+</ul>
+<h3>プロトコルバージョンと特殊コード</h3>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/libpq/pqcomm.h.html#L132" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__libpq__pqcomm_h__ProtocolVersion.html&quot;}, '*');"><code>ProtocolVersion</code></a>: フロントエンド・バックエンド間のプロトコルバージョン番号を表す <code>uint32</code> 型。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/libpq/pqcomm.h.html#L140" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__libpq__pqcomm_h__PacketLen.html&quot;}, '*');"><code>PacketLen</code></a>: ネットワークバイトオーダーで表現されるパケット長を表す <code>uint32</code> 型。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/libpq/pqcomm.h.html#L151" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__libpq__pqcomm_h__AuthRequest.html&quot;}, '*');"><code>AuthRequest</code></a>: 認証要求コード（<code>AUTH_REQ_*</code>）を表す <code>uint32</code> 型。</li>
+</ul>
+<h3>パケット構造体</h3>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/libpq/pqcomm.h.html#L161" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__libpq__pqcomm_h__CancelRequestPacket.html&quot;}, '*');"><code>CancelRequestPacket</code></a>: キャンセル要求時に送信されるパケット構造体。ネットワークバイトオーダーの <code>cancelRequestCode</code>、ターゲットの <code>backendPID</code>、および可変長配列（<a class="wiki-source-link" href="../../../../source/src/include/c.h.html#L565" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');">FLEXIBLE_ARRAY_MEMBER</a>）による認可用の秘密鍵 <code>cancelAuthCode</code> を保持します。PostgreSQL v18（プロトコル3.2）以降で可変長化されています。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>本ファイルは定義（マクロ、型、構造体）のみを提供するため、直接的な実行フローや関数コードは含みません。しかし、ここで定義される構造やマクロは以下のデータフローを規定します。 1. <strong>接続時</strong>: クライアントからの接続時に <a class="wiki-source-link" href="../../../../source/src/include/libpq/pqcomm.h.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/libpq/pqcomm.h.html&quot;}, '*');"><code>UNIXSOCK_PATH</code></a> マクロなどを用いてソケットパスを生成し、<a class="wiki-source-link" href="../../../../source/src/include/libpq/pqcomm.h.html#L30" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__libpq__pqcomm_h__SockAddr.html&quot;}, '*');"><code>SockAddr</code></a> / <a class="wiki-source-link" href="../../../../source/src/include/libpq/pqcomm.h.html#L36" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__libpq__pqcomm_h__AddrInfo.html&quot;}, '*');"><code>AddrInfo</code></a> にバインドします。 2. <strong>プロトコルネゴシエーション</strong>: クライアントが送信した初期パケットのバージョン情報を <a class="wiki-source-link" href="../../../../source/src/include/libpq/pqcomm.h.html#L86" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/libpq/pqcomm.h.html&quot;}, '*');"><code>PG_PROTOCOL_MAJOR</code></a> / <a class="wiki-source-link" href="../../../../source/src/include/libpq/pqcomm.h.html#L87" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/libpq/pqcomm.h.html&quot;}, '*');"><code>PG_PROTOCOL_MINOR</code></a> マクロで解析し、サーバー側がサポートする範囲（<a class="wiki-source-link" href="../../../../source/src/include/libpq/pqcomm.h.html#L94" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/libpq/pqcomm.h.html&quot;}, '*');"><code>PG_PROTOCOL_EARLIEST</code></a> から <a class="wiki-source-link" href="../../../../source/src/include/libpq/pqcomm.h.html#L95" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/libpq/pqcomm.h.html&quot;}, '*');"><code>PG_PROTOCOL_LATEST</code></a>）内であるかを検証します。 3. <strong>キャンセル処理</strong>: <a class="wiki-source-link" href="../../../../source/src/include/libpq/pqcomm.h.html#L122" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/libpq/pqcomm.h.html&quot;}, '*');"><code>CANCEL_REQUEST_CODE</code></a> と <a class="wiki-source-link" href="../../../../source/src/include/libpq/pqcomm.h.html#L161" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__libpq__pqcomm_h__CancelRequestPacket.html&quot;}, '*');"><code>CancelRequestPacket</code></a> 構造体を介して、別セッションからの処理中断要求データを安全に送受信します。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>&lt;sys/socket.h&gt;</code>: ソケット API の基本定義</li>
+<li><code>&lt;sys/un.h&gt;</code>: UNIX ドメインソケット (<a class="wiki-source-link" href="../../../../source/src/include/port/win32/sys/un.h.html#L11" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__port__win32__sys__un_h__sockaddr_un.html&quot;}, '*');"><code>sockaddr_un</code></a>) の定義</li>
+<li><code>&lt;netdb.h&gt;</code>: ネットワークデータベース操作</li>
+<li><code>&lt;netinet/in.h&gt;</code>: インターネットドメインアドレス</li>
+<li><code>&quot;libpq/protocol.h&quot;</code>: リクエストおよびレスポンスコードの外部定義</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/libpq/pqcomm.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/libpq/pqcomm.c.html&quot;}, '*');"><code>src/backend/libpq/pqcomm.c</code></a>: 通信の低レイヤー実装（実際のルーチンは <a class="wiki-source-link" href="../../../../source/src/include/libpq/libpq.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/libpq/libpq.h.html&quot;}, '*');"><code>libpq.h</code></a> に宣言）</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/libpq/libpq.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/libpq/libpq.h.html&quot;}, '*');"><code>src/include/libpq/libpq.h</code></a>: バックエンド側の libpq インターフェース定義</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/libpq/protocol.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/libpq/protocol.h.html&quot;}, '*');"><code>src/include/libpq/protocol.h</code></a>: プロトコル固有の定数定義</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><strong>メモリ所有権とレイアウト</strong>: <a class="wiki-source-link" href="../../../../source/src/include/libpq/pqcomm.h.html#L161" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__libpq__pqcomm_h__CancelRequestPacket.html&quot;}, '*');"><code>CancelRequestPacket</code></a> は可変長メンバーを含んでおり、ネットワークバッファからの直接キャストやパケット構築時に正確なバイト長計算とネットワークバイトオーダーの考慮が必要です。</li>
+<li><strong>制約事項</strong>: ソケットパスの最大長は <code>struct sockaddr_un</code> の <code>sun_path</code> に依存するため、常に <a class="wiki-source-link" href="../../../../source/src/include/pg_config_manual.h.html#L105" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pg_config_manual.h.html&quot;}, '*');"><code>MAXPGPATH</code></a> サイズのバッファで <code>UNIXSOCK_PATH()</code> を呼び出した後に <a class="wiki-source-link" href="../../../../source/src/include/libpq/pqcomm.h.html#L59" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/libpq/pqcomm.h.html&quot;}, '*');"><code>UNIXSOCK_PATH_BUFLEN</code></a> と比較検証する不変条件があります。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__libpq__pqcomm_h__SockAddr.html" target="wiki-view"><code>SockAddr</code></a></li>
+<li><a href="../../../symbols/src__include__libpq__pqcomm_h__AddrInfo.html" target="wiki-view"><code>AddrInfo</code></a></li>
+<li><a href="../../../symbols/src__include__libpq__pqcomm_h__is_unixsock_path.html" target="wiki-view"><code>is_unixsock_path</code></a></li>
+<li><a href="../../../symbols/src__include__libpq__pqcomm_h__ProtocolVersion.html" target="wiki-view"><code>ProtocolVersion</code></a></li>
+<li><a href="../../../symbols/src__include__libpq__pqcomm_h__PacketLen.html" target="wiki-view"><code>PacketLen</code></a></li>
+<li><a href="../../../symbols/src__include__libpq__pqcomm_h__AuthRequest.html" target="wiki-view"><code>AuthRequest</code></a></li>
+<li><a href="../../../symbols/src__include__libpq__pqcomm_h__CancelRequestPacket.html" target="wiki-view"><code>CancelRequestPacket</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

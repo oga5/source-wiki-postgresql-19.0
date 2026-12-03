@@ -1,0 +1,49 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/postmaster/pgarch.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/postmaster/pgarch.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postmaster/pgarch.h.html&quot;}, '*');">src/include/postmaster/pgarch.h</a></h1>
+<h2>概要</h2>
+<p><a class="wiki-source-link" href="../../../../source/src/include/postmaster/pgarch.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postmaster/pgarch.h.html&quot;}, '*');"><code>src/include/postmaster/pgarch.h</code></a> は、PostgreSQLのWALアーカイバプロセスに関する公開インターフェースを定義するヘッダーファイルです。対応する実装ファイルである <a class="wiki-source-link" href="../../../../source/src/backend/postmaster/pgarch.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/postmaster/pgarch.c.html&quot;}, '*');"><code>src/backend/postmaster/pgarch.c</code></a> と連携し、アーカイブ処理に必要な定数や関数宣言を提供します。</p>
+<h2>モジュール内での役割</h2>
+<p>PostgreSQLの <code>postmaster</code> サブシステムにおいて、アーカイバプロセス（WALセグメントを外部ストレージ等へ転送するプロセス）のライフサイクル管理と制御を行うための境界を定義します。ポストマスターからの起動指示やプロセス間のシグナル・ウェイクアップ制御のインターフェースとして機能します。</p>
+<h2>責務</h2>
+<ul>
+<li>WALファイル名の長さを検証・制限するための文字数および文字種のマクロ定義 (<a class="wiki-source-link" href="../../../../source/src/include/postmaster/pgarch.h.html#L25" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postmaster/pgarch.h.html&quot;}, '*');"><code>MIN_XFN_CHARS</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/postmaster/pgarch.h.html#L26" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postmaster/pgarch.h.html&quot;}, '*');"><code>MAX_XFN_CHARS</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/postmaster/pgarch.h.html#L27" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postmaster/pgarch.h.html&quot;}, '*');"><code>VALID_XFN_CHARS</code></a>)。</li>
+<li>アーカイバプロセスのメインエントリポイント (<a class="wiki-source-link" href="../../../../source/src/backend/postmaster/pgarch.c.html#L220" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__pgarch_c__PgArchiverMain.html&quot;}, '*');"><code>PgArchiverMain</code></a>) の宣言。</li>
+<li>ポストマスターや他のバックエンドからアーカイバプロセスを起動可能か判定する機能 (<a class="wiki-source-link" href="../../../../source/src/backend/postmaster/pgarch.c.html#L197" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__pgarch_c__PgArchCanRestart.html&quot;}, '*');"><code>PgArchCanRestart</code></a>) の提供。</li>
+<li>アーカイバプロセスを起こす、または強制的にディレクトリ走査を行わせるための制御関数 (<a class="wiki-source-link" href="../../../../source/src/backend/postmaster/pgarch.c.html#L282" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__pgarch_c__PgArchWakeup.html&quot;}, '*');"><code>PgArchWakeup</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/postmaster/pgarch.c.html#L806" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__pgarch_c__PgArchForceDirScan.html&quot;}, '*');"><code>PgArchForceDirScan</code></a>) の公開。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postmaster/pgarch.h.html#L25" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postmaster/pgarch.h.html&quot;}, '*');"><code>MIN_XFN_CHARS</code></a> / <a class="wiki-source-link" href="../../../../source/src/include/postmaster/pgarch.h.html#L26" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postmaster/pgarch.h.html&quot;}, '*');"><code>MAX_XFN_CHARS</code></a>: アーカイブ対象となるWALファイル名の最小および最大文字数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postmaster/pgarch.h.html#L27" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postmaster/pgarch.h.html&quot;}, '*');"><code>VALID_XFN_CHARS</code></a>: WALファイル名およびステータスファイル名で使用が許可されている文字セット。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/pgarch.c.html#L220" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__pgarch_c__PgArchiverMain.html&quot;}, '*');"><code>PgArchiverMain</code></a>: アーカイバプロセスのメインループを実行するエントリ関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/pgarch.c.html#L282" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__pgarch_c__PgArchWakeup.html&quot;}, '*');"><code>PgArchWakeup</code></a>: スリープ中のアーカイバプロセスを起こすための関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/pgarch.c.html#L806" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__pgarch_c__PgArchForceDirScan.html&quot;}, '*');"><code>PgArchForceDirScan</code></a>: アーカイブステータスディレクトリの強制再スイングを要求する関数。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>このヘッダーファイル自体は宣言のみを提供するため、実際の制御フローは <a class="wiki-source-link" href="../../../../source/src/backend/postmaster/pgarch.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/postmaster/pgarch.c.html&quot;}, '*');"><code>pgarch.c</code></a> 内で実装されます。 1. <strong>起動</strong>: ポストマスターが <a class="wiki-source-link" href="../../../../source/src/backend/postmaster/pgarch.c.html#L220" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__pgarch_c__PgArchiverMain.html&quot;}, '*');"><code>PgArchiverMain</code></a> を呼び出し、アーカイバプロセスが生成されます。 2. <strong>ウェイクアップ</strong>: 他のプロセス（バックエンドやチェックポインタなど）が WAL の生成を通知する際、<a class="wiki-source-link" href="../../../../source/src/backend/postmaster/pgarch.c.html#L282" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__pgarch_c__PgArchWakeup.html&quot;}, '*');"><code>PgArchWakeup</code></a> や <a class="wiki-source-link" href="../../../../source/src/backend/postmaster/pgarch.c.html#L806" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__postmaster__pgarch_c__PgArchForceDirScan.html&quot;}, '*');"><code>PgArchForceDirScan</code></a> を通じてアーカイバのラッチを操作し、処理を促します。 3. <strong>アーカイブ処理</strong>: アーカイバプロセスは <code>archive_status</code> ディレクトリを走査し、対象ファイルを順次外部へ転送します。</p>
+<h2>直接依存</h2>
+<p>直接的なインクルードや外部依存関係はこのファイル内には定義されていません。</p>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/postmaster/pgarch.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/postmaster/pgarch.c.html&quot;}, '*');"><code>src/backend/postmaster/pgarch.c</code></a>: アーカイバプロセスの実体を実装するペアファイル。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postmaster/postmaster.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/postmaster/postmaster.h.html&quot;}, '*');"><code>src/include/postmaster/postmaster.h</code></a>: ポストマスター全体のプロセス管理ヘッダー。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>ここで定義される <a class="wiki-source-link" href="../../../../source/src/include/postmaster/pgarch.h.html#L27" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postmaster/pgarch.h.html&quot;}, '*');"><code>VALID_XFN_CHARS</code></a> などの定数は、不正なファイル名の走査を防ぐための基本的なバリデーションに使用されます。</li>
+<li>アーカイバの詳細な内部状態（ヒューリスティックなキュー管理など）は実装ファイル側に隠蔽されています。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

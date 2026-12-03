@@ -1,0 +1,53 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/catalog/pg_index.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_index.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_index.h.html&quot;}, '*');">src/include/catalog/pg_index.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLのシステムカタログの一つである <code>pg_index</code> リレーションのスキーマ定義ファイルです。インデックス（索引）のメタデータ構造を定義し、ビルド時に <a class="wiki-source-link" href="../../../../source/src/backend/catalog/Catalog.pm.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/Catalog.pm.html&quot;}, '*');"><code>Catalog.pm</code></a> モジュールによってパースされます。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/catalog</code> モジュール群の一部として、データベース内のすべてのインデックスに関する詳細情報（対象リレーション、キー構成、一意性制約、部分インデックス条件など）を規定します。また、ペアとなる自動生成定義ファイルや周辺のインデックス管理ヘッダーと連携します。</p>
+<h2>責務</h2>
+<ul>
+<li><code>pg_index</code> カタログの物理タプル構造（<code>FormData_pg_index</code>）の定義。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/Catalog.pm.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/Catalog.pm.html&quot;}, '*');"><code>Catalog.pm</code></a> が解釈するためのマクロ（<code>CATALOG</code>, <a class="wiki-source-link" href="../../../../source/src/include/catalog/genbki.h.html#L48" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/genbki.h.html&quot;}, '*');"><code>BKI_SCHEMA_MACRO</code></a> など）によるスキーマ注釈の提供。</li>
+<li>インデックスカタログ自身のシステムキャッシュ（SysCache）や補助インデックス（<code>pg_index_indrelid_index</code>, <code>pg_index_indexrelid_index</code>）の宣言。</li>
+<li>クライアントコード向けにインデックスオプションフラグ（<a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_index.h.html#L93" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_index.h.html&quot;}, '*');"><code>INDOPTION_DESC</code></a> 等）を公開。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><code>CATALOG(pg_index, ...)</code>: <code>pg_index</code> のOIDおよびリレーション定義の起点となるマクロ。</li>
+<li><code>FormData_pg_index</code>: <code>pg_index</code> の1行（タプル）のC言語構造体定義。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_index.h.html#L93" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_index.h.html&quot;}, '*');"><code>INDOPTION_DESC</code></a> / <a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_index.h.html#L94" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_index.h.html&quot;}, '*');"><code>INDOPTION_NULLS_FIRST</code></a>: インデックス列のソート順序やNULLの配置を指定するフラグ。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>本ファイルは純粋な宣言的ヘッダーであるため、実行時の制御フローはありません。データフローとしては、ビルドプロセス時に <a class="wiki-source-link" href="../../../../source/src/backend/catalog/Catalog.pm.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/Catalog.pm.html&quot;}, '*');"><code>Catalog.pm</code></a> が本ファイルを読み込んでブートストラップデータ（BKI）を生成し、サーバー起動後にはインデックス関連の操作（作成・検索・変更）において <code>Form_pg_index</code> 構造体を介してメタデータが読み込まれます。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>catalog/genbki.h</code></li>
+<li><code>catalog/pg_index_d.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><code>src/include/catalog/pg_index_d.h</code>: 対応する自動生成された定数・ID定義ヘッダー</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/catalog/index.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/catalog/index.h.html&quot;}, '*');"><code>src/include/catalog/index.h</code></a>: インデックス構築や操作に関する関数群の定義</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>可変長フィールドや式インデックス（<code>indexprs</code>）、部分インデックス述語（<code>indpred</code>）が含まれているため、固定長部分と可変長部分の境界に注意して構造体を読み進めてください。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__catalog__pg_index_h__CATALOG.html" target="wiki-view"><code>CATALOG</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

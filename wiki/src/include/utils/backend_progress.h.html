@@ -1,0 +1,54 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/utils/backend_progress.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/utils/backend_progress.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/backend_progress.h.html&quot;}, '*');">src/include/utils/backend_progress.h</a></h1>
+<h2>概要</h2>
+<p><a class="wiki-source-link" href="../../../../source/src/include/utils/backend_progress.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/backend_progress.h.html&quot;}, '*');"><code>src/include/utils/backend_progress.h</code></a> は、PostgreSQLのバックエンドにおけるコマンドの進捗状況報告インフラストラクチャを定義するヘッダーファイルです。VACUUMやANALYZE、インデックス構築などの長時間実行されるコマンドが、自身の進捗状態を追跡・公開するための型と関数群を提供します。</p>
+<h2>モジュール内での役割</h2>
+<p>本ファイルは <code>src/include/utils/</code> ユーティリティモジュールの一部であり、アクティビティ追跡を担う <a class="wiki-source-link" href="../../../../source/src/include/utils/backend_status.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/backend_status.h.html&quot;}, '*');"><code>backend_status.h</code></a> と密接に連携します。個々のコマンドの意味論（各進捗パラメータが何を指すか）は定義せず、汎用的なスロット管理の枠組みのみを提供します。具体的な意味論は <code>commands/progress.h</code> 等で定義されます。</p>
+<h2>責務</h2>
+<ul>
+<li>進捗報告の対象となるコマンド種別（<a class="wiki-source-link" href="../../../../source/src/include/utils/backend_progress.h.html#L22" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__backend_progress_h__ProgressCommandType.html&quot;}, '*');"><code>ProgressCommandType</code></a>）の定義。</li>
+<li>進捗パラメータ配列の最大数（<a class="wiki-source-link" href="../../../../source/src/include/utils/backend_progress.h.html#L33" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/backend_progress.h.html&quot;}, '*');"><code>PGSTAT_NUM_PROGRESS_PARAM</code></a>）の規定。</li>
+<li>バックエンドの進捗状態を開始、更新、インクリメント、終了させるための関数インターフェースの公開。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/backend_progress.h.html#L22" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__backend_progress_h__ProgressCommandType.html&quot;}, '*');"><code>ProgressCommandType</code></a>: 進捗追跡を行うコマンドの種類（VACUUM、ANALYZE、CREATE_INDEX、BASEBACKUP、COPY、REPACK等）を識別する列挙型。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/backend_progress.h.html#L33" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/backend_progress.h.html&quot;}, '*');"><code>PGSTAT_NUM_PROGRESS_PARAM</code></a>: 進捗状況を保持するために各バックエンドエントリが持つパラメータ配列の最大数（20）。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/activity/backend_progress.c.html#L27" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__backend_progress_c__pgstat_progress_start_command.html&quot;}, '*');"><code>pgstat_progress_start_command</code></a>: 指定されたコマンドとターゲットOIDで進捗追跡を開始する関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/activity/backend_progress.c.html#L48" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__backend_progress_c__pgstat_progress_update_param.html&quot;}, '*');"><code>pgstat_progress_update_param</code></a> / <a class="wiki-source-link" href="../../../../source/src/backend/utils/activity/backend_progress.c.html#L69" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__backend_progress_c__pgstat_progress_incr_param.html&quot;}, '*');"><code>pgstat_progress_incr_param</code></a>: 進捗パラメータの値を直接設定、またはインクリメントする関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/activity/backend_progress.c.html#L91" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__backend_progress_c__pgstat_progress_parallel_incr_param.html&quot;}, '*');"><code>pgstat_progress_parallel_incr_param</code></a>: パラレルワーカーからリーダーへ進捗のインクリメントを通知する変種関数。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>1. <strong>開始</strong>: コマンド実行開始時に <code>pgstat_progress_start_command()</code> が呼ばれ、自バックエンドの <a class="wiki-source-link" href="../../../../source/src/include/utils/backend_status.h.html#L98" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__backend_status_h__PgBackendStatus.html&quot;}, '*');"><code>PgBackendStatus</code></a>（<a class="wiki-source-link" href="../../../../source/src/backend/utils/activity/backend_status.c.html#L49" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/activity/backend_status.c.html&quot;}, '*');"><code>MyBEEntry</code></a>）内の <code>st_progress_command</code> と対象OIDが設定され、パラメータ配列がゼロ初期化されます。 2. <strong>更新</strong>: 処理の進行に伴い、<code>pgstat_progress_update_param()</code> や <code>pgstat_progress_incr_param()</code> を通じて進捗パラメータが更新されます。パラレルワーカーの場合は <code>pgstat_progress_parallel_incr_param()</code> が IPC メッセージを介してリーダーに伝達します。 3. <strong>終了</strong>: コマンド完了時に <code>pgstat_progress_end_command()</code> が呼ばれ、<code>st_progress_command</code> が <code>PROGRESS_COMMAND_INVALID</code> にリセットされます。</p>
+<h2>直接依存</h2>
+<ul>
+<li>ヘッダー内での他ファイルへの依存はありません（純粋な定義ファイル）。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/activity/backend_progress.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/activity/backend_progress.c.html&quot;}, '*');"><code>src/backend/utils/activity/backend_progress.c</code></a>: 進捗操作関数の実際のロジックが実装されているペアファイル。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/backend_status.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/backend_status.h.html&quot;}, '*');"><code>src/include/utils/backend_status.h</code></a>: バックエンド全体のステータス構造体（<a class="wiki-source-link" href="../../../../source/src/include/utils/backend_status.h.html#L98" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__backend_status_h__PgBackendStatus.html&quot;}, '*');"><code>PgBackendStatus</code></a>）を定義し、進捗フィールドを保持するファイル。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/commands/progress.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/commands/progress.h.html&quot;}, '*');"><code>src/include/commands/progress.h</code></a>: 各進捗コマンド固有のパラメータインデックスの定義。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>本ファイルが提供する進捗インフラは、値の書き込み時に <a class="wiki-source-link" href="../../../../source/src/include/utils/backend_status.h.html#L209" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/backend_status.h.html&quot;}, '*');"><code>PGSTAT_BEGIN_WRITE_ACTIVITY</code></a> マクロ等を用いてアトミック性を確保しつつ、アクティビティビュア（<code>pg_stat_progress_*</code> ビュー）から安全に読み取れるよう設計されています。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__utils__backend_progress_h__ProgressCommandType.html" target="wiki-view"><code>ProgressCommandType</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

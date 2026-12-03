@@ -1,0 +1,52 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/catalog/partition.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/catalog/partition.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/partition.h.html&quot;}, '*');">src/include/catalog/partition.h</a></h1>
+<h2>概要</h2>
+<p>リレーションのパーティショニングに関連するデータ構造、マクロ、およびユーティリティ関数の宣言を提供するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/catalog</code> カタログモジュールの一部として、テーブルやインデックスのパーティション管理に必要なインターフェースを定義します。実処理の大部分は対となる実装ファイル <a class="wiki-source-link" href="../../../../source/src/backend/catalog/partition.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/partition.c.html&quot;}, '*');"><code>src/backend/catalog/partition.c</code></a> に委譲されています。</p>
+<h2>責務</h2>
+<ul>
+<li>パーティションの親子関係や祖先階層を解決するための関数シグネチャの提供。</li>
+<li>パーティション属性のマッピングや式、制約に関連するヘルパー関数の公開。</li>
+<li>ハッシュパーティショニング処理などで使用される共通マクロ（<a class="wiki-source-link" href="../../../../source/src/include/catalog/partition.h.html#L20" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/partition.h.html&quot;}, '*');"><code>HASH_PARTITION_SEED</code></a>）の定義。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/catalog/partition.h.html#L20" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/partition.h.html&quot;}, '*');"><code>HASH_PARTITION_SEED</code></a>: 拡張ハッシュ関数で使用される定数シード値。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/partition.c.html#L52" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__partition_c__get_partition_parent.html&quot;}, '*');"><code>get_partition_parent</code></a>: 指定されたリレーションの直接の親パーティション OID を取得。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/partition.c.html#L138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__partition_c__get_partition_ancestors.html&quot;}, '*');"><code>get_partition_ancestors</code></a>: 指定されたリレーションから最上位までの祖先リストを取得。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/partition.c.html#L226" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__partition_c__map_partition_varattnos.html&quot;}, '*');"><code>map_partition_varattnos</code></a>: パーティション間での式やアトリビュート番号のマッピング。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/partition.c.html#L259" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__partition_c__has_partition_attrs.html&quot;}, '*');"><code>has_partition_attrs</code></a>: リレーションが指定された属性をパーティションキーとして使用しているか判定。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li>ヘッダーファイルであるため直接の制御フローは持ちませんが、呼び出し元（オプティマイザやカタログ操作など）は <a class="wiki-source-link" href="../../../../source/src/backend/catalog/partition.c.html#L52" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__partition_c__get_partition_parent.html&quot;}, '*');"><code>get_partition_parent</code></a> や <a class="wiki-source-link" href="../../../../source/src/backend/catalog/partition.c.html#L138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__partition_c__get_partition_ancestors.html&quot;}, '*');"><code>get_partition_ancestors</code></a> を経由して <a class="wiki-source-link" href="../../../../source/src/backend/catalog/partition.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/partition.c.html&quot;}, '*');"><code>partition.c</code></a> 内のシステムスキャン処理を呼び出し、<code>pg_inherits</code> などのカタログ情報を走査します。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>partitioning/partdefs.h</code>: パーティション定義に関連する基礎定義。</li>
+<li><code>utils/relcache.h</code>: リレーションキャッシュ（<code>Relation</code>）の型定義。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/partition.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/partition.c.html&quot;}, '*');"><code>src/backend/catalog/partition.c</code></a>: 本ヘッダーで宣言された関数の実体を実装するペアファイル。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/partcache.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/partcache.h.html&quot;}, '*');"><code>src/include/utils/partcache.h</code></a>: パーティションキャッシュ構造を管理する関連ヘッダー。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>本ファイルは関数宣言と定数定義のみを含むため、詳細な実装ロジックを確認する場合は <a class="wiki-source-link" href="../../../../source/src/backend/catalog/partition.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/partition.c.html&quot;}, '*');"><code>src/backend/catalog/partition.c</code></a> をあわせて参照してください。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

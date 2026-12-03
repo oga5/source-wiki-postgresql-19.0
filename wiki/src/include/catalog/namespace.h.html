@@ -1,0 +1,62 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/catalog/namespace.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/catalog/namespace.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/namespace.h.html&quot;}, '*');">src/include/catalog/namespace.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLのスキーマ名前空間とサーチパス（search_path）の管理、およびオブジェクトの可視性（visibility）解決に関する関数プロトタイプとデータ構造を定義するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><a class="wiki-source-link" href="../../../../source/src/backend/catalog/namespace.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/namespace.c.html&quot;}, '*');"><code>src/backend/catalog/namespace.c</code></a> のペアとなるインクルードファイルであり、カタログモジュール（<code>src/include/catalog/</code>）の一部として、リレーション、型、関数、演算子などの名前解決インターフェースを提供します。</p>
+<h2>責務</h2>
+<ul>
+<li>名前空間の探索や修飾名（Qualified <a class="wiki-source-link" href="../../../../source/src/include/c.h.html#L839" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');">Name</a>）の分解処理の宣言を提供する。</li>
+<li>サーチパスの設定状態や一時名前空間（Temp Namespace）の状態を管理する構造体の定義を提供する。</li>
+<li>各種データベースオブジェクト（リレーション、型、関数、演算子、テキスト検索オブジェクト等）のOID解決および可視性判定関数のプロトタイプを提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/catalog/namespace.h.html#L29" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__catalog__namespace_h__FuncCandidateList.html&quot;}, '*');"><code>FuncCandidateList</code></a>: 名前空間ルックアップで見つかった関数や演算子の候補リストを保持する構造体。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/catalog/namespace.h.html#L63" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__catalog__namespace_h__TempNamespaceStatus.html&quot;}, '*');"><code>TempNamespaceStatus</code></a>: 一時名前空間の状態（非一時、アイドル、使用中）を表す列挙型。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/catalog/namespace.h.html#L77" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__catalog__namespace_h__SearchPathMatcher.html&quot;}, '*');"><code>SearchPathMatcher</code></a>: スキーマの検索パスと有効性を素早く検知するための世代管理を含むマッチ構造体。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/catalog/namespace.h.html#L88" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__catalog__namespace_h__RVROption.html&quot;}, '*');"><code>RVROption</code></a>: <code>RangeVarGetRelidExtended()</code> の挙動を制御するフラグ（存在無視やロック非ブロックなど）の列挙型。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/catalog/namespace.h.html#L98" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/namespace.h.html&quot;}, '*');"><code>RangeVarGetRelid</code></a>: リレーション名からOIDを取得するためのマクロ。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li>パーサーやオプティマイザなどがオブジェクト名（<code>RangeVar</code> や文字列リスト）を解決する際、本ヘッダーで宣言される <a class="wiki-source-link" href="../../../../source/src/backend/catalog/namespace.c.html#L441" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__namespace_c__RangeVarGetRelidExtended.html&quot;}, '*');"><code>RangeVarGetRelidExtended</code></a> や <a class="wiki-source-link" href="../../../../source/src/backend/catalog/namespace.c.html#L1198" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__namespace_c__FuncnameGetCandidates.html&quot;}, '*');"><code>FuncnameGetCandidates</code></a> などの関数を呼び出します。</li>
+<li>これらの関数は内部でサーチパス（<a class="wiki-source-link" href="../../../../source/src/backend/catalog/namespace.c.html#L4911" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__namespace_c__fetch_search_path.html&quot;}, '*');"><code>fetch_search_path</code></a> 等）やシスメックを参照し、該当するオブジェクトの OID や候補リストを返します。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>nodes/primnodes.h</code></li>
+<li><code>storage/lockdefs.h</code></li>
+<li><code>storage/procnumber.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/namespace.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/namespace.c.html&quot;}, '*');"><code>src/backend/catalog/namespace.c</code></a>: ペアとなる実装ファイル。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_namespace.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/catalog/pg_namespace.h.html&quot;}, '*');"><code>src/include/catalog/pg_namespace.h</code></a>: <code>pg_namespace</code> システムカタログ自体の定義。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>一時名前空間（<code>pg_temp</code>）の扱いはトランザクションやセッションの状態に依存するため、検索パス処理の特殊ケースに注意が必要です。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__catalog__namespace_h__FuncCandidateList.html" target="wiki-view"><code>FuncCandidateList</code></a></li>
+<li><a href="../../../symbols/src__include__catalog__namespace_h__TempNamespaceStatus.html" target="wiki-view"><code>TempNamespaceStatus</code></a></li>
+<li><a href="../../../symbols/src__include__catalog__namespace_h__SearchPathMatcher.html" target="wiki-view"><code>SearchPathMatcher</code></a></li>
+<li><a href="../../../symbols/src__include__catalog__namespace_h__RVROption.html" target="wiki-view"><code>RVROption</code></a></li>
+<li><a href="../../../symbols/src__include__catalog__namespace_h__Oid.html" target="wiki-view"><code>Oid</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

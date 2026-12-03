@@ -1,0 +1,55 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/tcop/dest.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/tcop/dest.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/tcop/dest.h.html&quot;}, '*');">src/include/tcop/dest.h</a></h1>
+<h2>概要</h2>
+<p>クエリ実行結果（タプル）の出力先を管理するためのインターフェースとデータ構造を定義するヘッダーファイルです。フロントエンドへの送信、内部破棄、ファイルやリレーションへの格納など、多様な送信先を抽象化します。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/tcop</code> サブシステムにおいて、バックエンドのコマンド処理と結果のルーティングを仲介します。実際の処理はペアファイルである <a class="wiki-source-link" href="../../../../source/src/backend/tcop/dest.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/tcop/dest.c.html&quot;}, '*');"><code>src/backend/tcop/dest.c</code></a> および各実行先の実装に依存しています。</p>
+<h2>責務</h2>
+<ul>
+<li>クエリ結果の送信先を識別する <a class="wiki-source-link" href="../../../../source/src/include/tcop/dest.h.html#L85" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__tcop__dest_h__CommandDest.html&quot;}, '*');"><code>CommandDest</code></a> 列挙型の定義。</li>
+<li>タプル受信・初期化・終了・破棄の関数ポインタを持つ <a class="wiki-source-link" href="../../../../source/src/include/tcop/dest.h.html#L113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__tcop__dest_h__DestReceiver.html&quot;}, '*');"><code>DestReceiver</code></a> 構造体の定義。</li>
+<li>コマンドの開始や終了、および受信機の生成を行う公開関数の宣言。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/tcop/dest.h.html#L85" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__tcop__dest_h__CommandDest.html&quot;}, '*');"><code>CommandDest</code></a>: 結果の送信先（<code>DestNone</code>, <code>DestRemote</code>, <code>DestTuplestore</code> など）を識別する列挙型。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/tcop/dest.h.html#L113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__tcop__dest_h__DestReceiver.html&quot;}, '*');"><code>DestReceiver</code></a>: タプルを受け取り処理するための関数ポインタ群と自身の種別を保持する構造体。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/dest.c.html#L112" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__dest_c__CreateDestReceiver.html&quot;}, '*');"><code>CreateDestReceiver</code></a>: 指定された <a class="wiki-source-link" href="../../../../source/src/include/tcop/dest.h.html#L85" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__tcop__dest_h__CommandDest.html&quot;}, '*');"><code>CommandDest</code></a> に応じた適切な <a class="wiki-source-link" href="../../../../source/src/include/tcop/dest.h.html#L113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__tcop__dest_h__DestReceiver.html&quot;}, '*');"><code>DestReceiver</code></a> を返却する関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/dest.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/tcop/dest.c.html&quot;}, '*');"><code>None_Receiver</code></a>: 結果を破棄する <code>DestNone</code> 用の静的かつ永続的な共通レシーバー。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>1. クエリ実行やタプルを返すユーティリティ文の開始時に、<code>CreateDestReceiver(dest)</code> が呼ばれて適切な <a class="wiki-source-link" href="../../../../source/src/include/tcop/dest.h.html#L113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__tcop__dest_h__DestReceiver.html&quot;}, '*');"><code>DestReceiver</code></a> が取得されます。 2. エグゼキュータの実行中、タプルが生成されるたびに <code>receiveSlot</code> メソッドが呼び出され、結果が順次ルーティングされます。 3. 実行の前後で <code>rStartup</code> や <code>rShutdown</code> が呼ばれ、コマンド全体のライフサイクルは <a class="wiki-source-link" href="../../../../source/src/backend/tcop/dest.c.html#L102" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__dest_c__BeginCommand.html&quot;}, '*');"><code>BeginCommand</code></a> と <a class="wiki-source-link" href="../../../../source/src/backend/tcop/dest.c.html#L204" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__tcop__dest_c__EndCommand.html&quot;}, '*');"><code>EndCommand</code></a> によって管理されます。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>executor/tuptable.h</code></li>
+<li><code>tcop/cmdtag.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/tcop/dest.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/tcop/dest.c.html&quot;}, '*');"><code>src/backend/tcop/dest.c</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/tcop/tcopprot.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/tcop/tcopprot.h.html&quot;}, '*');"><code>src/include/tcop/tcopprot.h</code></a></li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>レシーバーオブジェクトは静的割当（状態なし）の場合と、動的割当（<code>palloc</code> され追加フィールドを持つ）の場合があります。動的割当の場合は適切なメモリコンテキストに注意し、<code>rDestroy</code> で解放する必要があります。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__tcop__dest_h__CommandDest.html" target="wiki-view"><code>CommandDest</code></a></li>
+<li><a href="../../../symbols/src__include__tcop__dest_h__DestReceiver.html" target="wiki-view"><code>DestReceiver</code></a></li>
+<li><a href="../../../symbols/src__include__tcop__dest_h___DestReceiver.html" target="wiki-view"><code>_DestReceiver</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

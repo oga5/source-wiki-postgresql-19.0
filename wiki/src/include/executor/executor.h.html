@@ -1,0 +1,91 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/executor/executor.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/executor/executor.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/executor/executor.h.html&quot;}, '*');">src/include/executor/executor.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLのクエリ実行エンジン全体の中核となる公開ヘッダーファイルです。プランノードの実行フラグ、プラグイン用フック、および式評価・タプルハッシュテーブル・ジャンクフィルタ・スキャン・実行時状態管理などの主要な実行系APIのプロトタイプ宣言とインライン関数群を定義しています。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/executor/</code> ディレクトリにおける中心的インターフェースとして機能します。<a class="wiki-source-link" href="../../../../source/src/backend/executor/execMain.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/execMain.c.html&quot;}, '*');"><code>execMain.c</code></a>、<a class="wiki-source-link" href="../../../../source/src/backend/executor/execProcnode.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/execProcnode.c.html&quot;}, '*');"><code>execProcnode.c</code></a>、<a class="wiki-source-link" href="../../../../source/src/include/executor/execExpr.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/executor/execExpr.h.html&quot;}, '*');"><code>execExpr.h</code></a>、<a class="wiki-source-link" href="../../../../source/src/backend/executor/execGrouping.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/execGrouping.c.html&quot;}, '*');"><code>execGrouping.c</code></a> など、実行エンジンの各サブコンポーネントが提供する機能へのブリッジとなり、ポータブルなインライン評価関数（<a class="wiki-source-link" href="../../../../source/src/include/executor/executor.h.html#L321" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__executor_h__ExecProcNode.html&quot;}, '*');"><code>ExecProcNode</code></a>や<a class="wiki-source-link" href="../../../../source/src/include/executor/executor.h.html#L400" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__executor_h__ExecEvalExpr.html&quot;}, '*');"><code>ExecEvalExpr</code></a>など）を定義することで呼び出し側のオーバーヘッドを削減します。</p>
+<h2>責務</h2>
+<ul>
+<li><strong>実行フラグとフックの定義</strong>: <a class="wiki-source-link" href="../../../../source/src/backend/executor/execMain.c.html#L123" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execMain_c__ExecutorStart.html&quot;}, '*');"><code>ExecutorStart</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/executor/execMain.c.html#L307" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execMain_c__ExecutorRun.html&quot;}, '*');"><code>ExecutorRun</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/executor/execMain.c.html#L416" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execMain_c__ExecutorFinish.html&quot;}, '*');"><code>ExecutorFinish</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/executor/execMain.c.html#L476" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execMain_c__ExecutorEnd.html&quot;}, '*');"><code>ExecutorEnd</code></a> などの実行ライフサイクルに対する動作フラグ（<code>EXEC_FLAG_*</code>）およびプラグイン拡張用フックの提供。</li>
+<li><strong>実行時インフラストラクチャのAPI提供</strong>: <code>EState</code> や <code>ExprContext</code> のライフサイクル管理、ジャンク属性の処理、タプルハッシュテーブルの操作、およびプランノード実行ディスパッチの宣言。</li>
+<li><strong>高頻度操作のインライン化</strong>: 性能クリティカルなノード実行（<a class="wiki-source-link" href="../../../../source/src/include/executor/executor.h.html#L321" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__executor_h__ExecProcNode.html&quot;}, '*');"><code>ExecProcNode</code></a>）や式評価（<a class="wiki-source-link" href="../../../../source/src/include/executor/executor.h.html#L400" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__executor_h__ExecEvalExpr.html&quot;}, '*');"><code>ExecEvalExpr</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/executor/executor.h.html#L526" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__executor_h__ExecQual.html&quot;}, '*');"><code>ExecQual</code></a>）をインライン関数として提供し、関数呼び出しコストを抑制。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<h3>コア実行構造体と基本型</h3>
+<ul>
+<li><code>QueryDesc</code> (<code>typedef</code>): クエリの実行記述子。プランツリーや実行時状態（<code>EState</code>）を保持し、実行フェーズ全体のコンテキストを提供します。</li>
+<li><code>List</code> (<code>typedef</code>): PostgreSQL共通のリスト構造体（前方宣言または直接利用）。</li>
+<li><code>Path</code> (<code>typedef</code>): オプティマイザのプランパス構造体の前方宣言。</li>
+<li><code>ScanState</code> (<code>typedef</code>): スキャン系プランノードの実行時状態を表す基本構造体。</li>
+<li><code>TupleTableSlot</code> (<code>typedef</code>): タプルデータを保持するスロット構造体。仮想タプルや物理タプルの表現に使用されます。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/executor/executor.h.html#L619" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__executor_h__TupOutputState.html&quot;}, '*');"><code>TupOutputState</code></a> (<code>struct</code>): タプル出力時の状態を保持し、出力先の <a class="wiki-source-link" href="../../../../source/src/include/tcop/dest.h.html#L113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__tcop__dest_h__DestReceiver.html&quot;}, '*');"><code>DestReceiver</code></a> とタプルスロットを管理します。</li>
+</ul>
+<h3>ハッシュテーブル操作関数群</h3>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/executor/executor.h.html#L169" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__executor_h__TupleHashEntrySize.html&quot;}, '*');"><code>TupleHashEntrySize</code></a> (<code>function</code>): ハッシュエントリ（<a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L867" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__TupleHashEntryData.html&quot;}, '*');"><code>TupleHashEntryData</code></a>）のサイズを返し、メモリ使用量見積もりに使用されます。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/executor/executor.h.html#L178" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__executor_h__TupleHashEntryGetTuple.html&quot;}, '*');"><code>TupleHashEntryGetTuple</code></a> (<code>function</code>): ハッシュエントリから最初の <a class="wiki-source-link" href="../../../../source/src/include/access/htup.h.html#L27" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__htup_h__MinimalTuple.html&quot;}, '*');"><code>MinimalTuple</code></a> を取得します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/executor/executor.h.html#L192" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__executor_h__TupleHashEntryGetAdditional.html&quot;}, '*');"><code>TupleHashEntryGetAdditional</code></a> (<code>function</code>): ハッシュエントリに割り当てられた追加領域（additional space）へのポインタを返します。</li>
+</ul>
+<h3>ジャンク属性とプランノード実行関数</h3>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/executor/executor.h.html#L225" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__executor_h__ExecGetJunkAttribute.html&quot;}, '*');"><code>ExecGetJunkAttribute</code></a> (<code>function</code>): ジャンクフィルタの入力スロットと属性番号から、該当属性の <code>Datum</code> と <code>isNull</code> フラグを抽出します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/executor/executor.h.html#L321" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__executor_h__ExecProcNode.html&quot;}, '*');"><code>ExecProcNode</code></a> (<code>function</code>): プランノードの <code>chgParam</code> をチェックして必要に応じた <a class="wiki-source-link" href="../../../../source/src/backend/executor/execAmi.c.html#L77" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execAmi_c__ExecReScan.html&quot;}, '*');"><code>ExecReScan</code></a> を挟みつつ、ノード固有の実行関数を呼び出して次のタプルを取得します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/executor/executor.h.html#L553" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__executor_h__ExecQualAndReset.html&quot;}, '*');"><code>ExecQualAndReset</code></a> (<code>function</code>): <a class="wiki-source-link" href="../../../../source/src/include/executor/executor.h.html#L526" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__executor_h__ExecQual.html&quot;}, '*');"><code>ExecQual</code></a> で条件式を評価し、その結果にかかわらずタプル単位のメモリコンテキスト (<code>ecxt_per_tuple_memory</code>) を即座にリセットします。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li><strong>ノード実行フロー</strong>: <code>ExecProcNode(PlanState *node)</code> が呼び出されると、まず <code>node-&gt;chgParam</code> の有無を確認します。パラメータが変更されている場合は <code>ExecReScan(node)</code> を自動的に実行し、その後 <code>node-&gt;ExecProcNode(node)</code> 関数ポインタをディスパッチしてタプル（<code>TupleTableSlot</code>）を取得します。</li>
+<li><strong>式評価フロー</strong>: <a class="wiki-source-link" href="../../../../source/src/include/executor/executor.h.html#L400" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__executor_h__ExecEvalExpr.html&quot;}, '*');"><code>ExecEvalExpr</code></a> や <a class="wiki-source-link" href="../../../../source/src/include/executor/executor.h.html#L443" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__executor_h__ExecEvalExprSwitchContext.html&quot;}, '*');"><code>ExecEvalExprSwitchContext</code></a> は、<code>ExprState</code> が持つバイトコード/関数ポインタ（<code>state-&gt;evalfunc</code>）を実行上下文（<code>ExprContext</code>）のもとで評価し、結果の <code>Datum</code> と <code>isNull</code> を返します。</li>
+<li><strong>メモリ管理の分離</strong>: タプル処理のループ内では、<code>ecxt_per_tuple_memory</code> コンテキストへのスイッチング（<a class="wiki-source-link" href="../../../../source/src/include/executor/executor.h.html#L443" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__executor_h__ExecEvalExprSwitchContext.html&quot;}, '*');"><code>ExecEvalExprSwitchContext</code></a>）や、<a class="wiki-source-link" href="../../../../source/src/include/executor/executor.h.html#L553" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__executor_h__ExecQualAndReset.html&quot;}, '*');"><code>ExecQualAndReset</code></a> によるコンテキストリセットを通じてメモリリークを防ぐデータフローが形成されています。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>access/xlogdefs.h</code>: トランザクションログ（XLog）関連の定義。</li>
+<li><code>datatype/timestamp.h</code>: タイムスタンプ型定義。</li>
+<li><code>executor/execdesc.h</code>: 実行記述子（<code>QueryDesc</code>）の定義。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/fmgr.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/fmgr.h.html&quot;}, '*');"><code>fmgr.h</code></a>: 関数マネージャ（<code>FmgrInfo</code> 等）の定義。</li>
+<li><code>nodes/lockoptions.h</code>: ロックオプションの定義。</li>
+<li><code>nodes/parsenodes.h</code>: パーサノードの定義。</li>
+<li><code>utils/memutils.h</code>: メモリコンテキスト管理ユーティリティ。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><code>src/executor/execProcnode.c</code>: <a class="wiki-source-link" href="../../../../source/src/include/executor/executor.h.html#L321" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__executor_h__ExecProcNode.html&quot;}, '*');"><code>ExecProcNode</code></a> の実体やノード初期化・終了処理。</li>
+<li><code>src/executor/execExpr.c</code>: 式評価ツリーの構築と評価ロジック（<a class="wiki-source-link" href="../../../../source/src/include/executor/executor.h.html#L400" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__executor_h__ExecEvalExpr.html&quot;}, '*');"><code>ExecEvalExpr</code></a> 等）。</li>
+<li><code>src/executor/execGrouping.c</code>: <a class="wiki-source-link" href="../../../../source/src/backend/executor/execGrouping.c.html#L183" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execGrouping_c__BuildTupleHashTable.html&quot;}, '*');"><code>BuildTupleHashTable</code></a> などのハッシュ/グループ化実装。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/executor/execdesc.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/executor/execdesc.h.html&quot;}, '*');"><code>src/include/executor/execdesc.h</code></a>: クエリ実行記述子の詳細定義。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><strong>メモリ所有権</strong>: <a class="wiki-source-link" href="../../../../source/src/include/executor/executor.h.html#L490" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__executor_h__ExecProject.html&quot;}, '*');"><code>ExecProject</code></a> やインライン評価関数が返す仮想タプルは <code>ExprContext</code> に紐づくため、長期間保持する場合は <code>ExecMaterializedSlot</code> 等で実体化（materialize）する必要があります。</li>
+<li><strong>インライン関数の制約</strong>: <code>#ifndef FRONTEND</code> ガードの下で多くの重要関数が <code>static inline</code> として定義されており、バックエンド内での呼び出しオーバーヘッドを最小化する設計になっています。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__executor__executor_h__QueryDesc.html" target="wiki-view"><code>QueryDesc</code></a></li>
+<li><a href="../../../symbols/src__include__executor__executor_h__List.html" target="wiki-view"><code>List</code></a></li>
+<li><a href="../../../symbols/src__include__executor__executor_h__Path.html" target="wiki-view"><code>Path</code></a></li>
+<li><a href="../../../symbols/src__include__executor__executor_h__TupleHashEntrySize.html" target="wiki-view"><code>TupleHashEntrySize</code></a></li>
+<li><a href="../../../symbols/src__include__executor__executor_h__TupleHashEntryGetTuple.html" target="wiki-view"><code>TupleHashEntryGetTuple</code></a></li>
+<li><a href="../../../symbols/src__include__executor__executor_h__TupleHashEntryGetAdditional.html" target="wiki-view"><code>TupleHashEntryGetAdditional</code></a></li>
+<li><a href="../../../symbols/src__include__executor__executor_h__ExecGetJunkAttribute.html" target="wiki-view"><code>ExecGetJunkAttribute</code></a></li>
+<li><a href="../../../symbols/src__include__executor__executor_h__ExecProcNode.html" target="wiki-view"><code>ExecProcNode</code></a></li>
+<li><a href="../../../symbols/src__include__executor__executor_h__ExecQualAndReset.html" target="wiki-view"><code>ExecQualAndReset</code></a></li>
+<li><a href="../../../symbols/src__include__executor__executor_h__ScanState.html" target="wiki-view"><code>ScanState</code></a></li>
+<li><a href="../../../symbols/src__include__executor__executor_h__TupleTableSlot.html" target="wiki-view"><code>TupleTableSlot</code></a></li>
+<li><a href="../../../symbols/src__include__executor__executor_h__TupOutputState.html" target="wiki-view"><code>TupOutputState</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

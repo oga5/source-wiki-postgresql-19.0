@@ -1,0 +1,55 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/parser/parse_relation.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/parser/parse_relation.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/parser/parse_relation.h.html&quot;}, '*');">src/include/parser/parse_relation.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLパーサーが関係（リレーション）、範囲変数（RangeVar）、および名前空間（Namespace）を処理するための関数プロトタイプとデータ構造の宣言を提供するヘッダーファイル。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/parser/</code> サブシステムの一部として、クエリ内のテーブルやビュー、サブクエリなどのリレーション参照を名前空間（Namespace）や範囲変数テーブル（RangeTable）にバインドする機能のインターフェースを担う。実体や補助ルーチンの多くはペアとなる <a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_relation.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/parser/parse_relation.c.html&quot;}, '*');"><code>src/backend/parser/parse_relation.c</code></a> に実装されている。</p>
+<h2>責務</h2>
+<ul>
+<li>名前空間やパーサーステート（<code>ParseState</code>）からリレーション名、CTE、ENR（Ephemeron Named Relation）を検索する。</li>
+<li>範囲テーブルエントリ（<code>RangeTblEntry</code>）や名前空間アイテム（<a class="wiki-source-link" href="../../../../source/src/include/parser/parse_node.h.html#L24" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__parser__parse_node_h__ParseNamespaceItem.html&quot;}, '*');"><code>ParseNamespaceItem</code></a>）の生成・追加を行う。</li>
+<li>カラム名から変数（<code>Var</code>）への解決や、リレーション・名前空間の展開処理を定義する。</li>
+<li>リレーションに対するロック取得や権限情報の管理をサポートする。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/parser/parse_node.h.html#L24" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__parser__parse_node_h__ParseNamespaceItem.html&quot;}, '*');"><code>ParseNamespaceItem</code></a>, <code>RangeTblEntry</code>: リレーションやサブクエリ、結合などの名前空間および範囲テーブルの基本構造体を扱うための関数群。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_relation.c.html#L129" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_relation_c__refnameNamespaceItem.html&quot;}, '*');"><code>refnameNamespaceItem</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_relation.c.html#L925" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_relation_c__colNameToVar.html&quot;}, '*');"><code>colNameToVar</code></a>: 名前空間からのリレーション参照解決や、カラム名から変数への解決を行う関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_relation.c.html#L1510" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_relation_c__addRangeTableEntry.html&quot;}, '*');"><code>addRangeTableEntry</code></a> 系関数: テーブル、サブクエリ、関数、値リスト、結合、CTEなど、様々なソースから<a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/geo_spgist.c.html#L103" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__geo_spgist_c__Range.html&quot;}, '*');">Range</a> Table Entryを作成・追加する関数群。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_relation.c.html#L1458" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_relation_c__parserOpenTable.html&quot;}, '*');"><code>parserOpenTable</code></a>: パーサー用のリレーションオープンとロック取得を行う関数。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li>パーサーがクエリの <code>FROM</code> 句や参照を解析する際、<a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_relation.c.html#L1510" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_relation_c__addRangeTableEntry.html&quot;}, '*');"><code>addRangeTableEntry</code></a> 系関数を呼び出して <code>RangeTblEntry</code> および <a class="wiki-source-link" href="../../../../source/src/include/parser/parse_node.h.html#L24" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__parser__parse_node_h__ParseNamespaceItem.html&quot;}, '*');"><code>ParseNamespaceItem</code></a> を <code>ParseState</code> に登録する。</li>
+<li>クエリ内でカラム名が現れた際、<a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_relation.c.html#L925" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_relation_c__colNameToVar.html&quot;}, '*');"><code>colNameToVar</code></a> や <a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_relation.c.html#L715" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_relation_c__scanNSItemForColumn.html&quot;}, '*');"><code>scanNSItemForColumn</code></a> が名前空間を走査して対応する <code>Var</code> ノードを構築する。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_relation.c.html#L1458" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_relation_c__parserOpenTable.html&quot;}, '*');"><code>parserOpenTable</code></a> を通じてカタログやリレーションキャッシュからメタデータを取得し、型情報や属性番号（アトリビュート番号）の解決を行う。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>parser/parse_node.h</code></li>
+<li><code>storage/lockdefs.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_relation.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/parser/parse_relation.c.html&quot;}, '*');"><code>src/backend/parser/parse_relation.c</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/parser/parse_node.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/parser/parse_node.h.html&quot;}, '*');"><code>src/include/parser/parse_node.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/parser/parsetree.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/parser/parsetree.h.html&quot;}, '*');"><code>src/include/parser/parsetree.h</code></a></li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>本ファイルは宣言のみを提供する。実際のアルゴリズムやヘルパー関数（例: <a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_relation.c.html#L59" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_relation_c__FuzzyAttrMatchState.html&quot;}, '*');"><code>FuzzyAttrMatchState</code></a> を用いたあいまい検索など）を確認する場合は、ペアとなる <a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_relation.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/parser/parse_relation.c.html&quot;}, '*');"><code>parse_relation.c</code></a> を参照すること。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/foreign/fdwapi.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/foreign/fdwapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/foreign/fdwapi.h.html&quot;}, '*');">src/include/foreign/fdwapi.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQL の外部データラッパー（FDW）が実装すべき公開 API、コールバック関数シグネチャ、およびそれらを統合する <a class="wiki-source-link" href="../../../../source/src/include/foreign/fdwapi.h.html#L208" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__foreign__fdwapi_h__FdwRoutine.html&quot;}, '*');"><code>FdwRoutine</code></a> 構造体を定義するヘッダーファイルです。プランナ、エグゼキュータ、ANALYZE、EXPLAIN などの各サブシステムが FDW を通じて外部データソースにアクセスするための契約を規定します。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/foreign</code> モジュールの中核であり、外部テーブルに対するクエリ最適化、実行、およびメンテナンス操作のインターフェースを提供します。隣接する <a class="wiki-source-link" href="../../../../source/src/include/foreign/foreign.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/foreign/foreign.h.html&quot;}, '*');"><code>foreign.h</code></a> と連携し、ハンドラ関数やオブジェクト ID から <a class="wiki-source-link" href="../../../../source/src/include/foreign/fdwapi.h.html#L208" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__foreign__fdwapi_h__FdwRoutine.html&quot;}, '*');"><code>FdwRoutine</code></a> を取得する仕組みを支えます。</p>
+<h2>責務</h2>
+<ul>
+<li><strong>FDW コールバックの型定義</strong>: スキャン、結合、更新、集計、並列処理、非同期実行、ANALYZE、EXPLAIN などの各段階に対応する関数ポインタ型を定義する。</li>
+<li><strong>統合ルーチン構造体の提供</strong>: FDW が提供するすべてのコールバック関数ポインタを保持する <a class="wiki-source-link" href="../../../../source/src/include/foreign/fdwapi.h.html#L208" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__foreign__fdwapi_h__FdwRoutine.html&quot;}, '*');"><code>FdwRoutine</code></a> 構造体を定義する。</li>
+<li><strong>外部関数宣言の提供</strong>: <a class="wiki-source-link" href="../../../../source/src/backend/foreign/foreign.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/foreign/foreign.c.html&quot;}, '*');"><code>foreign.c</code></a> で実装される FDW ルーチン取得関数やスキーマ関連のユーティリティ関数を宣言する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<h3>コア構造体</h3>
+<ul>
+<li><code>struct FdwRoutine</code></li>
+<li>FDW ハンドラ関数が返す中核構造体。<code>NodeTag type</code> を持ち、スキャン、更新、結合、EXPLAIN、ANALYZE、並列処理、非同期処理用の多数の関数ポインタを集約します。<code>makeNode(FdwRoutine)</code> で初期化することが推奨されており、未設定のポインタは <code>NULL</code> になります。</li>
+</ul>
+<h3>関連データ型・型定義</h3>
+<ul>
+<li><code>ExplainState</code> (struct)</li>
+<li>EXPLAIN 出力を構築・管理するための状態構造体。<code>ExplainForeignScan</code> や <code>ExplainForeignModify</code> などのフック関数に渡されます。</li>
+<li><code>Oid</code></li>
+<li>オブジェクト ID。外部テーブルや外部サーバなどの識別子として、コールバック（例: <code>GetForeignRelSize</code>）やユーティリティ関数で多用されます。</li>
+<li><code>Plan</code>, <code>ForeignScanState</code>, <code>TupleTableSlot</code>, <code>JoinPathExtraData</code>, <code>RelOptInfo</code>, <code>Relation</code>, <code>Index</code>, <code>List</code>, <code>ResultRelInfo</code></li>
+<li>PostgreSQL のプランナ、エグゼキュータ、およびリレーション管理で使用される基本型・構造体群。FDW の各フェーズ（パス生成、プラン構築、スキャン実行、更新処理）で入出力としてやり取りされます。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li><strong>初期化と取得</strong>: クエリの計画・実行時に、<a class="wiki-source-link" href="../../../../source/src/backend/foreign/foreign.c.html#L368" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__foreign__foreign_c__GetFdwRoutine.html&quot;}, '*');"><code>GetFdwRoutine</code></a> などの関数を通じて <a class="wiki-source-link" href="../../../../source/src/include/foreign/fdwapi.h.html#L208" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__foreign__fdwapi_h__FdwRoutine.html&quot;}, '*');">FdwRoutine</a> がロードされ、各フェーズで対応する関数ポインタ（例: <code>GetForeignRelSize</code> -&gt; <code>GetForeignPaths</code> -&gt; <code>GetForeignPlan</code>）が順次呼び出されます。</li>
+<li><strong>スキャンフロー</strong>: エグゼキュータは <code>BeginForeignScan</code> でスキャンを初期化し、<code>IterateForeignScan</code> を繰り返し呼び出してタプルを取得 (<code>TupleTableSlot</code> に格納) し、終了時に <code>EndForeignScan</code> を呼び出します。</li>
+<li><strong>更新・その他フロー</strong>: データの挿入・更新・削除では、プランニング段階の <code>PlanForeignModify</code> から実行段階の <code>BeginForeignModify</code>、<code>ExecForeignInsert</code>/<code>Update</code>/<a class="wiki-source-link" href="../../../../source/src/backend/storage/file/fd.c.html#L1256" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__file__fd_c__Delete.html&quot;}, '*');"><code>Delete</code></a> を経て <code>EndForeignModify</code> に至る一連のフローが規定されています。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>access/parallel.h</code>: 並列クエリ実行をサポートするための構造体やマクロ。</li>
+<li><code>nodes/execnodes.h</code>: エグゼキュータのノード状態やタプルスロット等の定義。</li>
+<li><code>nodes/pathnodes.h</code>: プランナのパスやリレーション情報等の定義。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/foreign/foreign.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/foreign/foreign.c.html&quot;}, '*');"><code>src/backend/foreign/foreign.c</code></a>: <a class="wiki-source-link" href="../../../../source/src/backend/foreign/foreign.c.html#L368" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__foreign__foreign_c__GetFdwRoutine.html&quot;}, '*');"><code>GetFdwRoutine</code></a> やリレーション／サーバに応じたルーチン取得関数を実装する本体ファイル。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeForeignscan.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/nodeForeignscan.c.html&quot;}, '*');"><code>src/backend/executor/nodeForeignscan.c</code></a>: <a class="wiki-source-link" href="../../../../source/src/include/nodes/plannodes.h.html#L888" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__ForeignScan.html&quot;}, '*');"><code>ForeignScan</code></a> ノードの実行時に <a class="wiki-source-link" href="../../../../source/src/include/foreign/fdwapi.h.html#L208" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__foreign__fdwapi_h__FdwRoutine.html&quot;}, '*');"><code>FdwRoutine</code></a> のスキャン系コールバックを呼び出す実装。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><strong>メモリ所有権とライフサイクル</strong>: <a class="wiki-source-link" href="../../../../source/src/include/foreign/fdwapi.h.html#L208" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__foreign__fdwapi_h__FdwRoutine.html&quot;}, '*');"><code>FdwRoutine</code></a> 自体は通常、適切なメモリコンテキスト上で FDW ハンドラによって割り当てられます。タプルスロットや実行時状態の割り当て・解放は PostgreSQL のエグゼキュータのライフサイクルに従います。</li>
+<li><strong>拡張性</strong>: 将来の機能追加に備えて構造体の拡張が容易な設計になっており、ハンドラ側では必ず <code>makeNode(FdwRoutine)</code> を使用して未定義フィールドを <code>NULL</code> 初期化することが強く推奨されています。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__foreign__fdwapi_h__ExplainState.html" target="wiki-view"><code>ExplainState</code></a></li>
+<li><a href="../../../symbols/src__include__foreign__fdwapi_h__Oid.html" target="wiki-view"><code>Oid</code></a></li>
+<li><a href="../../../symbols/src__include__foreign__fdwapi_h__Plan.html" target="wiki-view"><code>Plan</code></a></li>
+<li><a href="../../../symbols/src__include__foreign__fdwapi_h__ForeignScanState.html" target="wiki-view"><code>ForeignScanState</code></a></li>
+<li><a href="../../../symbols/src__include__foreign__fdwapi_h__TupleTableSlot.html" target="wiki-view"><code>TupleTableSlot</code></a></li>
+<li><a href="../../../symbols/src__include__foreign__fdwapi_h__JoinPathExtraData.html" target="wiki-view"><code>JoinPathExtraData</code></a></li>
+<li><a href="../../../symbols/src__include__foreign__fdwapi_h__RelOptInfo.html" target="wiki-view"><code>RelOptInfo</code></a></li>
+<li><a href="../../../symbols/src__include__foreign__fdwapi_h__Relation.html" target="wiki-view"><code>Relation</code></a></li>
+<li><a href="../../../symbols/src__include__foreign__fdwapi_h__Index.html" target="wiki-view"><code>Index</code></a></li>
+<li><a href="../../../symbols/src__include__foreign__fdwapi_h__List.html" target="wiki-view"><code>List</code></a></li>
+<li><a href="../../../symbols/src__include__foreign__fdwapi_h__ResultRelInfo.html" target="wiki-view"><code>ResultRelInfo</code></a></li>
+<li><a href="../../../symbols/src__include__foreign__fdwapi_h__FdwRoutine.html" target="wiki-view"><code>FdwRoutine</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>
