@@ -1,0 +1,65 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/executor/execPartition.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/executor/execPartition.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/executor/execPartition.h.html&quot;}, '*');">src/include/executor/execPartition.h</a></h1>
+<h2>概要</h2>
+<p>パーティショニングされたテーブルの挿入先決定（タプルルーティング）および、実行時のパーティションプルーニングを管理するためのインターフェースとデータ構造を提供するヘッダーファイル。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/executor</code> モジュールの構成要素の一つであり、主に <a class="wiki-source-link" href="../../../../source/src/include/nodes/plannodes.h.html#L336" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__ModifyTable.html&quot;}, '*');"><code>ModifyTable</code></a> などの実行時ノードがパーティション分割テーブルを効率的に扱えるようにするための支援機能・データ型を定義している。具体的な実装は <a class="wiki-source-link" href="../../../../source/src/backend/executor/execPartition.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/execPartition.c.html&quot;}, '*');"><code>src/backend/executor/execPartition.c</code></a> に存在する。</p>
+<h2>責務</h2>
+<ul>
+<li>パーティション階層におけるタプルルーティング状態の管理（初期化、検索、クリーンアップ）。</li>
+<li>実行時および初期化時のパーティションプルーニングに必要なデータ構造（<a class="wiki-source-link" href="../../../../source/src/include/executor/execPartition.h.html#L121" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__execPartition_h__PartitionPruneState.html&quot;}, '*');"><code>PartitionPruneState</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/executor/execPartition.h.html#L63" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__execPartition_h__PartitionedRelPruningData.html&quot;}, '*');"><code>PartitionedRelPruningData</code></a> 等）の定義。</li>
+<li>プルーニング条件の評価や、条件に一致するサブプランを特定するための関数プロトタイプの提供。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><code>PartitionTupleRouting</code>: タプルルーティングに必要な情報を保持する構造体。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/executor/execPartition.h.html#L22" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__execPartition_h__PartitionDispatch.html&quot;}, '*');"><code>PartitionDispatch</code></a>: パーティション階層内の1つの分割テーブルに関する情報をカプセル化する不透明ポインタ型。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/executor/execPartition.h.html#L63" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__execPartition_h__PartitionedRelPruningData.html&quot;}, '*');"><code>PartitionedRelPruningData</code></a>: 実行時プルーニング用のテーブル別データを保持する構造体。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/executor/execPartition.h.html#L84" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__execPartition_h__PartitionPruningData.html&quot;}, '*');"><code>PartitionPruningData</code></a>: 単一のパーティション階層に対する実行時プルーニング情報を保持する構造体。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/executor/execPartition.h.html#L121" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__execPartition_h__PartitionPruneState.html&quot;}, '*');"><code>PartitionPruneState</code></a>: プランノードが実行時プルーニングを実行するために必要な状態オブジェクト。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li>タプルルーティングフロー:</li>
+<p>1. <a class="wiki-source-link" href="../../../../source/src/backend/executor/execPartition.c.html#L220" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execPartition_c__ExecSetupPartitionTupleRouting.html&quot;}, '*');"><code>ExecSetupPartitionTupleRouting</code></a> によりルーティング用コンテキストが初期化される。 2. 挿入時に <a class="wiki-source-link" href="../../../../source/src/backend/executor/execPartition.c.html#L267" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execPartition_c__ExecFindPartition.html&quot;}, '*');"><code>ExecFindPartition</code></a> が呼ばれ、対象タプルをどのリーフパーティションへルーティングすべきかを決定する。 3. 処理終了後、<a class="wiki-source-link" href="../../../../source/src/backend/executor/execPartition.c.html#L1348" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execPartition_c__ExecCleanupTupleRouting.html&quot;}, '*');"><code>ExecCleanupTupleRouting</code></a> によってリソースが解放される。</p>
+<li>実行時プルーニングフロー:</li>
+<p>1. <a class="wiki-source-link" href="../../../../source/src/backend/executor/execPartition.c.html#L1978" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execPartition_c__ExecCreatePartitionPruneStates.html&quot;}, '*');"><code>ExecCreatePartitionPruneStates</code></a> や <a class="wiki-source-link" href="../../../../source/src/backend/executor/execPartition.c.html#L2017" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execPartition_c__ExecInitPartitionExecPruning.html&quot;}, '*');"><code>ExecInitPartitionExecPruning</code></a> によりプルーニング状態が構築される。 2. <a class="wiki-source-link" href="../../../../source/src/backend/executor/execPartition.c.html#L1931" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execPartition_c__ExecDoInitialPruning.html&quot;}, '*');"><code>ExecDoInitialPruning</code></a> で初期プルーニングを実行する。 3. スキャン実行時に <a class="wiki-source-link" href="../../../../source/src/backend/executor/execPartition.c.html#L2633" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execPartition_c__ExecFindMatchingSubPlans.html&quot;}, '*');"><code>ExecFindMatchingSubPlans</code></a> を呼び出して条件に合致しないサブプランを動的に除外する。</p>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>nodes/execnodes.h</code></li>
+<li><code>nodes/parsenodes.h</code></li>
+<li><code>nodes/plannodes.h</code></li>
+<li><code>partitioning/partprune.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execPartition.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/execPartition.c.html&quot;}, '*');"><code>src/backend/executor/execPartition.c</code></a>: 本ヘッダーで宣言されているインターフェースの実装ファイル。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/executor/nodeModifyTable.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/executor/nodeModifyTable.h.html&quot;}, '*');"><code>src/include/executor/nodeModifyTable.h</code></a>: タプルルーティングや変更処理を行う <a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1418" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__ModifyTableState.html&quot;}, '*');"><code>ModifyTableState</code></a> を定義する関連ヘッダー。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>パーティションの再帰的構造を扱うため、多段パーティショニングに対応した配列やマップ構造が含まれている点に注意する。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__executor__execPartition_h__PartitionDispatch.html" target="wiki-view"><code>PartitionDispatch</code></a></li>
+<li><a href="../../../symbols/src__include__executor__execPartition_h__PartitionTupleRouting.html" target="wiki-view"><code>PartitionTupleRouting</code></a></li>
+<li><a href="../../../symbols/src__include__executor__execPartition_h__PartitionedRelPruningData.html" target="wiki-view"><code>PartitionedRelPruningData</code></a></li>
+<li><a href="../../../symbols/src__include__executor__execPartition_h__PartitionPruningData.html" target="wiki-view"><code>PartitionPruningData</code></a></li>
+<li><a href="../../../symbols/src__include__executor__execPartition_h__PartitionPruneState.html" target="wiki-view"><code>PartitionPruneState</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

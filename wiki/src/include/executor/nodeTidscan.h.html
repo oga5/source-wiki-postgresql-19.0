@@ -1,0 +1,47 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/executor/nodeTidscan.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/executor/nodeTidscan.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/executor/nodeTidscan.h.html&quot;}, '*');">src/include/executor/nodeTidscan.h</a></h1>
+<h2>概要</h2>
+<p><a class="wiki-source-link" href="../../../../source/src/include/executor/nodeTidscan.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/executor/nodeTidscan.h.html&quot;}, '*');"><code>src/include/executor/nodeTidscan.h</code></a> は、PostgreSQLの実行エンジンにおけるTIDスキャン（TIDを用いた直接的なリレーション走査）の実行時ノードインターフェースを定義するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/executor</code> モジュールの一部として、TID（Tuple ID）スキャン計画ノードの初期化、終了、再スキャンに関する公開関数シグネチャを提供します。実体と内部ロジックはペアとなる <a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeTidscan.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/nodeTidscan.c.html&quot;}, '*');"><code>src/backend/executor/nodeTidscan.c</code></a> に実装されています。</p>
+<h2>責務</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/plannodes.h.html#L723" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__TidScan.html&quot;}, '*');"><code>TidScan</code></a> 計画ノードに対応する実行時状態（<a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1878" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__TidScanState.html&quot;}, '*');"><code>TidScanState</code></a>）の初期化インタフェースの定義。</li>
+<li>スキャン処理の終了時におけるリソース解放インタフェースの定義。</li>
+<li>パラメータ変更等に伴う再スキャン処理インタフェースの定義。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeTidscan.c.html#L498" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeTidscan_c__ExecInitTidScan.html&quot;}, '*');"><code>ExecInitTidScan</code></a>: <a class="wiki-source-link" href="../../../../source/src/include/nodes/plannodes.h.html#L723" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__TidScan.html&quot;}, '*');"><code>TidScan</code></a> ノードと実行状態（EState）から <a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1878" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__TidScanState.html&quot;}, '*');"><code>TidScanState</code></a> を生成・初期化する。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeTidscan.c.html#L480" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeTidscan_c__ExecEndTidScan.html&quot;}, '*');"><code>ExecEndTidScan</code></a>: TIDスキャンで使用されたストレージやリソースを解放する。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeTidscan.c.html#L457" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeTidscan_c__ExecReScanTidScan.html&quot;}, '*');"><code>ExecReScanTidScan</code></a>: TIDスキャンの状態をリセットし、再走査の準備を行う。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>ヘッダーファイルのため、直接的な制御フローは持ちませんが、実行エンジン（Executor）のエグゼキューターディスパッチ層から <a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeTidscan.c.html#L498" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeTidscan_c__ExecInitTidScan.html&quot;}, '*');"><code>ExecInitTidScan</code></a> が呼び出され、タスクのライフサイクル（初期化、走査、再スキャン、終了）が制御されます。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>nodes/execnodes.h</code>: <a class="wiki-source-link" href="../../../../source/src/include/nodes/plannodes.h.html#L723" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__TidScan.html&quot;}, '*');"><code>TidScan</code></a> や <a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1878" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__TidScanState.html&quot;}, '*');"><code>TidScanState</code></a> などの実行ノード定義に依存。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeTidscan.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/nodeTidscan.c.html&quot;}, '*');"><code>src/backend/executor/nodeTidscan.c</code></a>: ペアとなる実装ファイル。TID式評価やタプル取得の実ロジックを含む。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/executor/nodeTidrangescan.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/executor/nodeTidrangescan.h.html&quot;}, '*');"><code>src/include/executor/nodeTidrangescan.h</code></a>: 範囲指定によるTIDスキャン（TID <a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/geo_spgist.c.html#L103" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__geo_spgist_c__Range.html&quot;}, '*');">Range</a> <a class="wiki-source-link" href="../../../../source/src/include/nodes/plannodes.h.html#L536" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__Scan.html&quot;}, '*');">Scan</a>）の関連ヘッダー。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>TIDスキャンは、<code>ctid</code> 属性や <code>CURRENT OF</code> 句を用いた高速なタプルアクセスを最適化するために使用されます。内部詳細については <a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeTidscan.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/nodeTidscan.c.html&quot;}, '*');"><code>nodeTidscan.c</code></a> を参照してください。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/executor/nodeAgg.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/executor/nodeAgg.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/executor/nodeAgg.h.html&quot;}, '*');">src/include/executor/nodeAgg.h</a></h1>
+<h2>概要</h2>
+<p>集約演算子（Aggregate）の実行時状態を管理するためのデータ構造と関数プロトタイプを定義するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/nodeAgg.c.html&quot;}, '*');"><code>src/backend/executor/nodeAgg.c</code></a> のペアファイルとして機能し、集約ノードの初期化、終了、再スキャン、およびハッシュ集約や並列処理に必要な状態管理の型定義を提供します。</p>
+<h2>責務</h2>
+<ul>
+<li>集約の遷移状態 (<a class="wiki-source-link" href="../../../../source/src/include/executor/nodeAgg.h.html#L30" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__nodeAgg_h__AggStatePerTransData.html&quot;}, '*');"><code>AggStatePerTransData</code></a>) と最終集約計算の状態 (<a class="wiki-source-link" href="../../../../source/src/include/executor/nodeAgg.h.html#L187" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__nodeAgg_h__AggStatePerAggData.html&quot;}, '*');"><code>AggStatePerAggData</code></a>) の分離定義。</li>
+<li>グループごとの作業領域 (<a class="wiki-source-link" href="../../../../source/src/include/executor/nodeAgg.h.html#L250" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__nodeAgg_h__AggStatePerGroupData.html&quot;}, '*');"><code>AggStatePerGroupData</code></a>)、フェーズ制御 (<a class="wiki-source-link" href="../../../../source/src/include/executor/nodeAgg.h.html#L280" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__nodeAgg_h__AggStatePerPhaseData.html&quot;}, '*');"><code>AggStatePerPhaseData</code></a>)、ハッシュ集約 (<a class="wiki-source-link" href="../../../../source/src/include/executor/nodeAgg.h.html#L309" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__nodeAgg_h__AggStatePerHashData.html&quot;}, '*');"><code>AggStatePerHashData</code></a>) の構造体定義。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L3293" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__ExecInitAgg.html&quot;}, '*');"><code>ExecInitAgg</code></a> などの実行時エントリポイントや並列処理補助関数の公開。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/executor/nodeAgg.h.html#L30" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__nodeAgg_h__AggStatePerTransData.html&quot;}, '*');"><code>AggStatePerTransData</code></a>: 入力行から遷移関数を呼び出して集約状態値を更新するための作業状態。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/executor/nodeAgg.h.html#L187" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__nodeAgg_h__AggStatePerAggData.html&quot;}, '*');"><code>AggStatePerAggData</code></a>: 最終関数 (<code>finalfn</code>) を呼び出して最終的な集約結果を生成するための情報。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/executor/nodeAgg.h.html#L250" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__nodeAgg_h__AggStatePerGroupData.html&quot;}, '*');"><code>AggStatePerGroupData</code></a>: グループごとの現在の遷移値 (<code>transValue</code>) などを保持する構造体。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/executor/nodeAgg.h.html#L280" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__nodeAgg_h__AggStatePerPhaseData.html&quot;}, '*');"><code>AggStatePerPhaseData</code></a>: 複数フェーズのグループ化セットを処理するための状態管理。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/executor/nodeAgg.h.html#L309" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__nodeAgg_h__AggStatePerHashData.html&quot;}, '*');"><code>AggStatePerHashData</code></a>: ハッシュベースの集約処理で使用するハッシュテーブルやイテレータの状態管理。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li>ヘッダー単体では制御フローを持たないが、定義された構造体群は <a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/nodeAgg.c.html&quot;}, '*');"><code>nodeAgg.c</code></a> において、<a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html#L3293" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeAgg_c__ExecInitAgg.html&quot;}, '*');"><code>ExecInitAgg</code></a> による初期化から、入力タプルごとの遷移関数・ソート・ハッシュ処理、そして最終関数の適用へと流れるデータ処理の基盤となります。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>access/parallel.h</code></li>
+<li><code>nodes/execnodes.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeAgg.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/nodeAgg.c.html&quot;}, '*');"><code>src/backend/executor/nodeAgg.c</code></a>: このヘッダーで定義されたデータ構造を実際に操作する実装ファイル。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>src/include/nodes/execnodes.h</code></a>: 実行時ノード全般の基本構造を定義するヘッダー。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>遷移状態 (<a class="wiki-source-link" href="../../../../source/src/include/executor/nodeAgg.h.html#L30" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__nodeAgg_h__AggStatePerTransData.html&quot;}, '*');"><code>AggStatePerTransData</code></a>) と集約結果 (<a class="wiki-source-link" href="../../../../source/src/include/executor/nodeAgg.h.html#L187" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__nodeAgg_h__AggStatePerAggData.html&quot;}, '*');"><code>AggStatePerAggData</code></a>) が分離されているのは、複数の <code>Aggref</code> が同一の状態値を共有できるようにするためです。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__executor__nodeAgg_h__AggStatePerTransData.html" target="wiki-view"><code>AggStatePerTransData</code></a></li>
+<li><a href="../../../symbols/src__include__executor__nodeAgg_h__AggStatePerAggData.html" target="wiki-view"><code>AggStatePerAggData</code></a></li>
+<li><a href="../../../symbols/src__include__executor__nodeAgg_h__AggStatePerGroupData.html" target="wiki-view"><code>AggStatePerGroupData</code></a></li>
+<li><a href="../../../symbols/src__include__executor__nodeAgg_h__AggStatePerPhaseData.html" target="wiki-view"><code>AggStatePerPhaseData</code></a></li>
+<li><a href="../../../symbols/src__include__executor__nodeAgg_h__AggStatePerHashData.html" target="wiki-view"><code>AggStatePerHashData</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

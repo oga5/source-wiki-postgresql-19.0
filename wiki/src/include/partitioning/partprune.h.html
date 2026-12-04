@@ -1,0 +1,60 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/partitioning/partprune.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/partitioning/partprune.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/partitioning/partprune.h.html&quot;}, '*');">src/include/partitioning/partprune.h</a></h1>
+<h2>概要</h2>
+<p><a class="wiki-source-link" href="../../../../source/src/include/partitioning/partprune.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/partitioning/partprune.h.html&quot;}, '*');"><code>src/include/partitioning/partprune.h</code></a> は、PostgreSQLのクエリ計画および実行時におけるパーティションプルーニング（不要なパーティションの除外）をサポートするためのインターフェースを提供するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/partitioning</code> モジュール内において、静的な境界定義やディスクリプタを扱う他のヘッダー群（<a class="wiki-source-link" href="../../../../source/src/include/partitioning/partdefs.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/partitioning/partdefs.h.html&quot;}, '*');"><code>partdefs.h</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/partitioning/partdesc.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/partitioning/partdesc.h.html&quot;}, '*');"><code>partdesc.h</code></a> など）と連携し、クエリ条件に基づくパーティションプルーニングのコンテキストや関数プロトタイプを定義します。ペアとなる実装ファイルは <a class="wiki-source-link" href="../../../../source/src/backend/partitioning/partprune.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/partitioning/partprune.c.html&quot;}, '*');"><code>src/backend/partitioning/partprune.c</code></a> です。</p>
+<h2>責務</h2>
+<ul>
+<li>実行時および計画時のパーティションプルーニングに必要なコンテキスト構造体（<a class="wiki-source-link" href="../../../../source/src/include/partitioning/partprune.h.html#L49" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__partitioning__partprune_h__PartitionPruneContext.html&quot;}, '*');"><code>PartitionPruneContext</code></a>）の定義。</li>
+<li>プルーニングのステップとパーティションキー列に対応するインデックスを計算するマクロ（<a class="wiki-source-link" href="../../../../source/src/include/partitioning/partprune.h.html#L70" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/partitioning/partprune.h.html&quot;}, '*');"><code>PruneCxtStateIdx</code></a>）の提供。</li>
+<li>プルーニング情報を生成・実行するための公開関数のプロトタイプ宣言。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><code>struct PartitionPruneContext</code>: プルーニング戦略、境界情報、関数ポインタ、実行時ステートなどを保持するランタイムコンテキスト構造体。</li>
+<li><code>PruneCxtStateIdx(partnatts, step_id, keyno)</code>: ステップIDとキー番号から対応する関数や式ステートの配列インデックスを算出するマクロ。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/partitioning/partprune.c.html#L225" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partprune_c__make_partition_pruneinfo.html&quot;}, '*');"><code>make_partition_pruneinfo</code></a>: 計画時にパーティションプルーニング情報を構築する関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/partitioning/partprune.c.html#L846" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partprune_c__get_matching_partitions.html&quot;}, '*');"><code>get_matching_partitions</code></a>: 指定されたプルーニングステップに一致するパーティションのビットマップを返す関数。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li>計画段階では、<code>PlannerInfo</code> や <code>RelOptInfo</code> をもとに <a class="wiki-source-link" href="../../../../source/src/backend/partitioning/partprune.c.html#L225" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partprune_c__make_partition_pruneinfo.html&quot;}, '*');"><code>make_partition_pruneinfo</code></a> が呼び出され、クエリ条件からプルーニングステップが生成されます。</li>
+<li>実行段階では、<a class="wiki-source-link" href="../../../../source/src/include/partitioning/partprune.h.html#L49" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__partitioning__partprune_h__PartitionPruneContext.html&quot;}, '*');"><code>PartitionPruneContext</code></a> にランタイムの <code>PlanState</code> や <code>ExprContext</code> が設定され、<a class="wiki-source-link" href="../../../../source/src/backend/partitioning/partprune.c.html#L846" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partprune_c__get_matching_partitions.html&quot;}, '*');"><code>get_matching_partitions</code></a> が実行時パラメータ評価を伴うプルーニングを実行します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/partitioning/partprune.h.html#L70" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/partitioning/partprune.h.html&quot;}, '*');"><code>PruneCxtStateIdx</code></a> マクロは、複数ステップと複数キーにまたがる評価関数・式状態のインデックス参照を支えます。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>nodes/execnodes.h</code>: <code>PlanState</code> や <code>ExprContext</code> などの実行ノード定義に依存。</li>
+<li><code>partitioning/partdefs.h</code>: パーティション関連の基本定義を利用。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/partitioning/partprune.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/partitioning/partprune.c.html&quot;}, '*');"><code>src/backend/partitioning/partprune.c</code></a>: パーティションプルーニングのロジックが実装された実体ファイル。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/partitioning/partbounds.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/partitioning/partbounds.h.html&quot;}, '*');"><code>src/include/partitioning/partbounds.h</code></a>: パーティション境界情報やデータ構造を定義。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><code>PlannerInfo</code> や <code>RelOptInfo</code> は不完全型として前方宣言されており、ヘッダー単体での依存関係を最小限に抑えています。</li>
+<li>実行時の式評価が必要なケースと計画時のみで完結するケースの両方を考慮したコンテキスト設計になっています。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__partitioning__partprune_h__PlannerInfo.html" target="wiki-view"><code>PlannerInfo</code></a></li>
+<li><a href="../../../symbols/src__include__partitioning__partprune_h__RelOptInfo.html" target="wiki-view"><code>RelOptInfo</code></a></li>
+<li><a href="../../../symbols/src__include__partitioning__partprune_h__PartitionPruneContext.html" target="wiki-view"><code>PartitionPruneContext</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

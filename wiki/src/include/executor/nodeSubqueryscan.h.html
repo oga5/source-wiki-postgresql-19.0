@@ -1,0 +1,51 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/executor/nodeSubqueryscan.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/executor/nodeSubqueryscan.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/executor/nodeSubqueryscan.h.html&quot;}, '*');">src/include/executor/nodeSubqueryscan.h</a></h1>
+<h2>概要</h2>
+<p><a class="wiki-source-link" href="../../../../source/src/include/executor/nodeSubqueryscan.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/executor/nodeSubqueryscan.h.html&quot;}, '*');"><code>src/include/executor/nodeSubqueryscan.h</code></a> は、レンジテーブル内のサブクエリ（サブセレクト）スキャンを実行するためのインターフェース関数群を定義するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p>PostgreSQLの実行エンジン（<code>src/include/executor</code>）において、各種プランノードに対応するスキャン処理ヘッダーの一つです。ペアとなる実装ファイル <a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSubqueryscan.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/nodeSubqueryscan.c.html&quot;}, '*');"><code>src/backend/executor/nodeSubqueryscan.c</code></a> と連携し、サブクエリ実行状態の初期化・終了・再スキャンを外部に公開します。</p>
+<h2>責務</h2>
+<ul>
+<li>サブクエリプレーンのスキャンを制御する <a class="wiki-source-link" href="../../../../source/src/include/nodes/plannodes.h.html#L771" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__SubqueryScan.html&quot;}, '*');"><code>SubqueryScan</code></a> ノードのライフサイクル関数の宣言。</li>
+<li>実行時状態（<a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1916" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__SubqueryScanState.html&quot;}, '*');"><code>SubqueryScanState</code></a>）の初期化 (<a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSubqueryscan.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeSubqueryscan_c__ExecInitSubqueryScan.html&quot;}, '*');"><code>ExecInitSubqueryScan</code></a>) の定義提供。</li>
+<li>スキャン処理の終了 (<a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSubqueryscan.c.html#L168" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeSubqueryscan_c__ExecEndSubqueryScan.html&quot;}, '*');"><code>ExecEndSubqueryScan</code></a>) および再スキャン (<a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSubqueryscan.c.html#L183" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeSubqueryscan_c__ExecReScanSubqueryScan.html&quot;}, '*');"><code>ExecReScanSubqueryScan</code></a>) のインターフェース定義。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSubqueryscan.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeSubqueryscan_c__ExecInitSubqueryScan.html&quot;}, '*');"><code>ExecInitSubqueryScan</code></a>: サブクエリのスキャン状態構造体を生成・初期化し、下位プランを初期化します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSubqueryscan.c.html#L168" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeSubqueryscan_c__ExecEndSubqueryScan.html&quot;}, '*');"><code>ExecEndSubqueryScan</code></a>: サブクエリのスキャン処理で使用したリソースやストレージを解放します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSubqueryscan.c.html#L183" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeSubqueryscan_c__ExecReScanSubqueryScan.html&quot;}, '*');"><code>ExecReScanSubqueryScan</code></a>: サブクエリのスキャン位置をリセットし、再スキャンを実行可能にします。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>本ヘッダー自体には制御ロジックはありませんが、ペアとなる <a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSubqueryscan.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/nodeSubqueryscan.c.html&quot;}, '*');"><code>nodeSubqueryscan.c</code></a> において以下のように利用されます。</p>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSubqueryscan.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeSubqueryscan_c__ExecInitSubqueryScan.html&quot;}, '*');"><code>ExecInitSubqueryScan</code></a> が呼ばれると、<a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1916" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__SubqueryScanState.html&quot;}, '*');"><code>SubqueryScanState</code></a> が作成され、内部の <a class="wiki-source-link" href="../../../../source/src/backend/executor/execProcnode.c.html#L141" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execProcnode_c__ExecInitNode.html&quot;}, '*');"><code>ExecInitNode</code></a> を通じてサブプランが初期化されます。</li>
+<li>実行時には <a class="wiki-source-link" href="../../../../source/src/backend/executor/execScan.c.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execScan_c__ExecScan.html&quot;}, '*');"><code>ExecScan</code></a> とワーカhorseである <a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSubqueryscan.c.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeSubqueryscan_c__SubqueryNext.html&quot;}, '*');"><code>SubqueryNext</code></a> が <a class="wiki-source-link" href="../../../../source/src/include/executor/executor.h.html#L321" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__executor_h__ExecProcNode.html&quot;}, '*');"><code>ExecProcNode</code></a> を介してサブプランからタプルを順次取得します。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>nodes/execnodes.h</code>: 実行時ノード構造体（<a class="wiki-source-link" href="../../../../source/src/include/nodes/plannodes.h.html#L771" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__SubqueryScan.html&quot;}, '*');"><code>SubqueryScan</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1916" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__SubqueryScanState.html&quot;}, '*');"><code>SubqueryScanState</code></a> 等）の定義に依存しています。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSubqueryscan.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/nodeSubqueryscan.c.html&quot;}, '*');"><code>src/backend/executor/nodeSubqueryscan.c</code></a>: ペアとなる実装ファイル。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/executor/nodeSubplan.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/executor/nodeSubplan.h.html&quot;}, '*');"><code>src/include/executor/nodeSubplan.h</code></a>: サブリンク処理を扱う類似のモジュール（区別して実装されています）。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>サブクエリのスキャンは通常のテーブルスキャンとは異なり、実質的にサブプランの実行結果（<a class="wiki-source-link" href="../../../../source/src/include/executor/executor.h.html#L321" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__executor_h__ExecProcNode.html&quot;}, '*');"><code>ExecProcNode</code></a>）をそのまま返却する構造になっています。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

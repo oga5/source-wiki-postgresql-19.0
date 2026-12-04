@@ -1,0 +1,79 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/nodes/nodeFuncs.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/nodes/nodeFuncs.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/nodeFuncs.h.html&quot;}, '*');">src/include/nodes/nodeFuncs.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLの構文木（Node tree）や実行計画木に対して、汎用的な検査、操作、属性取得を行うための関数群およびマクロ定義を提供するヘッダーファイルである。式ノードの型や照合順序（Collation）の判定、演算子の引数抽出、さらには式木やクエリ木全体を巡回・変異させるウォーカー/ミューテーターのインターフェースを定義している。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/nodes</code> サブシステムの一部として、ノード定義（<a class="wiki-source-link" href="../../../../source/src/include/nodes/parsenodes.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/parsenodes.h.html&quot;}, '*');"><code>parsenodes.h</code></a>、<a class="wiki-source-link" href="../../../../source/src/include/nodes/primnodes.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/primnodes.h.html&quot;}, '*');"><code>primnodes.h</code></a> など）を利用した具体的な木構造の走査・ユーティリティを提供する。対になる実装ファイル <a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/nodes/nodeFuncs.c.html&quot;}, '*');"><code>src/backend/nodes/nodeFuncs.c</code></a> と組み合わせて、プランナやオプティマイザ、実行エンジンからの共通処理要求に応える。</p>
+<h2>責務</h2>
+<ul>
+<li><strong>式ノードの属性検査</strong>: 式の結果型（<code>Oid</code>）、型修飾子、照合順序、ロケーションの取得・設定を行う。</li>
+<li><strong>論理・演算子節の簡易判定</strong>: <a class="wiki-source-link" href="../../../../source/src/include/nodes/primnodes.h.html#L770" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__FuncExpr.html&quot;}, '*');"><code>FuncExpr</code></a>、<a class="wiki-source-link" href="../../../../source/src/include/nodes/primnodes.h.html#L834" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__OpExpr.html&quot;}, '*');"><code>OpExpr</code></a>、および <code>AND</code>/<code>OR</code>/<code>NOT</code> などのブール演算子をインライン関数で効率的に識別し、引数を抽出する。</li>
+<li><strong>木構造の巡回と変異（Walker / Mutator）</strong>: 式木、クエリ木、レンジテーブル、プランステートを安全に走査・書き換えるための高水準マクロおよび実装関数を宣言する。</li>
+<li><strong>コンパイル時の安全性と型警告の抑制</strong>: <code>void *</code> コンテキストに対するコンパイラ警告を回避しつつ、コールバック型を安全にキャストするマクロラッパーを提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<h3>基本データ型と前方宣言</h3>
+<ul>
+<li><code>PlanState</code>: <a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>execnodes.h</code></a> の完全なインクルードを避けるための前方宣言（struct）。実行計画の実行状態を表す。</li>
+<li><code>Oid</code>: PostgreSQLのオブジェクト識別子（Object Identifier）のtypedef。</li>
+<li><code>Node</code>: すべての構文木・計画木ノードの基底構造体のtypedef。</li>
+</ul>
+<h3>節の判定と抽出（インライン関数）</h3>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/nodeFuncs.h.html#L70" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__nodeFuncs_h__is_funcclause.html&quot;}, '*');"><code>is_funcclause</code></a>: 指定された節が <a class="wiki-source-link" href="../../../../source/src/include/nodes/primnodes.h.html#L770" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__FuncExpr.html&quot;}, '*');"><code>FuncExpr</code></a> であるかを判定する。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/nodeFuncs.h.html#L77" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__nodeFuncs_h__is_opclause.html&quot;}, '*');"><code>is_opclause</code></a>: 指定された節が <a class="wiki-source-link" href="../../../../source/src/include/nodes/primnodes.h.html#L834" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__OpExpr.html&quot;}, '*');"><code>OpExpr</code></a> であるかを判定する。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/nodeFuncs.h.html#L84" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__nodeFuncs_h__get_leftop.html&quot;}, '*');"><code>get_leftop</code></a>: バイナリ演算子（<a class="wiki-source-link" href="../../../../source/src/include/nodes/primnodes.h.html#L834" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__OpExpr.html&quot;}, '*');"><code>OpExpr</code></a>）の左引数（単項の場合は唯一の引数）を抽出する。引数がなければ <code>NULL</code> を返す。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/nodeFuncs.h.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__nodeFuncs_h__get_rightop.html&quot;}, '*');"><code>get_rightop</code></a>: バイナリ演算子の右引数を抽出する。単項の場合は <code>NULL</code> を返す。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/nodeFuncs.h.html#L108" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__nodeFuncs_h__is_andclause.html&quot;}, '*');"><code>is_andclause</code></a>: <a class="wiki-source-link" href="../../../../source/src/include/nodes/primnodes.h.html#L952" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__BoolExpr.html&quot;}, '*');"><code>BoolExpr</code></a> が <code>AND_EXPR</code> であるかを判定する。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/nodeFuncs.h.html#L117" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__nodeFuncs_h__is_orclause.html&quot;}, '*');"><code>is_orclause</code></a>: <a class="wiki-source-link" href="../../../../source/src/include/nodes/primnodes.h.html#L952" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__BoolExpr.html&quot;}, '*');"><code>BoolExpr</code></a> が <code>OR_EXPR</code> であるかを判定する。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/nodeFuncs.h.html#L126" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__nodeFuncs_h__is_notclause.html&quot;}, '*');"><code>is_notclause</code></a>: <a class="wiki-source-link" href="../../../../source/src/include/nodes/primnodes.h.html#L952" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__BoolExpr.html&quot;}, '*');"><code>BoolExpr</code></a> が <code>NOT_EXPR</code> であるかを判定する。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/nodeFuncs.h.html#L135" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__nodeFuncs_h__get_notclausearg.html&quot;}, '*');"><code>get_notclausearg</code></a>: <code>NOT</code> 節から単一の引数式を抽出する。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li><strong>ノード検査のフロー</strong>: プランナやオプティマイザが式ノードを受け取った際、<a class="wiki-source-link" href="../../../../source/src/include/nodes/nodeFuncs.h.html#L77" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__nodeFuncs_h__is_opclause.html&quot;}, '*');"><code>is_opclause</code></a> や <a class="wiki-source-link" href="../../../../source/src/include/nodes/nodeFuncs.h.html#L70" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__nodeFuncs_h__is_funcclause.html&quot;}, '*');"><code>is_funcclause</code></a> などのインライン関数を呼び出してオプティマイザの最適化ルールに合致するかを O(1) で判定する。</li>
+<li><strong>ツリー走査のフロー</strong>: <a class="wiki-source-link" href="../../../../source/src/include/nodes/nodeFuncs.h.html#L155" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/nodeFuncs.h.html&quot;}, '*');"><code>expression_tree_walker</code></a> などのマクロを経由して <a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L2102" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__expression_tree_walker_impl.html&quot;}, '*');"><code>expression_tree_walker_impl</code></a> が呼び出され、ユーザ定義のコールバック関数を再帰的に適用しながらノードツリーを訪問する。</li>
+<li><strong>フラグ制御</strong>: <a class="wiki-source-link" href="../../../../source/src/include/nodes/nodeFuncs.h.html#L22" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/nodeFuncs.h.html&quot;}, '*');"><code>QTW_IGNORE_RT_SUBQUERIES</code></a> や <a class="wiki-source-link" href="../../../../source/src/include/nodes/nodeFuncs.h.html#L27" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/nodeFuncs.h.html&quot;}, '*');"><code>QTW_EXAMINE_RTES_BEFORE</code></a> などのフラグ（<code>QTW_*</code> マクロ）を <a class="wiki-source-link" href="../../../../source/src/include/nodes/nodeFuncs.h.html#L160" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/nodeFuncs.h.html&quot;}, '*');"><code>query_tree_walker</code></a> に渡すことで、レンジテーブルやサブクエリをスキップするか、どのタイミングで訪問するかを制御する。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>nodes/parsenodes.h</code>: パーサおよびクエリ構造体（<code>Query</code>、<code>RangeTblEntry</code> など）の定義。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/nodes/nodeFuncs.c.html&quot;}, '*');"><code>src/backend/nodes/nodeFuncs.c</code></a>: 本ヘッダーで宣言された各種関数群（<a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__exprType.html&quot;}, '*');"><code>exprType</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/nodes/nodeFuncs.c.html#L2102" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__nodeFuncs_c__expression_tree_walker_impl.html&quot;}, '*');"><code>expression_tree_walker_impl</code></a> など）の実装本体。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/nodes.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/nodes.h.html&quot;}, '*');"><code>src/include/nodes/nodes.h</code></a>: ノードタグ（<code>NodeTag</code>）および <a class="wiki-source-link" href="../../../../source/src/include/nodes/nodes.h.html#L162" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/nodes.h.html&quot;}, '*');"><code>IsA</code></a> マクロの定義元。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><strong>メモリ所有権</strong>: 本ヘッダーで提供される関数群は、原則として既存のノードツリー構造の検査や参照を行い、新たなメモリ割り当てを行わない（変異系関数を除く）。</li>
+<li><strong>コールバックの型安全性</strong>: <a class="wiki-source-link" href="../../../../source/src/include/nodes/nodeFuncs.h.html#L155" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/nodeFuncs.h.html&quot;}, '*');"><code>expression_tree_walker</code></a> 等のマクロは、C標準の厳密な <code>void *</code> 互換性に関する警告を回避するため、内部で <code>tree_walker_callback</code> への明示的なキャストを行っている。呼び出し側は適切なコンテキスト構造体型を安全に受け取ることができる。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__nodes__nodeFuncs_h__PlanState.html" target="wiki-view"><code>PlanState</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__nodeFuncs_h__Oid.html" target="wiki-view"><code>Oid</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__nodeFuncs_h__Node.html" target="wiki-view"><code>Node</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__nodeFuncs_h__is_funcclause.html" target="wiki-view"><code>is_funcclause</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__nodeFuncs_h__is_opclause.html" target="wiki-view"><code>is_opclause</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__nodeFuncs_h__get_leftop.html" target="wiki-view"><code>get_leftop</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__nodeFuncs_h__get_rightop.html" target="wiki-view"><code>get_rightop</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__nodeFuncs_h__is_andclause.html" target="wiki-view"><code>is_andclause</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__nodeFuncs_h__is_orclause.html" target="wiki-view"><code>is_orclause</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__nodeFuncs_h__is_notclause.html" target="wiki-view"><code>is_notclause</code></a></li>
+<li><a href="../../../symbols/src__include__nodes__nodeFuncs_h__get_notclausearg.html" target="wiki-view"><code>get_notclausearg</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

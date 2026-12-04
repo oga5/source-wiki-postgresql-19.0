@@ -35,6 +35,19 @@
 <li><strong>スキャンフロー</strong>: <code>heap_beginscan</code> がスキャン記述子（<code>HeapScanDesc</code>）を初期化し、<code>initscan</code> でスキャン範囲や同期スキャン（SyncScan）を設定します。実体取得は <code>heap_getnext</code> からページ単位（<code>heapgettup_pagemode</code>）または行単位（<code>heapgettup</code>）のヘルパーに分岐し、<code>ReadStream</code> を介して効率的にバッファを読み込みます。</li>
 <li><strong>更新・削除フロー</strong>: <code>heap_update</code> や <code>heap_delete</code> は、対象バッファを排他ロックし、<code>HeapTupleSatisfiesUpdate</code> で可視性を確認します。並行トランザクションによる変更がある場合は <code>Do_MultiXactIdWait</code> 等で待機・リトライを行います。クリティカルセクション内でページを変更し、<code>XLogInsert</code> でWALを記録した後、バッファロックを解除してインバリデーションを発行します。</li>
 <li><strong>メモリ管理</strong>: 一時的なメモリ確保には <code>palloc</code>/<code>pfree</code> を使用し、タプル変形やレプリカアイデンティティの抽出時にはローカルメモリ上でタプルの構築・解放を行います。</li>
+</ul></li><li><a href="wiki/src/backend/executor/execMain.c.html" target="wiki-view">File: src/backend/executor/execMain.c</a><span>制御フローとデータフロー</span><p>1. <strong>開始 (<code>ExecutorStart</code>)</strong>:</p>
+<ul>
+<li><code>QueryDesc</code> から <code>PlannedStmt</code> を取り出し、<code>ExecCheckPermissions</code> で権限を確認。</li>
+<li><code>CreateExecutorState()</code> で per-query メモリコンテキスト上に <code>EState</code> を構築。</li>
+<li><code>InitPlan()</code> により、初期パーティションプルーニング、行マーク（<code>ExecRowMark</code>）、サブプラン、メインプランノード（<code>ExecInitNode</code>）の順に初期化し、結果のタプル記述子を <code>QueryDesc</code> に設定。</li>
+<p>2. <strong>実行 (<code>ExecutorRun</code> -&gt; <code>ExecutePlan</code>)</strong>:</p>
+<li>目的の方向（Forward/Backward）を <code>estate-&gt;es_direction</code> に設定。</li>
+<li>ループ内で <code>ExecProcNode(planstate)</code> を呼び出し、プランツリーからタプルを1件ずつ取得。</li>
+<li>ジャンクフィルタ（JunkFilter）が存在する場合は不要な属性を除去。</li>
+<li><code>DestReceiver</code> (<code>dest-&gt;receiveSlot</code>) を通じてクライアントや上位ノードへタプルを送信。</li>
+<p>3. <strong>終了 (<code>ExecutorFinish</code> &amp; <code>ExecutorEnd</code>)</strong>:</p>
+<li><code>ExecutorFinish</code> で保留中のトリガーを発火。</li>
+<li><code>ExecutorEnd</code> で <code>ExecEndPlan</code> を呼び出し、ファイル記述子やバッファピンを開放し、最後に <code>FreeExecutorState</code> でメモリを回収。</li>
 </ul></li><li><a href="wiki/src/backend/executor/nodeHash.c.html" target="wiki-view">File: src/backend/executor/nodeHash.c</a><span>制御フローとデータフロー</span><p>1. <strong>初期化</strong>:</p>
 <ul>
 <li><code>ExecInitHash</code> が呼ばれ、<code>HashState</code> と式コンテキストが構築される。</li>
@@ -65,7 +78,7 @@
 </ul></li><li><a href="wiki/src/include/access/attmap.h.html" target="wiki-view">File: src/include/access/attmap.h</a><span>制御フローとデータフロー</span><p>本ヘッダー自体は定義のみを提供するため制御フローを持ちませんが、ペアファイルである <code>attmap.c</code> および <code>tupconvert.c</code> などの呼び出し元において以下のフローで利用されます。 1. <code>make_attrmap</code> または各種 <code>build_attrmap_*</code> 関数により、入力および出力の <code>TupleDesc</code> をもとに <code>AttrMap</code> が構築される。 2. 生成されたマップを参照し、行データ（タプル）の各属性番号を変換・マッピングして処理が進められる。 3. 不要になったマップは <code>free_attrmap</code> を通じて破棄される。</p></li><li><a href="wiki/src/include/access/attnum.h.html" target="wiki-view">File: src/include/access/attnum.h</a><span>制御フローとデータフロー</span><p>本ファイルはコードの実体（関数）を持たず、マクロと型定義のみを提供します。 1. <strong>検証フロー</strong>: <code>AttributeNumberIsValid()</code> や <code>AttrNumberIsForUserDefinedAttr()</code> により、カタログ操作やタプル走査時に列番号の正当性を確認します。 2. <strong>変換フロー</strong>: <code>AttrNumberGetAttrOffset()</code> により、1基点のユーザー定義属性番号を内部配列用の 0 基点オフセットに変換します（内部で <code>AssertMacro</code> による範囲検証を含みます）。</p></li><li><a href="wiki/src/include/access/cmptype.h.html" target="wiki-view">File: src/include/access/cmptype.h</a><span>制御フローとデータフロー</span><p>本ファイルは型定義のみを提供するため、直接的な実行コードや制御フローは含みません。</p>
 <ul>
 <li><strong>データフロー</strong>: クエリ解析や最適化の段階（例：<code>RowCompareExpr</code> の処理）で、特定の演算子OIDから対応する <code>CompareType</code> が導出され、インデックススキャンや式評価の動作を決定するために参照されます。</li>
-</ul></li><li><a href="wiki/src/include/access/htup.h.html" target="wiki-view">File: src/include/access/htup.h</a><span>制御フローとデータフロー</span><p>本ファイルはデータ構造とインターフェースの定義のみを含んでおり、直接的な制御フローは持ちません。データフローとしては、ヒープアクセスメソッド（<code>heapam.c</code> 等）やタプル操作ルーチンにおいて、<code>HeapTuple</code> がディスクバッファ上のデータや <code>palloc</code> で割り当てられたメモリ領域を指す参照として利用されます。</p></li></ol>
+</ul></li></ol>
   </section>
 </main><script>
 (function() {

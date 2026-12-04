@@ -1,0 +1,46 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/executor/nodeLockRows.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/executor/nodeLockRows.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/executor/nodeLockRows.h.html&quot;}, '*');">src/include/executor/nodeLockRows.h</a></h1>
+<h2>概要</h2>
+<p><a class="wiki-source-link" href="../../../../source/src/include/executor/nodeLockRows.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/executor/nodeLockRows.h.html&quot;}, '*');"><code>src/include/executor/nodeLockRows.h</code></a> は、PostgreSQLのエグゼキューターにおいて <code>FOR UPDATE</code> および <code>FOR SHARE</code> 句による行レベルのロック処理を行う実行ノードのインターフェースを定義するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/executor</code> サブシステムの一部として、プランツリー内の行ロック専用ノード（<a class="wiki-source-link" href="../../../../source/src/include/nodes/plannodes.h.html#L1480" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__LockRows.html&quot;}, '*');"><code>LockRows</code></a>）のライフサイクル管理関数（初期化、終了、再スキャン）を外部へ公開します。実際の処理ロジックは対応するペアファイルである <a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeLockRows.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/nodeLockRows.c.html&quot;}, '*');"><code>src/backend/executor/nodeLockRows.c</code></a> に実装されています。</p>
+<h2>責務</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/plannodes.h.html#L1480" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__LockRows.html&quot;}, '*');"><code>LockRows</code></a> 実行ノードの状態構造体 (<a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2746" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__LockRowsState.html&quot;}, '*');"><code>LockRowsState</code></a>) の初期化インターフェースを宣言する。</li>
+<li>ノードおよび配下の子ノードのリソース解放・シャットダウン処理関数を宣言する。</li>
+<li>スキャン処理の再実行（リシーン）を行う関数のインターフェースを提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/executor/nodeLockRows.h.html#L15" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/executor/nodeLockRows.h.html&quot;}, '*');"><code>NODELOCKROWS_H</code></a>: ヘッダーの多重インクルードを防ぐインクルードガード。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeLockRows.c.html#L290" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeLockRows_c__ExecInitLockRows.html&quot;}, '*');"><code>ExecInitLockRows</code></a>: <a class="wiki-source-link" href="../../../../source/src/include/nodes/plannodes.h.html#L1480" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__LockRows.html&quot;}, '*');"><code>LockRows</code></a> ノードとサブノードを初期化し、<a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2746" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__LockRowsState.html&quot;}, '*');"><code>LockRowsState</code></a> を返す。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeLockRows.c.html#L393" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeLockRows_c__ExecEndLockRows.html&quot;}, '*');"><code>ExecEndLockRows</code></a>: <a class="wiki-source-link" href="../../../../source/src/include/nodes/plannodes.h.html#L1480" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__LockRows.html&quot;}, '*');"><code>LockRows</code></a> ノードとその子ノードの実行リソースを解放する。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeLockRows.c.html#L402" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeLockRows_c__ExecReScanLockRows.html&quot;}, '*');"><code>ExecReScanLockRows</code></a>: ノードのスキャン状態をリセットし、再スキャンを実行可能にする。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>本ヘッダーファイル自体には実行コードは含まれておらず、宣言のみを提供しています。 エグゼキューターの実行フェーズにおいて、親ノードやエグゼキューターのメインエンジンから <a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeLockRows.c.html#L290" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeLockRows_c__ExecInitLockRows.html&quot;}, '*');"><code>ExecInitLockRows</code></a> が呼び出されて状態が構築され、実行時には <a class="wiki-source-link" href="../../../../source/src/include/executor/executor.h.html#L321" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__executor_h__ExecProcNode.html&quot;}, '*');"><code>ExecProcNode</code></a> 経由で呼び出される関数群の基盤となります。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>nodes/execnodes.h</code>: <a class="wiki-source-link" href="../../../../source/src/include/nodes/plannodes.h.html#L1480" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__LockRows.html&quot;}, '*');"><code>LockRows</code></a> や <a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2746" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__LockRowsState.html&quot;}, '*');"><code>LockRowsState</code></a> などの実行ノード定義に依存。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeLockRows.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/nodeLockRows.c.html&quot;}, '*');"><code>src/backend/executor/nodeLockRows.c</code></a>: <code>FOR UPDATE</code> / <code>FOR SHARE</code> ロックの取得、<a class="wiki-source-link" href="../../../../source/src/backend/executor/execMain.c.html#L2685" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execMain_c__EvalPlanQual.html&quot;}, '*');">EvalPlanQual</a> (EPQ) の処理、および外部テーブル（FDW）連携を実装するペアファイル。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/executor/executor.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/executor/executor.h.html&quot;}, '*');"><code>src/include/executor/executor.h</code></a>: エグゼキューター全体共通の定義。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<p>このファイルは純粋なインターフェース定義であり、行ロックやコンカレンシー制御の詳細なアルゴリズムを追う際は、対応する <a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeLockRows.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/nodeLockRows.c.html&quot;}, '*');"><code>nodeLockRows.c</code></a> を参照してください。</p><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

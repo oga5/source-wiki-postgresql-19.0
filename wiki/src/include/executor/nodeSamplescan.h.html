@@ -1,0 +1,48 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/executor/nodeSamplescan.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/executor/nodeSamplescan.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/executor/nodeSamplescan.h.html&quot;}, '*');">src/include/executor/nodeSamplescan.h</a></h1>
+<h2>概要</h2>
+<p>テーブルサンプリング（<a class="wiki-source-link" href="../../../../source/src/include/nodes/plannodes.h.html#L558" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__SampleScan.html&quot;}, '*');">SampleScan</a>）の実行時ノード構造体を操作するインターフェースを定義するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/executor</code> サブシステムにおいて、リレーションのサンプリングスキャンを実行するための公開関数群を宣言しています。実体となる実装はペアファイルである <a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSamplescan.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/nodeSamplescan.c.html&quot;}, '*');"><code>src/backend/executor/nodeSamplescan.c</code></a> に存在します。</p>
+<h2>責務</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/plannodes.h.html#L558" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__SampleScan.html&quot;}, '*');"><code>SampleScan</code></a> ノードの初期化関数の宣言 (<a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSamplescan.c.html#L92" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeSamplescan_c__ExecInitSampleScan.html&quot;}, '*');"><code>ExecInitSampleScan</code></a>)。</li>
+<li>スキャン終了時におけるクリーンアップ関数の宣言 (<a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSamplescan.c.html#L179" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeSamplescan_c__ExecEndSampleScan.html&quot;}, '*');"><code>ExecEndSampleScan</code></a>)。</li>
+<li>再スキャン処理を実行する関数の宣言 (<a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSamplescan.c.html#L202" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeSamplescan_c__ExecReScanSampleScan.html&quot;}, '*');"><code>ExecReScanSampleScan</code></a>)。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/executor/nodeSamplescan.h.html#L15" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/executor/nodeSamplescan.h.html&quot;}, '*');"><code>NODESAMPLESCAN_H</code></a>: 多重インクルードを防ぐためのガードマクロ。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSamplescan.c.html#L92" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeSamplescan_c__ExecInitSampleScan.html&quot;}, '*');"><code>ExecInitSampleScan</code></a>: サンプルスキャンノードの実行状態構造体 (<code>SampleScanState</code>) を初期化する。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSamplescan.c.html#L179" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeSamplescan_c__ExecEndSampleScan.html&quot;}, '*');"><code>ExecEndSampleScan</code></a>: サンプルスキャンノードが保持するリソースを解放する。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSamplescan.c.html#L202" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeSamplescan_c__ExecReScanSampleScan.html&quot;}, '*');"><code>ExecReScanSampleScan</code></a>: サンプルスキャンをリセットし、最初から再実行できるようにする。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>本ヘッダーファイルはインクルード用の宣言のみを提供するため、直接的な制御フローは持ちません。実行時は、エグゼキューターの初期化フェーズで <a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSamplescan.c.html#L92" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeSamplescan_c__ExecInitSampleScan.html&quot;}, '*');"><code>ExecInitSampleScan</code></a> が呼ばれ、実行フェーズでスキャン処理、終了時に <a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSamplescan.c.html#L179" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeSamplescan_c__ExecEndSampleScan.html&quot;}, '*');"><code>ExecEndSampleScan</code></a> が呼び出されるフローの起点となります。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>nodes/execnodes.h</code>: スキャン実行ノードで使用される基本データ構造 (<a class="wiki-source-link" href="../../../../source/src/include/nodes/plannodes.h.html#L558" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__SampleScan.html&quot;}, '*');"><code>SampleScan</code></a>, <code>SampleScanState</code>, <code>EState</code> など) を提供。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSamplescan.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/nodeSamplescan.c.html&quot;}, '*');"><code>src/backend/executor/nodeSamplescan.c</code></a>: サンプルスキャンのロジックと補助ルーチンを含むペア実装ファイル。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/executor/execScan.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/executor/execScan.h.html&quot;}, '*');"><code>src/include/executor/execScan.h</code></a>: 共通スキャン処理のインターフェース。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>本ファイル自体には状態や変数の定義はなく、関数シグネチャの宣言のみが定義されています。詳細なテーブルサンプリングの挙動やTSM（Table Sampling Method）APIとの連携は <a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeSamplescan.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/nodeSamplescan.c.html&quot;}, '*');"><code>nodeSamplescan.c</code></a> を参照してください。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

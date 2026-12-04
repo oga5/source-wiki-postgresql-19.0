@@ -1,0 +1,84 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/access/genam.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/access/genam.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/genam.h.html&quot;}, '*');">src/include/access/genam.h</a></h1>
+<h2>概要</h2>
+<p><a class="wiki-source-link" href="../../../../source/src/include/access/genam.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/genam.h.html&quot;}, '*');"><code>src/include/access/genam.h</code></a> は、PostgreSQLの一般化されたインデックスアクセスメソッド（AM）共通のデータ構造、インターフェース、およびシステムカタログのスキャンルーチンを定義するヘッダーファイルです。インデックスの構築、走査、挿入、バキューム、およびシステムカタログへのインデックス経由でのアクセス（<code>systable_*</code>）を統括します。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/access</code> モジュール内において、個別のインデックス実装（B-tree、GiST、GIN、SP-GiST、BRIN、<a class="wiki-source-link" href="../../../../source/src/include/nodes/plannodes.h.html#L1419" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__Hash.html&quot;}, '*');">Hash</a> など）と、エグゼキューターやプランナー、カタログ管理システムを繋ぐ共通の抽象レイヤーを提供します。実体処理の一部（<a class="wiki-source-link" href="../../../../source/src/backend/access/index/genam.c.html#L79" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__index__genam_c__RelationGetIndexScan.html&quot;}, '*');"><code>RelationGetIndexScan</code></a> や <code>systable_*</code> など）はペアファイルである <a class="wiki-source-link" href="../../../../source/src/backend/access/index/genam.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/access/index/genam.c.html&quot;}, '*');"><code>src/backend/access/index/genam.c</code></a> に実装されています。</p>
+<h2>責務</h2>
+<ul>
+<li><strong>インデックス走査の管理</strong>: B-tree や他のAMが共通して利用する <code>IndexScanDesc</code> 構造体およびスキャンの初期化・終了ライフサイクルの定義。</li>
+<li><strong>バキュームと統計情報</strong>: インデックスの物理削除・クリーンアップ（<code>ambulkdelete</code>, <code>amvacuumcleanup</code>）で使用する <a class="wiki-source-link" href="../../../../source/src/include/access/genam.h.html#L52" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__genam_h__IndexVacuumInfo.html&quot;}, '*');"><code>IndexVacuumInfo</code></a> や <code>IndexBulkDeleteResult</code> の提供。</li>
+<li><strong>インデックス構築と挿入</strong>: 構築結果（<a class="wiki-source-link" href="../../../../source/src/include/access/genam.h.html#L38" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__genam_h__IndexBuildResult.html&quot;}, '*');"><code>IndexBuildResult</code></a>）や一意性制約チェックの種類（<a class="wiki-source-link" href="../../../../source/src/include/access/genam.h.html#L124" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/genam.h.html&quot;}, '*');"><code>IndexUniqueCheck</code></a>）の定義。</li>
+<li><strong>システムカタログスキャン</strong>: ヒープ表を対応するインデックスを使って効率的に走査する <a class="wiki-source-link" href="../../../../source/src/backend/access/index/genam.c.html#L387" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__index__genam_c__systable_beginscan.html&quot;}, '*');"><code>systable_beginscan</code></a> などの高レベルAPIの宣言。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<h3>インデックス走査とディスクリプタ関連</h3>
+<ul>
+<li><code>struct IndexScanDesc</code> / <code>IndexScanDesc</code>: インデックススキャンの状態を保持する公開不透明型（定義は <a class="wiki-source-link" href="../../../../source/src/include/access/relscan.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/relscan.h.html&quot;}, '*');"><code>relscan.h</code></a>）。並行スキャンやキー、オーダーバイ情報を包括します。</li>
+<li><code>struct SysScanDesc</code> / <a class="wiki-source-link" href="../../../../source/src/include/access/genam.h.html#L100" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__genam_h__SysScanDesc.html&quot;}, '*');"><code>SysScanDesc</code></a>: システムカタログに対するインデックス付き/無しのスキャン状態を管理する記述子。</li>
+<li><code>struct ParallelIndexScanDesc</code> / <a class="wiki-source-link" href="../../../../source/src/include/access/genam.h.html#L102" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__genam_h__ParallelIndexScanDesc.html&quot;}, '*');"><code>ParallelIndexScanDesc</code></a>: パラレルインデックススキャンにおける共有状態を管理する記述子。</li>
+<li><code>typedef ItemPointer</code>: テーブル内タプル位置（BlockNumber + OffsetNumber）を指すポインタ型。</li>
+</ul>
+<h3>インデックス操作・バキューム関連</h3>
+<ul>
+<li><code>struct IndexInfo</code>: インデックス式や述語など、インデックスに関するメタ情報を保持する構造体（前方宣言）。</li>
+<li><code>struct Relation</code>: リレーション（テーブルやインデックス）の記述子構造体（前方宣言）。</li>
+<li><code>struct TupleTableSlot</code>: エグゼキューター内でタプルデータを保持するスロット構造体（前方宣言）。</li>
+<li><code>struct TIDBitmap</code>: 検索されたタプルIDの集合をビットマップ形式で保持する構造体（前方宣言）。</li>
+<li><code>struct IndexBuildResult</code>: <code>ambulkdelete</code> や <code>ambuild</code> が返す、処理されたヒープ/インデックスのタプル数統計。</li>
+<li><code>struct IndexVacuumInfo</code>: バキューム実行時に入力として渡される、対象リレーションやフラグ（<code>analyze_only</code>, <code>is_autovacuum</code> など）の集合。</li>
+<li><code>struct IndexBulkDeleteResult</code>: バルク削除操作の前後におけるページ数、削除されたタプル数、空きページの統計情報。</li>
+<li><code>enum IndexUniqueCheck</code>: <code>index_insert()</code> 時の一意性制約チェックの挙動（<code>UNIQUE_CHECK_NO</code>, <code>UNIQUE_CHECK_YES</code>, <code>UNIQUE_CHECK_PARTIAL</code>, <code>UNIQUE_CHECK_EXISTING</code>）を定める列挙型。</li>
+<li><code>struct IndexOrderByDistance</code>: <code>ORDER BY</code> 句を持つKNN検索などで使用される、距離の値とそのNULLフラグ。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li><strong>インデックススキャン開始</strong>: クエリ実行時に <code>index_beginscan()</code> が呼ばれ、AM内部の beginscanルーチンから <code>RelationGetIndexScan()</code> が呼び出されて <code>IndexScanDesc</code> が割り当て・初期化されます。</li>
+<li><strong>タプル取得</strong>: <code>index_getnext_tid()</code> や <code>index_getnext_slot()</code> を通じてインデックスから <code>ItemPointer</code> を取得し、<code>index_fetch_heap()</code> でヒープタプル実体へアクセスします。</li>
+<li><strong>システムカタログアクセス</strong>: <code>systable_beginscan()</code> から始まり、<code>systable_getnext()</code> によってインデックス経由（可能であれば）またはヒープ全表走査により <code>HeapTuple</code> を順次返します。終了時は <code>systable_endscan()</code> が呼び出されます。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>access/htup.h</code></li>
+<li><code>access/sdir.h</code></li>
+<li><code>access/skey.h</code></li>
+<li><code>executor/instrument_node.h</code></li>
+<li><code>storage/buf.h</code></li>
+<li><code>storage/lockdefs.h</code></li>
+<li><code>utils/snapshot.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/access/index/genam.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/access/index/genam.c.html&quot;}, '*');"><code>src/backend/access/index/genam.c</code></a>: ペアファイル。<a class="wiki-source-link" href="../../../../source/src/backend/access/index/genam.c.html#L79" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__index__genam_c__RelationGetIndexScan.html&quot;}, '*');"><code>RelationGetIndexScan</code></a> や <code>systable_*</code> などの実体を実装。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/relscan.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/relscan.h.html&quot;}, '*');"><code>src/include/access/relscan.h</code></a>: <a class="wiki-source-link" href="../../../../source/src/include/access/relscan.h.html#L146" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__relscan_h__IndexScanDescData.html&quot;}, '*');"><code>IndexScanDescData</code></a> などの実構造体定義を含む。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/amapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/amapi.h.html&quot;}, '*');"><code>src/include/access/amapi.h</code></a>: インデックスアクセスメソッドの関数ポインタ群（<code>ambuild</code>, <code>amgettuple</code> 等）の定義。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__access__genam_h__IndexInfo.html" target="wiki-view"><code>IndexInfo</code></a></li>
+<li><a href="../../../symbols/src__include__access__genam_h__Relation.html" target="wiki-view"><code>Relation</code></a></li>
+<li><a href="../../../symbols/src__include__access__genam_h__TIDBitmap.html" target="wiki-view"><code>TIDBitmap</code></a></li>
+<li><a href="../../../symbols/src__include__access__genam_h__TupleTableSlot.html" target="wiki-view"><code>TupleTableSlot</code></a></li>
+<li><a href="../../../symbols/src__include__access__genam_h__IndexBuildResult.html" target="wiki-view"><code>IndexBuildResult</code></a></li>
+<li><a href="../../../symbols/src__include__access__genam_h__IndexVacuumInfo.html" target="wiki-view"><code>IndexVacuumInfo</code></a></li>
+<li><a href="../../../symbols/src__include__access__genam_h__IndexBulkDeleteResult.html" target="wiki-view"><code>IndexBulkDeleteResult</code></a></li>
+<li><a href="../../../symbols/src__include__access__genam_h__ItemPointer.html" target="wiki-view"><code>ItemPointer</code></a></li>
+<li><a href="../../../symbols/src__include__access__genam_h__IndexScanDesc.html" target="wiki-view"><code>IndexScanDesc</code></a></li>
+<li><a href="../../../symbols/src__include__access__genam_h__SysScanDesc.html" target="wiki-view"><code>SysScanDesc</code></a></li>
+<li><a href="../../../symbols/src__include__access__genam_h__ParallelIndexScanDesc.html" target="wiki-view"><code>ParallelIndexScanDesc</code></a></li>
+<li><a href="../../../symbols/src__include__access__genam_h__IndexOrderByDistance.html" target="wiki-view"><code>IndexOrderByDistance</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

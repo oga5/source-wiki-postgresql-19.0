@@ -1,0 +1,52 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/executor/nodeValuesscan.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/executor/nodeValuesscan.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/executor/nodeValuesscan.h.html&quot;}, '*');">src/include/executor/nodeValuesscan.h</a></h1>
+<h2>概要</h2>
+<p><a class="wiki-source-link" href="../../../../source/src/include/executor/nodeValuesscan.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/executor/nodeValuesscan.h.html&quot;}, '*');"><code>src/include/executor/nodeValuesscan.h</code></a> は、PostgreSQLのクエリ実行エンジンにおいて、<code>VALUES</code> 句（<code>VALUES (...), (...), ...</code>）による定数リストスキャンの実行時サポートを提供するヘッダーファイルです。関連する実装ファイル <a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeValuesscan.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/nodeValuesscan.c.html&quot;}, '*');"><code>src/backend/executor/nodeValuesscan.c</code></a> で定義される関数群の公開インターフェースを宣言しています。</p>
+<h2>モジュール内での役割</h2>
+<p>本ファイルは <code>src/include/executor/</code> モジュールに属し、各プランノードに対応する実行時インターフェース群の一つです。スキャン系ノード (<a class="wiki-source-link" href="../../../../source/src/include/executor/execScan.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/executor/execScan.h.html&quot;}, '*');"><code>execScan.h</code></a> など) の一翼を担い、テーブルやインデックスではなく、クエリツリー内にハードコードされた行データ（式リスト）の評価と順次走査を担当します。</p>
+<h2>責務</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/plannodes.h.html#L795" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__ValuesScan.html&quot;}, '*');"><code>ValuesScan</code></a> プランノードに対する実行状態 (<a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1976" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__ValuesScanState.html&quot;}, '*');"><code>ValuesScanState</code></a>) の初期化インターフェースの公開。</li>
+<li><code>VALUES</code> リストスキャンの再スキャン（リセット・巻き戻し）を行う関数の宣言。</li>
+<li>実行エンジンと <a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeValuesscan.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/nodeValuesscan.c.html&quot;}, '*');"><code>nodeValuesscan.c</code></a> の間を繋ぐ型安全性と関数シグネチャの提供。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/executor/nodeValuesscan.h.html#L15" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/executor/nodeValuesscan.h.html&quot;}, '*');"><code>NODEVALUESSCAN_H</code></a>: 多重インクルードを防ぐためのプリプロセッサマクロガード。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeValuesscan.c.html#L209" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeValuesscan_c__ExecInitValuesScan.html&quot;}, '*');"><code>ExecInitValuesScan</code></a>: <code>VALUES</code> スキャンノードの実行状態 (<a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1976" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__ValuesScanState.html&quot;}, '*');"><code>ValuesScanState</code></a>) を作成・初期化する。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeValuesscan.c.html#L327" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeValuesscan_c__ExecReScanValuesScan.html&quot;}, '*');"><code>ExecReScanValuesScan</code></a>: スキャンのインデックスをリセットし、<code>VALUES</code> リストの走査を最初からやり直す。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li>エントリポイントとして、エグゼキュータの初期化フェーズで <a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeValuesscan.c.html#L209" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeValuesscan_c__ExecInitValuesScan.html&quot;}, '*');"><code>ExecInitValuesScan</code></a> が呼び出され、<a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1976" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__ValuesScanState.html&quot;}, '*');"><code>ValuesScanState</code></a> が構築されます。</li>
+<li>実行フェーズでは、ペアとなる <a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeValuesscan.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/nodeValuesscan.c.html&quot;}, '*');"><code>nodeValuesscan.c</code></a> 内のワーカー関数（<a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeValuesscan.c.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeValuesscan_c__ValuesNext.html&quot;}, '*');"><code>ValuesNext</code></a>）が順次タプルを取得し、スロットへ格納します。</li>
+<li>スキャンの再開やループバックが必要になった際、<a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeValuesscan.c.html#L327" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeValuesscan_c__ExecReScanValuesScan.html&quot;}, '*');"><code>ExecReScanValuesScan</code></a> が呼び出されて内部のインデックス（<code>curr_idx</code>）が巻き戻されます。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>nodes/execnodes.h</code>: <a class="wiki-source-link" href="../../../../source/src/include/nodes/plannodes.h.html#L795" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__ValuesScan.html&quot;}, '*');"><code>ValuesScan</code></a> や <a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1976" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__ValuesScanState.html&quot;}, '*');"><code>ValuesScanState</code></a> などの実行ノード用データ構造の定義を提供。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeValuesscan.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/nodeValuesscan.c.html&quot;}, '*');"><code>src/backend/executor/nodeValuesscan.c</code></a>: <a class="wiki-source-link" href="../../../../source/src/include/nodes/plannodes.h.html#L795" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__ValuesScan.html&quot;}, '*');"><code>ValuesScan</code></a> の実行ロジック本体および <a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeValuesscan.c.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeValuesscan_c__ValuesNext.html&quot;}, '*');"><code>ValuesNext</code></a> などの補助ルーチンを実装するペアファイル。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/executor/execScan.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/executor/execScan.h.html&quot;}, '*');"><code>src/include/executor/execScan.h</code></a>: 一般的なスキャン操作の基盤機能。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>ヘッダー自体は非常に軽量であり、公開 API の宣言のみを行っています。</li>
+<li>詳細な実装や式リスト評価のメモリ管理方針については、対応する <a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeValuesscan.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/nodeValuesscan.c.html&quot;}, '*');"><code>nodeValuesscan.c</code></a> を参照してください。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

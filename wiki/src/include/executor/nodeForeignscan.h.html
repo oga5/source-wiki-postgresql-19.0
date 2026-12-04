@@ -1,0 +1,49 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/executor/nodeForeignscan.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/executor/nodeForeignscan.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/executor/nodeForeignscan.h.html&quot;}, '*');">src/include/executor/nodeForeignscan.h</a></h1>
+<h2>概要</h2>
+<p>外部テーブル（Foreign Table）に対するスキャン実行ノードのインターフェースを定義するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/executor/</code> サブシステムの一部として、FDW（Foreign Data Wrapper）を用いたスキャン処理に必要な初期化、終了、再スキャン、並列実行、および非同期実行の関数群を公開します。</p>
+<h2>責務</h2>
+<ul>
+<li>外部スキャン状態（<code>ForeignScanState</code>）のライフサイクル管理関数（初期化・終了・再スキャン）の宣言。</li>
+<li>並列クエリ実行時におけるDSM（Dynamic Shared Memory）およびワーカーの初期化・管理関数の提供。</li>
+<li>非同期スキャン要求の処理と通知を行うインターフェースの提供。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeForeignscan.c.html#L141" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeForeignscan_c__ExecInitForeignScan.html&quot;}, '*');"><code>ExecInitForeignScan</code></a>: 外部スキャンノードの実行時状態を作成・初期化します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeForeignscan.c.html#L296" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeForeignscan_c__ExecEndForeignScan.html&quot;}, '*');"><code>ExecEndForeignScan</code></a>: 割り当てられたリソースを解放します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeForeignscan.c.html#L322" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeForeignscan_c__ExecReScanForeignScan.html&quot;}, '*');"><code>ExecReScanForeignScan</code></a>: スキャン位置をリセットし、再スキャンを実行します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeForeignscan.c.html#L455" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeForeignscan_c__ExecAsyncForeignScanRequest.html&quot;}, '*');"><code>ExecAsyncForeignScanRequest</code></a>: 非同期外部スキャン要求を処理します。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>本ファイルはインターフェース定義のみであり、実際の制御フローやデータフローはペアとなる実装ファイル（<a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeForeignscan.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/nodeForeignscan.c.html&quot;}, '*');"><code>src/backend/executor/nodeForeignscan.c</code></a>）に委譲されます。同ファイルでは、<a class="wiki-source-link" href="../../../../source/src/backend/executor/execScan.c.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execScan_c__ExecScan.html&quot;}, '*');"><code>ExecScan</code></a> とカスタムアクセスメソッド（<a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeForeignscan.c.html#L40" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeForeignscan_c__ForeignNext.html&quot;}, '*');"><code>ForeignNext</code></a>）を組み合わせてタプルを取得します。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>access/parallel.h</code>: 並列実行コンテキスト（<code>ParallelContext</code>, <a class="wiki-source-link" href="../../../../source/src/include/access/parallel.h.html#L52" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__parallel_h__ParallelWorkerContext.html&quot;}, '*');"><code>ParallelWorkerContext</code></a>）の定義。</li>
+<li><code>nodes/execnodes.h</code>: 実行時ノード構造体（<code>ForeignScanState</code>, <a class="wiki-source-link" href="../../../../source/src/include/nodes/plannodes.h.html#L888" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__ForeignScan.html&quot;}, '*');"><code>ForeignScan</code></a>, <code>AsyncRequest</code>）の定義。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeForeignscan.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/nodeForeignscan.c.html&quot;}, '*');"><code>src/backend/executor/nodeForeignscan.c</code></a>: ペアとなる実装ファイル。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/foreign/fdwapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/foreign/fdwapi.h.html&quot;}, '*');"><code>src/include/foreign/fdwapi.h</code></a>: FDWが実装すべきコールバック関数群の定義。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>実際のFDL処理の詳細やハンドラの呼び出し方法を確認する際は、対応する <a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeForeignscan.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/nodeForeignscan.c.html&quot;}, '*');"><code>nodeForeignscan.c</code></a> および <a class="wiki-source-link" href="../../../../source/src/include/foreign/fdwapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/foreign/fdwapi.h.html&quot;}, '*');"><code>fdwapi.h</code></a> を併せて参照してください。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

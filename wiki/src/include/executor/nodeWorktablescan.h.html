@@ -1,0 +1,46 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/executor/nodeWorktablescan.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/executor/nodeWorktablescan.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/executor/nodeWorktablescan.h.html&quot;}, '*');">src/include/executor/nodeWorktablescan.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLのエグゼキューターにおいて、再帰クエリ（CTEなど）で使用されるワークテーブル（WorkTable）をスキャンするためのノード関連関数を定義するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/executor</code> サブシステムの一部として、再帰的結合（Recursive Union）の内部で動的に蓄積されるタプル群を読み取るための公開インターフェースを提供します。ペアとなるCソースファイルは <a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWorktablescan.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/nodeWorktablescan.c.html&quot;}, '*');"><code>src/backend/executor/nodeWorktablescan.c</code></a> です。</p>
+<h2>責務</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/plannodes.h.html#L841" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__WorkTableScan.html&quot;}, '*');"><code>WorkTableScan</code></a> ノードの実行時状態を初期化する <a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWorktablescan.c.html#L130" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWorktablescan_c__ExecInitWorkTableScan.html&quot;}, '*');"><code>ExecInitWorkTableScan</code></a> の宣言。</li>
+<li>スキャンの再初期化（再スキャン）を行う <a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWorktablescan.c.html#L191" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWorktablescan_c__ExecReScanWorkTableScan.html&quot;}, '*');"><code>ExecReScanWorkTableScan</code></a> の宣言。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/executor/nodeWorktablescan.h.html#L15" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/executor/nodeWorktablescan.h.html&quot;}, '*');"><code>NODEWORKTABLESCAN_H</code></a> インクルードガードによる多重定義の防止。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWorktablescan.c.html#L130" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWorktablescan_c__ExecInitWorkTableScan.html&quot;}, '*');"><code>ExecInitWorkTableScan</code></a>: ワークテーブルスキャンノードの実行状態構造体を初期化します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWorktablescan.c.html#L191" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWorktablescan_c__ExecReScanWorkTableScan.html&quot;}, '*');"><code>ExecReScanWorkTableScan</code></a>: スキャン状態をリセットし、再スキャンを可能にします。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>本ヘッダーファイルは関数宣言のみを提供するため、実際の制御フローは存在しません。実際のデータフローとしては、<a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWorktablescan.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/nodeWorktablescan.c.html&quot;}, '*');"><code>nodeWorktablescan.c</code></a> 内の <a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWorktablescan.c.html#L81" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWorktablescan_c__ExecWorkTableScan.html&quot;}, '*');"><code>ExecWorkTableScan</code></a> が親の <a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L1582" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__RecursiveUnionState.html&quot;}, '*');"><code>RecursiveUnionState</code></a> からワークテーブルの参照を取得し、<a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWorktablescan.c.html#L30" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWorktablescan_c__WorkTableScanNext.html&quot;}, '*');"><code>WorkTableScanNext</code></a> を通じて <code>tuplestore</code> からタプルを順次読み出して上位ノードへ供給します。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>nodes/execnodes.h</code>: <a class="wiki-source-link" href="../../../../source/src/include/nodes/plannodes.h.html#L841" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__WorkTableScan.html&quot;}, '*');"><code>WorkTableScan</code></a> および <a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2062" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__WorkTableScanState.html&quot;}, '*');"><code>WorkTableScanState</code></a> などの実行時ノード構造体の定義に依存しています。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWorktablescan.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/nodeWorktablescan.c.html&quot;}, '*');"><code>src/backend/executor/nodeWorktablescan.c</code></a>: ペアとなる実装ファイル。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/executor/nodeRecursiveunion.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/executor/nodeRecursiveunion.h.html&quot;}, '*');"><code>src/include/executor/nodeRecursiveunion.h</code></a>: 再帰クエリを統括する親ノードの定義。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>このファイル自体は非常に小規模であり、実際の処理ロジックの詳細は対応する <code>.c</code> ファイルおよび <a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeRecursiveunion.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/nodeRecursiveunion.c.html&quot;}, '*');"><code>nodeRecursiveunion.c</code></a> を参照してください。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

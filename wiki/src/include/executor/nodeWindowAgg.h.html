@@ -1,0 +1,46 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/executor/nodeWindowAgg.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/executor/nodeWindowAgg.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/executor/nodeWindowAgg.h.html&quot;}, '*');">src/include/executor/nodeWindowAgg.h</a></h1>
+<h2>概要</h2>
+<p><a class="wiki-source-link" href="../../../../source/src/include/executor/nodeWindowAgg.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/executor/nodeWindowAgg.h.html&quot;}, '*');"><code>src/include/executor/nodeWindowAgg.h</code></a> は、PostgreSQLのエグゼキューターにおいてウィンドウ関数（Window Functions）およびウィンドウ集約の実行状態を管理する <a class="wiki-source-link" href="../../../../source/src/include/nodes/plannodes.h.html#L1249" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__WindowAgg.html&quot;}, '*');"><code>WindowAgg</code></a> ノードの関数プロトタイプを定義するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/executor/</code> モジュール内に位置し、クエリ実行ツリーを構成する各種プランノードのヘッダー群の一つです。ペアとなる実装ファイル <a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/nodeWindowAgg.c.html&quot;}, '*');"><code>src/backend/executor/nodeWindowAgg.c</code></a> の公開インターフェースを提供します。</p>
+<h2>責務</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/plannodes.h.html#L1249" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__WindowAgg.html&quot;}, '*');"><code>WindowAgg</code></a> ノードの初期化、終了処理、および再スキャン（ReScan）を行う関数の宣言を提供する。</li>
+<li>エグゼキューターの標準的なライフサイクル関数を外部モジュール（主に <a class="wiki-source-link" href="../../../../source/src/include/executor/executor.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/executor/executor.h.html&quot;}, '*');"><code>executor.h</code></a> やプラン実行基盤）に公開する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L2561" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__ExecInitWindowAgg.html&quot;}, '*');"><code>ExecInitWindowAgg</code></a>: <a class="wiki-source-link" href="../../../../source/src/include/nodes/plannodes.h.html#L1249" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__WindowAgg.html&quot;}, '*');"><code>WindowAgg</code></a> プランノードに対応する実行時状態（<a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2508" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__WindowAggState.html&quot;}, '*');"><code>WindowAggState</code></a>）を初期化する。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L2871" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__ExecEndWindowAgg.html&quot;}, '*');"><code>ExecEndWindowAgg</code></a>: ウィンドウ集約ノードで使用したリソースを解放する。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L2906" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__ExecReScanWindowAgg.html&quot;}, '*');"><code>ExecReScanWindowAgg</code></a>: パーティションやウィンドウ処理の状態をリセットし、再スキャンを実行する。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>本ヘッダーファイル自体は型宣言と関数プロトタイピングのみを提供するため、直接的な制御フローは持ちません。実行時はプランツリーの構築に伴い <a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L2561" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__ExecInitWindowAgg.html&quot;}, '*');"><code>ExecInitWindowAgg</code></a> が呼ばれ、タプル処理時には対応する <a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/nodeWindowAgg.c.html&quot;}, '*');"><code>nodeWindowAgg.c</code></a> 内の実行関数へ制御が引き渡されます。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>nodes/execnodes.h</code>: <a class="wiki-source-link" href="../../../../source/src/include/nodes/plannodes.h.html#L1249" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__WindowAgg.html&quot;}, '*');"><code>WindowAgg</code></a> や <a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html#L2508" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__execnodes_h__WindowAggState.html&quot;}, '*');"><code>WindowAggState</code></a> などの実行ノード定義に依存。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/nodeWindowAgg.c.html&quot;}, '*');"><code>src/backend/executor/nodeWindowAgg.c</code></a>: ペアとなる実装ファイル。ウィンドウフレームの管理やタプルストア（tuplestore）を利用したパーティション処理を行う。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/executor/executor.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/executor/executor.h.html&quot;}, '*');"><code>src/include/executor/executor.h</code></a>: エグゼキューター全体の共通定義。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>ヘッダー自体は非常に小さく、関数シグネチャの公開のみに特化しています。ウィンドウ関数の詳細な内部動作（<a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__nodeWindowAgg_c__WindowObjectData.html&quot;}, '*');"><code>WindowObjectData</code></a> やフレーム計算など）を追う場合は、ペアとなる <a class="wiki-source-link" href="../../../../source/src/backend/executor/nodeWindowAgg.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/nodeWindowAgg.c.html&quot;}, '*');"><code>nodeWindowAgg.c</code></a> を参照してください。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>
