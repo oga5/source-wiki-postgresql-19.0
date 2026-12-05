@@ -1,0 +1,68 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/catalog/objectaccess.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/catalog/objectaccess.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/objectaccess.h.html&quot;}, '*');">src/include/catalog/objectaccess.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLのセキュリティプラグインや監査・ログ記録プラグイン向けに、データベースオブジェクトへのアクセスや操作（作成、破棄、変更、名前空間の検索、関数実行、切り詰めなど）をフックするための共通インフラストラクチャを定義するヘッダーファイルです。対応する実装ファイルは <a class="wiki-source-link" href="../../../../source/src/backend/catalog/objectaccess.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/objectaccess.c.html&quot;}, '*');"><code>src/backend/catalog/objectaccess.c</code></a> です。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/catalog</code> カタログモジュールの一部として、スキーマやテーブル、関数などのオブジェクトライフサイクルイベントにおける拡張性を提供します。他のカタログ定義が静的なメタデータを保持するのに対し、本ファイルは動的な操作イベントの通知口を定義します。</p>
+<h2>責務</h2>
+<ul>
+<li>オブジェクトアクセスイベントの種類を定義する（<a class="wiki-source-link" href="../../../../source/src/include/catalog/objectaccess.h.html#L48" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__catalog__objectaccess_h__ObjectAccessType.html&quot;}, '*');"><code>ObjectAccessType</code></a>）。</li>
+<li>各種イベント（作成、破棄、変更、名前空間検索など）特有の引数構造体を定義する。</li>
+<li>プラグインが登録するためのフック関数型（<code>object_access_hook_type</code>, <code>object_access_hook_type_str</code>）および外部変数を宣言する。</li>
+<li>コアコードから安全にフックを呼び出すためのラッパー関数およびマクロ群を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<h3>イベント種別の定義</h3>
+<ul>
+<li><strong><a class="wiki-source-link" href="../../../../source/src/include/catalog/objectaccess.h.html#L48" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__catalog__objectaccess_h__ObjectAccessType.html&quot;}, '*');"><code>ObjectAccessType</code></a></strong>: フック対象となる操作の種別を識別する列挙型。<code>OAT_POST_CREATE</code>（作成後）、<code>OAT_DROP</code>（削除前）、<code>OAT_POST_ALTER</code>（変更後）、<code>OAT_NAMESPACE_SEARCH</code>（名前空間検索時）、<code>OAT_FUNCTION_EXECUTE</code>（関数実行前）、<code>OAT_TRUNCATE</code>（切り詰め前）を定義します。</li>
+</ul>
+<h3>イベント引数構造体</h3>
+<ul>
+<li><strong><a class="wiki-source-link" href="../../../../source/src/include/catalog/objectaccess.h.html#L61" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__catalog__objectaccess_h__ObjectAccessPostCreate.html&quot;}, '*');"><code>ObjectAccessPostCreate</code></a></strong>: <code>OAT_POST_CREATE</code> イベント用の構造体。<code>is_internal</code> フラグを持ち、トーストテーブルやインデックスの自動生成など内部的なコンテキストでの作成かどうかを拡張機能に伝えます。</li>
+<li><strong><a class="wiki-source-link" href="../../../../source/src/include/catalog/objectaccess.h.html#L74" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__catalog__objectaccess_h__ObjectAccessDrop.html&quot;}, '*');"><code>ObjectAccessDrop</code></a></strong>: <code>OAT_DROP</code> イベント用の構造体。削除コンテキストを伝える <code>dropflags</code>（<a class="wiki-source-link" href="../../../../source/src/include/catalog/dependency.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/catalog/dependency.h.html&quot;}, '*');"><code>dependency.h</code></a> の <code>PERFORM_DELETION_*</code> に関連）を保持します。</li>
+<li><strong><a class="wiki-source-link" href="../../../../source/src/include/catalog/objectaccess.h.html#L86" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__catalog__objectaccess_h__ObjectAccessPostAlter.html&quot;}, '*');"><code>ObjectAccessPostAlter</code></a></strong>: <code>OAT_POST_ALTER</code> イベント用の構造体。<code>pg_inherits</code> や <code>pg_user_mapping</code> などのようにカタログが2つのOIDを必要とする場合のための <code>auxiliary_id</code> と、内部的な変更を示す <code>is_internal</code> を保持します。</li>
+<li><strong><a class="wiki-source-link" href="../../../../source/src/include/catalog/objectaccess.h.html#L108" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__catalog__objectaccess_h__ObjectAccessNamespaceSearch.html&quot;}, '*');"><code>ObjectAccessNamespaceSearch</code></a></strong>: <code>OAT_NAMESPACE_SEARCH</code> イベント用の構造体。違反時にエラーを報告すべきかを示す <code>ereport_on_violation</code> と、アクセス許可・拒否を制御する入出力兼用の <a class="wiki-source-link" href="../../../../source/src/include/storage/checksum_block_internal.h.html#L18" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/storage/checksum_block_internal.h.html&quot;}, '*');"><code>result</code></a> フラグを保持します。</li>
+</ul>
+<h3>基本型</h3>
+<ul>
+<li><strong><code>Oid</code></strong>: PostgreSQLのオブジェクト識別子（Object Identifier）型。クラスIDやオブジェクトID、補助IDの指定に使用されます。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>1. コアコード側（例: オブジェクト作成や削除、名前空間検索を行う箇所）で、<a class="wiki-source-link" href="../../../../source/src/include/catalog/objectaccess.h.html#L173" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/objectaccess.h.html&quot;}, '*');"><code>InvokeObjectPostCreateHook</code></a> や <a class="wiki-source-link" href="../../../../source/src/include/catalog/objectaccess.h.html#L208" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/objectaccess.h.html&quot;}, '*');"><code>InvokeNamespaceSearchHook</code></a> などのマクロを呼び出します。 2. マクロは内部で <a class="wiki-source-link" href="../../../../source/src/backend/catalog/objectaccess.c.html#L22" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/objectaccess.c.html&quot;}, '*');"><code>object_access_hook</code></a> または <a class="wiki-source-link" href="../../../../source/src/backend/catalog/objectaccess.c.html#L23" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/objectaccess.c.html&quot;}, '*');"><code>object_access_hook_str</code></a> が有効（非NULL）であるかチェックします。 3. フックが登録されている場合、対応する <code>Run...</code> 関数（例: <a class="wiki-source-link" href="../../../../source/src/backend/catalog/objectaccess.c.html#L114" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__objectaccess_c__RunNamespaceSearchHook.html&quot;}, '*');"><code>RunNamespaceSearchHook</code></a>）が呼び出され、イベント固有の引数構造体に初期値を設定した上で、登録されたプラグインのフック関数に処理が委譲されます。 4. <code>OAT_NAMESPACE_SEARCH</code> のような許可判定フックでは、プラグインが <a class="wiki-source-link" href="../../../../source/src/include/storage/checksum_block_internal.h.html#L18" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/storage/checksum_block_internal.h.html&quot;}, '*');"><code>result</code></a> を <a class="wiki-source-link" href="../../../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');"><code>false</code></a> に書き換えることでアクセスを拒否できます（複数プラグインが存在する場合は、すべてのプラグインが許可した場合のみ許可されるよう、初期値 <a class="wiki-source-link" href="../../../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');"><code>true</code></a> に対してAND的な振る舞いを期待します）。</p>
+<h2>直接依存</h2>
+<ul>
+<li>ソースファイル上の <code>#include</code> は直接記述されていませんが、利用側や型定義において <a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a> や <code>Oid</code> などの基本型依存が存在します。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/objectaccess.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/objectaccess.c.html&quot;}, '*');"><code>src/backend/catalog/objectaccess.c</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/catalog/dependency.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/catalog/dependency.h.html&quot;}, '*');"><code>src/include/catalog/dependency.h</code></a></li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><strong>メモリ所有権とライフサイクル</strong>: 各引数構造体（<a class="wiki-source-link" href="../../../../source/src/include/catalog/objectaccess.h.html#L61" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__catalog__objectaccess_h__ObjectAccessPostCreate.html&quot;}, '*');"><code>ObjectAccessPostCreate</code></a> 等）はフック関数の呼び出しごとにスタック上で一時的に確保され、フック実行のスコープ内でのみ有効です。</li>
+<li><strong>複数のプラグイン</strong>: <a class="wiki-source-link" href="../../../../source/src/include/storage/checksum_block_internal.h.html#L18" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/storage/checksum_block_internal.h.html&quot;}, '*');"><code>result</code></a> フィールドなどの扱いに注意が必要です。拡張機能はアクセスを許可する場合に <a class="wiki-source-link" href="../../../../source/src/include/storage/checksum_block_internal.h.html#L18" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/storage/checksum_block_internal.h.html&quot;}, '*');"><code>result</code></a> を <a class="wiki-source-link" href="../../../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');"><code>true</code></a> で上書きしてはならず（他のプラグインの拒否権を上書きしないため）、拒否する場合のみ <a class="wiki-source-link" href="../../../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');"><code>false</code></a> に設定する必要があります。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__catalog__objectaccess_h__ObjectAccessType.html" target="wiki-view"><code>ObjectAccessType</code></a></li>
+<li><a href="../../../symbols/src__include__catalog__objectaccess_h__ObjectAccessPostCreate.html" target="wiki-view"><code>ObjectAccessPostCreate</code></a></li>
+<li><a href="../../../symbols/src__include__catalog__objectaccess_h__ObjectAccessDrop.html" target="wiki-view"><code>ObjectAccessDrop</code></a></li>
+<li><a href="../../../symbols/src__include__catalog__objectaccess_h__ObjectAccessPostAlter.html" target="wiki-view"><code>ObjectAccessPostAlter</code></a></li>
+<li><a href="../../../symbols/src__include__catalog__objectaccess_h__ObjectAccessNamespaceSearch.html" target="wiki-view"><code>ObjectAccessNamespaceSearch</code></a></li>
+<li><a href="../../../symbols/src__include__catalog__objectaccess_h__Oid.html" target="wiki-view"><code>Oid</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

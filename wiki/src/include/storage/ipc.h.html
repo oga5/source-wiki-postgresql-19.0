@@ -1,0 +1,54 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/storage/ipc.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/storage/ipc.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/ipc.h.html&quot;}, '*');">src/include/storage/ipc.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLのプロセス終了時および共有メモリ解放時のクリーンアップ処理、ならびにエラー発生時の確実な資源解放メカニズム（<a class="wiki-source-link" href="../../../../source/src/include/storage/ipc.h.html#L47" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/ipc.h.html&quot;}, '*');"><code>PG_ENSURE_ERROR_CLEANUP</code></a>）を定義するヘッダーファイルです。ファイル名とは裏腹に、現在は汎用的なIPC機能ではなくプロセス・終了管理を主目的としています。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/storage</code> サブシステムに属し、バックエンドやポストマスターが安全に終了またはエラー脱出するための共通インターフェースを提供します。実体や実装コードはペアファイルである <a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/ipc.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/storage/ipc/ipc.c.html&quot;}, '*');"><code>src/backend/storage/ipc/ipc.c</code></a> に記述されています。</p>
+<h2>責務</h2>
+<ul>
+<li>プロセス終了時（<a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/ipc.c.html#L104" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__ipc_c__proc_exit.html&quot;}, '*');"><code>proc_exit</code></a>）および共有メモリ切断時（<a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/ipc.c.html#L228" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__ipc_c__shmem_exit.html&quot;}, '*');"><code>shmem_exit</code></a>）に実行されるコールバック関数の登録・管理APIの提供。</li>
+<li>ブロック単位のエラー（<code>ERROR</code> / <a class="wiki-source-link" href="../../../../source/src/include/utils/elog.h.html#L56" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/elog.h.html&quot;}, '*');"><code>FATAL</code></a>）発生時に一時的な状態変更の巻き戻しを保証するマクロの提供。</li>
+<li>共有メモリの初期化や起動フック（<a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/ipci.c.html#L31" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/storage/ipc/ipci.c.html&quot;}, '*');"><code>shmem_startup_hook</code></a>）に関する外部関数の宣言。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><code>pg_on_exit_callback</code>: 終了時コールバック関数の型定義。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/ipc.h.html#L22" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__ipc_h__shmem_startup_hook_type.html&quot;}, '*');"><code>shmem_startup_hook_type</code></a>: 共有メモリ起動時フックの型定義。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/ipc.h.html#L47" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/ipc.h.html&quot;}, '*');"><code>PG_ENSURE_ERROR_CLEANUP</code></a> / <a class="wiki-source-link" href="../../../../source/src/include/storage/ipc.h.html#L52" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/ipc.h.html&quot;}, '*');"><code>PG_END_ENSURE_ERROR_CLEANUP</code></a>: エラー脱出時にクリーンアップ関数を確実に実行するための例外処理ラッパーマクロ。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/ipc.c.html#L104" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__ipc_c__proc_exit.html&quot;}, '*');"><code>proc_exit</code></a> / <a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/ipc.c.html#L228" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__ipc_c__shmem_exit.html&quot;}, '*');"><code>shmem_exit</code></a>: プロセスおよび共有メモリコンテキストの終了処理関数。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>1. クライアントコードが <a class="wiki-source-link" href="../../../../source/src/include/storage/ipc.h.html#L47" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/ipc.h.html&quot;}, '*');"><code>PG_ENSURE_ERROR_CLEANUP</code></a> を呼び出すと、内部で <code>before_shmem_exit()</code> が実行されてクリーンアップ関数が登録され、<code>PG_TRY()</code> が開始されます。 2. ブロック内でエラーが発生した場合、<code>PG_CATCH()</code> ブロックへ遷移します。 3. キャッチブロック内で重複実行を防ぐために登録をキャンセルした上で <code>cleanup_function</code> を呼び出し、<code>PG_RE_THROW()</code> でエラーを上位へ伝播させます。 4. 正常終了時は <a class="wiki-source-link" href="../../../../source/src/include/storage/ipc.h.html#L52" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/ipc.h.html&quot;}, '*');"><code>PG_END_ENSURE_ERROR_CLEANUP</code></a> により登録がキャンセルされ、クリーンアップはスキップされます。</p>
+<h2>直接依存</h2>
+<ul>
+<li>ソースファイル内での直接的な <code>#include</code> ディレクティブはありません（依存型として <code>Datum</code> 等を使用）。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/ipc.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/storage/ipc/ipc.c.html&quot;}, '*');"><code>src/backend/storage/ipc/ipc.c</code></a>: 本ヘッダーで宣言されている終了処理やコールバック管理の実体。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/ipci.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/storage/ipc/ipci.c.html&quot;}, '*');"><code>src/backend/storage/ipc/ipci.c</code></a>: 共有メモリやセマフォの初期化に関する実装。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>マクロ引数（<code>cleanup_function</code> や <code>arg</code>）は複数回評価されるため、副作用を持つ式を渡さないよう注意してください。</li>
+<li>ファイル名の <a class="wiki-source-link" href="../../../../source/src/include/storage/ipc.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/ipc.h.html&quot;}, '*');"><code>ipc.h</code></a> は歴史的な経緯によるものであり、現在の主な関心事はプロセスおよび共有メモリの終了ライフサイクル管理です。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__storage__ipc_h__Datum.html" target="wiki-view"><code>Datum</code></a></li>
+<li><a href="../../../symbols/src__include__storage__ipc_h__shmem_startup_hook_type.html" target="wiki-view"><code>shmem_startup_hook_type</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

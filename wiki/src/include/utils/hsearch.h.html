@@ -1,0 +1,68 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/utils/hsearch.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/utils/hsearch.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/hsearch.h.html&quot;}, '*');">src/include/utils/hsearch.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLの動的ハッシュテーブル（<a class="wiki-source-link" href="../../../../source/src/backend/utils/hash/dynahash.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/hash/dynahash.c.html&quot;}, '*');"><code>dynahash.c</code></a>）の公開インターフェースを定義するヘッダーファイルです。メモリ効率や検索性能に優れた、拡張可能なハッシュテーブル機構をサブシステムへ提供します。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/utils</code> モジュール群に属し、PostgreSQL内部でキー・バリュー形式のルックアップ、キャッシュ管理、およびワークスペース管理を行うための共通ハッシュテーブル基盤として機能します。</p>
+<h2>責務</h2>
+<ul>
+<li>動的ハッシュテーブルの作成、破棄、検索、削除操作のための型およびフラグの定義。</li>
+<li>カスタムのハッシュ関数、比較関数、キーコピー関数、メモリアロケータの抽象化。</li>
+<li>共有メモリ上のハッシュテーブルやパーティション分割されたハッシュテーブルを制御するためのパラメータ構造体の提供。</li>
+<li>ハッシュテーブルの順次スキャン（シーケンシャルスキャン）の状態管理。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<h3>基本型と領域管理</h3>
+<ul>
+<li><code>Size</code>: メモリサイズやバイト数を表す符号なし整数型のエイリアス。</li>
+</ul>
+<h3>ハッシュテーブルエントリと内部構造</h3>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/hsearch.h.html#L50" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__hsearch_h__HASHELEMENT.html&quot;}, '*');"><code>HASHELEMENT</code></a>: バケットチェーン内の各エントリのプライベート部。次のエントリへのポインタ（<code>link</code>）と、キャッシュされたハッシュ値（<code>hashvalue</code>）を保持します。呼び出し側のデータ領域はこの構造体の直後に <a class="wiki-source-link" href="../../../../source/src/include/c.h.html#L902" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>MAXALIGN</code></a> 境界で続きます。</li>
+<li><code>HASHHDR</code>: ハッシュテーブルのヘッダー構造体（不透明型）。詳細は <a class="wiki-source-link" href="../../../../source/src/backend/utils/hash/dynahash.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/hash/dynahash.c.html&quot;}, '*');"><code>dynahash.c</code></a> で管理されます。</li>
+<li><code>HTAB</code>: ハッシュテーブルのコントロール構造体（不透明型）。詳細は <a class="wiki-source-link" href="../../../../source/src/backend/utils/hash/dynahash.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/hash/dynahash.c.html&quot;}, '*');"><code>dynahash.c</code></a> で管理されます。</li>
+</ul>
+<h3>作成パラメータと制御フラグ</h3>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/hsearch.h.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__hsearch_h__HASHCTL.html&quot;}, '*');"><code>HASHCTL</code></a>: <a class="wiki-source-link" href="../../../../source/src/backend/utils/hash/dynahash.c.html#L359" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__hash_create.html&quot;}, '*');"><code>hash_create</code></a> に渡すパラメータ構造体。パーティション数、キーサイズ、エントリサイズ、カスタム関数、メモりコンテキスト、共有メモリ上のヘッダー位置などを、対応するフラグに従って指定します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/hsearch.h.html#L106" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__hsearch_h__HASHACTION.html&quot;}, '*');"><code>HASHACTION</code></a>: <a class="wiki-source-link" href="../../../../source/src/backend/utils/hash/dynahash.c.html#L888" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__hash_search.html&quot;}, '*');"><code>hash_search</code></a> で実行するアクションを指定する列挙型（<code>HASH_FIND</code>, <code>HASH_ENTER</code>, <code>HASH_REMOVE</code>, <code>HASH_ENTER_NULL</code>）。</li>
+</ul>
+<h3>イテレーション</h3>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/hsearch.h.html#L115" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__hsearch_h__HASH_SEQ_STATUS.html&quot;}, '*');"><code>HASH_SEQ_STATUS</code></a>: ハッシュテーブルの順次スキャン状態を保持する構造体。現在のバケットインデックスとエントリポインタを追跡します。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li><strong>作成フェンス</strong>: 呼び出し元が <a class="wiki-source-link" href="../../../../source/src/include/utils/hsearch.h.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__hsearch_h__HASHCTL.html&quot;}, '*');"><code>HASHCTL</code></a> に必要なパラメータとフラグ（<a class="wiki-source-link" href="../../../../source/src/include/utils/hsearch.h.html#L90" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/hsearch.h.html&quot;}, '*');"><code>HASH_ELEM</code></a> など）を設定し、<a class="wiki-source-link" href="../../../../source/src/backend/utils/hash/dynahash.c.html#L359" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__hash_create.html&quot;}, '*');"><code>hash_create</code></a> を呼び出すことで <code>HTAB</code> が初期化されます。</li>
+<li><strong>検索・更新フロー</strong>: <a class="wiki-source-link" href="../../../../source/src/backend/utils/hash/dynahash.c.html#L888" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__hash_search.html&quot;}, '*');"><code>hash_search</code></a>（または <a class="wiki-source-link" href="../../../../source/src/backend/utils/hash/dynahash.c.html#L901" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__hash_search_with_hash_value.html&quot;}, '*');"><code>hash_search_with_hash_value</code></a>）に <code>HTAB</code> とキー、<a class="wiki-source-link" href="../../../../source/src/include/utils/hsearch.h.html#L106" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__hsearch_h__HASHACTION.html&quot;}, '*');"><code>HASHACTION</code></a> を渡すことで、エントリの検索、挿入、または削除が行われます。見つかったかどうかは <code>foundPtr</code> を通じて返されます。</li>
+<li><strong>スキャンフロー</strong>: <a class="wiki-source-link" href="../../../../source/src/backend/utils/hash/dynahash.c.html#L1316" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__hash_seq_init.html&quot;}, '*');"><code>hash_seq_init</code></a> で <a class="wiki-source-link" href="../../../../source/src/include/utils/hsearch.h.html#L115" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__hsearch_h__HASH_SEQ_STATUS.html&quot;}, '*');"><code>HASH_SEQ_STATUS</code></a> を初期化した後、<a class="wiki-source-link" href="../../../../source/src/backend/utils/hash/dynahash.c.html#L1351" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__hash_seq_search.html&quot;}, '*');"><code>hash_seq_search</code></a> を繰り返し呼び出すことで全エントリを走査し、最後に <a class="wiki-source-link" href="../../../../source/src/backend/utils/hash/dynahash.c.html#L1443" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__hash__dynahash_c__hash_seq_term.html&quot;}, '*');"><code>hash_seq_term</code></a> で終了処理を行います。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><strong>メモリ所有権</strong>: デフォルトのメモリアロケータを使用しない場合、カスタムのアロケータや <code>MemoryContext</code>（<a class="wiki-source-link" href="../../../../source/src/include/utils/hsearch.h.html#L97" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/hsearch.h.html&quot;}, '*');"><code>HASH_CONTEXT</code></a>）を通じたライフサイクル管理を行います。共有メモリ上のテーブル（<a class="wiki-source-link" href="../../../../source/src/include/utils/hsearch.h.html#L98" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/hsearch.h.html&quot;}, '*');"><code>HASH_SHARED_MEM</code></a>）では、ポインタの有効範囲に注意が必要です。</li>
+<li><strong>レイアウトの不変条件</strong>: <a class="wiki-source-link" href="../../../../source/src/include/utils/hsearch.h.html#L50" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__hsearch_h__HASHELEMENT.html&quot;}, '*');"><code>HASHELEMENT</code></a> の直後にユーザー定義のキーおよびデータが <a class="wiki-source-link" href="../../../../source/src/include/c.h.html#L902" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>MAXALIGN</code></a> 境界で配置されるため、キーはエントリデータの先頭にあることが期待されます。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__utils__hsearch_h__Size.html" target="wiki-view"><code>Size</code></a></li>
+<li><a href="../../../symbols/src__include__utils__hsearch_h__HASHELEMENT.html" target="wiki-view"><code>HASHELEMENT</code></a></li>
+<li><a href="../../../symbols/src__include__utils__hsearch_h__HASHHDR.html" target="wiki-view"><code>HASHHDR</code></a></li>
+<li><a href="../../../symbols/src__include__utils__hsearch_h__HTAB.html" target="wiki-view"><code>HTAB</code></a></li>
+<li><a href="../../../symbols/src__include__utils__hsearch_h__HASHCTL.html" target="wiki-view"><code>HASHCTL</code></a></li>
+<li><a href="../../../symbols/src__include__utils__hsearch_h__HASHACTION.html" target="wiki-view"><code>HASHACTION</code></a></li>
+<li><a href="../../../symbols/src__include__utils__hsearch_h__HASH_SEQ_STATUS.html" target="wiki-view"><code>HASH_SEQ_STATUS</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

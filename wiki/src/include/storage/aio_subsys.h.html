@@ -1,0 +1,44 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/storage/aio_subsys.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/storage/aio_subsys.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/aio_subsys.h.html&quot;}, '*');">src/include/storage/aio_subsys.h</a></h1>
+<h2>概要</h2>
+<p>非同期I/O（AIO）サブシステム全体との統合および初期化インターフェースを定義するヘッダーファイルです。直接AIOを発行しないコンポーネントが、AIOサブシステムと連携するための関数宣言を提供します。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/storage</code> ディレクトリに属し、AIO関連の型や内部実装を定義する <a class="wiki-source-link" href="../../../../source/src/include/storage/aio.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/aio.h.html&quot;}, '*');"><code>aio.h</code></a>、<a class="wiki-source-link" href="../../../../source/src/include/storage/aio_internal.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/aio_internal.h.html&quot;}, '*');"><code>aio_internal.h</code></a>、<a class="wiki-source-link" href="../../../../source/src/include/storage/aio_types.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/aio_types.h.html&quot;}, '*');"><code>aio_types.h</code></a> を補完します。実際のI/O処理を行わずにライフサイクル管理や初期化に関与する外部モジュール向けの窓口として機能します。</p>
+<h2>責務</h2>
+<ul>
+<li>バックエンドプロセス起動時におけるAIOの初期化関数の公開。</li>
+<li>トランザクション終了時（<a class="wiki-source-link" href="../../../../source/src/backend/storage/aio/aio.c.html#L1202" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_c__AtEOXact_Aio.html&quot;}, '*');"><code>AtEOXact_Aio</code></a>）やエラークリーンアップ時におけるAIO状態の管理。</li>
+<li>ワーカープロセスの有効性確認（<a class="wiki-source-link" href="../../../../source/src/backend/storage/aio/method_worker.c.html#L1027" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__pgaio_workers_enabled.html&quot;}, '*');"><code>pgaio_workers_enabled</code></a>）のインターフェース提供。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/storage/aio/aio_init.c.html#L237" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_init_c__pgaio_init_backend.html&quot;}, '*');"><code>pgaio_init_backend</code></a>: バックエンドプロセス単位でのAIOサブシステムの初期化を実行します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/storage/aio/aio.c.html#L1202" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__aio_c__AtEOXact_Aio.html&quot;}, '*');"><code>AtEOXact_Aio</code></a>: トランザクションのコミットまたはアボートに伴うAIOの後処理を行います。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/storage/aio/method_worker.c.html#L1027" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__aio__method_worker_c__pgaio_workers_enabled.html&quot;}, '*');"><code>pgaio_workers_enabled</code></a>: AIO用のバックエンドワーカーが有効かどうかを判定します。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>直接的な制御フローはこのヘッダーには含まれません。ポストマスターやトランザクション管理などの外部コンポーネントが本ファイルの関数を呼び出すことで、AIOサブシステムの初期化、エラー時クリーンアップ、トランザクション境界での状態整理が実行されます。</p>
+<h2>直接依存</h2>
+<p>このファイルには直接的な <code>#include</code> 依存関係はありません。</p>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/aio.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/aio.h.html&quot;}, '*');"><code>src/include/storage/aio.h</code></a>: AIO操作の主要な定義。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/aio_internal.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/aio_internal.h.html&quot;}, '*');"><code>src/include/storage/aio_internal.h</code></a>: AIOサブシステムの内部詳細。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/aio_types.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/aio_types.h.html&quot;}, '*');"><code>src/include/storage/aio_types.h</code></a>: AIOで使用されるデータ型。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<p>AIOを直接実行するコードではなく、ライフサイクルや初期化の制御を行うレイヤーに位置するため、サブシステム全体の起動シーケンスを追う際に参照してください。</p><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

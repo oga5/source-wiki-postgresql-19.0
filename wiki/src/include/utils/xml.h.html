@@ -1,0 +1,61 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/utils/xml.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/utils/xml.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/xml.h.html&quot;}, '*');">src/include/utils/xml.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLにおけるXMLデータ型サポートのための型定義、構造体、列挙型、および関数群の宣言を提供するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/utils/</code> ディレクトリに位置し、XML関連機能の公開インターフェースを定義します。実際の処理は対応するバックエンド実装ファイルである <a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/xml.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/adt/xml.c.html&quot;}, '*');"><code>src/backend/utils/adt/xml.c</code></a> に委譲されています。</p>
+<h2>責務</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/xml.h.html#L23" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__xml_h__xmltype.html&quot;}, '*');"><code>xmltype</code></a> データ型の表現と、Datumとポインタ間の変換マクロ（<a class="wiki-source-link" href="../../../../source/src/include/utils/xml.h.html#L62" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/xml.h.html&quot;}, '*');"><code>PG_GETARG_XML_P</code></a> 等）の提供。</li>
+<li>XML処理における設定（スタンドアロン宣言、バイナリエンコーディング、厳密性レベル）を表す列挙型の定義。</li>
+<li>XMLパーサおよびエラーハンドリング用のコンテキスト（<code>PgXmlErrorContext</code>）の隠蔽された前方宣言。</li>
+<li>SQL/XML関数（<a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/xml.c.html#L574" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__xml_c__xmlconcat.html&quot;}, '*');"><code>xmlconcat</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/xml.c.html#L894" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__xml_c__xmlelement.html&quot;}, '*');"><code>xmlelement</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/xml.c.html#L1032" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__xml_c__xmlparse.html&quot;}, '*');"><code>xmlparse</code></a> 等）およびSQLとXML間のマッピング関数の外部インターフェース定義。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/xml.h.html#L23" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__xml_h__xmltype.html&quot;}, '*');"><code>xmltype</code></a>: 可変長データ型 (<a class="wiki-source-link" href="../../../../source/src/include/c.h.html#L781" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__c_h__varlena.html&quot;}, '*');"><code>varlena</code></a>) として表現されるXML型の定義。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/xml.h.html#L25" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__xml_h__XmlStandaloneType.html&quot;}, '*');"><code>XmlStandaloneType</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/utils/xml.h.html#L33" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__xml_h__XmlBinaryType.html&quot;}, '*');"><code>XmlBinaryType</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/utils/xml.h.html#L39" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__xml_h__PgXmlStrictness.html&quot;}, '*');"><code>PgXmlStrictness</code></a>: XML生成・パース時のオプションやエラー厳密性を制御する列挙型。</li>
+<li><code>PgXmlErrorContext</code>: XML操作時のエラーコンテキスト構造体（不透明ポインタ）。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/xml.h.html#L50" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__xml_h__DatumGetXmlP.html&quot;}, '*');"><code>DatumGetXmlP</code></a> / <a class="wiki-source-link" href="../../../../source/src/include/utils/xml.h.html#L56" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__xml_h__XmlPGetDatum.html&quot;}, '*');"><code>XmlPGetDatum</code></a>: Datumと <code>xmltype *</code> の相互変換を行うインライン関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/xml.c.html#L222" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/adt/xml.c.html&quot;}, '*');"><code>XmlTableRoutine</code></a>: テーブル関数としてのXML処理ルーチンへの公開参照。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li>クエリ実行エンジンや関数から渡された <code>Datum</code> は、<a class="wiki-source-link" href="../../../../source/src/include/utils/xml.h.html#L50" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__xml_h__DatumGetXmlP.html&quot;}, '*');"><code>DatumGetXmlP</code></a> マクロによってデトーストされた <code>xmltype *</code> に変換されます。</li>
+<li>XML操作関数（<a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/xml.c.html#L1032" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__xml_c__xmlparse.html&quot;}, '*');"><code>xmlparse</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/xml.c.html#L894" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__xml_c__xmlelement.html&quot;}, '*');"><code>xmlelement</code></a> 等）は、これらの公開された型と関数シグネチャを介してバックエンドの <a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/xml.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/adt/xml.c.html&quot;}, '*');"><code>xml.c</code></a> の実装に制御を渡します。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>executor/tablefunc.h</code></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/fmgr.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/fmgr.h.html&quot;}, '*');"><code>fmgr.h</code></a></li>
+<li><code>nodes/execnodes.h</code></li>
+<li><code>nodes/primnodes.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/xml.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/adt/xml.c.html&quot;}, '*');"><code>src/backend/utils/adt/xml.c</code></a>: 本ヘッダーで宣言されている関数の実装および libxml2 との統合コード。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__utils__xml_h__xmltype.html" target="wiki-view"><code>xmltype</code></a></li>
+<li><a href="../../../symbols/src__include__utils__xml_h__XmlStandaloneType.html" target="wiki-view"><code>XmlStandaloneType</code></a></li>
+<li><a href="../../../symbols/src__include__utils__xml_h__XmlBinaryType.html" target="wiki-view"><code>XmlBinaryType</code></a></li>
+<li><a href="../../../symbols/src__include__utils__xml_h__PgXmlStrictness.html" target="wiki-view"><code>PgXmlStrictness</code></a></li>
+<li><a href="../../../symbols/src__include__utils__xml_h__PgXmlErrorContext.html" target="wiki-view"><code>PgXmlErrorContext</code></a></li>
+<li><a href="../../../symbols/src__include__utils__xml_h__DatumGetXmlP.html" target="wiki-view"><code>DatumGetXmlP</code></a></li>
+<li><a href="../../../symbols/src__include__utils__xml_h__XmlPGetDatum.html" target="wiki-view"><code>XmlPGetDatum</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/parser/parse_coerce.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/parser/parse_coerce.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/parser/parse_coerce.h.html&quot;}, '*');">src/include/parser/parse_coerce.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLパーサモジュールの一部として、SQL式の型強制（Coercion）・型変換・多態性の検証に必要なデータ型、列挙型、および関数プロトタイプを定義するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/parser/parse_node.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/parser/parse_node.h.html&quot;}, '*');"><code>src/include/parser/parse_node.h</code></a> に依存し、パーサ内部でデータ型間の互換性評価や変換を行うインターフェースを提供します。</li>
+<li>実装本体である <a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_coerce.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/parser/parse_coerce.c.html&quot;}, '*');"><code>src/backend/parser/parse_coerce.c</code></a> とペアをなし、型変換パスの決定や共通型の選択機能の公開ヘッダーとして機能します。</li>
+</ul>
+<h2>責務</h2>
+<ul>
+<li>型カテゴリ（<a class="wiki-source-link" href="../../../../source/src/include/parser/parse_coerce.h.html#L21" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__parser__parse_coerce_h__TYPCATEGORY.html&quot;}, '*');"><code>TYPCATEGORY</code></a>）および変換パスの種類（<a class="wiki-source-link" href="../../../../source/src/include/parser/parse_coerce.h.html#L24" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__parser__parse_coerce_h__CoercionPathType.html&quot;}, '*');"><code>CoercionPathType</code></a>）の定義。</li>
+<li>式を指定されたターゲット型やドメイン、共通型へ変換するための公開関数の宣言。</li>
+<li>多態性（Polymorphic）シグネチャの検証およびジェネリック型の整合性チェック関数の提供。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/parser/parse_coerce.h.html#L21" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__parser__parse_coerce_h__TYPCATEGORY.html&quot;}, '*');"><code>TYPCATEGORY</code></a>: 型のカテゴリ（文字や数値など）を識別するための文字型エイリアス。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/parser/parse_coerce.h.html#L24" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__parser__parse_coerce_h__CoercionPathType.html&quot;}, '*');"><code>CoercionPathType</code></a>: 型変換の経路を表す列挙型（<code>COERCION_PATH_NONE</code>, <code>COERCION_PATH_FUNC</code>, <code>COERCION_PATH_RELABELTYPE</code>, <code>COERCION_PATH_ARRAYCOERCE</code>, <code>COERCION_PATH_COERCEVIAIO</code>）。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_coerce.c.html#L78" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__coerce_to_target_type.html&quot;}, '*');"><code>coerce_to_target_type</code></a>: 任意の式を指定したターゲット型・typmodへ変換する汎用エントリポイント。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_coerce.c.html#L3160" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__find_coercion_pathway.html&quot;}, '*');"><code>find_coercion_pathway</code></a>: ソース型からターゲット型への最適な変換経路と関数を探索する関数。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li>ヘッダーファイルのため直接的な制御フローは持ちませんが、パーサがクエリ解析時に <a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_coerce.c.html#L78" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__coerce_to_target_type.html&quot;}, '*');"><code>coerce_to_target_type</code></a> や <a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_coerce.c.html#L157" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_coerce_c__coerce_type.html&quot;}, '*');"><code>coerce_type</code></a> を呼び出すことで、入力式ノードを受け取り、必要に応じて <a class="wiki-source-link" href="../../../../source/src/include/parser/parse_coerce.h.html#L24" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__parser__parse_coerce_h__CoercionPathType.html&quot;}, '*');"><code>CoercionPathType</code></a> に従って変換ノードを付加・ラップした新しい式ノードツリーを返します。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>parser/parse_node.h</code>: パーサの基本ノード構造および <code>ParseState</code> の定義を利用するためにインクルードしています。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_coerce.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/parser/parse_coerce.c.html&quot;}, '*');"><code>src/backend/parser/parse_coerce.c</code></a>: 本ヘッダーで宣言されている関数の実装が含まれるペアファイル。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/parser/parse_type.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/parser/parse_type.h.html&quot;}, '*');"><code>src/include/parser/parse_type.h</code></a>: 型情報やルックアップに関する関連機能を提供。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>型変換の具体的なアルゴリズムや関数ルックアップの詳細は <a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_coerce.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/parser/parse_coerce.c.html&quot;}, '*');"><code>parse_coerce.c</code></a> を参照してください。新しい型変換ルールや関数を追加する際はこのヘッダーの列挙型やプロトタイプを更新する必要があります。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__parser__parse_coerce_h__TYPCATEGORY.html" target="wiki-view"><code>TYPCATEGORY</code></a></li>
+<li><a href="../../../symbols/src__include__parser__parse_coerce_h__CoercionPathType.html" target="wiki-view"><code>CoercionPathType</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

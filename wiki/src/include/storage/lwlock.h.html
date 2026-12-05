@@ -1,0 +1,61 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/storage/lwlock.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/storage/lwlock.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/lwlock.h.html&quot;}, '*');">src/include/storage/lwlock.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLの軽量ロック（Lightweight Lock: <a class="wiki-source-link" href="../../../../source/src/include/storage/lwlock.h.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__lwlock_h__LWLock.html&quot;}, '*');">LWLock</a>）マネージャーの公開インターフェースを定義するヘッダーファイルです。共有メモリ上のデータ構造への排他・共有アクセスを効率的に制御するためのデータ構造、ロックモード、および関数群を宣言します。フロントエンドコードからのインクルードは禁止されています。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/storage</code> サブシステムにおいて、バッファ管理やロックマネージャーなどの共有リソースを保護する基礎的な同期プリミティブを提供します。実体やアルゴリズムの大部分は対となる <a class="wiki-source-link" href="../../../../source/src/backend/storage/lmgr/lwlock.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/storage/lmgr/lwlock.c.html&quot;}, '*');"><code>src/backend/storage/lmgr/lwlock.c</code></a> に実装されており、このヘッダーはその公開契約を定めます。</p>
+<h2>責務</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/lwlock.h.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__lwlock_h__LWLock.html&quot;}, '*');"><code>LWLock</code></a> 構造体およびキャッシュラインパディング済みである <a class="wiki-source-link" href="../../../../source/src/include/storage/lwlock.h.html#L68" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__lwlock_h__LWLockPadded.html&quot;}, '*');"><code>LWLockPadded</code></a> 共用体の定義。</li>
+<li>排他モード、共有モード、変数待機モード (<a class="wiki-source-link" href="../../../../source/src/include/storage/lwlock.h.html#L102" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__lwlock_h__LWLockMode.html&quot;}, '*');"><code>LWLockMode</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/storage/lwlock.h.html#L28" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__lwlock_h__LWLockWaitState.html&quot;}, '*');"><code>LWLockWaitState</code></a>) の列挙型定義。</li>
+<li>固定割り当ての軽量ロック（バッファパーティション、ロックマネージャー等）のオフセットおよび数に関するマクロ定数の提供。</li>
+<li>ロックの取得・解放・変数更新・トランシェ管理を行うバックエンド向け外部関数の宣言。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><code>enum LWLockWaitState</code>: バックエンドの待機状態（未待機、待機中、シグナル待ち保留中）を表します。</li>
+<li><code>struct LWLock</code>: トランシェID、アトミックな状態変数、待機プロセスのリストを保持するロックの本体です。</li>
+<li><code>typedef LWLockPadded</code>: キャッシュラインの競合を軽減するため、<a class="wiki-source-link" href="../../../../source/src/include/storage/lwlock.h.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__lwlock_h__LWLock.html&quot;}, '*');"><code>LWLock</code></a> をキャッシュラインサイズ（<a class="wiki-source-link" href="../../../../source/src/include/pg_config_manual.h.html#L217" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pg_config_manual.h.html&quot;}, '*');"><code>PG_CACHE_LINE_SIZE</code></a>）にパディングした共用体です。</li>
+<li><code>enum LWLockMode</code>: ロックの取得モード（排他、共有、解放待ち）を定義します。</li>
+<li><code>typedef LWLockId</code>: サードパーティコードとの互換性のために維持されている <code>LWLock *</code> のエイリアスです。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>制御フローやデータ処理の本体は実装ファイル (<a class="wiki-source-link" href="../../../../source/src/backend/storage/lmgr/lwlock.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/storage/lmgr/lwlock.c.html&quot;}, '*');"><code>lwlock.c</code></a>) に存在するため、本ヘッダーファイル内での直接的な制御フローはありません。ここでは、呼び出し元コードが <a class="wiki-source-link" href="../../../../source/src/include/storage/lwlock.h.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__lwlock_h__LWLock.html&quot;}, '*');"><code>LWLock</code></a> ポインタと <a class="wiki-source-link" href="../../../../source/src/include/storage/lwlock.h.html#L102" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__lwlock_h__LWLockMode.html&quot;}, '*');"><code>LWLockMode</code></a> を使って各種API（<a class="wiki-source-link" href="../../../../source/src/backend/storage/lmgr/lwlock.c.html#L1149" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockAcquire.html&quot;}, '*');"><code>LWLockAcquire</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/storage/lmgr/lwlock.c.html#L1766" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__lmgr__lwlock_c__LWLockRelease.html&quot;}, '*');"><code>LWLockRelease</code></a> 等）を呼び出し、アトミック変数操作や待機キューイングへ処理を委譲するための型と関数シグネチャを提供しています。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>port/atomics.h</code>: アトミック操作のサポート</li>
+<li><code>storage/lwlocknames.h</code>: <a class="wiki-source-link" href="../../../../source/src/include/storage/lwlock.h.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__lwlock_h__LWLock.html&quot;}, '*');">LWLock</a> の名前や識別子の定義</li>
+<li><code>storage/proclist_types.h</code>: プロセスリストの型定義</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/storage/lmgr/lwlock.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/storage/lmgr/lwlock.c.html&quot;}, '*');"><code>src/backend/storage/lmgr/lwlock.c</code></a>: <a class="wiki-source-link" href="../../../../source/src/include/storage/lwlock.h.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__lwlock_h__LWLock.html&quot;}, '*');">LWLock</a> のアルゴリズムと実体を実装するペアファイル</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/lwlocklist.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/lwlocklist.h.html&quot;}, '*');"><code>src/include/storage/lwlocklist.h</code></a>: 組み込みトランシェのリスト定義</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>外部コードやモジュール外のコードは、<a class="wiki-source-link" href="../../../../source/src/include/storage/lwlock.h.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__lwlock_h__LWLock.html&quot;}, '*');"><code>LWLock</code></a> 構造体の内部フィールドを直接操作してはなりません。代わりに提供されるAPI関数を使用してください。</li>
+<li>キャッシュライン境界を意識した <a class="wiki-source-link" href="../../../../source/src/include/storage/lwlock.h.html#L68" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__lwlock_h__LWLockPadded.html&quot;}, '*');"><code>LWLockPadded</code></a> のアライメントにより、マルチコア環境でのキャッシュ競合を最小限に抑える設計になっています。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__storage__lwlock_h__LWLockWaitState.html" target="wiki-view"><code>LWLockWaitState</code></a></li>
+<li><a href="../../../symbols/src__include__storage__lwlock_h__LWLock.html" target="wiki-view"><code>LWLock</code></a></li>
+<li><a href="../../../symbols/src__include__storage__lwlock_h__LWLockPadded.html" target="wiki-view"><code>LWLockPadded</code></a></li>
+<li><a href="../../../symbols/src__include__storage__lwlock_h__LWLockMode.html" target="wiki-view"><code>LWLockMode</code></a></li>
+<li><a href="../../../symbols/src__include__storage__lwlock_h__LWLockId.html" target="wiki-view"><code>LWLockId</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

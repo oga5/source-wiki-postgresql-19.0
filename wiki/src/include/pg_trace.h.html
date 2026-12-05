@@ -1,0 +1,35 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/pg_trace.h.md</title><script src="../../../theme.js"></script><link rel="stylesheet" href="../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../source/src/include/pg_trace.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pg_trace.h.html&quot;}, '*');">src/include/pg_trace.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLのトレーシングフレームワークに関する定義を提供するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include</code> ディレクトリに属し、PostgreSQL内部のプローブおよびトレーシング機能を利用するための基底ヘッダーとして機能します。</p>
+<h2>責務</h2>
+<ul>
+<li>トレーシング機能に必要な外部ヘッダー（<code>utils/probes.h</code>）のインクルードを集約する。</li>
+<li><a class="wiki-source-link" href="../../../source/src/include/pg_trace.h.html#L13" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pg_trace.h.html&quot;}, '*');"><code>PG_TRACE_H</code></a> マクロによる多重インクルード防止ガードを提供する。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>本ファイルは定義とインクルードのみを提供するため、このファイル単体での制御フローやデータフローはありません。実際のトレーシング処理はインクルードされる <code>utils/probes.h</code> およびDTrace等のプローブ機構に依存します。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>utils/probes.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><code>src/include</code> 内の各種コアヘッダー（システムの基本機能や統計情報など、トレーシングが適用される周辺モジュール）</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

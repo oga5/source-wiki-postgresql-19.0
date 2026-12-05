@@ -1,0 +1,45 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/jit/llvmjit_backport.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit_backport.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/jit/llvmjit_backport.h.html&quot;}, '*');">src/include/jit/llvmjit_backport.h</a></h1>
+<h2>概要</h2>
+<p>バックポートされたLLVMコードやPostgreSQLコードからインクルードされ、条件付きコンパイルを制御するためのヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/jit</code> モジュールを構成する5つのヘッダーの一つであり、LLVMのバージョンやターゲットアーキテクチャに応じたワークアラウンドの有効化を判定します。</p>
+<h2>責務</h2>
+<ul>
+<li>LLVMのバージョンとターゲットアーキテクチャ（AArch64等）の組み合わせに基づくコンパイル時フラグの定義。</li>
+<li><code>llvm::backport::SectionMemoryManager</code> などのパッチ済み代替クラス使用有無の制御。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit_backport.h.html#L6" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/jit/llvmjit_backport.h.html&quot;}, '*');"><code>LLVMJIT_BACKPORT_H</code></a>: ヘッダーの二重インクルードを防ぐためのインクルードガードマクロ。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit_backport.h.html#L19" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/jit/llvmjit_backport.h.html&quot;}, '*');"><code>USE_LLVM_BACKPORT_SECTION_MEMORY_MANAGER</code></a>: AArch64かつLLVMバージョンが22未満の場合に定義される条件付きコンパイル用マクロ。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>実行時の処理やデータフローは持ちません。プリプロセッサーの条件分岐（<code>#if defined(__aarch64__) &amp;&amp; LLVM_VERSION_MAJOR &lt; 22</code>）のみを実行し、条件に合致する場合に <a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit_backport.h.html#L19" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/jit/llvmjit_backport.h.html&quot;}, '*');"><code>USE_LLVM_BACKPORT_SECTION_MEMORY_MANAGER</code></a> を定義します。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>llvm/Config/llvm-config.h</code>: LLVMのバージョン情報を取得するためにインクルードされます。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/jit/SectionMemoryManager.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/jit/SectionMemoryManager.h.html&quot;}, '*');"><code>src/include/jit/SectionMemoryManager.h</code></a>: このヘッダーで定義されるマクロによって有効化されるパッチ済みメモリマネージャーのクラス宣言を含みます。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/jit/llvm/SectionMemoryManager.cpp.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/jit/llvm/SectionMemoryManager.cpp.html&quot;}, '*');"><code>src/backend/jit/llvm/SectionMemoryManager.cpp</code></a>: <code>llvm::backport::SectionMemoryManager</code> の実体が実装されているソースファイルです。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>本ファイルは非常に小規模ですが、ARM64環境におけるLLVM RuntimeDyldのメモリ配置クラッシュを防ぐ重要な互換性制御を担っています。コードを読み進める前に、対象とするLLVMのバージョンを確認してください。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

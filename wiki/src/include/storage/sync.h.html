@@ -1,0 +1,58 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/storage/sync.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/storage/sync.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/sync.h.html&quot;}, '*');">src/include/storage/sync.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLのストレージサブシステムにおけるファイル同期管理（<a class="wiki-source-link" href="../../../../source/src/include/port/win32_port.h.html#L83" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/port/win32_port.h.html&quot;}, '*');">fsync</a>やファイル削除の遅延実行）の公開インターフェースを定義するヘッダーファイルです。チェックポイント処理などに伴うファイル操作の重複排除やスケジューリングを制御します。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/storage</code> モジュールの一部として、<a class="wiki-source-link" href="../../../../source/src/backend/storage/sync/sync.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/storage/sync/sync.c.html&quot;}, '*');"><code>src/backend/storage/sync/sync.c</code></a> とペアをなし、リレーションやトランザクションログ（CLOG、マルチアクト等）の永続化要求を管理するデータ構造と関数群の契約を提供します。</p>
+<h2>責務</h2>
+<ul>
+<li>ファイル同期要求の種類（<a class="wiki-source-link" href="../../../../source/src/include/storage/sync.h.html#L23" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__sync_h__SyncRequestType.html&quot;}, '*');"><code>SyncRequestType</code></a>）の定義。</li>
+<li>ハンドラーの種類（<a class="wiki-source-link" href="../../../../source/src/include/storage/sync.h.html#L35" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__sync_h__SyncRequestHandler.html&quot;}, '*');"><code>SyncRequestHandler</code></a>）とファイル識別子（<a class="wiki-source-link" href="../../../../source/src/include/storage/sync.h.html#L50" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__sync_h__FileTag.html&quot;}, '*');"><code>FileTag</code></a>）の構造体定義。</li>
+<li>チェックポイント前後の同期処理および同期リクエスト登録のための関数プロトタイプの公開。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/sync.h.html#L23" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__sync_h__SyncRequestType.html&quot;}, '*');"><code>SyncRequestType</code></a>: 同期、削除、破棄、フィルタリングといった要求種別を定義する列挙型。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/sync.h.html#L35" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__sync_h__SyncRequestHandler.html&quot;}, '*');"><code>SyncRequestHandler</code></a>: 同期処理をディスパッチするためのハンドラー種別（<code>SYNC_HANDLER_MD</code>, <code>SYNC_HANDLER_CLOG</code> など）を定義する列挙型。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/sync.h.html#L50" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__sync_h__FileTag.html&quot;}, '*');"><code>FileTag</code></a>: ハンドラーやフォーク番号、リレーションファイルロケーター、セグメント番号を含み、対象ファイルを一意に識別する構造体。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/storage/sync/sync.c.html#L580" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__sync__sync_c__RegisterSyncRequest.html&quot;}, '*');"><code>RegisterSyncRequest</code></a>: 外部からファイル同期や削除の要求を安全に登録するための公開関数。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li>通常のバックエンドプロセスや補助プロセスは <a class="wiki-source-link" href="../../../../source/src/backend/storage/sync/sync.c.html#L580" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__sync__sync_c__RegisterSyncRequest.html&quot;}, '*');"><code>RegisterSyncRequest</code></a> または <a class="wiki-source-link" href="../../../../source/src/backend/storage/sync/sync.c.html#L487" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__sync__sync_c__RememberSyncRequest.html&quot;}, '*');"><code>RememberSyncRequest</code></a> を介して <a class="wiki-source-link" href="../../../../source/src/include/storage/sync.h.html#L50" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__sync_h__FileTag.html&quot;}, '*');"><code>FileTag</code></a> と共に同期要求を発行します。</li>
+<li>チェックポイント処理時に <a class="wiki-source-link" href="../../../../source/src/backend/storage/sync/sync.c.html#L177" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__sync__sync_c__SyncPreCheckpoint.html&quot;}, '*');"><code>SyncPreCheckpoint</code></a>、<a class="wiki-source-link" href="../../../../source/src/backend/storage/sync/sync.c.html#L286" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__sync__sync_c__ProcessSyncRequests.html&quot;}, '*');"><code>ProcessSyncRequests</code></a>、<a class="wiki-source-link" href="../../../../source/src/backend/storage/sync/sync.c.html#L202" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__sync__sync_c__SyncPostCheckpoint.html&quot;}, '*');"><code>SyncPostCheckpoint</code></a> が呼び出され、蓄積された保留中のリクエストが対応するハンドラー（<a class="wiki-source-link" href="../../../../source/src/backend/storage/sync/sync.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/storage/sync/sync.c.html&quot;}, '*');"><code>syncsw</code></a> テーブル経由）によって順次処理されます。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>storage/relfilelocator.h</code>: リレーションの物理ロケーションを特定するための <code>RelFileLocator</code> 型の定義に依存しています。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/storage/sync/sync.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/storage/sync/sync.c.html&quot;}, '*');"><code>src/backend/storage/sync/sync.c</code></a>: ペアとなる実装ファイル。ハッシュテーブルによる保留操作の管理やディスパッチ用関数テーブル <a class="wiki-source-link" href="../../../../source/src/backend/storage/sync/sync.c.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/storage/sync/sync.c.html&quot;}, '*');"><code>syncsw</code></a> を保持します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/relfilelocator.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/relfilelocator.h.html&quot;}, '*');"><code>src/include/storage/relfilelocator.h</code></a>: ストレージ層でのファイル識別子関連の定義。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/sync.h.html#L50" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__sync_h__FileTag.html&quot;}, '*');"><code>FileTag</code></a> の内部構造は汎用的に設計されていますが、現在のところ主に <a class="wiki-source-link" href="../../../../source/src/backend/storage/smgr/md.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/smgr/md.c.html&quot;}, '*');"><code>md.c</code></a>（磁気ディスクストレージ）やトランザクションログの要件に合わせて利用されています。</li>
+<li>一時リレーショングや一時ファイルの同期は対象外となっています。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__storage__sync_h__SyncRequestType.html" target="wiki-view"><code>SyncRequestType</code></a></li>
+<li><a href="../../../symbols/src__include__storage__sync_h__SyncRequestHandler.html" target="wiki-view"><code>SyncRequestHandler</code></a></li>
+<li><a href="../../../symbols/src__include__storage__sync_h__FileTag.html" target="wiki-view"><code>FileTag</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -48,6 +48,15 @@
 <p>3. <strong>終了 (<code>ExecutorFinish</code> &amp; <code>ExecutorEnd</code>)</strong>:</p>
 <li><code>ExecutorFinish</code> で保留中のトリガーを発火。</li>
 <li><code>ExecutorEnd</code> で <code>ExecEndPlan</code> を呼び出し、ファイル記述子やバッファピンを開放し、最後に <code>FreeExecutorState</code> でメモリを回収。</li>
+</ul></li><li><a href="wiki/src/backend/executor/execProcnode.c.html" target="wiki-view">File: src/backend/executor/execProcnode.c</a><span>制御フローとデータフロー</span><p>1. <strong>初期化フェーズ</strong>:</p>
+<ul>
+<li><code>ExecutorStart</code> から呼ばれた <code>InitPlan</code> が、プランの根に対して <code>ExecInitNode(Plan *, EState *, int)</code> を呼び出します。</li>
+<li>ノード種別に応じた <code>ExecInit&lt;NodeName&gt;</code> が呼ばれ、再帰的に子プランの初期化が行われて <code>PlanState</code> ツリーが形成されます。</li>
+<p>2. <strong>実行フェーズ</strong>:</p>
+<li><code>ExecutorRun</code> から <code>ExecProcNode</code>（初回は <code>ExecProcNodeFirst</code>）が呼ばれ、スタック深度チェックとインストルメンテーションのセットアップを経て、各ノードの実装関数へとディスパッチされます。</li>
+<li>非タプル返却ノードは <code>MultiExecProcNode</code> を通じてハッシュ構築等を行います。</li>
+<p>3. <strong>終了・シャットダウンフェーズ</strong>:</p>
+<li>実行終了時は <code>ExecShutdownNode</code> が非同期リソースを安全に回収し、最終的に <code>ExecEndNode</code> が再帰的に各ノードの終了関数を呼び出してメモリやハンドルを解放します。</li>
 </ul></li><li><a href="wiki/src/backend/executor/nodeHash.c.html" target="wiki-view">File: src/backend/executor/nodeHash.c</a><span>制御フローとデータフロー</span><p>1. <strong>初期化</strong>:</p>
 <ul>
 <li><code>ExecInitHash</code> が呼ばれ、<code>HashState</code> と式コンテキストが構築される。</li>
@@ -70,14 +79,25 @@
 <li><strong><code>HJ_NEED_NEW_BATCH</code></strong>: 現在のバッチが終了した場合、次のバッチに切り替え、インナー側のバッチファイルをハッシュテーブルに再ロードする。</li>
 <p>3. <strong>終了・再スキャン (<code>ExecEndHashJoin</code> / <code>ExecReScanHashJoin</code>)</strong>:</p>
 <li>単一バッチかつパラメータ変更がない場合はハッシュテーブルとマッチフラグをリセットして再利用。多バッチの場合やパラメータ変更時はハッシュテーブルを破棄して再構築する。</li>
-</ul></li><li><a href="wiki/src/backend/utils/adt/jsonfuncs.c.html" target="wiki-view">File: src/backend/utils/adt/jsonfuncs.c</a><span>制御フローとデータフロー</span><p>1. <strong>パースとセマンティックアクション</strong>: JSON 文字列に対する操作（<code>json_extract_path</code>, <code>json_each</code>, <code>json_populate_record</code> など）の大半は、共通の字句解析器（<code>JsonLexContext</code>）とコールバック群（<code>JsonSemAction</code>）を組み合わせ、コールバック関数（例: <code>get_object_field_start</code>, <code>hash_scalar</code> など）を介して状態（State）を更新するフローをとります。 2. <strong>JSONB との共通化</strong>: JSONB データに対する操作は、主に <code>JsonbIterator</code> と <code>JsonbIteratorNext</code> を用いた反復処理ベースで行われ、必要に応じて <code>JsonbValue</code> を介してデータを抽出・再構築します。 3. <strong>レコードポピュレート（<code>populate_record</code> / <code>populate_record_field</code>）</strong>:</p>
+</ul></li><li><a href="wiki/src/backend/jit/jit.c.html" target="wiki-view">File: src/backend/jit/jit.c</a><span>制御フローとデータフロー</span><p>1. エグゼキュータが式のコンパイル時に <code>jit_compile_expr(ExprState *state)</code> を呼び出します。 2. <code>jit_compile_expr</code> は、親ノードの存在や <code>es_jit_flags</code>（<code>PGJIT_PERFORM</code>, <code>PGJIT_EXPR</code>）を確認し、JITが許可されているか検証します。 3. 条件を満たす場合、<code>provider_init()</code> を呼び出してJITプロバイダのロード状態を確認・初期化します。 4. プロバイダが正常にロードされていれば、<code>provider.compile_expr(state)</code> を呼び出してコンパイルを委譲します。 5. エラー発生時はメインループから <code>jit_reset_after_error()</code> が呼ばれ、プロバイダ側のクリーンアップ状態をリセットします。</p></li><li><a href="wiki/src/backend/storage/aio/aio.c.html" target="wiki-view">File: src/backend/storage/aio/aio.c</a><span>制御フローとデータフロー</span><p>1. <strong>取得からステージングまで</strong>:</p>
 <ul>
-<li>ターゲットの型（<code>ColumnIOData</code>）に応じてキャッシュを構築・参照します。</li>
-<li>JSON 側からキーに合致する値（<code>JsValue</code>）を取得し、スカラーであれば型入力関数（<code>InputFunctionCallSafe</code>）、配列や複合型であれば再帰的なコンテキスト処理（<code>populate_array</code>, <code>populate_composite</code>）へディスパッチします。</li>
-<p>4. <strong>エラーハンドリングとソフトエラー</strong>: <code>escontext</code>（<code>ErrorSaveContext</code>）が渡された場合、ハードエラーを発生させる代わりにソフトエラー（<code>SOFT_ERROR_OCCURRED</code>）として記録し、部分的な失敗やバリデーション（<code>jsonb_populate_record_valid</code> など）を安全に処理します。</p>
-</ul></li><li><a href="wiki/src/include/access/attmap.h.html" target="wiki-view">File: src/include/access/attmap.h</a><span>制御フローとデータフロー</span><p>本ヘッダー自体は定義のみを提供するため制御フローを持ちませんが、ペアファイルである <code>attmap.c</code> および <code>tupconvert.c</code> などの呼び出し元において以下のフローで利用されます。 1. <code>make_attrmap</code> または各種 <code>build_attrmap_*</code> 関数により、入力および出力の <code>TupleDesc</code> をもとに <code>AttrMap</code> が構築される。 2. 生成されたマップを参照し、行データ（タプル）の各属性番号を変換・マッピングして処理が進められる。 3. 不要になったマップは <code>free_attrmap</code> を通じて破棄される。</p></li><li><a href="wiki/src/include/access/attnum.h.html" target="wiki-view">File: src/include/access/attnum.h</a><span>制御フローとデータフロー</span><p>本ファイルはコードの実体（関数）を持たず、マクロと型定義のみを提供します。 1. <strong>検証フロー</strong>: <code>AttributeNumberIsValid()</code> や <code>AttrNumberIsForUserDefinedAttr()</code> により、カタログ操作やタプル走査時に列番号の正当性を確認します。 2. <strong>変換フロー</strong>: <code>AttrNumberGetAttrOffset()</code> により、1基点のユーザー定義属性番号を内部配列用の 0 基点オフセットに変換します（内部で <code>AssertMacro</code> による範囲検証を含みます）。</p></li><li><a href="wiki/src/include/access/cmptype.h.html" target="wiki-view">File: src/include/access/cmptype.h</a><span>制御フローとデータフロー</span><p>本ファイルは型定義のみを提供するため、直接的な実行コードや制御フローは含みません。</p>
+<li>呼び出し元が <code>pgaio_io_acquire</code> または <code>pgaio_io_acquire_nb</code> で <code>PgAioHandle</code> を取得します。バックエンドごとの <code>idle_ios</code> リストからポップされ、状態が <code>PGAIO_HS_HANDED_OUT</code> に移行します。</li>
+<li>ユーザーがターゲットやパラメータを設定した後、<code>pgaio_io_stage</code> を呼び出すことで <code>PGAIO_HS_DEFINED</code> から <code>PGAIO_HS_STAGED</code> に遷移します。</li>
+<p>2. <strong>サブミットと実行</strong>:</p>
+<li>バッチモードが無効な場合、<code>pgaio_submit_staged</code> が即座に呼ばれ、設定された <code>IoMethodOps-&gt;submit</code> を通じてカーネルやワーカーへI/Oが依頼されます。この際、状態は <code>PGAIO_HS_SUBMITTED</code> となり、<code>in_flight_ios</code> リストに追加されます。</li>
+<p>3. <strong>完了と再利用</strong>:</p>
+<li>I/O完了時に <code>pgaio_io_process_completion</code> が呼ばれ、共有完了コールバックの実行後にコンディション変数がブロードキャストされます。</li>
+<li>オーナープロセスによる待機（<code>pgaio_io_wait</code> / <code>pgaio_wref_wait</code>）または再利用時の <code>pgaio_io_reclaim</code> にて、世代番号（<code>generation</code>）がインクリメントされ、ハンドルは <code>idle_ios</code> に返却されます。</li>
+</ul></li><li><a href="wiki/src/backend/storage/aio/aio_io.c.html" target="wiki-view">File: src/backend/storage/aio/aio_io.c</a><span>制御フローとデータフロー</span><p>1. <strong>I/Oの開始</strong>:</p>
 <ul>
-<li><strong>データフロー</strong>: クエリ解析や最適化の段階（例：<code>RowCompareExpr</code> の処理）で、特定の演算子OIDから対応する <code>CompareType</code> が導出され、インデックススキャンや式評価の動作を決定するために参照されます。</li>
+<li>呼び出し元が <code>pgaio_io_start_readv</code> または <code>pgaio_io_start_writev</code> を呼び出します。</li>
+<li><code>pgaio_io_before_start</code> が実行され、ハンドルの状態や割り込み禁止状態などの不変条件（Invariants）が検証されます。</li>
+<li>引数として渡された <code>fd</code>、<code>offset</code>、<code>iovcnt</code> が <code>ioh-&gt;op_data</code> に書き込まれます。</li>
+<li><code>pgaio_io_stage()</code> が呼び出され、操作が次の段階に進みます。</li>
+<p>2. <strong>同期実行フロー（<code>pgaio_io_perform_synchronously</code>）</strong>:</p>
+<li>共有メモリ上の <code>iovec</code> を <code>ioh-&gt;iovec_off</code> から取得します。</li>
+<li>クリティカルセクションを開始し、操作種別（<code>PGAIO_OP_READV</code> / <code>PGAIO_OP_WRITEV</code>）に応じて <code>pgstat_report_wait_start()</code> で待機イベントを記録しながら <code>pg_preadv</code> / <code>pg_pwritev</code> を実行します。</li>
+<li>システムコールの結果に基づき <code>ioh-&gt;result</code>（エラー時は <code>-errno</code>）を設定し、<code>pgaio_io_process_completion()</code> に渡して完了処理を行います。その後クリティカルセクションを終了します。</li>
 </ul></li></ol>
   </section>
 </main><script>

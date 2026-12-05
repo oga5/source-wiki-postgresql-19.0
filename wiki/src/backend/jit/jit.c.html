@@ -1,0 +1,65 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/jit/jit.c.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/backend/jit/jit.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/jit/jit.c.html&quot;}, '*');">src/backend/jit/jit.c</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLのプロバイダ非依存なJIT（Just-In-Time）コンパイル基盤を提供します。特定のJIT実装（LLVMなど）に依存せず、動的ライブラリのロード、プロバイダ関数への処理の転送、エラー処理、および計測データの集約を行います。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/backend/jit/</code> サブシステムの中心として動作し、ヘッダーファイル <a class="wiki-source-link" href="../../../../source/src/include/jit/jit.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/jit/jit.h.html&quot;}, '*');"><code>src/include/jit/jit.h</code></a> で定義されたインターフェースを実装します。エグゼキュータなどの他サブシステムからJIT機能を利用するための統一的な窓口となります。</p>
+<h2>責務</h2>
+<ul>
+<li>JITプロバイダの動的ライブラリ（共有ライブラリ）の探索とロード（<a class="wiki-source-link" href="../../../../source/src/backend/jit/llvm/llvmjit.c.html#L151" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_c___PG_jit_provider_init.html&quot;}, '*');"><code>_PG_jit_provider_init</code></a> の呼び出し）。</li>
+<li>ロード状態のキャッシュ管理と、失敗時の再試行防止によるパフォーマンス保護。</li>
+<li>式コンパイルやコンテキスト解放、エラーリセットなどの処理のJITプロバイダへの委譲。</li>
+<li>実行時のJIT動作を制御する各種GUC変数（<a class="wiki-source-link" href="../../../../source/src/backend/jit/jit.c.html#L33" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/jit/jit.c.html&quot;}, '*');"><code>jit_enabled</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/jit/jit.c.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/jit/jit.c.html&quot;}, '*');"><code>jit_provider</code></a> など）の定義と保持。</li>
+<li>複数プロセスのJIT計測データ（<a class="wiki-source-link" href="../../../../source/src/include/jit/jit.h.html#L27" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__jit__jit_h__JitInstrumentation.html&quot;}, '*');"><code>JitInstrumentation</code></a>）の集約。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/jit/jit.c.html#L33" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/jit/jit.c.html&quot;}, '*');"><code>jit_enabled</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/jit/jit.c.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/jit/jit.c.html&quot;}, '*');"><code>jit_provider</code></a>: JITの有効性や使用するプロバイダを指定する主要なGUC変数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/jit/jit.c.html#L56" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__jit_c__pg_jit_available.html&quot;}, '*');"><code>pg_jit_available</code></a>: 現在のバックエンドでJITが利用可能か判定し、必要に応じてプロバイダをロードするSQL関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/jit/jit.c.html#L67" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__jit_c__provider_init.html&quot;}, '*');"><code>provider_init</code></a>: 共有ライブラリの存在確認と初期化エントリポイントのロードを行う内部関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/jit/jit.c.html#L151" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__jit_c__jit_compile_expr.html&quot;}, '*');"><code>jit_compile_expr</code></a>: 条件判定を行った上で、JITプロバイダに式のコンパイルを依頼する関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/jit/jit.c.html#L182" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__jit_c__InstrJitAgg.html&quot;}, '*');"><code>InstrJitAgg</code></a>: 複数のJIT計測構造体を合算するユーティリティ関数。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>1. エグゼキュータが式のコンパイル時に <code>jit_compile_expr(ExprState *state)</code> を呼び出します。 2. <a class="wiki-source-link" href="../../../../source/src/backend/jit/jit.c.html#L151" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__jit_c__jit_compile_expr.html&quot;}, '*');"><code>jit_compile_expr</code></a> は、親ノードの存在や <code>es_jit_flags</code>（<a class="wiki-source-link" href="../../../../source/src/include/jit/jit.h.html#L20" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/jit/jit.h.html&quot;}, '*');"><code>PGJIT_PERFORM</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/jit/jit.h.html#L23" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/jit/jit.h.html&quot;}, '*');"><code>PGJIT_EXPR</code></a>）を確認し、JITが許可されているか検証します。 3. 条件を満たす場合、<code>provider_init()</code> を呼び出してJITプロバイダのロード状態を確認・初期化します。 4. プロバイダが正常にロードされていれば、<code>provider.compile_expr(state)</code> を呼び出してコンパイルを委譲します。 5. エラー発生時はメインループから <code>jit_reset_after_error()</code> が呼ばれ、プロバイダ側のクリーンアップ状態をリセットします。</p>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a>: 基本的なPostgreSQLの型定義やマクロ。</li>
+<li><code>jit/jit.h</code>: プロバイダ構造体やJIT関連の共通型定義。</li>
+<li><code>nodes/execnodes.h</code>: エグゼキュータのノードおよび <code>ExprState</code> 構造体。</li>
+<li><code>storage/fd.h</code> / <a class="wiki-source-link" href="../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a>: ファイル存在確認やシステム管理関数。</li>
+<li>動的ロード関連: <a class="wiki-source-link" href="../../../../source/src/backend/utils/fmgr/dfmgr.c.html#L94" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__dfmgr_c__load_external_function.html&quot;}, '*');"><code>load_external_function</code></a>（<a class="wiki-source-link" href="../../../../source/src/include/fmgr.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/fmgr.h.html&quot;}, '*');"><code>fmgr.h</code></a> 経由）。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/jit/jit.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/jit/jit.h.html&quot;}, '*');"><code>src/include/jit/jit.h</code></a>: 本ファイルのペアファイルであり、コールバック関数ポインタやデータ構造を定義。</li>
+<li>LLVMプロバイダ実装（外部モジュール等）: <a class="wiki-source-link" href="../../../../source/src/backend/jit/llvm/llvmjit.c.html#L151" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_c___PG_jit_provider_init.html&quot;}, '*');"><code>_PG_jit_provider_init</code></a> を提供し、実際のコンパイル処理を担う実装コード。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>JITプロバイダのロードはコストが高いため、一度失敗した場合は <a class="wiki-source-link" href="../../../../source/src/backend/jit/jit.c.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/jit/jit.c.html&quot;}, '*');"><code>provider_failed_loading</code></a> フラグを立てて再試行を回避する設計になっています。</li>
+<li><code>ExprState-&gt;parent</code> が存在しない（PlanStateを持たない）ワンオフの式は、メモリリークやgdbでの挙動悪化を防ぐためJITコンパイル対象外となります。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__backend__jit__jit_c__pg_jit_available.html" target="wiki-view"><code>pg_jit_available</code></a></li>
+<li><a href="../../../symbols/src__backend__jit__jit_c__provider_init.html" target="wiki-view"><code>provider_init</code></a></li>
+<li><a href="../../../symbols/src__backend__jit__jit_c__jit_reset_after_error.html" target="wiki-view"><code>jit_reset_after_error</code></a></li>
+<li><a href="../../../symbols/src__backend__jit__jit_c__jit_release_context.html" target="wiki-view"><code>jit_release_context</code></a></li>
+<li><a href="../../../symbols/src__backend__jit__jit_c__jit_compile_expr.html" target="wiki-view"><code>jit_compile_expr</code></a></li>
+<li><a href="../../../symbols/src__backend__jit__jit_c__InstrJitAgg.html" target="wiki-view"><code>InstrJitAgg</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

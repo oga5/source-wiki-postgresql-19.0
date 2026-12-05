@@ -1,0 +1,62 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/access/xlogutils.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/access/xlogutils.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/xlogutils.h.html&quot;}, '*');">src/include/access/xlogutils.h</a></h1>
+<h2>概要</h2>
+<p>WAL（Write-Ahead Log）リプレイ処理をサポートするためのユーティリティ関数群、リカバリ状態管理のグローバル変数、およびバッファ操作インターフェースを定義するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<ul>
+<li><code>src/include/access</code> モジュールの一部として、トランザクションログ（xlog）のリカバリとリプレイに特化した補助機能を提供します。</li>
+<li>実体ファイルである <a class="wiki-source-link" href="../../../../source/src/backend/access/transam/xlogutils.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/access/transam/xlogutils.c.html&quot;}, '*');"><code>src/backend/access/transam/xlogutils.c</code></a> とペアをなし、対応するCソースファイルが提供する関数や変数の公開インターフェースを定義しています。</li>
+</ul>
+<h2>責務</h2>
+<ul>
+<li>リカバリ中かどうかのフラグや、ホットスタンバイの状態（<a class="wiki-source-link" href="../../../../source/src/include/access/xlogutils.h.html#L50" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogutils_h__HotStandbyState.html&quot;}, '*');"><code>HotStandbyState</code></a>）などのプロセス状態変数を外部に公開する。</li>
+<li>WALレコードのリプレイ時に必要となるバッファの読み込み、初期化、およびリドゥアクション判定の結果コードを定義する。</li>
+<li>存在しないページや無効なページの追跡、およびリレーションの破棄や切り詰めに関するユーティリティ関数宣言を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/xlogutils.h.html#L50" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogutils_h__HotStandbyState.html&quot;}, '*');"><code>HotStandbyState</code></a>: ホットスタンバイの初期化段階から読み取り可能になるまでの状態遷移を表す列挙型。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/xlogutils.h.html#L60" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/xlogutils.h.html&quot;}, '*');"><code>InHotStandby</code></a>: <a class="wiki-source-link" href="../../../../source/src/backend/access/transam/xlogutils.c.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/access/transam/xlogutils.c.html&quot;}, '*');"><code>standbyState</code></a> がスナップショット取得可能以降の段階にあるか判定するマクロ。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/xlogutils.h.html#L72" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogutils_h__XLogRedoAction.html&quot;}, '*');"><code>XLogRedoAction</code></a>: WALリプレイ時のブロックの状態（再適用が必要か、すでに最新かなど）を示す結果コード列挙型。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/xlogutils.h.html#L82" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogutils_h__ReadLocalXLogPageNoWaitPrivate.html&quot;}, '*');"><code>ReadLocalXLogPageNoWaitPrivate</code></a>: ブロックしないローカルWALページ読み込みコールバック用のプライベートデータ構造体。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li>リカバリプロセスにおいて、WALリプレイ関数は <a class="wiki-source-link" href="../../../../source/src/backend/access/transam/xlogutils.c.html#L302" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogutils_c__XLogReadBufferForRedo.html&quot;}, '*');"><code>XLogReadBufferForRedo</code></a> やその拡張関数を呼び出して対象ブロックのバッファを取得・検証します。</li>
+<li>返された <a class="wiki-source-link" href="../../../../source/src/include/access/xlogutils.h.html#L72" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__xlogutils_h__XLogRedoAction.html&quot;}, '*');"><code>XLogRedoAction</code></a> に応じて、変更の再適用（<code>BLK_NEEDS_REDO</code>）、完全ページイメージからの復元（<code>BLK_RESTORED</code>）、またはスキップ（<code>BLK_DONE</code> / <code>BLK_NOTFOUND</code>）の制御を行います。</li>
+<li>WALリーダがローカルページを必要とする際、<a class="wiki-source-link" href="../../../../source/src/backend/access/transam/xlogutils.c.html#L868" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__transam__xlogutils_c__read_local_xlog_page.html&quot;}, '*');"><code>read_local_xlog_page</code></a> や非ブロッキング版のコールバック関数を通じてデータが供給されます。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>access/xlogreader.h</code></li>
+<li><code>storage/bufmgr.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/access/transam/xlogutils.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/access/transam/xlogutils.c.html&quot;}, '*');"><code>src/backend/access/transam/xlogutils.c</code></a>: ペアとなる実装ファイル。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/xlogrecovery.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/xlogrecovery.h.html&quot;}, '*');"><code>src/include/access/xlogrecovery.h</code></a>: リカバリ制御に関連する隣接ヘッダー。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>ここで定義される変数（<a class="wiki-source-link" href="../../../../source/src/backend/access/transam/xlogutils.c.html#L50" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/access/transam/xlogutils.c.html&quot;}, '*');"><code>InRecovery</code></a> や <a class="wiki-source-link" href="../../../../source/src/backend/access/transam/xlogutils.c.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/access/transam/xlogutils.c.html&quot;}, '*');"><code>standbyState</code></a>）の多くは、通常のシステム運用時ではなく主にスタートアッププロセス（WALリプレイ中）でのみ有効です。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__access__xlogutils_h__HotStandbyState.html" target="wiki-view"><code>HotStandbyState</code></a></li>
+<li><a href="../../../symbols/src__include__access__xlogutils_h__XLogRedoAction.html" target="wiki-view"><code>XLogRedoAction</code></a></li>
+<li><a href="../../../symbols/src__include__access__xlogutils_h__ReadLocalXLogPageNoWaitPrivate.html" target="wiki-view"><code>ReadLocalXLogPageNoWaitPrivate</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

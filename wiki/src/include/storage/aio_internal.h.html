@@ -1,0 +1,70 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/storage/aio_internal.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/storage/aio_internal.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/aio_internal.h.html&quot;}, '*');">src/include/storage/aio_internal.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLの非同期I/O（AIO）サブシステム内部で使用される、コアデータ構造、状態定義、およびバックエンド間制御用の型を定義するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><a class="wiki-source-link" href="../../../../source/src/include/storage/aio.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/aio.h.html&quot;}, '*');"><code>src/include/storage/aio.h</code></a>（公開API）と各AIO実装ファイル（<a class="wiki-source-link" href="../../../../source/src/backend/storage/aio/aio.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/aio/aio.c.html&quot;}, '*');"><code>aio.c</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/storage/aio/aio_io.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/aio/aio_io.c.html&quot;}, '*');"><code>aio_io.c</code></a> など）の間に位置し、サブシステム内部のみで共有すべき構造体やメソッドディスパッチのインターフェースを提供します。</p>
+<h2>責務</h2>
+<ul>
+<li>AIOハンドルのライフサイクル状態を定義する（<a class="wiki-source-link" href="../../../../source/src/include/storage/aio_internal.h.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__aio_internal_h__PgAioHandleState.html&quot;}, '*');"><code>PgAioHandleState</code></a>）。</li>
+<li>I/O要求のパラメータやコールバックを保持するハンドル構造体（<code>PgAioHandle</code>）を定義する。</li>
+<li>バックエンドごとの状態管理用構造体（<a class="wiki-source-link" href="../../../../source/src/include/storage/aio_internal.h.html#L193" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__aio_internal_h__PgAioBackend.html&quot;}, '*');"><code>PgAioBackend</code></a>）と、共有メモリ上のAIO制御構造体（<a class="wiki-source-link" href="../../../../source/src/include/storage/aio_internal.h.html#L231" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__aio_internal_h__PgAioCtl.html&quot;}, '*');"><code>PgAioCtl</code></a>）を定義する。</li>
+<li>プラグイン可能なI/Oバックエンド実装のための操作関数テーブル（<a class="wiki-source-link" href="../../../../source/src/include/storage/aio_internal.h.html#L262" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__aio_internal_h__IoMethodOps.html&quot;}, '*');"><code>IoMethodOps</code></a>）を定義する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/aio_internal.h.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__aio_internal_h__PgAioHandleState.html&quot;}, '*');"><code>PgAioHandleState</code></a>: <code>IDLE</code> から <code>COMPLETED_LOCAL</code> に至るまでのI/Oハンドルの状態遷移を定義する列挙型。</li>
+<li><code>PgAioHandle</code>: 個々のI/O操作のターゲット、操作種別、状態、コールバック、同期用コンディション変数などを保持する構造体。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/aio_internal.h.html#L193" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__aio_internal_h__PgAioBackend.html&quot;}, '*');"><code>PgAioBackend</code></a>: バックエンド固有のアイドルリスト、ステージング済みI/O配列、実行中（in-flight）リストを管理する構造体。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/aio_internal.h.html#L231" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__aio_internal_h__PgAioCtl.html&quot;}, '*');"><code>PgAioCtl</code></a>: 共有メモリ上で全バックエンドの状態、<a class="wiki-source-link" href="../../../../source/src/include/port/pg_iovec.h.html#L25" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__port__pg_iovec_h__iovec.html&quot;}, '*');"><code>iovec</code></a>、ハンドル群を統合管理する制御構造体。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/aio_internal.h.html#L262" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__aio_internal_h__IoMethodOps.html&quot;}, '*');"><code>IoMethodOps</code></a>: <code>submit</code>、<code>wait_one</code>、<code>check_one</code> などの関数ポインタを持ち、同期I/Oや <code>io_uring</code> などの異なるI/Oメソッドを抽象化する構造体。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li>バックエンドは <a class="wiki-source-link" href="../../../../source/src/include/storage/aio_internal.h.html#L193" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__aio_internal_h__PgAioBackend.html&quot;}, '*');"><code>PgAioBackend</code></a> を通じてアイドル状態の <code>PgAioHandle</code> を取得し、パラメータを設定して <code>PGAIO_HS_DEFINED</code> へ遷移させます。</li>
+<li>ステージングされたI/Oはバッチ単位（最大 <a class="wiki-source-link" href="../../../../source/src/include/storage/aio_internal.h.html#L30" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/aio_internal.h.html&quot;}, '*');"><code>PGAIO_SUBMIT_BATCH_SIZE</code></a> = 32）でまとめられ、<code>IoMethodOps-&gt;submit()</code> を通じて実際のI/Oサブシステムへ投入されます（<code>PGAIO_HS_SUBMITTED</code>）。</li>
+<li>I/O完了時は、対応するコールバック（ステージ、共有完了、ローカル完了）が順に呼び出され、最終的にハンドルは再利用可能な <code>IDLE</code> 状態へ戻ります。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>lib/ilist.h</code></li>
+<li><code>port/pg_iovec.h</code></li>
+<li><code>storage/aio.h</code></li>
+<li><code>storage/condition_variable.h</code></li>
+<li><code>storage/ipc.h</code></li>
+<li><code>storage/shmem.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/storage/aio/aio.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/storage/aio/aio.c.html&quot;}, '*');"><code>src/backend/storage/aio/aio.c</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/aio.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/aio.h.html&quot;}, '*');"><code>src/include/storage/aio.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/aio_types.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/aio_types.h.html&quot;}, '*');"><code>src/include/storage/aio_types.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/io_worker.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/storage/io_worker.h.html&quot;}, '*');"><code>src/include/storage/io_worker.h</code></a></li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>すべての状態変更は、直接変数を書き換えるのではなく <code>pgaio_io_update_state()</code> を経由して行う必要があります。</li>
+<li>デバッグ用のマクロ（<a class="wiki-source-link" href="../../../../source/src/include/storage/aio_internal.h.html#L387" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/aio_internal.h.html&quot;}, '*');"><code>pgaio_debug</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/storage/aio_internal.h.html#L400" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/aio_internal.h.html&quot;}, '*');"><code>pgaio_debug_io</code></a>）が用意されており、ビルド時設定（<a class="wiki-source-link" href="../../../../source/src/include/storage/aio_internal.h.html#L376" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/aio_internal.h.html&quot;}, '*');"><code>PGAIO_VERBOSE</code></a>）で制御されます。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__storage__aio_internal_h__PgAioHandleState.html" target="wiki-view"><code>PgAioHandleState</code></a></li>
+<li><a href="../../../symbols/src__include__storage__aio_internal_h__PgAioHandle.html" target="wiki-view"><code>PgAioHandle</code></a></li>
+<li><a href="../../../symbols/src__include__storage__aio_internal_h__PgAioBackend.html" target="wiki-view"><code>PgAioBackend</code></a></li>
+<li><a href="../../../symbols/src__include__storage__aio_internal_h__PgAioCtl.html" target="wiki-view"><code>PgAioCtl</code></a></li>
+<li><a href="../../../symbols/src__include__storage__aio_internal_h__IoMethodOps.html" target="wiki-view"><code>IoMethodOps</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

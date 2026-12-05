@@ -1,0 +1,56 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/utils/wait_event.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/utils/wait_event.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/wait_event.h.html&quot;}, '*');">src/include/utils/wait_event.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQL のバックエンドプロセスにおける待機イベント（Wait Event）のレポート基盤を提供するヘッダーファイルです。待機状態の開始と終了を極めて軽量に記録するためのインライン関数や、カスタム・拡張待機イベントの登録 API を定義しています。</p>
+<h2>モジュール内での役割</h2>
+<ul>
+<li><code>src/include/utils/</code> ディレクトリに位置し、<code>utils/wait_event_types.h</code> で定義された各待機イベントクラス（IPC、Timeout、IO 等）の列挙型を包括します。</li>
+<li>実体ファイルである <a class="wiki-source-link" href="../../../../source/src/backend/utils/activity/wait_event.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/activity/wait_event.c.html&quot;}, '*');"><code>src/backend/utils/activity/wait_event.c</code></a> とペアで動作し、バックエンドの待機状態を追跡する <code>pgstat</code> サブシステムのインターフェースを担います。</li>
+</ul>
+<h2>責務</h2>
+<ul>
+<li>サーバープロセスが何待ちであるかを示す 4 バイトの <code>wait_event_info</code> をアトミックに更新するインライン関数の提供。</li>
+<li>共有メモリが初期化される前（プロセスの初期段階）でも安全に待機レポートを行えるよう、ローカルメモリへのフォールバック機構を維持する。</li>
+<li>拡張モジュールやインジェクションポイント向けに、カスタム待機イベントを動的に登録・取得する関数の宣言。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/wait_event.h.html#L66" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__wait_event_h__pgstat_report_wait_start.html&quot;}, '*');"><code>pgstat_report_wait_start</code></a>: 待機イベントの開始を報告し、指定されたイベント情報をポインタ経由でアトミックに書き込みます。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/wait_event.h.html#L82" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__wait_event_h__pgstat_report_wait_end.html&quot;}, '*');"><code>pgstat_report_wait_end</code></a>: 待機状態の終了を報告し、待機イベント情報をクリア（<code>0</code> に設定）します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/activity/wait_event.c.html#L42" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/activity/wait_event.c.html&quot;}, '*');"><code>my_wait_event_info</code></a>: 現在のプロセスが参照している待機イベント情報の格納先を指す外部変数（初期値はローカル変数、後に共有メモリへリダイレクト）。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/activity/wait_event.c.html#L148" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__wait_event_c__WaitEventExtensionNew.html&quot;}, '*');"><code>WaitEventExtensionNew</code></a> / <a class="wiki-source-link" href="../../../../source/src/backend/utils/activity/wait_event.c.html#L154" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__activity__wait_event_c__WaitEventInjectionPointNew.html&quot;}, '*');"><code>WaitEventInjectionPointNew</code></a>: 拡張機能やインジェクションポイント用のカスタム待機イベントを動的割り当て・登録します。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>1. <strong>初期状態</strong>: プロセス起動時、<a class="wiki-source-link" href="../../../../source/src/backend/utils/activity/wait_event.c.html#L42" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/activity/wait_event.c.html&quot;}, '*');"><code>my_wait_event_info</code></a> はローカル変数 <a class="wiki-source-link" href="../../../../source/src/backend/utils/activity/wait_event.c.html#L41" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/activity/wait_event.c.html&quot;}, '*');"><code>local_my_wait_event_info</code></a> を指しているため、共有メモリの初期化前でも安全に呼び出せます。 2. <strong>共有メモリへの切り替え</strong>: バックエンド初期化後、<code>pgstat_set_wait_event_storage()</code> を通じて <a class="wiki-source-link" href="../../../../source/src/backend/utils/activity/wait_event.c.html#L42" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/activity/wait_event.c.html&quot;}, '*');"><code>my_wait_event_info</code></a> の指し先が共有メモリ（<a class="wiki-source-link" href="../../../../source/src/backend/storage/lmgr/proc.c.html#L70" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/storage/lmgr/proc.c.html&quot;}, '*');"><code>MyProc</code></a> 内）へリダイレクトされます。 3. <strong>待機開始</strong>: 待機に入る直前に <code>pgstat_report_wait_start(wait_event_info)</code> がインライン展開され、4バイトの整数値がアトミックに書き込まれます。 4. <strong>待機終了</strong>: 待機完了後に <code>pgstat_report_wait_end()</code> が呼ばれ、値が <code>0</code> にリセットされます。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>utils/wait_event_types.h</code>: 各種待機イベントの型定義（列挙型）</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/activity/wait_event.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/activity/wait_event.c.html&quot;}, '*');"><code>src/backend/utils/activity/wait_event.c</code></a>: 待機イベント基盤の実装、カスタムハッシュテーブルおよび共有メモリ管理</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/wait_classes.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/wait_classes.h.html&quot;}, '*');"><code>src/include/utils/wait_classes.h</code></a>: 待機クラスの定義</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/wait_event.h.html#L66" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__wait_event_h__pgstat_report_wait_start.html&quot;}, '*');"><code>pgstat_report_wait_start</code></a> と <a class="wiki-source-link" href="../../../../source/src/include/utils/wait_event.h.html#L82" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__wait_event_h__pgstat_report_wait_end.html&quot;}, '*');"><code>pgstat_report_wait_end</code></a> はパフォーマンスを最優先するため、オーバーヘッドとなる条件分岐（<a class="wiki-source-link" href="../../../../source/src/backend/utils/activity/backend_status.c.html#L44" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/activity/backend_status.c.html&quot;}, '*');"><code>pgstat_track_activities</code></a> の確認など）をあえて排除し、インライン関数として実装されています。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__utils__wait_event_h__pgstat_report_wait_start.html" target="wiki-view"><code>pgstat_report_wait_start</code></a></li>
+<li><a href="../../../symbols/src__include__utils__wait_event_h__pgstat_report_wait_end.html" target="wiki-view"><code>pgstat_report_wait_end</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

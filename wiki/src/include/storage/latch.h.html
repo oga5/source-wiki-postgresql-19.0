@@ -1,0 +1,56 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/storage/latch.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/storage/latch.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/latch.h.html&quot;}, '*');">src/include/storage/latch.h</a></h1>
+<h2>概要</h2>
+<p>プロセス間およびプロセス内でのシグナル待ち合わせや非同期イベント通知を信頼性高く行うための「ラッチ（<a class="wiki-source-link" href="../../../../source/src/include/storage/latch.h.html#L115" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__latch_h__Latch.html&quot;}, '*');">Latch</a>）」機構のインターフェースを定義するヘッダーファイルです。従来の <code>pg_usleep()</code> やポーリング処理に起因するレースコンディションを回避します。</p>
+<h2>モジュール内での役割</h2>
+<ul>
+<li><code>src/include/storage</code> サブシステムにおいて、プロセス間の協調動作やイベント待機（<code>WaitEventSet</code> との統合）の基礎を提供します。</li>
+<li>実体処理を行うバックエンドコード <a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/latch.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/storage/ipc/latch.c.html&quot;}, '*');"><code>src/backend/storage/ipc/latch.c</code></a> と対をなします。</li>
+</ul>
+<h2>責務</h2>
+<ul>
+<li>プロセスローカルまたは共有メモリ上に配置される <a class="wiki-source-link" href="../../../../source/src/include/storage/latch.h.html#L115" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__latch_h__Latch.html&quot;}, '*');"><code>Latch</code></a> 構造体の定義。</li>
+<li>ラッチの初期化、所有権の管理、設定、リセット、および待機のための関数プロトタイプの公開。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><code>struct Latch</code>: ラッチの状態（設定フラグ、スリープ状態、オーナーPID、Windows用イベントハンドル等）を保持する不透明な構造体（埋め込み用）。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/latch.c.html#L62" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__latch_c__InitLatch.html&quot;}, '*');"><code>InitLatch</code></a> / <a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/latch.c.html#L92" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__latch_c__InitSharedLatch.html&quot;}, '*');"><code>InitSharedLatch</code></a>: ローカルまたは共有ラッチの初期化。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/latch.c.html#L289" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__latch_c__SetLatch.html&quot;}, '*');"><code>SetLatch</code></a> / <a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/latch.c.html#L373" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__latch_c__ResetLatch.html&quot;}, '*');"><code>ResetLatch</code></a>: ラッチの設定とクリア。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/latch.c.html#L171" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__latch_c__WaitLatch.html&quot;}, '*');"><code>WaitLatch</code></a> / <a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/latch.c.html#L222" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__latch_c__WaitLatchOrSocket.html&quot;}, '*');"><code>WaitLatchOrSocket</code></a>: ラッチ（およびオプションのソケットやタイムアウト）が設定されるまでスリープする関数。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>1. 待機側プロセスは、ワークの有無を確認する前に <code>ResetLatch()</code> を呼び出し、その後に条件判定および <code>WaitLatch()</code> によるブロックを行います。 2. シグナルハンドラーや他プロセスがイベントを発生させる際、共有フラグ等を更新した上で <code>SetLatch()</code> を呼び出します。 3. <code>SetLatch()</code> は、プラットフォーム固有のプリミティブ（Unix系シグナル／Windowsイベント）を通じてスリープ中のプロセスを起こします。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>&lt;signal.h&gt;</code></li>
+<li><code>storage/waiteventset.h</code></li>
+<li><code>utils/wait_classes.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/latch.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/storage/ipc/latch.c.html&quot;}, '*');"><code>src/backend/storage/ipc/latch.c</code></a>: ラッチ機能の実際の実装。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/waiteventset.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/waiteventset.h.html&quot;}, '*');"><code>src/include/storage/waiteventset.h</code></a>: 複数のイベント（ラッチ、ポストマスターの生存、ソケットの読み込み等）をまとめて待機する仕組み。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/latch.c.html#L171" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__latch_c__WaitLatch.html&quot;}, '*');"><code>WaitLatch</code></a> を呼び出す前後のコードパターン（特に <a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/latch.c.html#L373" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__latch_c__ResetLatch.html&quot;}, '*');"><code>ResetLatch</code></a> の順序）を誤るとレースコンディションが発生するため、ファイルヘッダーのコメントに記載されている正しいパターンを守る必要があります。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__storage__latch_h__Latch.html" target="wiki-view"><code>Latch</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

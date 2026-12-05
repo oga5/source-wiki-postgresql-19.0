@@ -1,0 +1,52 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/catalog/pg_type.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_type.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_type.h.html&quot;}, '*');">src/include/catalog/pg_type.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQL のシステムカタログ <code>pg_type</code> のスキーマ定義および、データ型（base, composite, domain, enum, <a class="wiki-source-link" href="../../../../source/src/backend/regex/regc_locale.c.html#L411" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__regex__regc_locale_c__range.html&quot;}, '*');">range</a>, multirange, pseudo）を操作・定義するための関数やマクロ群を提供するヘッダーファイルです。<a class="wiki-source-link" href="../../../../source/src/backend/catalog/Catalog.pm.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/Catalog.pm.html&quot;}, '*');">Catalog.pm</a> によって読み取られ、BKI（Bootstrapper Kernel Initialization）ファイルを生成するためのメタデータとしても使用されます。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/catalog</code> モジュール内に位置し、データベース全体のデータ型システムの中核を定義します。関連する C の実装ファイル <a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_type.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/pg_type.c.html&quot;}, '*');"><code>src/backend/catalog/pg_type.c</code></a> とペアをなし、システムキャッシュ（<code>TYPEOID</code>, <code>TYPENAMENSP</code>）や一意制約付きインデックス（<code>pg_type_oid_index</code>, <code>pg_type_typname_nsp_index</code>）の定義を通じて、パーサや型解決機構に型情報を提供します。</p>
+<h2>責務</h2>
+<ul>
+<li><strong>カタログスキーマの定義</strong>: <code>FormData_pg_type</code>（およびクライアント公開用のマクロ群）を定義し、型の長さを表す <code>typlen</code>、値渡しを示す <code>typbyval</code>、型分類を行う <code>typtype</code>/<code>typcategory</code> などの物理レイアウト・属性を規定する。</li>
+<li><strong>型操作関数の宣言</strong>: シェル型の作成（<a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_type.c.html#L56" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_type_c__TypeShellMake.html&quot;}, '*');"><code>TypeShellMake</code></a>）、型の作成（<a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_type.c.html#L197" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_type_c__TypeCreate.html&quot;}, '*');"><code>TypeCreate</code></a>）、依存関係の生成（<a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_type.c.html#L560" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_type_c__GenerateTypeDependencies.html&quot;}, '*');"><code>GenerateTypeDependencies</code></a>）、名前変更や配列・マルチレンジ型名生成の関数インターフェースを提供する。</li>
+<li><strong>マクロによる分類</strong>: パーサによる型解決や暗黙的配列・多相型（Polymorphic type）判定のためのヘルパーマクロを提供する。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li><strong>型定義と生成フロー</strong>:</li>
+<p>1. 新しい型を追加する際、まず <a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_type.c.html#L56" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_type_c__TypeShellMake.html&quot;}, '*');"><code>TypeShellMake</code></a> によって <code>typisdefined = false</code> のプレースホルダー（シェル型）が <code>pg_type</code> に挿入され、I/O 関数等とのリンクが可能になる。 2. 完全な <code>CREATE TYPE</code> コマンド実行時に <a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_type.c.html#L197" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_type_c__TypeCreate.html&quot;}, '*');"><code>TypeCreate</code></a> が呼び出され、正しい属性値でタプルが置換・定義される。 3. <a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_type.c.html#L560" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_type_c__GenerateTypeDependencies.html&quot;}, '*');"><code>GenerateTypeDependencies</code></a> が呼び出され、要素型、所有者、名前空間、拡張機能などに対する依存関係レコードが <code>pg_depend</code> 等へ登録される。</p>
+<li><strong>型参照フロー</strong>:</li>
+<li>クエリ解析時や型チェック時には、<code>TYPEOID</code> または <code>TYPENAMENSP</code> のシス・キャッシュ経由で <code>pg_type</code> タプルが参照され、<a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_type.h.html#L338" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_type.h.html&quot;}, '*');"><code>IsTrueArrayType</code></a> などのマクロを通じて配列判定や型の振る舞いが解決される。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>catalog/genbki.h</code>: BKI 生成用マクロ群</li>
+<li><code>catalog/objectaddress.h</code>: <code>ObjectAddress</code> 型の定義</li>
+<li><code>catalog/pg_type_d.h</code>: <code>pg_type</code> の OID および定数の定義</li>
+<li><code>nodes/nodes.h</code>: ノードツリー定義（<code>pg_node_tree</code>）</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_type.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/pg_type.c.html&quot;}, '*');"><code>src/backend/catalog/pg_type.c</code></a>: 型操作の実際のバックエンド実装</li>
+<li><code>src/include/catalog/pg_type_d.h</code>: <code>pg_type</code> の定数定義</li>
+<li><code>src/commands/typecmds.h</code>: 型関連コマンドの処理ルーチン</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><strong>メモリ・レイアウトと整合性</strong>: システムテーブル内で使用されるため、<code>FormData_pg_type</code> のフィールドサイズとアライメント（<code>typalign</code>）は、コンパイラがテーブル行を表現する構造体と完全に一致している必要があります。</li>
+<li><strong>配列・要素の不変条件</strong>: 配列型とその要素型の間には <code>typelem</code> および <code>typarray</code> による相互参照と、物理的包含関係（依存関係）が存在します。</li>
+<li><strong>多相型マクロ</strong>: <a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_type.h.html#L317" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_type.h.html&quot;}, '*');"><code>IsPolymorphicType</code></a> 系マクロは多相型ファミリ（<code>ANYELEMENTOID</code>, <code>ANYARRAYOID</code> など）の判定に使用され、コードの正確な型解決を支えています。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

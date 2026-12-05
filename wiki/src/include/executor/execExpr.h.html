@@ -1,0 +1,95 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/executor/execExpr.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/executor/execExpr.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/executor/execExpr.h.html&quot;}, '*');">src/include/executor/execExpr.h</a></h1>
+<h2>概要</h2>
+<p><a class="wiki-source-link" href="../../../../source/src/include/executor/execExpr.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/executor/execExpr.h.html&quot;}, '*');"><code>src/include/executor/execExpr.h</code></a> は、PostgreSQLのエグゼキュータにおける式評価（Expression Evaluation）の低レベル基盤を定義するヘッダーファイルである。パーサとプランナによって処理された式ツリーを、実行時にフラットな命令配列（<a class="wiki-source-link" href="../../../../source/src/include/executor/execExpr.h.html#L300" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__execExpr_h__ExprEvalStep.html&quot;}, '*');"><code>ExprEvalStep</code></a> のリスト）として逐次実行するためのデータ構造、オペコード（<a class="wiki-source-link" href="../../../../source/src/include/executor/execExpr.h.html#L66" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/executor/execExpr.h.html&quot;}, '*');"><code>ExprEvalOp</code></a>）、およびサブウイルのインターフェースを提供する。</p>
+<h2>モジュール内での役割</h2>
+<p>本ファイルは <code>src/include/executor</code> サブシステムに属し、主に <a class="wiki-source-link" href="../../../../source/src/backend/executor/execExpr.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/execExpr.c.html&quot;}, '*');"><code>src/backend/executor/execExpr.c</code></a> および <a class="wiki-source-link" href="../../../../source/src/backend/executor/execExprInterp.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/execExprInterp.c.html&quot;}, '*');"><code>execExprInterp.c</code></a> とペアを組んで機能する。式ツリーのコンパイル結果を保持する <code>ExprState</code> や、各命令を表す <a class="wiki-source-link" href="../../../../source/src/include/executor/execExpr.h.html#L300" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__execExpr_h__ExprEvalStep.html&quot;}, '*');"><code>ExprEvalStep</code></a> の構造を定義することで、通常のインタプリタ実行、ジャンプスレッディング、およびJITコンパイルといった多様な実行技術に共通の基盤を提供している。</p>
+<h2>責務</h2>
+<ul>
+<li>式の実行プログラムを構成する仮想命令のオペコード（<a class="wiki-source-link" href="../../../../source/src/include/executor/execExpr.h.html#L66" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/executor/execExpr.h.html&quot;}, '*');"><code>ExprEvalOp</code></a>）の定義。</li>
+<li>各命令が保持するインラインデータ構造および大容量の補助状態構造体（<a class="wiki-source-link" href="../../../../source/src/include/executor/execExpr.h.html#L300" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__execExpr_h__ExprEvalStep.html&quot;}, '*');"><code>ExprEvalStep</code></a>, <code>SubscriptingRefState</code>, <a class="wiki-source-link" href="../../../../source/src/include/executor/execExpr.h.html#L664" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__execExpr_h__JsonConstructorExprState.html&quot;}, '*');"><code>JsonConstructorExprState</code></a> 等）のレイアウト提供。</li>
+<li>式評価の実行コンテキストや型キャッシュ構造（<code>ExprRowtypeCache</code>）の定義。</li>
+<li>評価サブウイル（<a class="wiki-source-link" href="../../../../source/src/include/executor/execExpr.h.html#L430" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__execExpr_h__ExecEvalSubroutine.html&quot;}, '*');"><code>ExecEvalSubroutine</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/executor/execExpr.h.html#L563" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__execExpr_h__ExecEvalBoolSubroutine.html&quot;}, '*');"><code>ExecEvalBoolSubroutine</code></a>）の関数ポインタ型の定義。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<h3>コア実行構造体とキャッシュ</h3>
+<ul>
+<li><code>ExprContext</code>: 式評価が行われる環境（変数、タプルスロット、メモリコンテキスト等）を保持する（定義元は <a class="wiki-source-link" href="../../../../source/src/include/nodes/execnodes.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/execnodes.h.html&quot;}, '*');"><code>execnodes.h</code></a> 等だが本書類群で言及される）。</li>
+<li><code>ExprState</code>: 評価対象の式全体の状態とフラグ、命令ステップの配列を保持する。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/executor/execExpr.h.html#L300" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__execExpr_h__ExprEvalStep.html&quot;}, '*');"><code>ExprEvalStep</code></a>: 1つの仮想命令を表す。<code>sizeof(ExprEvalStep) &lt;= 64</code> バイト（一般的なキャッシュラインサイズ）に収まるよう、共用体 <code>d</code> 内のインラインデータが最適化されている。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/executor/execExpr.h.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__execExpr_h__ExprEvalRowtypeCache.html&quot;}, '*');"><code>ExprEvalRowtypeCache</code></a>: 複合型（コンポジットタイプ）のタプル記述子（<code>TupleDesc</code>）や型キャッシュエントリをキャッシュするための構造体。</li>
+</ul>
+<h3>命令とオペコード</h3>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/executor/execExpr.h.html#L66" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/executor/execExpr.h.html&quot;}, '*');"><code>ExprEvalOp</code></a>: 実行時の仮想命令オペコードの列挙型。<code>EEOP_DONE_RETURN</code> から <code>EEOP_LAST</code> に至るまで、変数フェッチ、関数呼び出し、論理演算、ジャンプ、配列・JSON・集約操作など全ての式評価ステップを定義する。</li>
+</ul>
+<h3>補助・特化型データ構造</h3>
+<ul>
+<li><code>SubscriptingRefState</code>: 配列やサブスクリプト参照の代入・参照時におけるインデックスや一時変数を管理する非インライン構造体。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/executor/execExpr.h.html#L664" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__execExpr_h__JsonConstructorExprState.html&quot;}, '*');"><code>JsonConstructorExprState</code></a>: JSON コンストラクタ式（<code>EEOP_JSON_CONSTRUCTOR</code>）の評価に必要な引数や型キャッシュの状態を保持する。</li>
+<li><code>ScalarArrayOpExprHashTable</code>: <code>SCALARARRAYOP</code> のハッシュ化最適化のためのハッシュテーブル構造体。</li>
+<li><code>ExprEvalSubroutine</code> / <code>ExprEvalBoolSubroutine</code>: インライン化しきれない複雑な評価ステップを処理するための外部ルーチン用の関数ポインタ型。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>1. <strong>初期化フェーズ</strong>: プランツリーの式は <code>ExecInitExpr()</code> 等を通じて走査され、<code>ExprState</code> 内に <a class="wiki-source-link" href="../../../../source/src/include/executor/execExpr.h.html#L300" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__execExpr_h__ExprEvalStep.html&quot;}, '*');"><code>ExprEvalStep</code></a> の配列として平坦化・コンパイルされる。 2. <strong>実行フェーズ</strong>: ランタイムでは、<a class="wiki-source-link" href="../../../../source/src/include/executor/execExpr.h.html#L300" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__execExpr_h__ExprEvalStep.html&quot;}, '*');"><code>ExprEvalStep</code></a> 配列の先頭から順に（またはジャンプ命令に従って）オペコードがディスパッチされる。 3. <strong>データ受け渡し</strong>: 各ステップは、自身の <code>resvalue</code> と <code>resnull</code> ポインタを通じて、計算結果を指定されたDatumとNULLフラグの位置へ書き込む。変数フェッチ系ステップ（<code>EEOP_*_VAR</code>）は入力タプルスロットからデータを抽出し、後続の演算ステップ（<code>EEOP_FUNCEXPR</code>等）へ供給する。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>executor/nodeAgg.h</code>: 集約処理に関連する定義の取り込み。</li>
+<li><code>nodes/execnodes.h</code>: 実行ノード共通定義（<code>ExprState</code> やフラグ定義など）の取り込み。</li>
+<li><code>nodes/miscnodes.h</code>: 補助的なノード構造の取り込み。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execExpr.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/execExpr.c.html&quot;}, '*');"><code>src/backend/executor/execExpr.c</code></a>: 式ツリーのコンパイルおよびセットアップロジックの実装。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/execExprInterp.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/execExprInterp.c.html&quot;}, '*');"><code>src/backend/executor/execExprInterp.c</code></a>: インタプリタによる <a class="wiki-source-link" href="../../../../source/src/include/executor/execExpr.h.html#L300" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__execExpr_h__ExprEvalStep.html&quot;}, '*');"><code>ExprEvalStep</code></a> の逐次実行およびディスパッチテーブルの実装。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><strong>メモリレイアウトの制約</strong>: <a class="wiki-source-link" href="../../../../source/src/include/executor/execExpr.h.html#L300" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__execExpr_h__ExprEvalStep.html&quot;}, '*');"><code>ExprEvalStep</code></a> は 64 バイト（一般的なCPUキャッシュライン）を超えないよう厳しく制限されている（<a class="wiki-source-link" href="../../../../source/src/include/c.h.html#L1014" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>StaticAssertDecl</code></a> による検証あり）。大きな状態を持つ構造体（<code>SubscriptingRefState</code> や <a class="wiki-source-link" href="../../../../source/src/include/executor/execExpr.h.html#L664" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__execExpr_h__JsonConstructorExprState.html&quot;}, '*');"><code>JsonConstructorExprState</code></a> 等）はポインタを介して別領域に確保される。</li>
+<li><strong>前方参照</strong>: 循環依存を防ぐため、<code>struct ExprEvalStep</code>, <code>struct SubscriptingRefState</code>, <code>struct ScalarArrayOpExprHashTable</code>, <code>struct JsonConstructorExprState</code> は前方宣言されている。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__executor__execExpr_h__ExprContext.html" target="wiki-view"><code>ExprContext</code></a></li>
+<li><a href="../../../symbols/src__include__executor__execExpr_h__ExprEvalRowtypeCache.html" target="wiki-view"><code>ExprEvalRowtypeCache</code></a></li>
+<li><a href="../../../symbols/src__include__executor__execExpr_h__ExprEvalStep.html" target="wiki-view"><code>ExprEvalStep</code></a></li>
+<li><a href="../../../symbols/src__include__executor__execExpr_h__TupleDesc.html" target="wiki-view"><code>TupleDesc</code></a></li>
+<li><a href="../../../symbols/src__include__executor__execExpr_h__Oid.html" target="wiki-view"><code>Oid</code></a></li>
+<li><a href="../../../symbols/src__include__executor__execExpr_h__Var.html" target="wiki-view"><code>Var</code></a></li>
+<li><a href="../../../symbols/src__include__executor__execExpr_h__uint8.html" target="wiki-view"><code>uint8</code></a></li>
+<li><a href="../../../symbols/src__include__executor__execExpr_h__Datum.html" target="wiki-view"><code>Datum</code></a></li>
+<li><a href="../../../symbols/src__include__executor__execExpr_h__FmgrInfo.html" target="wiki-view"><code>FmgrInfo</code></a></li>
+<li><a href="../../../symbols/src__include__executor__execExpr_h__ExecEvalSubroutine.html" target="wiki-view"><code>ExecEvalSubroutine</code></a></li>
+<li><a href="../../../symbols/src__include__executor__execExpr_h__SQLValueFunction.html" target="wiki-view"><code>SQLValueFunction</code></a></li>
+<li><a href="../../../symbols/src__include__executor__execExpr_h__ExprState.html" target="wiki-view"><code>ExprState</code></a></li>
+<li><a href="../../../symbols/src__include__executor__execExpr_h__CompareType.html" target="wiki-view"><code>CompareType</code></a></li>
+<li><a href="../../../symbols/src__include__executor__execExpr_h__AttrNumber.html" target="wiki-view"><code>AttrNumber</code></a></li>
+<li><a href="../../../symbols/src__include__executor__execExpr_h__FieldStore.html" target="wiki-view"><code>FieldStore</code></a></li>
+<li><a href="../../../symbols/src__include__executor__execExpr_h__ScalarArrayOpExprHashTable.html" target="wiki-view"><code>ScalarArrayOpExprHashTable</code></a></li>
+<li><a href="../../../symbols/src__include__executor__execExpr_h__XmlExpr.html" target="wiki-view"><code>XmlExpr</code></a></li>
+<li><a href="../../../symbols/src__include__executor__execExpr_h__JsonConstructorExprState.html" target="wiki-view"><code>JsonConstructorExprState</code></a></li>
+<li><a href="../../../symbols/src__include__executor__execExpr_h__List.html" target="wiki-view"><code>List</code></a></li>
+<li><a href="../../../symbols/src__include__executor__execExpr_h__WindowFuncExprState.html" target="wiki-view"><code>WindowFuncExprState</code></a></li>
+<li><a href="../../../symbols/src__include__executor__execExpr_h__SubPlanState.html" target="wiki-view"><code>SubPlanState</code></a></li>
+<li><a href="../../../symbols/src__include__executor__execExpr_h__FunctionCallInfo.html" target="wiki-view"><code>FunctionCallInfo</code></a></li>
+<li><a href="../../../symbols/src__include__executor__execExpr_h__NullableDatum.html" target="wiki-view"><code>NullableDatum</code></a></li>
+<li><a href="../../../symbols/src__include__executor__execExpr_h__AggStatePerTrans.html" target="wiki-view"><code>AggStatePerTrans</code></a></li>
+<li><a href="../../../symbols/src__include__executor__execExpr_h__JsonIsPredicate.html" target="wiki-view"><code>JsonIsPredicate</code></a></li>
+<li><a href="../../../symbols/src__include__executor__execExpr_h__JsonExprState.html" target="wiki-view"><code>JsonExprState</code></a></li>
+<li><a href="../../../symbols/src__include__executor__execExpr_h__SubscriptingRefState.html" target="wiki-view"><code>SubscriptingRefState</code></a></li>
+<li><a href="../../../symbols/src__include__executor__execExpr_h__SubscriptExecSteps.html" target="wiki-view"><code>SubscriptExecSteps</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>
