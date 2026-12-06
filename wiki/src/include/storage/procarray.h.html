@@ -1,0 +1,58 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/storage/procarray.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/storage/procarray.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/procarray.h.html&quot;}, '*');">src/include/storage/procarray.h</a></h1>
+<h2>概要</h2>
+<p><a class="wiki-source-link" href="../../../../source/src/include/storage/procarray.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/procarray.h.html&quot;}, '*');"><code>src/include/storage/procarray.h</code></a> は、PostgreSQLのバックエンドプロセスおよび実行中トランザクションの配列（ProcArray）を管理するための関数群を定義するヘッダーファイルである。</p>
+<h2>モジュール内での役割</h2>
+<p><a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/procarray.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/storage/ipc/procarray.c.html&quot;}, '*');"><code>src/backend/storage/ipc/procarray.c</code></a> とペアをなし、ストレージおよびトランザクション管理サブシステムの一部として動作する。他のコンポーネント（スナップショット生成、ホットスタンバイ、リカバリ、ロック管理など）に対して、アクティブなトランザクション状態の照会や更新インターフェースを提供する。</p>
+<h2>責務</h2>
+<ul>
+<li>プロセス配列へのバックエンド（<code>PGPROC</code>）の登録・削除およびトランザクション状態の追跡。</li>
+<li>MVCCスナップショットの取得と、実行中トランザクション（XID）の判定。</li>
+<li>ホットスタンバイ時の既知の割り当て済みトランザクション（KnownAssignedXids）の管理。</li>
+<li>プロセスIDやプロセス番号、仮想トランザクションID（<code>VirtualTransactionId</code>）に基づくバックエンドの検索。</li>
+<li>リカバリ競合のシグナル送信やデータベース接続数のカウント・管理。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/procarray.c.html#L2113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__procarray_c__GetSnapshotData.html&quot;}, '*');"><code>GetSnapshotData</code></a>: MVCCスナップショットを構築・取得するメイン関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/procarray.c.html#L1392" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__procarray_c__TransactionIdIsInProgress.html&quot;}, '*');"><code>TransactionIdIsInProgress</code></a>: 指定されたトランザクションIDが現在進行中かどうかを判定する。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/procarray.c.html#L463" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__procarray_c__ProcArrayAdd.html&quot;}, '*');"><code>ProcArrayAdd</code></a> / <a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/procarray.c.html#L560" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__procarray_c__ProcArrayRemove.html&quot;}, '*');"><code>ProcArrayRemove</code></a>: プロセス配列へのバックエンドプロセスの追加および削除を行う。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/procarray.c.html#L2640" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__procarray_c__GetRunningTransactionData.html&quot;}, '*');"><code>GetRunningTransactionData</code></a>: 現在実行中のトランザクション情報を取得する。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/procarray.c.html#L3160" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__procarray_c__BackendPidGetProc.html&quot;}, '*');"><code>BackendPidGetProc</code></a>: バックエンドのPIDから対応する <code>PGPROC</code> 構造体を引く。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li>スナップショット取得時、呼び出し元は <a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/procarray.c.html#L2113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__procarray_c__GetSnapshotData.html&quot;}, '*');"><code>GetSnapshotData</code></a> を呼び出し、<code>ProcArrayLock</code> を取得した上でプロセス配列を走査してアクティブなXidリストを構築する。</li>
+<li>トランザクションの開始・終了時に <a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/procarray.c.html#L463" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__procarray_c__ProcArrayAdd.html&quot;}, '*');"><code>ProcArrayAdd</code></a> や <a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/procarray.c.html#L662" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__procarray_c__ProcArrayEndTransaction.html&quot;}, '*');"><code>ProcArrayEndTransaction</code></a> が呼ばれ、共有メモリ上のプロセス配列の状態が更新される。</li>
+<li>ホットスタンバイ中は、WALからリカバリ情報を受け取り、<a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/procarray.c.html#L1044" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__procarray_c__ProcArrayApplyRecoveryInfo.html&quot;}, '*');"><code>ProcArrayApplyRecoveryInfo</code></a> や <a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/procarray.c.html#L4464" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__procarray_c__RecordKnownAssignedTransactionIds.html&quot;}, '*');"><code>RecordKnownAssignedTransactionIds</code></a> を通じてスタンバイ側のトランザクション状態を維持する。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>storage/standby.h</code></li>
+<li><code>utils/relcache.h</code></li>
+<li><code>utils/snapshot.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/procarray.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/storage/ipc/procarray.c.html&quot;}, '*');"><code>src/backend/storage/ipc/procarray.c</code></a>: 本ヘッダーで宣言された関数の実体を実装するペアファイル。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/proc.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/proc.h.html&quot;}, '*');"><code>src/include/storage/proc.h</code></a>: バックエンドプロセス構造体 (<code>PGPROC</code>) の定義元。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/snapshot.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/snapshot.h.html&quot;}, '*');"><code>src/include/utils/snapshot.h</code></a>: スナップショット構造体 (<a class="wiki-source-link" href="../../../../source/src/include/utils/snapshot.h.html#L138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__snapshot_h__SnapshotData.html&quot;}, '*');"><code>SnapshotData</code></a>) の定義元。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>プロセス配列へのアクセスと更新には厳密なロック制御（<code>ProcArrayLock</code>）が伴うため、トランザクションの競合やデッドロックに注意して実装・閲覧する必要がある。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

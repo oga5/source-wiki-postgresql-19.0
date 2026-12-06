@@ -1,0 +1,93 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/jit/llvmjit_emit.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit_emit.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/jit/llvmjit_emit.h.html&quot;}, '*');">src/include/jit/llvmjit_emit.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQL の LLVM JIT コンパイル基盤において、LLVM IR の構築処理を簡潔かつ <a class="wiki-source-link" href="../../../../source/src/tools/pgindent/pgindent.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/tools/pgindent/pgindent.html&quot;}, '*');"><code>pgindent</code></a> 準拠に記述するためのインラインヘルパー関数群を提供するヘッダーファイルです。LLVM C API の直接呼び出しに伴うボイルプレートコードを削減します。</p>
+<h2>モジュール内での役割</h2>
+<p><a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/jit/llvmjit.h.html&quot;}, '*');"><code>src/include/jit/llvmjit.h</code></a> を基礎とし、JIT 式ツリーや関数呼び出しのコード生成を行う上位の JIT コンパイラモジュールに対して、低レベルな IR ビルダー操作や型・定数・基本ブロック管理の共通インターフェースを提供します。</p>
+<h2>責務</h2>
+<ul>
+<li><strong>定数・型構築</strong>: ネイティブポインタや整数、サイズ、Datum、各種幅のブール値を LLVM 定数としてラップする。</li>
+<li><strong>IR 構築ヘルパー</strong>: 構造体メンバーアクセス（GEP）、ポインタ算術、メモリーロード、関数呼び出しを簡略化する。</li>
+<li><strong>制御フロー管理</strong>: 基本ブロック（Basic <a class="wiki-source-link" href="../../../../source/src/include/storage/bufmgr.h.html#L26" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__bufmgr_h__Block.html&quot;}, '*');">Block</a>）の動的な挿入とフォーマット付き名称付与を行う。</li>
+<li><strong>属性・コンテキスト管理</strong>: コールサイトへの <code>readonly</code> や <code>alwaysinline</code> 属性の付与、およびメモリコンテキストの切り替えを支援する。</li>
+<li><strong>関数引数アクセス</strong>: <code>FunctionCallInfoData</code> から引数の Datum および NULL 判定フラグへのポインタ取得とロードを行う。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<h3>定数・型生成ヘルパー</h3>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit_emit.h.html#L27" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__jit__llvmjit_emit_h__l_ptr_const.html&quot;}, '*');"><code>l_ptr_const</code></a>: 非 LLVM ポインタを <code>TypeSizeT</code> の整数定数経由で LLVM ポインタ定数に変換します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit_emit.h.html#L38" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__jit__llvmjit_emit_h__l_ptr.html&quot;}, '*');"><code>l_ptr</code></a>: 指定された LLVM 型のアドレス空間 0 のポインタ型を返します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit_emit.h.html#L47" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__jit__llvmjit_emit_h__l_int8_const.html&quot;}, '*');"><code>l_int8_const</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit_emit.h.html#L56" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__jit__llvmjit_emit_h__l_int16_const.html&quot;}, '*');"><code>l_int16_const</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit_emit.h.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__jit__llvmjit_emit_h__l_int32_const.html&quot;}, '*');"><code>l_int32_const</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit_emit.h.html#L74" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__jit__llvmjit_emit_h__l_int64_const.html&quot;}, '*');"><code>l_int64_const</code></a>: 指定されたコンテキスト上で各種ビット幅の整数定数を生成します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit_emit.h.html#L83" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__jit__llvmjit_emit_h__l_sizet_const.html&quot;}, '*');"><code>l_sizet_const</code></a>: <code>TypeSizeT</code> 型のサイズ定数を生成します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit_emit.h.html#L92" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__jit__llvmjit_emit_h__l_datum_const.html&quot;}, '*');"><code>l_datum_const</code></a>: PostgreSQL の <code>Datum</code> 型に対応する定数を生成します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit_emit.h.html#L101" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__jit__llvmjit_emit_h__l_sbool_const.html&quot;}, '*');"><code>l_sbool_const</code></a>: ストレージ用（グローバル変数や構造体）のブール値定数を生成します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit_emit.h.html#L110" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__jit__llvmjit_emit_h__l_pbool_const.html&quot;}, '*');"><code>l_pbool_const</code></a>: パラメータ用のブール値定数を生成します。</li>
+</ul>
+<h3>メモリ・構造体アクセスヘルパー</h3>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit_emit.h.html#L116" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__jit__llvmjit_emit_h__l_struct_gep.html&quot;}, '*');"><code>l_struct_gep</code></a>: LLVM の構造体型に対する <code>LLVMBuildStructGEP2</code> ラッパーです。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit_emit.h.html#L122" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__jit__llvmjit_emit_h__l_gep.html&quot;}, '*');"><code>l_gep</code></a>: 任意のインデックス配列を用いた <code>LLVMBuildGEP2</code> ラッパーです。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit_emit.h.html#L128" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__jit__llvmjit_emit_h__l_load.html&quot;}, '*');"><code>l_load</code></a>: 指定型のメモリロード命令（<code>LLVMBuildLoad2</code>）を構築します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit_emit.h.html#L134" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__jit__llvmjit_emit_h__l_call.html&quot;}, '*');"><code>l_call</code></a>: 関数呼び出し命令（<code>LLVMBuildCall2</code>）を構築します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit_emit.h.html#L143" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__jit__llvmjit_emit_h__l_load_struct_gep.html&quot;}, '*');"><code>l_load_struct_gep</code></a>: 構造体内のポインタメンバーの GEP とロードを一度に行います。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit_emit.h.html#L155" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__jit__llvmjit_emit_h__l_load_gep1.html&quot;}, '*');"><code>l_load_gep1</code></a>: 1次元インデックス適用後のポインタ値に対する GEP とロードを行います。</li>
+</ul>
+<h3>制御フロー・属性・関数引数ヘルパー</h3>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit_emit.h.html#L168" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__jit__llvmjit_emit_h__l_bb_before_v.html&quot;}, '*');"><code>l_bb_before_v</code></a>: <a class="wiki-source-link" href="../../../../source/src/include/c.h.html#L265" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>pg_attribute_printf</code></a> を伴い、指定した基本ブロックの直前にフォーマット付き名称の基本ブロックを挿入します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit_emit.h.html#L191" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__jit__llvmjit_emit_h__l_bb_append_v.html&quot;}, '*');"><code>l_bb_append_v</code></a>: 関数末尾にフォーマット付き名称の基本ブロックを追加します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit_emit.h.html#L210" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__jit__llvmjit_emit_h__l_callsite_ro.html&quot;}, '*');"><code>l_callsite_ro</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit_emit.h.html#L227" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__jit__llvmjit_emit_h__l_callsite_alwaysinline.html&quot;}, '*');"><code>l_callsite_alwaysinline</code></a>: コールサイトに関数属性（<code>readonly</code> または <code>alwaysinline</code>）を付与します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit_emit.h.html#L243" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__jit__llvmjit_emit_h__l_mcxt_switch.html&quot;}, '*');"><code>l_mcxt_switch</code></a>: <a class="wiki-source-link" href="../../../../source/src/backend/utils/mmgr/mcxt.c.html#L161" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/mcxt.c.html&quot;}, '*');"><code>CurrentMemoryContext</code></a> のグローバル変数を切り替えるコードを生成します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit_emit.h.html#L261" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__jit__llvmjit_emit_h__l_funcnullp.html&quot;}, '*');"><code>l_funcnullp</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit_emit.h.html#L287" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__jit__llvmjit_emit_h__l_funcvaluep.html&quot;}, '*');"><code>l_funcvaluep</code></a>: <code>FunctionCallInfoData</code> の指定引数番号における <code>is_null</code> および <code>Datum</code> へのポインタを取得します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit_emit.h.html#L313" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__jit__llvmjit_emit_h__l_funcnull.html&quot;}, '*');"><code>l_funcnull</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit_emit.h.html#L322" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__jit__llvmjit_emit_h__l_funcvalue.html&quot;}, '*');"><code>l_funcvalue</code></a>: 上記ポインタから実際の NULL 判定値および <code>Datum</code> 値をロードします。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li>コード生成時は、<a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit_emit.h.html#L116" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__jit__llvmjit_emit_h__l_struct_gep.html&quot;}, '*');"><code>l_struct_gep</code></a> や <a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit_emit.h.html#L122" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__jit__llvmjit_emit_h__l_gep.html&quot;}, '*');"><code>l_gep</code></a> で計算されたメモリアドレスに対し <a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit_emit.h.html#L128" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__jit__llvmjit_emit_h__l_load.html&quot;}, '*');"><code>l_load</code></a> や <a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit_emit.h.html#L143" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__jit__llvmjit_emit_h__l_load_struct_gep.html&quot;}, '*');"><code>l_load_struct_gep</code></a> を適用することで、構造体フィールドや関数引数（<a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit_emit.h.html#L322" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__jit__llvmjit_emit_h__l_funcvalue.html&quot;}, '*');"><code>l_funcvalue</code></a> / <a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit_emit.h.html#L313" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__jit__llvmjit_emit_h__l_funcnull.html&quot;}, '*');"><code>l_funcnull</code></a>）へのデータアクセスフローが形成されます。</li>
+<li>基本ブロックの操作（<a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit_emit.h.html#L168" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__jit__llvmjit_emit_h__l_bb_before_v.html&quot;}, '*');"><code>l_bb_before_v</code></a> / <a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit_emit.h.html#L191" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__jit__llvmjit_emit_h__l_bb_append_v.html&quot;}, '*');"><code>l_bb_append_v</code></a>）では、渡された書式文字列から一時バッファ（最大 512 バイト）へブロック名を動的生成し、LLVM コンテキストから取得したコンテキスト情報を元にブロックを挿入します。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>llvm-c/Core.h</code></li>
+<li><code>llvm-c/Target.h</code></li>
+<li><code>jit/llvmjit.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/jit/llvmjit.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/jit/llvmjit.h.html&quot;}, '*');"><code>src/include/jit/llvmjit.h</code></a></li>
+<li><code>src/backend/jit/llvmjit/</code>（実際の IR 生成処理を行う実装群）</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>すべての関数は <code>static inline</code> として定義されており、LLVM が有効な場合（<code>USE_LLVM</code> が定義されている場合）のみコンパイルされます。</li>
+<li>メモリ所有権やライフサイクルは LLVM のコンテキストおよびビルダー（<code>LLVMBuilderRef</code>）の管理方針に依存します。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__jit__llvmjit_emit_h__l_ptr_const.html" target="wiki-view"><code>l_ptr_const</code></a></li>
+<li><a href="../../../symbols/src__include__jit__llvmjit_emit_h__l_ptr.html" target="wiki-view"><code>l_ptr</code></a></li>
+<li><a href="../../../symbols/src__include__jit__llvmjit_emit_h__l_int8_const.html" target="wiki-view"><code>l_int8_const</code></a></li>
+<li><a href="../../../symbols/src__include__jit__llvmjit_emit_h__l_int16_const.html" target="wiki-view"><code>l_int16_const</code></a></li>
+<li><a href="../../../symbols/src__include__jit__llvmjit_emit_h__l_int32_const.html" target="wiki-view"><code>l_int32_const</code></a></li>
+<li><a href="../../../symbols/src__include__jit__llvmjit_emit_h__l_int64_const.html" target="wiki-view"><code>l_int64_const</code></a></li>
+<li><a href="../../../symbols/src__include__jit__llvmjit_emit_h__l_sizet_const.html" target="wiki-view"><code>l_sizet_const</code></a></li>
+<li><a href="../../../symbols/src__include__jit__llvmjit_emit_h__l_datum_const.html" target="wiki-view"><code>l_datum_const</code></a></li>
+<li><a href="../../../symbols/src__include__jit__llvmjit_emit_h__l_sbool_const.html" target="wiki-view"><code>l_sbool_const</code></a></li>
+<li><a href="../../../symbols/src__include__jit__llvmjit_emit_h__l_pbool_const.html" target="wiki-view"><code>l_pbool_const</code></a></li>
+<li><a href="../../../symbols/src__include__jit__llvmjit_emit_h__l_struct_gep.html" target="wiki-view"><code>l_struct_gep</code></a></li>
+<li><a href="../../../symbols/src__include__jit__llvmjit_emit_h__l_gep.html" target="wiki-view"><code>l_gep</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/utils/mmgr/slab.c.md</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/slab.c.html&quot;}, '*');">src/backend/utils/mmgr/slab.c</a></h1>
+<h2>概要</h2>
+<p>PostgreSQL のメモリコンテキスト機構における固定長（等サイズ）オブジェクト用スラブアロケータの実装を提供する。メモリの断片化を最小限に抑えつつ、効率的な割り当てと解放を行う。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/backend/utils/mmgr</code> サブシステム内で、特定の固定長サイズを大量に扱う用途向けの <code>MemoryContext</code> 実装として動作する。一般的な可変長アロケータ（<a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/aset.c.html&quot;}, '*');"><code>aset.c</code></a> など）と比較して、サイズ固定の特性を活かした最適化を行う。</p>
+<h2>責務</h2>
+<ul>
+<li>固定長チャンクを効率的に割り当て・解放するための <a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L103" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__slab_c__SlabContext.html&quot;}, '*');"><code>SlabContext</code></a> および <a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L146" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__slab_c__SlabBlock.html&quot;}, '*');"><code>SlabBlock</code></a> の管理。</li>
+<li>フル状態や空き状態に応じたブロックリスト（<code>blocklist[]</code> および <code>emptyblocks</code>）によるブロックの動的分類と再利用。</li>
+<li>デバッグ有効時のメモリ整合性チェック（Valgrind 連携、二重解放検出、センチネル保護）。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<h3>コアデータ構造</h3>
+<ul>
+<li><code>struct SlabContext</code>: スラブアロケータのコンテキスト構造体。親の <a class="wiki-source-link" href="../../../../../source/src/include/nodes/memnodes.h.html#L117" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__memnodes_h__MemoryContextData.html&quot;}, '*');"><code>MemoryContextData</code></a> ヘッダーに加え、固定長の <code>chunkSize</code>、<code>blockSize</code>、および空きチャンク数に基づくブロックリストの配列や空きブロックリストを管理する。</li>
+<li><code>struct SlabBlock</code>: スラブブロックの構造体。所有コンテキストへのポインタ、空きチャンク数（<code>nfree</code>）、未使用ハイウォーターマーク（<code>nunused</code>）、空きリンクリスト（<code>freehead</code>）、次未使用チャンク（<code>unused</code>）、およびブロックリスト用ノードを保持する。</li>
+</ul>
+<h3>インデックス・探索ヘルパー</h3>
+<ul>
+<li><code>function SlabBlocklistIndex</code>: ブロック内の空きチャンク数に基づき、該当ブロックが属すべき <code>blocklist[]</code> のインデックスを 2 の補数演算を用いて効率的に計算する。</li>
+<li><code>function SlabGetNextFreeChunk</code>: ブロックから次の空きチャンク（<code>freehead</code> のリンクリストまたは <code>unused</code> の高ウォーターマーク）を取得し、ブロックの空き状態を更新する。</li>
+<li><code>function SlabFindNextBlockListIndex</code>: 空きチャンクを持つ最も満杯に近いブロックリストのインデックスを探索・返却する。</li>
+</ul>
+<h3>ライフサイクル管理</h3>
+<ul>
+<li><code>function SlabContextCreate</code>: 新しいスラブメモリコンテキストを初期化・生成し、ブロックサイズやチャンクサイズから 1 ブロックあたりのチャンク数を算出する。</li>
+<li><code>function SlabReset</code>: コンテキスト内のすべての割り当て済みブロックおよび保持している空きブロックを解放し、メモリを初期状態に戻す。</li>
+<li><code>function SlabDelete</code>: <a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L435" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__slab_c__SlabReset.html&quot;}, '*');"><code>SlabReset</code></a> を呼んで全ブロックを破棄した後、コンテキスト自体を解放する。</li>
+</ul>
+<h3>割り当て・解放ロジック</h3>
+<ul>
+<li><code>function SlabAllocSetupNewChunk</code>: 新規あるいは再利用されるチャンクのヘッダーおよびバリデーション（Valgrind、メモリパターンの設定）を初期化する。</li>
+<li><code>function SlabAllocInvalidSize</code>: 要求されたサイズがコンテキストの期待するサイズと異なる場合に <code>ERROR</code> を送出する（<a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L658" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__slab_c__SlabAlloc.html&quot;}, '*');"><code>SlabAlloc</code></a> のスタックフレーム負荷軽減のため分離）。</li>
+<li><code>function SlabAlloc</code>: 指定サイズのメモリチャンクを割り当てて返す。共通パスをインライン化し、新規ブロック確保などの例外パスはヘルパーへ委譲する。</li>
+<li><code>function SlabFree</code>: 割り当て済みポインタに対応するチャンクを解放し、ブロックの空きリンクリストの先頭へ戻す。ブロックの状態変化に応じてブロックリスト間を移動するか、上限数に達していなければ空きブロックリストへ退避させる。</li>
+<li><code>function SlabRealloc</code>: スラブアロケータの性質上リサイズをサポートしないため、同サイズであればそのまま返し、異なればエラーとする。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>1. <strong>割り当て (<a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L658" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__slab_c__SlabAlloc.html&quot;}, '*');"><code>SlabAlloc</code></a>)</strong>:</p>
+<ul>
+<li>要求サイズが <code>chunkSize</code> と一致するか検証する。</li>
+<li><code>curBlocklistIndex</code> が 0（満杯）の場合、<a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L563" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__slab_c__SlabAllocFromNewBlock.html&quot;}, '*');"><code>SlabAllocFromNewBlock</code></a> を呼び出して <code>emptyblocks</code> からの再利用または新規 <a class="wiki-source-link" href="../../../../../source/src/include/snowball/snowball_runtime.h.html#L50" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/snowball/snowball_runtime.h.html&quot;}, '*');"><code>malloc</code></a> によるブロック確保を行う。</li>
+<li>既存の非満杯ブロックリストから先頭ブロックを取得し、<a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L270" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__slab_c__SlabGetNextFreeChunk.html&quot;}, '*');"><code>SlabGetNextFreeChunk</code></a> で空きチャンクを取り出す。</li>
+<li>残り空き数の変化に応じてブロックを適切な <code>blocklist[]</code> インデックスへ移動する。</li>
+<p>2. <strong>解放 (<a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L729" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__slab_c__SlabFree.html&quot;}, '*');"><code>SlabFree</code></a>)</strong>:</p>
+<li>ポインタから <a class="wiki-source-link" href="../../../../../source/src/include/utils/memutils_memorychunk.h.html#L124" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__memutils_memorychunk_h__MemoryChunk.html&quot;}, '*');"><code>MemoryChunk</code></a> を特定し、ブロック構造体と所有スラブを割り出す。</li>
+<li>チャンクを <code>block-&gt;freehead</code> に追加し、<code>nfree</code> をインクリメントする。</li>
+<li>ブロックが完全に空になった場合、<code>emptyblocks</code> の上限（<a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L98" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/slab.c.html&quot;}, '*');"><code>SLAB_MAXIMUM_EMPTY_BLOCKS</code></a>）に達していなければ再利用プールへ移し、達していれば <code>free()</code> で物理解放する。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>lib/ilist.h</code></li>
+<li><code>utils/memdebug.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/memutils_internal.h</code></li>
+<li><code>utils/memutils_memorychunk.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/mcxt.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/mcxt.c.html&quot;}, '*');"><code>src/backend/utils/mmgr/mcxt.c</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/aset.c.html&quot;}, '*');"><code>src/backend/utils/mmgr/aset.c</code></a></li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><strong>メモリ所有権とライフサイクル</strong>: <a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L103" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__slab_c__SlabContext.html&quot;}, '*');"><code>SlabContext</code></a> 自体および個々の <a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L146" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__slab_c__SlabBlock.html&quot;}, '*');"><code>SlabBlock</code></a> は標準の <a class="wiki-source-link" href="../../../../../source/src/include/snowball/snowball_runtime.h.html#L50" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/snowball/snowball_runtime.h.html&quot;}, '*');"><code>malloc</code></a>/<a class="wiki-source-link" href="../../../../../source/src/include/snowball/snowball_runtime.h.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/snowball/snowball_runtime.h.html&quot;}, '*');"><code>free</code></a> で管理される。<a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L435" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__slab_c__SlabReset.html&quot;}, '*');"><code>SlabReset</code></a> 実行時にすべてのブロックが破棄され、<code>mem_allocated</code> カウンタが 0 に戻る。</li>
+<li><strong>インライン化とパフォーマンス</strong>: 高頻度で呼び出される <a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L658" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__slab_c__SlabAlloc.html&quot;}, '*');"><code>SlabAlloc</code></a> および <a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/slab.c.html#L729" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__slab_c__SlabFree.html&quot;}, '*');"><code>SlabFree</code></a> では、共通パスのスタックフレーム構築コストを削減するため、エラー処理や初期化処理などの低頻度コードパスが <code>pg_noinline</code> なヘルパー関数へ分離されている。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__slab_c__SlabContext.html" target="wiki-view"><code>SlabContext</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__slab_c__SlabBlock.html" target="wiki-view"><code>SlabBlock</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__slab_c__SlabBlocklistIndex.html" target="wiki-view"><code>SlabBlocklistIndex</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__slab_c__SlabGetNextFreeChunk.html" target="wiki-view"><code>SlabGetNextFreeChunk</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__slab_c__SlabContextCreate.html" target="wiki-view"><code>SlabContextCreate</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__slab_c__SlabReset.html" target="wiki-view"><code>SlabReset</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__slab_c__SlabDelete.html" target="wiki-view"><code>SlabDelete</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__slab_c__SlabAllocSetupNewChunk.html" target="wiki-view"><code>SlabAllocSetupNewChunk</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__slab_c__SlabAllocInvalidSize.html" target="wiki-view"><code>SlabAllocInvalidSize</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__slab_c__SlabAlloc.html" target="wiki-view"><code>SlabAlloc</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__slab_c__SlabFree.html" target="wiki-view"><code>SlabFree</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__slab_c__SlabRealloc.html" target="wiki-view"><code>SlabRealloc</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

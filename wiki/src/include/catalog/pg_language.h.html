@@ -1,0 +1,50 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/catalog/pg_language.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_language.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_language.h.html&quot;}, '*');">src/include/catalog/pg_language.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLの <code>pg_language</code> システムカタログ（プログラミング言語定義を保持するテーブル）のスキーマ構造を定義するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/catalog</code> ディレクトリに属し、PostgreSQLサーバーが認識する手続き言語や内部言語（SQL, plpgsql など）のメタデータを定義します。ビルド時に <a class="wiki-source-link" href="../../../../source/src/backend/catalog/Catalog.pm.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/Catalog.pm.html&quot;}, '*');"><code>Catalog.pm</code></a> パーサーによって読み取られ、BKIファイルおよび対応する定義ヘッダーへと変換されます。</p>
+<h2>責務</h2>
+<ul>
+<li><code>pg_language</code> テーブルの行構造（<code>FormData_pg_language</code>）およびポインタ型（<code>Form_pg_language</code>）を定義する。</li>
+<li>言語名、所有者、手続き言語フラグ、信頼性フラグ、各種ハンドラー関数（呼び出し、インラインブロック、バリデーター）のOid関連付けを宣言する。</li>
+<li>テーブルに対するTOAST領域、ユニークインデックス（名前およびOID基準）、およびシステムキャッシュ（SYSCACHE）の生成マクロを宣言する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><code>CATALOG(pg_language,2612,LanguageRelationId)</code>: カタログの名称、OID、リレーションIDを定義するマクロ。</li>
+<li><code>FormData_pg_language</code>: <code>pg_language</code> の1行分の物理構造体。</li>
+<li><code>Form_pg_language</code>: <code>FormData_pg_language *</code> 型のエイリアス。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/catalog/genbki.h.html#L104" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/genbki.h.html&quot;}, '*');"><code>DECLARE_UNIQUE_INDEX</code></a>: 検索や主キー制約に用いられる <code>pg_language_name_index</code> と <code>pg_language_oid_index</code> を宣言する。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/catalog/genbki.h.html#L146" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/genbki.h.html&quot;}, '*');"><code>MAKE_SYSCACHE</code></a>: ランタイム高速化のための <code>LANGNAME</code> および <code>LANGOID</code> キャッシュを定義する。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>本ファイルは純粋な宣言ファイルであるため、直接的な実行コードや制御フローは持ちません。データフローの観点では、ここで定義されたスキーマとOidがバックエンドの言語検索や関数実行プロセスの基盤として利用されます。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>catalog/genbki.h</code>: カタログ定義用マクロ（<a class="wiki-source-link" href="../../../../source/src/include/catalog/genbki.h.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/genbki.h.html&quot;}, '*');"><code>BEGIN_CATALOG_STRUCT</code></a>, <code>CATALOG</code> 等）を提供する。</li>
+<li><code>catalog/pg_language_d.h</code>: 定義から自動生成される付随の定義ヘッダーをエクスポートする。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><code>src/include/catalog/pg_language_d.h</code>: 定数やリレーションIDの定義（直接のペアファイル）。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/Catalog.pm.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/Catalog.pm.html&quot;}, '*');"><code>Catalog.pm</code></a>: ビルド時に本ファイルを解析し、システムカタログの初期化スクリプトを生成するPerlモジュール。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/catalog/genbki.h.html#L54" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/genbki.h.html&quot;}, '*');"><code>BKI_DEFAULT</code></a> や <a class="wiki-source-link" href="../../../../source/src/include/catalog/genbki.h.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/genbki.h.html&quot;}, '*');"><code>BKI_LOOKUP</code></a> などのアノテーションは、PostgreSQLのビルド時ツールチェイン（<a class="wiki-source-link" href="../../../../source/src/backend/catalog/Catalog.pm.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/Catalog.pm.html&quot;}, '*');"><code>Catalog.pm</code></a>）によって解釈されるメタデータです。直接C言語のコンパイル時にはプリプロセッサーマクロとして適切に処理されます。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

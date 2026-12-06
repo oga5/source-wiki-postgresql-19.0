@@ -1,0 +1,82 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/replication/reorderbuffer.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/replication/reorderbuffer.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/replication/reorderbuffer.h.html&quot;}, '*');">src/include/replication/reorderbuffer.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLの論理デコーディングおよびリオーダバッファ管理の中心となるデータ構造とインターフェースを定義するヘッダーファイルです。WALストリームからバラバラに読み込まれたトランザクションの断片（変更、スナップショット、無効化メッセージ、TOAST、サブトランザクション等）をメモリ上またはディスク上で再構築し、トップレベルトランザクション単位で順序を整えて出力プラグインに引き渡す仕組みを提供します。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/replication</code> サブシステムにおいて、<a class="wiki-source-link" href="../../../../source/src/backend/replication/logical/reorderbuffer.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/replication/logical/reorderbuffer.c.html&quot;}, '*');"><code>src/backend/replication/logical/reorderbuffer.c</code></a> とペアをなし、論理レプリケーションのストリーミングやデコーディングの中核を担います。<a class="wiki-source-link" href="../../../../source/src/backend/replication/logical/snapbuild.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/replication/logical/snapbuild.c.html&quot;}, '*');"><code>snapbuild.c</code></a> が生成するスナップショットを利用しつつ、変更レコードの保持、メモリ制限を超えた際のディスクへの退避（シリアライズ）、およびサブトランザクションの結合状態を管理します。</p>
+<h2>責務</h2>
+<ul>
+<li><strong>トランザクション再構築</strong>: LSN順に並ぶWALレコードやサブトランザクションを結合し、トップレベルトランザクション単位の状態を保持する。</li>
+<li><strong>変更データの管理</strong>: INSERT/UPDATE/DELETE、メッセージ、無効化、内部メタデータ（スナップショットやコマンドID等）の変更表現とキューイングを定義する。</li>
+<li><strong>メモリ・ディスク管理</strong>: <a class="wiki-source-link" href="../../../../source/src/backend/replication/logical/reorderbuffer.c.html#L226" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/replication/logical/reorderbuffer.c.html&quot;}, '*');"><code>logical_decoding_work_mem</code></a> に基づくメモリ使用量の追跡と、制限超過時のトランザクションのディスクへのシリアライズ、ペアリングヒープによる最大トランザクションの効率的な追跡。</li>
+<li><strong>出力プラグイン連携</strong>: トランザクションの開始、コミット、アボート、ストリーミング、準備完了（2フェーズコミット）などの各ライフサイクルに対応するコールバックシグネチャを定義する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<h3>設定・列挙型</h3>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/replication/reorderbuffer.h.html#L31" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__replication__reorderbuffer_h__DebugLogicalRepStreamingMode.html&quot;}, '*');"><code>DebugLogicalRepStreamingMode</code></a>: デバッグ用論理レプリケーションストリーミングモードの列挙型。<code>DEBUG_LOGICAL_REP_STREAMING_BUFFERED</code> および <code>DEBUG_LOGICAL_REP_STREAMING_IMMEDIATE</code> を定義する。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/replication/reorderbuffer.h.html#L50" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__replication__reorderbuffer_h__ReorderBufferChangeType.html&quot;}, '*');"><code>ReorderBufferChangeType</code></a>: 変更データの種類を識別する列挙型。通常の <code>INSERT</code>/<code>UPDATE</code>/<code>DELETE</code>/<code>TRUNCATE</code> やメッセージのほか、内部的なスナップショット、コマンドID、タプルCID、スペックulative挿入関連の <code>*_INTERNAL_*</code> アクションを含む。</li>
+</ul>
+<h3>データ構造</h3>
+<ul>
+<li><code>ReorderBufferChange</code>: 個々の変更（挿入・更新・削除のタプル、トランケート、メッセージ、スナップショット、コマンドID、タプルCID、共有無効化メッセージなど）を保持する構造体。ユニオンでアクションに応じたコンテキストを持ち、二重連結リストノード (<a class="wiki-source-link" href="../../../../source/src/include/lib/ilist.h.html#L136" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__lib__ilist_h__dlist_node.html&quot;}, '*');"><code>dlist_node</code></a>) を内包してトランザクションの変更リストに繋がる。</li>
+<li><code>ReorderBufferTXN</code>: 個々のトランザクション（トップレベルまたはサブトランザクション）の状態、フラグ (<code>txn_flags</code>)、XID、LSN範囲、変更リスト (<code>changes</code>)、サブトランザクションリスト、タプルCIDハッシュ、TOASTハッシュ、およびメモリ使用量を管理する構造体。</li>
+<li><code>ReorderBuffer</code>: リオーダバッファ全体のコンテキスト。トランザクションのルックアップテーブル (<code>by_txn</code>)、各種順序付きリスト、メモリコンテキスト、ディスク入出力バッファ (<code>outbuf</code>)、メモリ使用量トラッキング、ペアリングヒープ (<code>txn_heap</code>)、および各種コールバック関数ポインタ群を保持する。</li>
+</ul>
+<h3>基本型</h3>
+<ul>
+<li><code>RelFileLocator</code>: リレーションの物理的な位置・識別子（<code>RelFileLocator</code> 構造体）。</li>
+<li><code>Size</code>, <code>uint32</code>: サイズやカウントを表す基本型・構造体。</li>
+<li><code>XLogRecPtr</code>, <code>TimestampTz</code>: WALの位置（LSN）およびタイムスタンプを表すtypedef。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>1. <strong>変更のキューイング</strong>: WALリーダーから抽出されたレコードや変更は、<a class="wiki-source-link" href="../../../../source/src/backend/replication/logical/reorderbuffer.c.html#L812" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__reorderbuffer_c__ReorderBufferQueueChange.html&quot;}, '*');"><code>ReorderBufferQueueChange</code></a> や <a class="wiki-source-link" href="../../../../source/src/backend/replication/logical/reorderbuffer.c.html#L875" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__reorderbuffer_c__ReorderBufferQueueMessage.html&quot;}, '*');"><code>ReorderBufferQueueMessage</code></a> を通じて該当する XID の <code>ReorderBufferTXN</code> に追加され、<code>ReorderBufferChange</code> としてメモリ上にバッファリングされます。 2. <strong>メモリ管理とシリアライズ</strong>: バッファ全体のメモリ使用量が <a class="wiki-source-link" href="../../../../source/src/backend/replication/logical/reorderbuffer.c.html#L226" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/replication/logical/reorderbuffer.c.html&quot;}, '*');"><code>logical_decoding_work_mem</code></a> の制限を超えた場合、<code>txn_heap</code>（ペアリングヒープ）を利用して最大のメモリを消費しているトランザクションが特定され、ディスクへシリアライズ（退避）されます。 3. <strong>サブトランザクションと結合</strong>: サブトランザクションは <a class="wiki-source-link" href="../../../../source/src/backend/replication/logical/reorderbuffer.c.html#L1101" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__reorderbuffer_c__ReorderBufferAssignChild.html&quot;}, '*');"><code>ReorderBufferAssignChild</code></a> により親（トップレベル）トランザクションと結びつけられます。 4. <strong>コミットと適用</strong>: コミットレコードに到達すると <a class="wiki-source-link" href="../../../../source/src/backend/replication/logical/reorderbuffer.c.html#L2894" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__reorderbuffer_c__ReorderBufferCommit.html&quot;}, '*');"><code>ReorderBufferCommit</code></a> が呼ばれ、バイナリヒープ等を用いてサブトランザクションの変更ストリームがLSN順にマージ・再構築され、登録されたコールバック（<code>begin</code>, <code>apply_change</code>, <code>commit</code> など）を介して出力プラグインへ配信されます。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>access/htup_details.h</code></li>
+<li><code>lib/ilist.h</code></li>
+<li><code>lib/pairingheap.h</code></li>
+<li><code>storage/sinval.h</code></li>
+<li><code>utils/hsearch.h</code></li>
+<li><code>utils/relcache.h</code></li>
+<li><code>utils/snapshot.h</code></li>
+<li><code>utils/timestamp.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/logical/reorderbuffer.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/replication/logical/reorderbuffer.c.html&quot;}, '*');"><code>src/backend/replication/logical/reorderbuffer.c</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/replication/snapbuild.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/replication/snapbuild.h.html&quot;}, '*');"><code>src/include/replication/snapbuild.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/replication/output_plugin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/replication/output_plugin.h.html&quot;}, '*');"><code>src/include/replication/output_plugin.h</code></a></li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><strong>メモリ管理の前提</strong>: <a class="wiki-source-link" href="../../../../source/src/backend/utils/mmgr/slab.c.html#L103" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__slab_c__SlabContext.html&quot;}, '*');"><code>SlabContext</code></a>（固定長構造体用）と <a class="wiki-source-link" href="../../../../source/src/backend/utils/mmgr/generation.c.html#L61" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__generation_c__GenerationContext.html&quot;}, '*');"><code>GenerationContext</code></a>（可変長トランザクションデータ用）の2種類のカスタムメモリコンテキストを駆使して効率的なアロケーションと一括解放を行っています。</li>
+<li><strong>フラグとマクロ</strong>: <code>RBTXN_*</code> マクロ群（<a class="wiki-source-link" href="../../../../source/src/include/replication/reorderbuffer.h.html#L189" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/replication/reorderbuffer.h.html&quot;}, '*');"><code>rbtxn_has_catalog_changes</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/replication/reorderbuffer.h.html#L201" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/replication/reorderbuffer.h.html&quot;}, '*');"><code>rbtxn_is_serialized</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/replication/reorderbuffer.h.html#L233" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/replication/reorderbuffer.h.html&quot;}, '*');"><code>rbtxn_is_streamed</code></a> 等）は <code>ReorderBufferTXN-&gt;txn_flags</code> の状態を安全に判定するために使用されます。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__replication__reorderbuffer_h__DebugLogicalRepStreamingMode.html" target="wiki-view"><code>DebugLogicalRepStreamingMode</code></a></li>
+<li><a href="../../../symbols/src__include__replication__reorderbuffer_h__ReorderBufferChangeType.html" target="wiki-view"><code>ReorderBufferChangeType</code></a></li>
+<li><a href="../../../symbols/src__include__replication__reorderbuffer_h__ReorderBufferChange.html" target="wiki-view"><code>ReorderBufferChange</code></a></li>
+<li><a href="../../../symbols/src__include__replication__reorderbuffer_h__RelFileLocator.html" target="wiki-view"><code>RelFileLocator</code></a></li>
+<li><a href="../../../symbols/src__include__replication__reorderbuffer_h__Size.html" target="wiki-view"><code>Size</code></a></li>
+<li><a href="../../../symbols/src__include__replication__reorderbuffer_h__uint32.html" target="wiki-view"><code>uint32</code></a></li>
+<li><a href="../../../symbols/src__include__replication__reorderbuffer_h__ReorderBufferTXN.html" target="wiki-view"><code>ReorderBufferTXN</code></a></li>
+<li><a href="../../../symbols/src__include__replication__reorderbuffer_h__ReorderBuffer.html" target="wiki-view"><code>ReorderBuffer</code></a></li>
+<li><a href="../../../symbols/src__include__replication__reorderbuffer_h__XLogRecPtr.html" target="wiki-view"><code>XLogRecPtr</code></a></li>
+<li><a href="../../../symbols/src__include__replication__reorderbuffer_h__TimestampTz.html" target="wiki-view"><code>TimestampTz</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

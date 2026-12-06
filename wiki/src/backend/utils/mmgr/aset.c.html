@@ -1,0 +1,91 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/utils/mmgr/aset.c.md</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/aset.c.html&quot;}, '*');">src/backend/utils/mmgr/aset.c</a></h1>
+<h2>概要</h2>
+<p>PostgreSQL の標準的なメモリコンテキスト実装である <a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L173" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSet.html&quot;}, '*');"><code>AllocSet</code></a> を定義・提供するファイルです。複数の小さなアロケーションを少数の大きなブロックにまとめて管理し、<code>pfree()</code> されたメモリを解放する代わりにフリーリストへ保持して再利用することで、<code>malloc()</code> の呼び出し頻度とオーバーヘッドを削減します。また、一定サイズを超える大きな要求に対しては、専用のブロックを直接 <code>malloc()</code> / <code>free()</code> する仕組みを備えています。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/backend/utils/mmgr</code> サブシステム内において、<code>MemoryContext</code> 抽象インターフェースの具象バックエンドの一つとして位置付けられます。アロケーションのサイズクラス分類、ブロックプール管理、フリーリストの再利用、および Valgrind 統合によるメモリリークや境界外書き込みの検出ロジックをカプセル化しています。</p>
+<h2>責務</h2>
+<ul>
+<li><strong>アロケーション管理</strong>: <code>palloc</code> 風の要求に対して、パワーオブ2サイズ（最小 8 バイト）の小チャンク、または巨大な個別ブロック（<a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L760" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSetAllocLarge.html&quot;}, '*');"><code>AllocSetAllocLarge</code></a>）を割り当てる。</li>
+<li><strong>ブロックプールと成長戦略</strong>: 初期ブロック（<code>initBlockSize</code>）から出発し、不足時にブロックサイズを倍増させながら最大ブロックサイズ（<code>maxBlockSize</code>）まで拡張する。</li>
+<li><strong>フリーリストの維持</strong>: 解放された小チャンクを <code>freelist</code> 配列に繋いで次回の同サイズ要求に備えるとともに、コンテキスト自体を <a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L257" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/aset.c.html&quot;}, '*');"><code>context_freelists</code></a> でプールしてコンテキスト生成コストを抑制する。</li>
+<li><strong>整合性チェックとデバッグ</strong>: コンテキストの統計情報収集（<a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L1628" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSetStats.html&quot;}, '*');"><code>AllocSetStats</code></a>）や、<a class="wiki-source-link" href="../../../../../source/src/include/pg_config_manual.h.html#L278" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pg_config_manual.h.html&quot;}, '*');"><code>MEMORY_CONTEXT_CHECKING</code></a> 有効時の詳細な整合性検証（<a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L1706" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSetCheck.html&quot;}, '*');"><code>AllocSetCheck</code></a>）を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<h3>コンテキストとブロック構造</h3>
+<ul>
+<li><code>struct AllocBlock</code>: <code>malloc()</code> から取得されたメモリブロックを表すヘッダー。所有する <code>aset</code>、前後のブロックポインタ、およびブロック内の空き領域を指す <code>freeptr</code> と <code>endptr</code> を保持する。</li>
+<li><code>struct AllocSetContext</code>: <a class="wiki-source-link" href="../../../../../source/src/include/nodes/memnodes.h.html#L117" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__memnodes_h__MemoryContextData.html&quot;}, '*');"><code>MemoryContextData</code></a> を継承し、ブロックリストのヘッド、フリーリスト配列、初期・最大ブロックサイズ、およびコンテキストプールのインデックスを保持するアロケーションセットの実体。</li>
+<li><code>typedef AllocSet</code>: <code>AllocSetContext *</code> 型のエイリアス。</li>
+<li><code>typedef AllocPointer</code>: アロケーションセット内のアライメント済みメモリ領域を指す <code>void *</code> 型のエイリアス。</li>
+<li><code>struct AllocBlockData</code>: <a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocBlock.html&quot;}, '*');"><code>AllocBlock</code></a> が指す実際のブロックデータ構造体（エイリアス元の定義）。</li>
+</ul>
+<h3>フリーリストとチャンク管理</h3>
+<ul>
+<li><code>struct AllocFreeListLink</code>: 自由領域のチャンク自体をフリーリストの次要素へ繋ぐため、チャンクヘッダ直後に配置されるリンクリスト用ノード。</li>
+<li><code>struct AllocSetFreeList</code>: 再利用のためにプールされたコンテキストのリスト長と先頭ポインタを管理する構造体。</li>
+</ul>
+<h3>主要関数</h3>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L276" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSetFreeIndex.html&quot;}, '*');"><code>AllocSetFreeIndex</code></a>: 割り当てサイズに対応するフリーリストのインデックスを、ビットスキャン（可能なら逆順ビットスキャン）を用いて高速に算出するインライン関数。</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L572" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSetReset.html&quot;}, '*');"><code>AllocSetReset</code></a>: 指定されたコンテキスト内のすべてのメモリ（コンテキスト構造体と共有される「キーパーブロック」を除く）を解放し、フリーリストをクリアする。</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L658" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSetDelete.html&quot;}, '*');"><code>AllocSetDelete</code></a>: コンテキストの全リソースを破棄し、再利用可能なパラメータを持つ場合は <a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L257" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/aset.c.html&quot;}, '*');"><code>context_freelists</code></a> へ返却するか、さもなくば完全に解放する。</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L1038" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSetAlloc.html&quot;}, '*');"><code>AllocSetAlloc</code></a>: 要求サイズに応じて小チャンクのフリーリスト探索、アクティブブロックからの切り出し、または <a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L760" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSetAllocLarge.html&quot;}, '*');"><code>AllocSetAllocLarge</code></a> へのディスパッチを行う割り当てのエントリポイント。</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L1133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSetFree.html&quot;}, '*');"><code>AllocSetFree</code></a>: ポインタから <a class="wiki-source-link" href="../../../../../source/src/include/utils/memutils_memorychunk.h.html#L124" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__memutils_memorychunk_h__MemoryChunk.html&quot;}, '*');"><code>MemoryChunk</code></a> を特定し、外部チャンクならブロックごと解放し、小チャンクなら対応するフリーリストの先頭へプッシュする。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>1. <strong>初期化 / 生成</strong>: <a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L384" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSetContextCreateInternal.html&quot;}, '*');"><code>AllocSetContextCreateInternal</code></a> が呼び出されると、まず <a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L257" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/aset.c.html&quot;}, '*');"><code>context_freelists</code></a> から再利用可能なコンテキストの取得を試みる。ヒットしない場合は <code>malloc()</code> で <code>firstBlockSize</code> 分を確保し、コンテキスト構造体と最初の「キーパーブロック」を一体として初期化する。 2. <strong>割り当て (<a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L1038" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSetAlloc.html&quot;}, '*');"><code>AllocSetAlloc</code></a>)</strong>:</p>
+<ul>
+<li>要求サイズが <code>allocChunkLimit</code> を超える場合は <a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L760" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSetAllocLarge.html&quot;}, '*');"><code>AllocSetAllocLarge</code></a> へ進み、専用の <a class="wiki-source-link" href="../../../../../source/src/include/snowball/snowball_runtime.h.html#L50" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/snowball/snowball_runtime.h.html&quot;}, '*');"><code>malloc</code></a> ブロックを割り当てて外部管理フラグを立てる。</li>
+<li>小さい要求の場合は <a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L276" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSetFreeIndex.html&quot;}, '*');"><code>AllocSetFreeIndex</code></a> でインデックスを計算し、対応する <code>freelist[fidx]</code> にチャンクがあればそれをポップして返す。</li>
+<li>フリーリストが空であれば、現在のブロックの空き容量（<code>availspace</code>）を確認し、足りる場合は <a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L842" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSetAllocChunkFromBlock.html&quot;}, '*');"><code>AllocSetAllocChunkFromBlock</code></a> で切り出し、足りない場合は <a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L886" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSetAllocFromNewBlock.html&quot;}, '*');"><code>AllocSetAllocFromNewBlock</code></a> で新しいブロックを倍増サイズで確保して割り当てる。</li>
+<p>3. <strong>解放 (<a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L1133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSetFree.html&quot;}, '*');"><code>AllocSetFree</code></a>)</strong>: ポインタから <a class="wiki-source-link" href="../../../../../source/src/include/utils/memutils_memorychunk.h.html#L124" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__memutils_memorychunk_h__MemoryChunk.html&quot;}, '*');"><code>MemoryChunk</code></a> を逆引きし、外部チャンクでなければ <code>fidx</code> を取得して <code>freelist[fidx]</code> の先頭に挿入する。二重解放やバッファオーバーランは <a class="wiki-source-link" href="../../../../../source/src/include/pg_config_manual.h.html#L278" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pg_config_manual.h.html&quot;}, '*');"><code>MEMORY_CONTEXT_CHECKING</code></a> 有効時に検証される。 4. <strong>リセット / 削除</strong>: <a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L572" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSetReset.html&quot;}, '*');"><code>AllocSetReset</code></a> はキーパーブロック以外の全ブロックを <code>free()</code> し、<a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L658" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSetDelete.html&quot;}, '*');"><code>AllocSetDelete</code></a> はコンテキストを完全に破棄するか、条件を満たせば <a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L257" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/aset.c.html&quot;}, '*');"><code>context_freelists</code></a> に保持する。</p>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>port/pg_bitutils.h</code></li>
+<li><code>utils/memdebug.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/memutils_internal.h</code></li>
+<li><code>utils/memutils_memorychunk.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/mcxt.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/mcxt.c.html&quot;}, '*');"><code>src/backend/utils/mmgr/mcxt.c</code></a>: メモリコンテキストの共通インフラとディスパッチレイヤー。</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/memdebug.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/mmgr/memdebug.c.html&quot;}, '*');"><code>src/backend/utils/mmgr/memdebug.c</code></a>: Valgrind やメモリ保護パターンの補助実装。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><strong>メモリ所有権とライフタイム</strong>: キーパーブロックはコンテキスト構造体と同じ <a class="wiki-source-link" href="../../../../../source/src/include/snowball/snowball_runtime.h.html#L50" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/snowball/snowball_runtime.h.html&quot;}, '*');"><code>malloc</code></a> 割り当てブロック内に存在するため、コンテキストが生存する限り解放されません。他のブロックや外部チャンクは動的に確保・解放されます。</li>
+<li><strong>Valgrind 統合</strong>: <code>VALGRIND_MEMPOOL_*</code> や <a class="wiki-source-link" href="../../../../../source/src/include/utils/memdebug.h.html#L27" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/memdebug.h.html&quot;}, '*');"><code>VALGRIND_MAKE_MEM_NOACCESS</code></a> マクロが随所に挿入されており、不正なメモリアクセスやリークを厳密に追跡できるように設計されています。ホットパスのオーバーヘッドを抑えるため、多くのヘルパー関数は <code>pg_noinline</code> または <code>static inline</code> として最適化されています。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__aset_c__AllocBlock.html" target="wiki-view"><code>AllocBlock</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__aset_c__AllocPointer.html" target="wiki-view"><code>AllocPointer</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__aset_c__AllocFreeListLink.html" target="wiki-view"><code>AllocFreeListLink</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__aset_c__AllocSetContext.html" target="wiki-view"><code>AllocSetContext</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__aset_c__AllocSet.html" target="wiki-view"><code>AllocSet</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__aset_c__AllocBlockData.html" target="wiki-view"><code>AllocBlockData</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__aset_c__AllocSetFreeList.html" target="wiki-view"><code>AllocSetFreeList</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__aset_c__AllocSetFreeIndex.html" target="wiki-view"><code>AllocSetFreeIndex</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__aset_c__AllocSetReset.html" target="wiki-view"><code>AllocSetReset</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__aset_c__AllocSetDelete.html" target="wiki-view"><code>AllocSetDelete</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__aset_c__AllocSetAlloc.html" target="wiki-view"><code>AllocSetAlloc</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__aset_c__AllocSetFree.html" target="wiki-view"><code>AllocSetFree</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/executor/functions.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/executor/functions.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/executor/functions.h.html&quot;}, '*');">src/include/executor/functions.h</a></h1>
+<h2>概要</h2>
+<p><a class="wiki-source-link" href="../../../../source/src/include/executor/functions.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/executor/functions.h.html&quot;}, '*');"><code>src/include/executor/functions.h</code></a> は、PostgreSQLにおけるSQL言語関数（SQL-language <a class="wiki-source-link" href="../../../../source/src/backend/regex/regcomp.c.html#L358" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/regex/regcomp.c.html&quot;}, '*');">functions</a>）の実行およびそれに伴う解析をサポートするためのデータ構造と関数群を宣言するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/executor/</code> サブシステム内において、本ファイルはSQL関数特有のパーサーフック構造体と実行インターフェースを定義します。実体実装である <a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/functions.c.html&quot;}, '*');"><code>src/backend/executor/functions.c</code></a> とペアをなし、関数キャッシュやクエリ実行エンジンを結びつける役割を持ちます。</p>
+<h2>責務</h2>
+<ul>
+<li>SQL関数の本体を解析する際にパラメータ参照を解決するための <a class="wiki-source-link" href="../../../../source/src/include/executor/functions.h.html#L25" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__functions_h__SQLFunctionParseInfo.html&quot;}, '*');"><code>SQLFunctionParseInfo</code></a> 構造体の提供。</li>
+<li>SQL関数実行時のエントリポイントとなる <a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L1576" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__fmgr_sql.html&quot;}, '*');"><code>fmgr_sql</code></a> の宣言。</li>
+<li>SQL関数の戻り値検証や文の妥当性チェックを行う関数のプロトタイプ宣言。</li>
+<li>クエリ出力を収集するための特化型 <a class="wiki-source-link" href="../../../../source/src/include/tcop/dest.h.html#L113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__tcop__dest_h__DestReceiver.html&quot;}, '*');"><code>DestReceiver</code></a> の作成関数の公開。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/executor/functions.h.html#L25" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__functions_h__SQLFunctionParseInfo.html&quot;}, '*');"><code>SQLFunctionParseInfo</code></a>: 関数名、引数の数・型・名前、照合順序（collation）を保持し、パーサーコールバックで使用されるデータ構造。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/executor/functions.h.html#L35" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__functions_h__SQLFunctionParseInfoPtr.html&quot;}, '*');"><code>SQLFunctionParseInfoPtr</code></a>: <a class="wiki-source-link" href="../../../../source/src/include/executor/functions.h.html#L25" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__functions_h__SQLFunctionParseInfo.html&quot;}, '*');"><code>SQLFunctionParseInfo</code></a> へのポインタ型。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L251" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__prepare_sql_fn_parse_info.html&quot;}, '*');"><code>prepare_sql_fn_parse_info</code></a>: <code>pg_proc</code> のタプル等から <a class="wiki-source-link" href="../../../../source/src/include/executor/functions.h.html#L25" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__functions_h__SQLFunctionParseInfo.html&quot;}, '*');"><code>SQLFunctionParseInfo</code></a> を構築する関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L1576" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__fmgr_sql.html&quot;}, '*');"><code>fmgr_sql</code></a>: SQL言語関数を実行するためのFunction Manager用C言語エントリポイント。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L2617" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__CreateSQLFunctionDestReceiver.html&quot;}, '*');"><code>CreateSQLFunctionDestReceiver</code></a>: SQL関数のクエリ出力を受け取るための特殊な <a class="wiki-source-link" href="../../../../source/src/include/tcop/dest.h.html#L113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__tcop__dest_h__DestReceiver.html&quot;}, '*');"><code>DestReceiver</code></a> を生成する関数。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>SQL言語関数が呼び出されると、Function Manager経由で <a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L1576" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__fmgr_sql.html&quot;}, '*');"><code>fmgr_sql</code></a> が実行されます。その前段階のパーース・解析フェーズでは、<a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L251" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__prepare_sql_fn_parse_info.html&quot;}, '*');"><code>prepare_sql_fn_parse_info</code></a> によって生成された <a class="wiki-source-link" href="../../../../source/src/include/executor/functions.h.html#L25" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__functions_h__SQLFunctionParseInfo.html&quot;}, '*');"><code>SQLFunctionParseInfo</code></a> が <a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L340" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__sql_fn_parser_setup.html&quot;}, '*');"><code>sql_fn_parser_setup</code></a> を通じてパーサー状態に結びつけられ、パラメータ参照が解決されます。実行時には <a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html#L2617" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__functions_c__CreateSQLFunctionDestReceiver.html&quot;}, '*');"><code>CreateSQLFunctionDestReceiver</code></a> が結果のタプルをタプルストアへ集約します。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>nodes/execnodes.h</code>: 実行ノードや基本データ構造の定義。</li>
+<li><code>tcop/dest.h</code>: クエリ結果の送信先を制御する <a class="wiki-source-link" href="../../../../source/src/include/tcop/dest.h.html#L113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__tcop__dest_h__DestReceiver.html&quot;}, '*');"><code>DestReceiver</code></a> の定義。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/executor/functions.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/functions.c.html&quot;}, '*');"><code>src/backend/executor/functions.c</code></a>: 本ヘッダーに対応する実体実装ファイル。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/funccache.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/funccache.h.html&quot;}, '*');"><code>src/include/utils/funccache.h</code></a>: 関数キャッシュや長期的なメタデータ管理に関連するコード。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>本ファイルで定義されるパーサー情報構造体は、実行エンジンとは独立して単体で解析を行うケースを想定して分離されています。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__executor__functions_h__SQLFunctionParseInfo.html" target="wiki-view"><code>SQLFunctionParseInfo</code></a></li>
+<li><a href="../../../symbols/src__include__executor__functions_h__SQLFunctionParseInfoPtr.html" target="wiki-view"><code>SQLFunctionParseInfoPtr</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

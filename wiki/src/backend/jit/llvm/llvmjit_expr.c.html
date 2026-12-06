@@ -1,0 +1,86 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/jit/llvm/llvmjit_expr.c.md</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_expr.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/jit/llvm/llvmjit_expr.c.html&quot;}, '*');">src/backend/jit/llvm/llvmjit_expr.c</a></h1>
+<h2>概要</h2>
+<p>PostgreSQL の JIT コンパイル基盤において、式ツリー（<code>ExprState</code>）の各評価ステップを LLVM の IR 命令へと変換し、ネイティブ関数として生成する責任を持つソースファイルです。式評価におけるループやスイッチ文の解釈オーバヘッドを削減し、CPU ネイティブの分岐命令やインライン関数呼び出しに置き換えます。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/backend/jit/llvm</code> モジュール内において、Executor の式評価（<a class="wiki-source-link" href="../../../../../source/src/backend/executor/execExpr.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/execExpr.c.html&quot;}, '*');"><code>execExpr.c</code></a> 相当のロジック）を LLVM IR のグラフへコンパイルする中核を担います。<a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/jit/llvm/llvmjit.c.html&quot;}, '*');"><code>llvmjit.c</code></a> が提供するコンテキスト管理やモジュール管理を利用しつつ、個別の式演算ノード（<code>EEOP_*</code>）に対応するコード生成ロジックを実装しています。</p>
+<h2>責務</h2>
+<ul>
+<li><strong>式コンパイルのオーケストレーション</strong>: <a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_expr.c.html#L79" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_expr_c__llvm_compile_expr.html&quot;}, '*');"><code>llvm_compile_expr</code></a> を通じて <code>ExprState</code> の全ステップを走査し、LLVM の基本ブロック（BasicBlock）と分岐（Br / CondBr）を構築する。</li>
+<li><strong>演算ステップの IR 変換</strong>: 変数のロード、定数評価、関数呼び出し（V1 呼び出し）、算術・論理演算、短絡評価、および集約関数（<a class="wiki-source-link" href="../../../../../source/src/include/nodes/plannodes.h.html#L1207" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__Agg.html&quot;}, '*');">Agg</a>）のトランジション処理を LLVM 命令に翻訳する。</li>
+<li><strong>遅延 JIT 初期化</strong>: コンパイル直後に即座に機械語へ変換せず、初回実行時にハンドラを切り替えるラッパー関数（<a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_expr.c.html#L2988" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_expr_c__ExecRunCompiledExpr.html&quot;}, '*');"><code>ExecRunCompiledExpr</code></a>）を設定する。</li>
+<li><strong>関数呼び出しの最適化</strong>: <a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_expr.c.html#L3008" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_expr_c__BuildV1Call.html&quot;}, '*');"><code>BuildV1Call</code></a> を経由して PostgreSQL の関数インターフェース（<code>FunctionCallInfo</code>）を呼び出し、必要に応じて LLVM の寿命終了（<code>llvm.lifetime.end</code>）アノテーションを付与して最適化を促進する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<h3>構造体</h3>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_expr.c.html#L48" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_expr_c__CompiledExprState.html&quot;}, '*');"><code>CompiledExprState</code></a></li>
+<li>JIT コンパイルされた式状態を保持するプライベート構造体。LLVM コンテキストへのポインタと、生成された関数名（<a class="wiki-source-link" href="../../../../../source/src/tools/pg_bsd_indent/indent_codes.h.html#L69" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/tools/pg_bsd_indent/indent_codes.h.html&quot;}, '*');"><code>funcname</code></a>）を管理し、<code>ExprState-&gt;evalfunc_private</code> に格納されます。</li>
+</ul>
+<h3>コアコンパイル関数</h3>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_expr.c.html#L79" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_expr_c__llvm_compile_expr.html&quot;}, '*');"><code>llvm_compile_expr</code></a></li>
+<li><code>ExprState</code> を受け取り、対応する LLVM IR 関数を生成するメインエントリポイント。各演算ステップごとに基本ブロックを割り当て、<code>switch (opcode)</code> で分岐しながら IR 命令を構築します。</li>
+</ul>
+<h3>実行時エントリポイント</h3>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_expr.c.html#L2988" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_expr_c__ExecRunCompiledExpr.html&quot;}, '*');"><code>ExecRunCompiledExpr</code></a></li>
+<li>JIT 式の初回実行時に呼び出されるコールバック。式の有効性を検証（<a class="wiki-source-link" href="../../../../../source/src/backend/executor/execExprInterp.c.html#L2316" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execExprInterp_c__CheckExprStillValid.html&quot;}, '*');"><code>CheckExprStillValid</code></a>）した上で、LLVM JIT エンジンからネイティブ関数のポインタを取得し、<code>state-&gt;evalfunc</code> を直接ネイティブ関数に書き換えてオーバヘッドを消去します。</li>
+</ul>
+<h3>ヘルパー関数</h3>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_expr.c.html#L3008" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_expr_c__BuildV1Call.html&quot;}, '*');"><code>BuildV1Call</code></a></li>
+<li>PostgreSQL の V1 関数呼び出し規約に従う関数参照を取得し、引数および NULL 状態のストア、実際の関数呼び出し、さらに LLVM バージョンに応じた <code>lifetime.end</code> イントロダクションの挿入を行います。</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_expr.c.html#L3060" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_expr_c__build_EvalXFuncInt.html&quot;}, '*');"><code>build_EvalXFuncInt</code></a></li>
+<li>複雑な式ステップの処理を既存の C バックエンド関数（例: <a class="wiki-source-link" href="../../../../../source/src/backend/executor/execExprInterp.c.html#L3057" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execExprInterp_c__ExecEvalParamExec.html&quot;}, '*');"><code>ExecEvalParamExec</code></a> や <a class="wiki-source-link" href="../../../../../source/src/backend/executor/execExprInterp.c.html#L3672" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execExprInterp_c__ExecEvalRow.html&quot;}, '*');"><code>ExecEvalRow</code></a> など）の呼び出しに委譲するための共通ヘルパー。</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_expr.c.html#L3091" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_expr_c__create_LifetimeEnd.html&quot;}, '*');"><code>create_LifetimeEnd</code></a></li>
+<li>LLVM バージョンが 22 未満の場合に、メモリ書き込みの生存期間終了を示す LLVM イントロダックション関数 <code>llvm.lifetime.end.p0</code> を宣言・取得します。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>1. <strong>初期化</strong>: <a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_expr.c.html#L79" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_expr_c__llvm_compile_expr.html&quot;}, '*');"><code>llvm_compile_expr</code></a> が呼ばれると、親の実行状態（<code>EState</code>）から JIT コンテキストを取得または生成し、ミュータブルな LLVM モジュールとビルダーを作成します。 2. <strong>基本ブロックの事前割当</strong>: <code>state-&gt;steps_len</code> に基づき、各演算ステップ（<a class="wiki-source-link" href="../../../../../source/src/include/executor/execExpr.h.html#L300" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__executor__execExpr_h__ExprEvalStep.html&quot;}, '*');"><code>ExprEvalStep</code></a>）の開始位置となる基本ブロック（<code>opblocks</code>）を事前に一括確保します。 3. <strong>ステップの順次翻訳</strong>: ループ内で各ステップのオペコード（<a class="wiki-source-link" href="../../../../../source/src/backend/executor/execExprInterp.c.html#L2969" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__executor__execExprInterp_c__ExecEvalStepOp.html&quot;}, '*');"><code>ExecEvalStepOp</code></a>）を判定し、対応する LLVM Builder 命令（<code>LLVMBuildStore</code>, <code>LLVMBuildICmp</code>, <code>LLVMBuildCondBr</code> 等）を発行してブロック間を接続します。 4. <strong>遅延バインディングの設定</strong>: コード生成完了後、<code>state-&gt;evalfunc</code> に <a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_expr.c.html#L2988" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_expr_c__ExecRunCompiledExpr.html&quot;}, '*');"><code>ExecRunCompiledExpr</code></a> を登録し、<a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_expr.c.html#L48" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_expr_c__CompiledExprState.html&quot;}, '*');"><code>CompiledExprState</code></a> をアタッチします。 5. <strong>初回実行</strong>: 実際のクエリ実行時に <a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_expr.c.html#L2988" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_expr_c__ExecRunCompiledExpr.html&quot;}, '*');"><code>ExecRunCompiledExpr</code></a> が最初に一度だけ呼ばれ、JIT コンパイルとネイティブコードのリンクを行ってから関数を実行します。</p>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a>, <a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a>, <a class="wiki-source-link" href="../../../../../source/src/include/funcapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/funcapi.h.html&quot;}, '*');"><code>funcapi.h</code></a>, <a class="wiki-source-link" href="../../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>&lt;llvm-c/Core.h&gt;</code>, <code>&lt;llvm-c/Target.h&gt;</code></li>
+<li><code>access/htup_details.h</code>, <code>access/nbtree.h</code></li>
+<li><code>catalog/objectaccess.h</code>, <code>catalog/pg_type.h</code></li>
+<li><code>executor/execExpr.h</code>, <code>executor/execdebug.h</code>, <code>executor/nodeAgg.h</code>, <code>executor/nodeSubplan.h</code></li>
+<li><code>jit/llvmjit.h</code>, <code>jit/llvmjit_emit.h</code></li>
+<li><code>nodes/makefuncs.h</code>, <code>nodes/nodeFuncs.h</code></li>
+<li><code>parser/parse_coerce.h</code>, <code>parser/parsetree.h</code></li>
+<li><code>utils/acl.h</code>, <code>utils/builtins.h</code>, <code>utils/date.h</code>, <code>utils/fmgrtab.h</code>, <code>utils/lsyscache.h</code>, <code>utils/memutils.h</code>, <code>utils/timestamp.h</code>, <code>utils/typcache.h</code>, <code>utils/xml.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/jit/llvm/llvmjit.c.html&quot;}, '*');"><code>src/backend/jit/llvm/llvmjit.c</code></a>: JIT コンテキストの生成・管理および関数の実体化（JIT 実行）を司る。</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_deform.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/jit/llvm/llvmjit_deform.c.html&quot;}, '*');"><code>src/backend/jit/llvm/llvmjit_deform.c</code></a>: タプルデフォーム処理の JIT コンパイルを行う。</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/executor/execExpr.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/executor/execExpr.c.html&quot;}, '*');"><code>src/backend/executor/execExpr.c</code></a>: インタープリター方式の式評価エンジンの実装。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><strong>メモリ管理</strong>: 生成される LLVM モジュールおよびビルダー、関数名は PostgreSQL のメモリコンテキストではなく LLVM 側の管理下に置かれますが、<a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_expr.c.html#L48" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_expr_c__CompiledExprState.html&quot;}, '*');"><code>CompiledExprState</code></a> 自体は <code>palloc0_object</code> により Executor のメモリコンテキストに割り当てられます。</li>
+<li><strong>LLVM バージョン互換性</strong>: <code>#if LLVM_VERSION_MAJOR &lt; 22</code> などのプリプロセッサ分岐により、古い LLVM バージョン向けのライフタイムイントロダクション（<a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_expr.c.html#L3091" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_expr_c__create_LifetimeEnd.html&quot;}, '*');"><code>create_LifetimeEnd</code></a>）のフォールバックが提供されています。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__jit__llvm__llvmjit_expr_c__CompiledExprState.html" target="wiki-view"><code>CompiledExprState</code></a></li>
+<li><a href="../../../../symbols/src__backend__jit__llvm__llvmjit_expr_c__llvm_compile_expr.html" target="wiki-view"><code>llvm_compile_expr</code></a></li>
+<li><a href="../../../../symbols/src__backend__jit__llvm__llvmjit_expr_c__ExecRunCompiledExpr.html" target="wiki-view"><code>ExecRunCompiledExpr</code></a></li>
+<li><a href="../../../../symbols/src__backend__jit__llvm__llvmjit_expr_c__BuildV1Call.html" target="wiki-view"><code>BuildV1Call</code></a></li>
+<li><a href="../../../../symbols/src__backend__jit__llvm__llvmjit_expr_c__build_EvalXFuncInt.html" target="wiki-view"><code>build_EvalXFuncInt</code></a></li>
+<li><a href="../../../../symbols/src__backend__jit__llvm__llvmjit_expr_c__create_LifetimeEnd.html" target="wiki-view"><code>create_LifetimeEnd</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

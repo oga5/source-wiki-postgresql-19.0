@@ -1,0 +1,90 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/utils/fmgr/fmgr.c.md</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/fmgr.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/fmgr/fmgr.c.html&quot;}, '*');">src/backend/utils/fmgr/fmgr.c</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLの関数マネージャー（Function Manager）の中核を実装するファイル。ビルトイン関数、C言語関数、SQL関数、PL言語関数の解決・キャッシュ・呼び出し機構、セキュリティ定義者（SECURITY DEFINER）のハンドリング、および引数解析ユーティリティを提供する。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/backend/utils/fmgr</code> サブシステムに属し、動的ロードを司る <a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/dfmgr.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/fmgr/dfmgr.c.html&quot;}, '*');"><code>dfmgr.c</code></a> や関数APIを補助する <a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/funcapi.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/fmgr/funcapi.c.html&quot;}, '*');"><code>funcapi.c</code></a> と連携する。関数のメタデータ取得 (<a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/fmgr.c.html#L128" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__fmgr_c__fmgr_info.html&quot;}, '*');"><code>fmgr_info</code></a>) と関数呼び出しのインタフェース (<code>DirectFunctionCallN</code>, <code>FunctionCallN</code>) の両方を担当する。</p>
+<h2>責務</h2>
+<ul>
+<li><strong>関数メタデータの解決とキャッシュ</strong>: <code>FmgrInfo</code> 構造体の構築、ビルトインテーブルの検索、外部C言語関数の <a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/fmgr.c.html#L57" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/fmgr/fmgr.c.html&quot;}, '*');"><code>CFuncHash</code></a> によるハッシュキャッシュ。</li>
+<li><strong>言語別ハンドラのディスパッチ</strong>: 内部関数、C言語、SQL、その他の手続き言語（PL）の呼び出し元設定。</li>
+<li><strong>セキュリティとGUCの適用</strong>: <a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/fmgr.c.html#L633" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__fmgr_c__fmgr_security_definer.html&quot;}, '*');"><code>fmgr_security_definer</code></a> を通じたロール（User ID）の切り替えとセッション変数（proconfig）のローカル適用。</li>
+<li><strong>ダイレクトおよび間接関数呼び出し</strong>: 引数個数（0〜9）に応じた高速な関数呼び出しラッパー (<a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/fmgr.c.html#L793" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__fmgr_c__DirectFunctionCall1Coll.html&quot;}, '*');"><code>DirectFunctionCall1Coll</code></a>〜<code>9Coll</code>, <a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/fmgr.c.html#L1113" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__fmgr_c__FunctionCall0Coll.html&quot;}, '*');"><code>FunctionCall0Coll</code></a>〜<code>9Coll</code>)。</li>
+<li><strong>データ型I/Oとデトースト</strong>: データ型の入出力関数呼び出しラッパー、およびTOAST済みデータの展開・スライス処理 (<a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/fmgr.c.html#L1797" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__fmgr_c__pg_detoast_datum.html&quot;}, '*');"><code>pg_detoast_datum</code></a> 等)。</li>
+<li><strong>式ツリー（<code>fn_expr</code>）の解析</strong>: 多相型関数向けの引数型・定数性の取得 (<a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/fmgr.c.html#L1853" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__fmgr_c__get_fn_expr_rettype.html&quot;}, '*');"><code>get_fn_expr_rettype</code></a>, <a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/fmgr.c.html#L1875" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__fmgr_c__get_fn_expr_argtype.html&quot;}, '*');"><code>get_fn_expr_argtype</code></a>)。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<h3>キャッシュとデータ構造</h3>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/fmgr.c.html#L47" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__fmgr_c__CFuncHashTabEntry.html&quot;}, '*');"><code>CFuncHashTabEntry</code></a>: 外部C言語関数のルックアップ結果（OID、xmin、TID、関数ポインタ、infoレコード）をキャッシュするハッシュエントリ。</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/fmgr.c.html#L613" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__fmgr_c__fmgr_security_definer_cache.html&quot;}, '*');"><code>fmgr_security_definer_cache</code></a>: セキュリティ定義者関数や設定変更を伴う関数の実行時キャッシュ（ターゲット関数の <code>flinfo</code>、適用する <code>userid</code>、GUC名のリスト、ハンドル、値）。</li>
+</ul>
+<h3>ダイレクト関数呼び出し</h3>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/fmgr.c.html#L793" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__fmgr_c__DirectFunctionCall1Coll.html&quot;}, '*');"><code>DirectFunctionCall1Coll</code></a> 〜 <a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/fmgr.c.html#L1018" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__fmgr_c__DirectFunctionCall9Coll.html&quot;}, '*');"><code>DirectFunctionCall9Coll</code></a>: 関数ポインタとコールーション、直接計算された引数群を受け取り、<code>FunctionCallInfo</code> をスタック上に構成して関数を直接呼び出す（NULL返却はエラー）。</li>
+</ul>
+<h3>カーラー情報付き関数呼び出し</h3>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/fmgr.c.html#L1066" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__fmgr_c__CallerFInfoFunctionCall1.html&quot;}, '*');"><code>CallerFInfoFunctionCall1</code></a>: 呼び出し元の <code>FmgrInfo</code> を引き継いで指定関数を呼び出すためのラッパー。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>1. <strong>関数情報の構築 (<a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/fmgr.c.html#L128" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__fmgr_c__fmgr_info.html&quot;}, '*');"><code>fmgr_info</code></a>)</strong>:</p>
+<ul>
+<li><code>fmgr_isbuiltin()</code> によりビルトイン関数であれば高速パスで <code>FmgrInfo</code> を埋めて即座にリターンする。</li>
+<li>それ以外の場合は <code>pg_proc</code> シスキャッシュを検索し、<code>prosecdef</code> や <code>proconfig</code> が存在するか、あるいはフックが必要な場合は <code>fn_addr</code> を <a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/fmgr.c.html#L633" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__fmgr_c__fmgr_security_definer.html&quot;}, '*');"><code>fmgr_security_definer</code></a> に設定する。</li>
+<li>言語種別（<code>prolang</code>）に応じた初期化（C言語なら <a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/fmgr.c.html#L350" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__fmgr_c__fmgr_info_C_lang.html&quot;}, '*');"><code>fmgr_info_C_lang</code></a> でダイナミックローディングと <code>pg_finfo_*</code> の検証を実施）を行う。</li>
+<p>2. <strong>セキュリティ定義者実行 (<a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/fmgr.c.html#L633" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__fmgr_c__fmgr_security_definer.html&quot;}, '*');"><code>fmgr_security_definer</code></a>)</strong>:</p>
+<li>初回実行時に <code>fn_extra</code> が未割り当てであれば <a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/fmgr.c.html#L613" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__fmgr_c__fmgr_security_definer_cache.html&quot;}, '*');"><code>fmgr_security_definer_cache</code></a> を確保し、ターゲット関数の詳細、所有者OID、<code>proconfig</code> をパースしてキャッシュする。</li>
+<li>実行時に <a class="wiki-source-link" href="../../../../../source/src/backend/utils/init/miscinit.c.html#L619" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__init__miscinit_c__SetUserIdAndSecContext.html&quot;}, '*');"><code>SetUserIdAndSecContext</code></a> で権限を切り替え、<a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc.c.html#L2141" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_c__NewGUCNestLevel.html&quot;}, '*');"><code>NewGUCNestLevel</code></a> と <a class="wiki-source-link" href="../../../../../source/src/backend/utils/misc/guc.c.html#L3310" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__misc__guc_c__set_config_with_handle.html&quot;}, '*');"><code>set_config_with_handle</code></a> でGUCパラメータを一時適用する。</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/utils/elog.h.html#L391" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/elog.h.html&quot;}, '*');"><code>PG_TRY</code></a> ブロック内で <code>FunctionCallInvoke(fcinfo)</code> を呼び出し、終了時（あるいはエラー時）にGUCとユーザーコンテキストを復元する。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a>, <a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a>, <a class="wiki-source-link" href="../../../../../source/src/include/pgstat.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pgstat.h.html&quot;}, '*');"><code>pgstat.h</code></a></li>
+<li><code>access/detoast.h</code>, <code>access/htup_details.h</code></li>
+<li><code>catalog/pg_language.h</code>, <code>catalog/pg_proc.h</code>, <code>catalog/pg_type.h</code></li>
+<li><code>executor/functions.h</code>, <code>lib/stringinfo.h</code></li>
+<li><code>nodes/makefuncs.h</code>, <code>nodes/miscnodes.h</code>, <code>nodes/nodeFuncs.h</code></li>
+<li><code>utils/acl.h</code>, <code>utils/builtins.h</code>, <code>utils/fmgrtab.h</code>, <code>utils/guc.h</code>, <code>utils/hsearch.h</code>, <code>utils/lsyscache.h</code>, <code>utils/syscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/fmgr.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/fmgr.h.html&quot;}, '*');"><code>src/include/fmgr.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/dfmgr.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/fmgr/dfmgr.c.html&quot;}, '*');"><code>src/backend/utils/fmgr/dfmgr.c</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/funcapi.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/fmgr/funcapi.c.html&quot;}, '*');"><code>src/backend/utils/fmgr/funcapi.c</code></a></li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><strong>メモリ所有権</strong>: <a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/fmgr.c.html#L128" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__fmgr_c__fmgr_info.html&quot;}, '*');"><code>fmgr_info</code></a> やキャッシュのエントリ構築時は、呼び出し元のメモリコンテキスト (<a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/mcxt.c.html#L161" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/mcxt.c.html&quot;}, '*');"><code>CurrentMemoryContext</code></a> または指定された <code>mcxt</code>) にアロケートされる。</li>
+<li><strong>再入可能性</strong>: <a class="wiki-source-link" href="../../../../../source/src/backend/utils/fmgr/fmgr.c.html#L633" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__fmgr__fmgr_c__fmgr_security_definer.html&quot;}, '*');"><code>fmgr_security_definer</code></a> はグローバルな <code>fcinfo</code> の書き換えを伴うため、再入可能（re-entrant）ではない。</li>
+<li><strong>エラー処理</strong>: ダイレクト関数呼び出し (<code>DirectFunctionCallN</code>) は結果がNULLであるケースを想定しておらず、関数がNULLを返した場合は <code>elog(ERROR)</code> で異常終了する。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__fmgr__fmgr_c__CFuncHashTabEntry.html" target="wiki-view"><code>CFuncHashTabEntry</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__fmgr__fmgr_c__fmgr_security_definer_cache.html" target="wiki-view"><code>fmgr_security_definer_cache</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__fmgr__fmgr_c__DirectFunctionCall1Coll.html" target="wiki-view"><code>DirectFunctionCall1Coll</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__fmgr__fmgr_c__DirectFunctionCall2Coll.html" target="wiki-view"><code>DirectFunctionCall2Coll</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__fmgr__fmgr_c__DirectFunctionCall3Coll.html" target="wiki-view"><code>DirectFunctionCall3Coll</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__fmgr__fmgr_c__DirectFunctionCall4Coll.html" target="wiki-view"><code>DirectFunctionCall4Coll</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__fmgr__fmgr_c__DirectFunctionCall5Coll.html" target="wiki-view"><code>DirectFunctionCall5Coll</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__fmgr__fmgr_c__DirectFunctionCall6Coll.html" target="wiki-view"><code>DirectFunctionCall6Coll</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__fmgr__fmgr_c__DirectFunctionCall7Coll.html" target="wiki-view"><code>DirectFunctionCall7Coll</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__fmgr__fmgr_c__DirectFunctionCall8Coll.html" target="wiki-view"><code>DirectFunctionCall8Coll</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__fmgr__fmgr_c__DirectFunctionCall9Coll.html" target="wiki-view"><code>DirectFunctionCall9Coll</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__fmgr__fmgr_c__CallerFInfoFunctionCall1.html" target="wiki-view"><code>CallerFInfoFunctionCall1</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

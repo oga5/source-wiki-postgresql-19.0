@@ -1,0 +1,87 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/utils/memutils_memorychunk.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/utils/memutils_memorychunk.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/memutils_memorychunk.h.html&quot;}, '*');">src/include/utils/memutils_memorychunk.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLのメモリ管理システム（MemoryContexts）において、各割当チャンクのヘッダーとして使用される軽量な構造体 <a class="wiki-source-link" href="../../../../source/src/include/utils/memutils_memorychunk.h.html#L124" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__memutils_memorychunk_h__MemoryChunk.html&quot;}, '*');"><code>MemoryChunk</code></a> とその操作用インライン関数を定義するヘッダーファイルです。チャンクとそれが属するアロケーションブロックとの相対位置、チャンクサイズ（または30ビットの任意の値）、コンテキストのメソッドIDなどを効率的にパックして保持します。</p>
+<h2>モジュール内での役割</h2>
+<p><a class="wiki-source-link" href="../../../../source/src/include/utils/memutils_internal.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/memutils_internal.h.html&quot;}, '*');"><code>src/include/utils/memutils_internal.h</code></a> に依存し、個別のメモリコンテキスト実装（例: <a class="wiki-source-link" href="../../../../source/src/backend/utils/mmgr/aset.c.html#L173" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSet.html&quot;}, '*');">AllocSet</a>やGenerationなど）に対して、ブロック追跡やチャンクメタデータ管理のための共通レイアウトとAPIを提供します。</p>
+<h2>責務</h2>
+<ul>
+<li><strong>メタデータのパックとエンコード</strong>: 64ビットの <code>hdrmask</code> 内にメソッドID、外部フラグ、30ビットのユーザー値（サイズ等）、30ビットのブロックオフセットを重ね合わせて保持する。</li>
+<li><strong>外部チャンクのサポート</strong>: 大規模アロケーション等でオフセットや値が収まらない場合に備え、外部管理（External）チャンクとしてのマークおよびマジックナンバー検証機能を提供する。</li>
+<li><strong>相互変換インターフェース</strong>: ユーザーポインタと <a class="wiki-source-link" href="../../../../source/src/include/utils/memutils_memorychunk.h.html#L124" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__memutils_memorychunk_h__MemoryChunk.html&quot;}, '*');"><code>MemoryChunk</code></a> 間、および <a class="wiki-source-link" href="../../../../source/src/include/utils/memutils_memorychunk.h.html#L124" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__memutils_memorychunk_h__MemoryChunk.html&quot;}, '*');"><code>MemoryChunk</code></a> と親ブロックポインタ間の算出を行うマクロとインライン関数を提供する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<h3>データ構造</h3>
+<ul>
+<li><strong><a class="wiki-source-link" href="../../../../source/src/include/utils/memutils_memorychunk.h.html#L124" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__memutils_memorychunk_h__MemoryChunk.html&quot;}, '*');"><code>MemoryChunk</code></a></strong></li>
+<li>定義: <code>struct MemoryChunk</code></li>
+<li>貢献: チャンクのヘッダー構造体。<a class="wiki-source-link" href="../../../../source/src/include/pg_config_manual.h.html#L278" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/pg_config_manual.h.html&quot;}, '*');"><code>MEMORY_CONTEXT_CHECKING</code></a> が定義されている場合はデバッグ用の <code>requested_size</code>（Size型）を含み、末尾に64ビットの <code>hdrmask</code> を保持します。デフォルトでは8バイト、デバッグ有効時は16バイトになります。</li>
+</ul>
+<h3>マスク・設定用ヘルパー関数</h3>
+<ul>
+<li><strong><a class="wiki-source-link" href="../../../../source/src/include/utils/memutils_memorychunk.h.html#L168" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__memutils_memorychunk_h__MemoryChunkSetHdrMask.html&quot;}, '*');"><code>MemoryChunkSetHdrMask</code></a></strong></li>
+<li>定義: <code>static inline void MemoryChunkSetHdrMask(MemoryChunk *chunk, void *block, Size value, MemoryContextMethodID methodid)</code></li>
+<li>貢献: 通常（非外部）チャンク用の <code>hdrmask</code> を初期化します。<code>chunk</code> と <code>block</code> の差分（ブロックオフセット）、30ビット以内の <a class="wiki-source-link" href="../../../../source/src/interfaces/ecpg/compatlib/informix.c.html#L687" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/interfaces/ecpg/compatlib/informix.c.html&quot;}, '*');"><code>value</code></a>（通常はサイズ）、および <code>methodid</code> をビットシフトと論理和で <code>hdrmask</code> にパックします。ポインタが<a class="wiki-source-link" href="../../../../source/src/include/c.h.html#L902" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');">MAXALIGN</a>されていることや上限値の アサーション検証を行います。</li>
+<li><strong><a class="wiki-source-link" href="../../../../source/src/include/utils/memutils_memorychunk.h.html#L189" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__memutils_memorychunk_h__MemoryChunkSetHdrMaskExternal.html&quot;}, '*');"><code>MemoryChunkSetHdrMaskExternal</code></a></strong></li>
+<li>定義: <code>static inline void MemoryChunkSetHdrMaskExternal(MemoryChunk *chunk, MemoryContextMethodID methodid)</code></li>
+<li>貢献: チャンクを外部管理（External）としてマークします。マジックナンバー (<a class="wiki-source-link" href="../../../../source/src/include/utils/memutils_memorychunk.h.html#L120" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/memutils_memorychunk.h.html&quot;}, '*');"><code>MEMORYCHUNK_MAGIC</code></a>)、外部フラグ、および <code>methodid</code> を設定し、値およびブロックオフセット用の領域を無効化します。</li>
+</ul>
+<h3>状態検証・取得用インライン関数</h3>
+<ul>
+<li><strong><a class="wiki-source-link" href="../../../../source/src/include/utils/memutils_memorychunk.h.html#L203" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__memutils_memorychunk_h__MemoryChunkIsExternal.html&quot;}, '*');"><code>MemoryChunkIsExternal</code></a></strong></li>
+<li>定義: <code>static inline bool MemoryChunkIsExternal(MemoryChunk *chunk)</code></li>
+<li>貢献: チャンクが外部管理されているかを判定します。外部チャンクである場合、アサーションで <a class="wiki-source-link" href="../../../../source/src/include/utils/memutils_memorychunk.h.html#L120" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/memutils_memorychunk.h.html&quot;}, '*');"><code>MEMORYCHUNK_MAGIC</code></a> が破損していないかを検証します。</li>
+<li><strong><a class="wiki-source-link" href="../../../../source/src/include/utils/memutils_memorychunk.h.html#L221" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__memutils_memorychunk_h__MemoryChunkGetValue.html&quot;}, '*');"><code>MemoryChunkGetValue</code></a></strong></li>
+<li>定義: <code>static inline Size MemoryChunkGetValue(MemoryChunk *chunk)</code></li>
+<li>貢献: 非外部チャンクを対象に、<code>hdrmask</code> から30ビットのカスタム値（通常はチャンクサイズ）を抽出して返します。外部チャンクに対して呼び出した場合はアサーションで失敗します。</li>
+<li><strong><a class="wiki-source-link" href="../../../../source/src/include/utils/memutils_memorychunk.h.html#L234" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__memutils_memorychunk_h__MemoryChunkGetBlock.html&quot;}, '*');"><code>MemoryChunkGetBlock</code></a></strong></li>
+<li>定義: <code>static inline void *MemoryChunkGetBlock(MemoryChunk *chunk)</code></li>
+<li>貢献: 非外部チャンクを対象に、<code>hdrmask</code> からブロックオフセットを抽出・マスクし、チャンクポインタからオフセットを減算することで親ブロックのポインタを復元して返します。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>1. <strong>メモリ割り当て時 (<code>palloc</code> 等)</strong>:</p>
+<ul>
+<li>メモリコンテキストはブロック内にアロケートされた領域の直前に <a class="wiki-source-link" href="../../../../source/src/include/utils/memutils_memorychunk.h.html#L124" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__memutils_memorychunk_h__MemoryChunk.html&quot;}, '*');"><code>MemoryChunk</code></a> ヘッダーを配置します。</li>
+<li>通常サイズの場合、<a class="wiki-source-link" href="../../../../source/src/include/utils/memutils_memorychunk.h.html#L168" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__memutils_memorychunk_h__MemoryChunkSetHdrMask.html&quot;}, '*');"><code>MemoryChunkSetHdrMask</code></a> が呼ばれ、<code>chunk</code> アドレスと <code>block</code> アドレスの差分（<code>blockoffset</code>）とサイズ（<a class="wiki-source-link" href="../../../../source/src/interfaces/ecpg/compatlib/informix.c.html#L687" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/interfaces/ecpg/compatlib/informix.c.html&quot;}, '*');"><code>value</code></a>）が <code>hdrmask</code> にビット演算で埋め込まれます。</li>
+<li>巨大なアロケーション等でオフセットや値が30ビットに収まらない場合、代わりに <a class="wiki-source-link" href="../../../../source/src/include/utils/memutils_memorychunk.h.html#L189" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__memutils_memorychunk_h__MemoryChunkSetHdrMaskExternal.html&quot;}, '*');"><code>MemoryChunkSetHdrMaskExternal</code></a> が呼ばれ、マジックナンバーと外部フラグが書き込まれます。</li>
+<p>2. <strong>ポインタからの逆引き時 (<code>pfree</code> 等)</strong>:</p>
+<li><code>PointerGetMemoryChunk(p)</code> により、ユーザーポインタ <code>p</code> から <code>sizeof(MemoryChunk)</code> を引いて <code>MemoryChunk *</code> を取得します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/memutils_memorychunk.h.html#L203" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__memutils_memorychunk_h__MemoryChunkIsExternal.html&quot;}, '*');"><code>MemoryChunkIsExternal</code></a> で外部チャンクか判定し、通常のメモリであれば <a class="wiki-source-link" href="../../../../source/src/include/utils/memutils_memorychunk.h.html#L234" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__memutils_memorychunk_h__MemoryChunkGetBlock.html&quot;}, '*');"><code>MemoryChunkGetBlock</code></a> を通じて <code>hdrmask</code> からオフセットを取り出し、親ブロックへのポインタを即座に復元します。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>utils/memutils_internal.h</code> (<a class="wiki-source-link" href="../../../../source/src/include/utils/memutils_internal.h.html#L121" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__memutils_internal_h__MemoryContextMethodID.html&quot;}, '*');"><code>MemoryContextMethodID</code></a> などの内部型やメソッドID関連の定義を供給)</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/memutils.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/memutils.h.html&quot;}, '*');"><code>src/include/utils/memutils.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/memutils_internal.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/memutils_internal.h.html&quot;}, '*');"><code>src/include/utils/memutils_internal.h</code></a></li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><strong>メモリレイアウトとビット共有の不変条件</strong>: 3番目のフィールド（30ビットの値）の高位1ビットと4番目のフィールド（30ビットのブロックオフセット）の低位1ビットは、ポインタが <a class="wiki-source-link" href="../../../../source/src/include/c.h.html#L902" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>MAXALIGN</code></a> されている（最下位ビットが常に0）という前提のもとで共有されています。オフセット取得時には <a class="wiki-source-link" href="../../../../source/src/include/utils/memutils_memorychunk.h.html#L108" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/memutils_memorychunk.h.html&quot;}, '*');"><code>MEMORYCHUNK_BLOCKOFFSET_MASK</code></a> (<code>0x3FFFFFFE</code>) でマスクされ、常に偶数値（下位0ビット）が保証されます。</li>
+<li><strong>クリーンアップ</strong>: ヘッダーの末尾で、内部マクロ（<a class="wiki-source-link" href="../../../../source/src/include/utils/memutils_memorychunk.h.html#L142" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/memutils_memorychunk.h.html&quot;}, '*');"><code>HdrMaskIsExternal</code></a> やベースビット定数など）のスコープ汚染を防ぐために <code>#undef</code> による厳密なクリーンアップが行われています。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__utils__memutils_memorychunk_h__MemoryChunk.html" target="wiki-view"><code>MemoryChunk</code></a></li>
+<li><a href="../../../symbols/src__include__utils__memutils_memorychunk_h__MemoryChunkSetHdrMask.html" target="wiki-view"><code>MemoryChunkSetHdrMask</code></a></li>
+<li><a href="../../../symbols/src__include__utils__memutils_memorychunk_h__MemoryChunkSetHdrMaskExternal.html" target="wiki-view"><code>MemoryChunkSetHdrMaskExternal</code></a></li>
+<li><a href="../../../symbols/src__include__utils__memutils_memorychunk_h__MemoryChunkIsExternal.html" target="wiki-view"><code>MemoryChunkIsExternal</code></a></li>
+<li><a href="../../../symbols/src__include__utils__memutils_memorychunk_h__MemoryChunkGetValue.html" target="wiki-view"><code>MemoryChunkGetValue</code></a></li>
+<li><a href="../../../symbols/src__include__utils__memutils_memorychunk_h__MemoryChunkGetBlock.html" target="wiki-view"><code>MemoryChunkGetBlock</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

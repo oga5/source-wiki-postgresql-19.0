@@ -1,0 +1,65 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/storage/standby.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/storage/standby.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/standby.h.html&quot;}, '*');">src/include/storage/standby.h</a></h1>
+<h2>概要</h2>
+<p>ホットスタンバイ（Hot Standby）モードの制御、リカバリ競合（Recovery Conflict）の管理、および実行中トランザクション情報の追跡に必要なデータ構造、列挙型、グローバル関数、GUCパラメータを宣言するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/storage</code> モジュールの一部として、スタンバイ処理とトランザクション管理を結びつけるインターフェースを提供します。本体の実装はペアとなる <a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/standby.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/storage/ipc/standby.c.html&quot;}, '*');"><code>src/backend/storage/ipc/standby.c</code></a> に記述されており、ストレージ層やリカバリ処理（<code>access/xlogrecovery.h</code> 等）から呼び出されます。</p>
+<h2>責務</h2>
+<ul>
+<li>リカバリ競合の理由（データベース、テーブルスペース、ロック、スナップショット、バッファピン等）を定義する。</li>
+<li>スタンバイ時のトランザクション環境の初期化・終了用インターフェースを宣言する。</li>
+<li>実行中のトランザクション状態やサブトランザクションの状態を表すデータ構造を定義する。</li>
+<li>アクセス排他ロックの追跡やスタンバイ用スナップショットのログ記録用関数を公開する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/standby.h.html#L31" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__standby_h__RecoveryConflictReason.html&quot;}, '*');"><code>RecoveryConflictReason</code></a>: リカバリ競合の種類（データベース削除、ロック競合、バッファピン競合など）を定義する列挙型。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/standby.h.html#L119" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__standby_h__subxids_array_status.html&quot;}, '*');"><code>subxids_array_status</code></a>: 実行中サブトランザクション配列の格納状態（配列内、欠損、サブトランシス参照など）を表す列挙型。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/standby.h.html#L127" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__standby_h__RunningTransactionsData.html&quot;}, '*');"><code>RunningTransactionsData</code></a>: スタンバイサーバー初期化に必要な実行中トランザクション情報を保持する構造体。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/standby.h.html#L141" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__standby_h__RunningTransactions.html&quot;}, '*');"><code>RunningTransactions</code></a>: <a class="wiki-source-link" href="../../../../source/src/include/storage/standby.h.html#L127" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__standby_h__RunningTransactionsData.html&quot;}, '*');"><code>RunningTransactionsData</code></a> へのポインタ型。</li>
+<li><code>PGPROC</code> / <code>VirtualTransactionId</code>: 前方宣言されているプロセスおよび仮想トランザクション識別子。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li>リカバリ処理中にプライマリから受け取った操作がローカルのバックエンドと競合した場合、ファイル内で宣言された <code>ResolveRecoveryConflictWith*</code> 関数群が呼び出され、競合の解決や待機処理が行われます。</li>
+<li>チェックポイント後などに <a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/standby.c.html#L1283" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__standby_c__LogStandbySnapshot.html&quot;}, '*');"><code>LogStandbySnapshot</code></a> や <a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/standby.c.html#L1355" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__storage__ipc__standby_c__LogCurrentRunningXacts.html&quot;}, '*');"><code>LogCurrentRunningXacts</code></a> を通じて、実行中のトランザクション状態がWALに記録され、スタンバイ側でクエリ実行の初期スナップショットとして利用されます。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>datatype/timestamp.h</code></li>
+<li><code>storage/locktag.h</code></li>
+<li><code>storage/relfilelocator.h</code></li>
+<li><code>storage/standbydefs.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/storage/ipc/standby.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/storage/ipc/standby.c.html&quot;}, '*');"><code>src/backend/storage/ipc/standby.c</code></a>: ペアとなる実装ファイル。リカバリ競合のハンドリングやハッシュテーブルによるロック管理を行う。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/storage/standbydefs.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/storage/standbydefs.h.html&quot;}, '*');"><code>src/include/storage/standbydefs.h</code></a>: スタンバイ関連の基本定義。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>通常のスナップショット管理（<a class="wiki-source-link" href="../../../../source/src/include/utils/snapmgr.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/snapmgr.h.html&quot;}, '*');"><code>snapmgr.h</code></a>）とは異なり、ここで定義される <a class="wiki-source-link" href="../../../../source/src/include/storage/standby.h.html#L141" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__standby_h__RunningTransactions.html&quot;}, '*');"><code>RunningTransactions</code></a> はスタンバイサーバーでの初期スナップショット構築とクエリ実行のために用いられます。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__storage__standby_h__PGPROC.html" target="wiki-view"><code>PGPROC</code></a></li>
+<li><a href="../../../symbols/src__include__storage__standby_h__VirtualTransactionId.html" target="wiki-view"><code>VirtualTransactionId</code></a></li>
+<li><a href="../../../symbols/src__include__storage__standby_h__RecoveryConflictReason.html" target="wiki-view"><code>RecoveryConflictReason</code></a></li>
+<li><a href="../../../symbols/src__include__storage__standby_h__subxids_array_status.html" target="wiki-view"><code>subxids_array_status</code></a></li>
+<li><a href="../../../symbols/src__include__storage__standby_h__RunningTransactionsData.html" target="wiki-view"><code>RunningTransactionsData</code></a></li>
+<li><a href="../../../symbols/src__include__storage__standby_h__RunningTransactions.html" target="wiki-view"><code>RunningTransactions</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

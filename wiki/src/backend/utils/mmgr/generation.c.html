@@ -1,0 +1,94 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/utils/mmgr/generation.c.md</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/generation.c.html&quot;}, '*');">src/backend/utils/mmgr/generation.c</a></h1>
+<h2>概要</h2>
+<p>PostgreSQL のカスタムメモリコンテキストである世代別（Generation）アロケータの実装ファイルです。類似した寿命を持つチャンク（タプル処理などのFIFOパターン）の割り当てと解放を効率的に行うため、複雑なグローバル空きリストを持たず、各ブロック単位で割り当てと解放を管理します。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/backend/utils/mmgr</code> モジュール内において、短命なオブジェクト群やキュー状のワークロードに特化したメモリ管理戦略を担当します。一般的な <a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/aset.c.html&quot;}, '*');"><code>aset.c</code></a>（<a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L173" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSet.html&quot;}, '*');">AllocSet</a>）とは異なり、個々のチャンク単位ではなくブロック単位での再利用や一括解放を行います。</p>
+<h2>責務</h2>
+<ul>
+<li><strong>コンテキストライフサイクル管理</strong>: 世代別メモリコンテキストの作成、リセット、および削除の処理。</li>
+<li><strong>メモリ割り当て (Allocation)</strong>: 通常サイズのチャンク割り当てと、制限を超える巨大なチャンク（<a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html#L361" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__generation_c__GenerationAllocLarge.html&quot;}, '*');"><code>GenerationAllocLarge</code></a>）の専用ブロック割り当て。</li>
+<li><strong>ブロック・チャンク解放 (Freeing)</strong>: チャンクの <code>pfree</code> 時にブロック内の空き数を追跡し、ブロック全体が空になった場合の再利用（<code>freeblock</code> によるキャッシュ）または OS への返却。</li>
+<li><strong>整合性チェックとデバッグ支援</strong>: Valgrind 統合、メモリ破棄、ガードバイト（センチネル）、およびコンテキストの整合性検証（<a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html#L1134" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__generation_c__GenerationCheck.html&quot;}, '*');"><code>GenerationCheck</code></a>）。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<h3>データ構造</h3>
+<ul>
+<li><code>struct GenerationBlock</code> (定義: 行53): <a class="wiki-source-link" href="../../../../../source/src/include/snowball/snowball_runtime.h.html#L50" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/snowball/snowball_runtime.h.html&quot;}, '*');">malloc</a> から取得されるメモリブロックのヘッダ。二重リンクリストノード、所有コンテキストへのポインタ、ブロックサイズ、チャンク数、空き数、自由領域の開始・終了ポインタを保持します。</li>
+<li><code>typedef GenerationPointer</code> (定義: 行55): 世代別アロケータで返されるポインタ型（<code>void *</code>）。</li>
+<li><code>struct GenerationContext</code> (定義: 行61): <a class="wiki-source-link" href="../../../../../source/src/include/nodes/memnodes.h.html#L117" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__memnodes_h__MemoryContextData.html&quot;}, '*');"><code>MemoryContextData</code></a> を継承し、世代別アロケータ特有のパラメータ（初期・最大・次のブロックサイズ、アロケート制限）、現在のブロック、再利用用の空きブロック（<code>freeblock</code>）、およびブロックの二重リンクリストを保持します。</li>
+</ul>
+<h3>コンテキストライフサイクル関数</h3>
+<ul>
+<li><code>function GenerationContextCreate</code> (定義: 行161): 新しい世代別メモリコンテキストを作成・初期化し、コンテキストヘッダと最初のキーパーブロックを単一の <a class="wiki-source-link" href="../../../../../source/src/include/snowball/snowball_runtime.h.html#L50" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/snowball/snowball_runtime.h.html&quot;}, '*');"><code>malloc</code></a> 塊として確保します。</li>
+<li><code>function GenerationReset</code> (定義: 行290): コンテキスト内の全メモリブロックを解放またはマーク空にし、初期キーパーブロックとアロケーションサイズシーケンスをリセットします。</li>
+<li><code>function GenerationDelete</code> (定義: 行343): コンテキストをリセットした上で、Valgrind プールの破棄とヘッダ全体の <a class="wiki-source-link" href="../../../../../source/src/include/snowball/snowball_runtime.h.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/snowball/snowball_runtime.h.html&quot;}, '*');"><code>free</code></a> を行います。</li>
+</ul>
+<h3>割り当て・解放パスの主要関数</h3>
+<ul>
+<li><code>function GenerationAllocLarge</code> (定義: 行361): 通常のチャンク制限を超えるサイズ要求に対し、専用のブロックを個別に <a class="wiki-source-link" href="../../../../../source/src/include/snowball/snowball_runtime.h.html#L50" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/snowball/snowball_runtime.h.html&quot;}, '*');"><code>malloc</code></a> して割り当てます。</li>
+<li><code>function GenerationAlloc</code> (定義: 行552): メモリ割り当てのエントリポイント。サイズに応じて通常ブロック、<code>freeblock</code> の再利用、または新ブロック作成（<a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html#L482" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__generation_c__GenerationAllocFromNewBlock.html&quot;}, '*');"><code>GenerationAllocFromNewBlock</code></a>）へディスパッチします。</li>
+<li><code>function GenerationBlockInit</code> (定義: 行634): 指定サイズに基づいて <a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__generation_c__GenerationBlock.html&quot;}, '*');"><code>GenerationBlock</code></a> のヘッダおよびポインタを初期化します。</li>
+<li><code>function GenerationBlockFreeBytes</code> (定義: 行679): ブロック内の残り空きバイト数を計算して返します。</li>
+<li><code>function GenerationBlockFree</code> (定義: 行689): ブロックをコンテキストのリンクリストから外し、OS へメモリを返却します（キーパーブロックや <code>freeblock</code> では呼び出されません）。</li>
+<li><code>function GenerationFree</code> (定義: 行717): 渡されたポインタのメモリチャンクに対応するブロックの空きカウンタを更新し、ブロックが空になった際にリサイクルまたは解放を決定します。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li><strong>割り当て (<a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html#L552" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__generation_c__GenerationAlloc.html&quot;}, '*');"><code>GenerationAlloc</code></a>)</strong>:</li>
+<p>1. 要求サイズに基づき <code>chunk_size</code> を計算し、<code>allocChunkLimit</code> を超える場合は <a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html#L361" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__generation_c__GenerationAllocLarge.html&quot;}, '*');"><code>GenerationAllocLarge</code></a> へ転送します。 2. 現在の <code>set-&gt;block</code> に十分な空きがある場合は <a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html#L435" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__generation_c__GenerationAllocChunkFromBlock.html&quot;}, '*');"><code>GenerationAllocChunkFromBlock</code></a> を使って領域を切り出します。 3. 現在のブロックに空きがない場合、空きブロックキャッシュ <code>set-&gt;freeblock</code> が利用可能かつ十分なサイズであればそれを新しいカレントブロックに昇格させます。 4. どちらも不適な場合、<a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html#L482" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__generation_c__GenerationAllocFromNewBlock.html&quot;}, '*');"><code>GenerationAllocFromNewBlock</code></a> により次世代のブロックサイズ（2倍に拡張、上限は <code>maxBlockSize</code>）で新規 <a class="wiki-source-link" href="../../../../../source/src/include/snowball/snowball_runtime.h.html#L50" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/snowball/snowball_runtime.h.html&quot;}, '*');"><code>malloc</code></a> を行います。</p>
+<li><strong>解放 (<a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html#L717" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__generation_c__GenerationFree.html&quot;}, '*');"><code>GenerationFree</code></a>)</strong>:</li>
+<p>1. <a class="wiki-source-link" href="../../../../../source/src/include/utils/memutils_memorychunk.h.html#L135" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/memutils_memorychunk.h.html&quot;}, '*');"><code>PointerGetMemoryChunk</code></a> を介してチャンクヘッダを取得し、外部チャンクか通常チャンクかを判別します。 2. ブロックの空きカウンタ <code>nfree</code> をインクリメントします。 3. <code>nfree == nchunks</code>（ブロックが完全に空）になった場合：</p>
+<li>キーパーブロックまたはカレントブロックであれば <a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html#L655" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__generation_c__GenerationBlockMarkEmpty.html&quot;}, '*');"><code>GenerationBlockMarkEmpty</code></a> で再利用に備えてマークします。</li>
+<li><code>freeblock</code> が未設定であれば、<code>maxBlockSize</code> 以下を条件に <code>freeblock</code> として保持し、次回の割り当てに備えます（フラグメンテーションと <a class="wiki-source-link" href="../../../../../source/src/include/snowball/snowball_runtime.h.html#L50" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/snowball/snowball_runtime.h.html&quot;}, '*');"><code>malloc</code></a> 頻度の抑制）。</li>
+<li>それ以外の場合は <a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/generation.c.html#L689" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__generation_c__GenerationBlockFree.html&quot;}, '*');"><code>GenerationBlockFree</code></a> で完全に解放します。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>lib/ilist.h</code></li>
+<li><code>port/pg_bitutils.h</code></li>
+<li><code>utils/memdebug.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/memutils_internal.h</code></li>
+<li><code>utils/memutils_memorychunk.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/mcxt.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/mcxt.c.html&quot;}, '*');"><code>src/backend/utils/mmgr/mcxt.c</code></a>: メモリコンテキストの基盤インフラストラクチャ</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/utils/mmgr/aset.c.html&quot;}, '*');"><code>src/backend/utils/mmgr/aset.c</code></a>: 汎用的な <a class="wiki-source-link" href="../../../../../source/src/backend/utils/mmgr/aset.c.html#L173" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__mmgr__aset_c__AllocSet.html&quot;}, '*');">AllocSet</a> アロケータの実装</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><strong>メモリ所有権とライフスタイル</strong>: キーパーブロックはコンテキスト構造体と同一の <a class="wiki-source-link" href="../../../../../source/src/include/snowball/snowball_runtime.h.html#L50" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/snowball/snowball_runtime.h.html&quot;}, '*');"><code>malloc</code></a> チャンク内に存在するため、コンテキスト削除時のみ解放されます。<code>freeblock</code> は FIFO パターンでの連続的な <code>malloc/free</code> によるスラッシングを防ぐために1つだけ維持されます。</li>
+<li><strong>不変条件 (Invariants)</strong>: 外部チャンクは必ず専用の1チャンクのみを持つブロックに格納されます。<code>nfree</code> が <code>nchunks</code> を超えることはありません。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__generation_c__GenerationBlock.html" target="wiki-view"><code>GenerationBlock</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__generation_c__GenerationPointer.html" target="wiki-view"><code>GenerationPointer</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__generation_c__GenerationContext.html" target="wiki-view"><code>GenerationContext</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__generation_c__GenerationContextCreate.html" target="wiki-view"><code>GenerationContextCreate</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__generation_c__GenerationReset.html" target="wiki-view"><code>GenerationReset</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__generation_c__GenerationDelete.html" target="wiki-view"><code>GenerationDelete</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__generation_c__GenerationAllocLarge.html" target="wiki-view"><code>GenerationAllocLarge</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__generation_c__GenerationAlloc.html" target="wiki-view"><code>GenerationAlloc</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__generation_c__GenerationBlockInit.html" target="wiki-view"><code>GenerationBlockInit</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__generation_c__GenerationBlockFreeBytes.html" target="wiki-view"><code>GenerationBlockFreeBytes</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__generation_c__GenerationBlockFree.html" target="wiki-view"><code>GenerationBlockFree</code></a></li>
+<li><a href="../../../../symbols/src__backend__utils__mmgr__generation_c__GenerationFree.html" target="wiki-view"><code>GenerationFree</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

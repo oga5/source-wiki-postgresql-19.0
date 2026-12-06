@@ -1,0 +1,92 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/jit/llvm/llvmjit_inline.cpp.md</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_inline.cpp.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/jit/llvm/llvmjit_inline.cpp.html&quot;}, '*');">src/backend/jit/llvm/llvmjit_inline.cpp</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLのLLVM JITコンパイルにおいて、複数モジュール（コアコードおよび拡張モジュール）にまたがるクロスモジュールインライン展開（Cross-module inlining）を実装するソースファイルです。LLVMのモジュールサマリーインデックスを活用して外部関数や変数の依存関係をたどり、コストベースのヒューリスティックに基づいてインライン化計画の構築と実行を行います。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/backend/jit/llvm</code> サブシステムの一部として、JIT対象のLLVMモジュールに対して最適化の事前段階（インライン展開による関数呼び出しオーバーヘッドの削減）を提供します。<a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/jit/llvm/llvmjit.c.html&quot;}, '*');"><code>llvmjit.c</code></a> などのメイン処理から呼び出され、ビットコードファイルやそのインデックス（<code>.index.bc</code>）をキャッシュしながら効率的な関数マージを実現します。</p>
+<h2>責務</h2>
+<ul>
+<li><strong>インライン計画の構築</strong>: モジュール内の外部関数参照をスキャンし、サマリーインデックスを用いてインライン化の可否とコストを評価・計画する。</li>
+<li><strong>依存関係の解析</strong>: 関数内の命令数や、参照されている大域変数・他関数を再帰的に走査し、コスト制限（減衰係数を含む）を満たすか判定する。</li>
+<li><strong>モジュールおよびサマリーの管理</strong>: <code>$libdir</code> 配下のビットコードおよびインデックスファイルをオンデマンドでロードし、プロセス生存期間を通じてキャッシュ（<a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_inline.cpp.html#L107" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/jit/llvm/llvmjit_inline.cpp.html&quot;}, '*');"><code>module_cache</code></a>, <a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_inline.cpp.html#L109" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/jit/llvm/llvmjit_inline.cpp.html&quot;}, '*');"><code>summary_cache</code></a>）する。</li>
+<li><strong>インライン計画の実行</strong>: 計画に基づき、<code>llvm::IRMover</code> を用いて外部モジュールから関数や変数を現在のモジュールへ安全にインポート・リンクする。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<h3>型・データ構造</h3>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_inline.cpp.html#L67" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_inline_cpp__InlineSearchPath.html&quot;}, '*');"><code>InlineSearchPath</code></a>: 検索対象の <code>llvm::ModuleSummaryIndex *</code> を格納するベクター (<code>llvm::SmallVector&lt;llvm::ModuleSummaryIndex *, 2&gt;</code>)。</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_inline.cpp.html#L72" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_inline_cpp__InlineWorkListItem.html&quot;}, '*');"><code>InlineWorkListItem</code></a>: 処理待ちのシンボル名と検索パスの組を表す構造体。</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_inline.cpp.html#L77" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_inline_cpp__InlineWorkList.html&quot;}, '*');"><code>InlineWorkList</code></a>: <a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_inline.cpp.html#L72" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_inline_cpp__InlineWorkListItem.html&quot;}, '*');"><code>InlineWorkListItem</code></a> の作業キュー用ベクター (<code>llvm::SmallVector&lt;InlineWorkListItem, 128&gt;</code>)。</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_inline.cpp.html#L83" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_inline_cpp__FunctionInlineState.html&quot;}, '*');"><code>FunctionInlineState</code></a>: シンボルのコスト制限、処理済みフラグ、インライン化済みフラグ、再考許可フラグを保持する構造体。</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_inline.cpp.html#L90" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_inline_cpp__FunctionInlineStates.html&quot;}, '*');"><code>FunctionInlineStates</code></a>: シンボル名から <a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_inline.cpp.html#L83" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_inline_cpp__FunctionInlineState.html&quot;}, '*');"><code>FunctionInlineState</code></a> へのマップ (<code>llvm::StringMap&lt;FunctionInlineState&gt;</code>)。</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_inline.cpp.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_inline_cpp__ImportMapTy.html&quot;}, '*');"><code>ImportMapTy</code></a>: インポートすべきモジュールパスと、そのモジュールからインライン化するシンボル名のセット (<code>llvm::StringMap&lt;llvm::StringSet&lt;&gt; &gt;</code>)。</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_inline.cpp.html#L420" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_inline_cpp__LinkageTypes.html&quot;}, '*');"><code>LinkageTypes</code></a>: LLVMのリンク種別エイリアス (<code>llvm::GlobalValue::LinkageTypes</code>)。</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_inline.cpp.html#L106" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_inline_cpp__ModuleCache.html&quot;}, '*');"><code>ModuleCache</code></a>: モジュールパスから <code>std::unique_ptr&lt;llvm::Module&gt;</code> へのマネージドキャッシュマップ。</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_inline.cpp.html#L108" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_inline_cpp__SummaryCache.html&quot;}, '*');"><code>SummaryCache</code></a>: モジュールパスから <code>std::unique_ptr&lt;llvm::ModuleSummaryIndex&gt;</code> へのマネージドキャッシュマップ。</li>
+</ul>
+<h3>エントリポイント・主要関数</h3>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_inline.cpp.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_inline_cpp__llvm_inline.html&quot;}, '*');"><code>llvm_inline</code></a>: 外部公開されるエントリポイント。モジュールコンテキストを取得し、インライン計画の構築と実行を統括する。</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_inline.cpp.html#L155" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_inline_cpp__llvm_inline_reset_caches.html&quot;}, '*');"><code>llvm_inline_reset_caches</code></a>: キャッシュされたモジュールおよびサマリーをクリアし、古いLLVMコンテキストへのポインタ残存を防ぐ。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>1. <strong>計画の起算 (<a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_inline.cpp.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_inline_cpp__llvm_inline.html&quot;}, '*');"><code>llvm_inline</code></a> -&gt; <a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_inline.cpp.html#L182" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_inline_cpp__llvm_build_inline_plan.html&quot;}, '*');"><code>llvm_build_inline_plan</code></a>)</strong>:</p>
+<ul>
+<li>渡された LLVM モジュールの関数宣言（Declaration）を走査し、初期の検索パス（<code>$libdir/postgres</code>）を設定してワークリスト（<a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_inline.cpp.html#L77" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_inline_cpp__InlineWorkList.html&quot;}, '*');"><code>InlineWorkList</code></a>）に積む。</li>
+<p>2. <strong>ワークリストの処理</strong>:</p>
+<li>キューからシンボルを取り出し、シンボル名からモジュール名と関数名を抽出、GUIDを計算する。</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_inline.cpp.html#L828" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_inline_cpp__summaries_for_guid.html&quot;}, '*');"><code>summaries_for_guid</code></a> を用いてインデックスから対応するサマリーを取得し、命令数閾値（<code>inlineState.costLimit</code>）内かチェックする。</li>
+<p>3. <strong>インライン可否の検証 (<a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_inline.cpp.html#L571" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_inline_cpp__function_inlinable.html&quot;}, '*');"><code>function_inlinable</code></a> &amp; <a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_inline.cpp.html#L514" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_inline_cpp__function_references.html&quot;}, '*');"><code>function_references</code></a>)</strong>:</p>
+<li>対象関数の内部命令を走査し、命令数（<code>running_instcount</code>）を積算するとともに、参照される大域変数や他関数を特定する。</li>
+<li>スレッドローカル変数や非定数大域変数、<code>NoInline</code> 属性がある場合はインライン化を拒否する。</li>
+<li>再帰的に呼び出される外部関数がある場合、コスト閾値を減衰（<a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_inline.cpp.html#L99" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/jit/llvm/llvmjit_inline.cpp.html&quot;}, '*');"><code>inline_cost_decay_factor</code></a> = 0.5）させながらワークリストに追加またはコストを再評価する。</li>
+<p>4. <strong>インライン実行 (<a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_inline.cpp.html#L380" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_inline_cpp__llvm_execute_inline_plan.html&quot;}, '*');"><code>llvm_execute_inline_plan</code></a>)</strong>:</p>
+<li>構築された <a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_inline.cpp.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_inline_cpp__ImportMapTy.html&quot;}, '*');"><code>ImportMapTy</code></a> に従い、キャッシュからインポート元モジュールを取り出す。</li>
+<li>必要に応じてリダイเรクション用ラッパー関数（<a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_inline.cpp.html#L849" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_inline_cpp__create_redirection_function.html&quot;}, '*');"><code>create_redirection_function</code></a>）を生成し、リンク種別を <code>AvailableExternallyLinkage</code> に変更する。</li>
+<li><code>llvm::IRMover</code> を使ってモジュール間のシンボル移動・リンクを実行する。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a>, <a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a>, <code>storage/fd.h</code>, <code>common/string.h</code></li>
+<li><code>jit/llvmjit.h</code></li>
+<li><code>&lt;fcntl.h&gt;</code>, <code>&lt;sys/mman.h&gt;</code>, <code>&lt;sys/stat.h&gt;</code>, <code>&lt;sys/types.h&gt;</code>, <code>&lt;unistd.h&gt;</code></li>
+<li>LLVM C/C++ コア・解析・リンカヘッダ (<code>llvm-c/Core.h</code>, <code>llvm/IR/IRBuilder.h</code>, <code>llvm/Linker/IRMover.h</code>, <code>llvm/Analysis/ModuleSummaryAnalysis.h</code> 等)</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/jit/llvm/llvmjit.c.html&quot;}, '*');"><code>src/backend/jit/llvm/llvmjit.c</code></a>: 本ファイルの <a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_inline.cpp.html#L166" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__jit__llvm__llvmjit_inline_cpp__llvm_inline.html&quot;}, '*');"><code>llvm_inline</code></a> を呼び出すJIT基盤の主制御ファイル。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><strong>メモリ管理とライフサイクル</strong>: <a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_inline.cpp.html#L107" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/jit/llvm/llvmjit_inline.cpp.html&quot;}, '*');"><code>module_cache</code></a> および <a class="wiki-source-link" href="../../../../../source/src/backend/jit/llvm/llvmjit_inline.cpp.html#L109" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/jit/llvm/llvmjit_inline.cpp.html&quot;}, '*');"><code>summary_cache</code></a> は <code>llvm::ManagedStatic</code> として宣言されており、LLVMシャットダウン時に安全に破棄されます。コンテキスト破棄時は必ず <code>llvm_inline_reset_caches()</code> を呼ぶ必要があります。</li>
+<li><strong>デバッグフラグ</strong>: <code>#define INLINE_DEBUG</code> を有効にすると、詳細なインライン判定ログが <a class="wiki-source-link" href="../../../../../source/src/include/utils/elog.h.html#L242" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/elog.h.html&quot;}, '*');"><code>elog</code></a> (<a class="wiki-source-link" href="../../../../../source/src/include/utils/elog.h.html#L32" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/elog.h.html&quot;}, '*');">DEBUG1</a>) を通じて出力されます。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__jit__llvm__llvmjit_inline_cpp__InlineSearchPath.html" target="wiki-view"><code>InlineSearchPath</code></a></li>
+<li><a href="../../../../symbols/src__backend__jit__llvm__llvmjit_inline_cpp__InlineWorkListItem.html" target="wiki-view"><code>InlineWorkListItem</code></a></li>
+<li><a href="../../../../symbols/src__backend__jit__llvm__llvmjit_inline_cpp__InlineWorkList.html" target="wiki-view"><code>InlineWorkList</code></a></li>
+<li><a href="../../../../symbols/src__backend__jit__llvm__llvmjit_inline_cpp__FunctionInlineState.html" target="wiki-view"><code>FunctionInlineState</code></a></li>
+<li><a href="../../../../symbols/src__backend__jit__llvm__llvmjit_inline_cpp__FunctionInlineStates.html" target="wiki-view"><code>FunctionInlineStates</code></a></li>
+<li><a href="../../../../symbols/src__backend__jit__llvm__llvmjit_inline_cpp__ImportMapTy.html" target="wiki-view"><code>ImportMapTy</code></a></li>
+<li><a href="../../../../symbols/src__backend__jit__llvm__llvmjit_inline_cpp__ModuleCache.html" target="wiki-view"><code>ModuleCache</code></a></li>
+<li><a href="../../../../symbols/src__backend__jit__llvm__llvmjit_inline_cpp__SummaryCache.html" target="wiki-view"><code>SummaryCache</code></a></li>
+<li><a href="../../../../symbols/src__backend__jit__llvm__llvmjit_inline_cpp__llvm_inline_reset_caches.html" target="wiki-view"><code>llvm_inline_reset_caches</code></a></li>
+<li><a href="../../../../symbols/src__backend__jit__llvm__llvmjit_inline_cpp__llvm_inline.html" target="wiki-view"><code>llvm_inline</code></a></li>
+<li><a href="../../../../symbols/src__backend__jit__llvm__llvmjit_inline_cpp__llvm_build_inline_plan.html" target="wiki-view"><code>llvm_build_inline_plan</code></a></li>
+<li><a href="../../../../symbols/src__backend__jit__llvm__llvmjit_inline_cpp__LinkageTypes.html" target="wiki-view"><code>LinkageTypes</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>
