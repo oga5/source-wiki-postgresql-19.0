@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>contrib/start-scripts/macos/README</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>contrib/start-scripts/macos/README</code></p><p><a href="../../../../../source/contrib/start-scripts/macos/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-complete">Translation complete.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><p class="markdown-preserve-lines">システム起動時にmacOSがPostgreSQLサーバーを自動的に起動するようにするには、次を行います。</p>
+<p class="markdown-preserve-lines">1. postgres-wrapper.shスクリプトを編集し、Postgresのインストール先が/usr/local/pgsqlでない場合は、スクリプトの先頭にあるファイルパス変数を調整してそれを反映させます。</p>
+<p class="markdown-preserve-lines">2. 変更したpostgres-wrapper.shスクリプトを適切なインストールディレクトリにコピーします。Postgresの実行ファイル自体を置いている場所でも構いませんが、そうでなくても構いません。</p>
+<p class="markdown-preserve-lines">3. org.postgresql.postgres.plistファイルを編集し、postgres-wrapper.shのパスを手順2で行った内容に合わせて調整します。また、Postgresサーバーを&quot;postgres&quot;以外のユーザー名で実行する場合は、UserNameパラメーターの値をそれに合わせて調整します。</p>
+<p class="markdown-preserve-lines">4. 変更したorg.postgresql.postgres.plistファイルを/Library/LaunchDaemons/にコピーします。rootが所有していないファイルは無視されるため、これはrootとして行う必要があります。
+    sudo cp org.postgresql.postgres.plist /Library/LaunchDaemons</p>
+<p class="markdown-preserve-lines">この時点で再起動すればサーバーが起動するはずです。ただし、再起動せずにテストしたい場合は、次を実行できます。
+    sudo launchctl load /Library/LaunchDaemons/org.postgresql.postgres.plist</p></section></div><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

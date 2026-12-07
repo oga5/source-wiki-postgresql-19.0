@@ -1,0 +1,44 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/test/README</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/test/README</code></p><p><a href="../../../../source/src/test/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-complete">Translation complete.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><h1>PostgreSQLテスト</h1>
+<p class="markdown-preserve-lines">このディレクトリには、さまざまなテスト基盤に加えて、PostgreSQLのテストの一部が含まれています。すべてのテストがここにあるわけではありません -- 特に、個々のcontrib/モジュール内やsrc/bin内にもテストがあります。</p>
+<p class="markdown-preserve-lines">これらのテストのすべてが&quot;make check&quot;によって実行されるわけではありません。どのテストが自動的に実行されるかを確認するにはsrc/test/Makefileを参照してください。</p>
+<p class="markdown-preserve-lines">authentication/
+  認証のテスト（ただし以下も参照してください）</p>
+<p class="markdown-preserve-lines">examples/
+  &quot;make check&quot;経由でリグレッションテストを兼ねるlibpqの実演用プログラム</p>
+<p class="markdown-preserve-lines">isolation/
+  SQLレベルでの同時実行動作のテスト</p>
+<p class="markdown-preserve-lines">kerberos/
+  Kerberos/GSSAPI認証および暗号化のテスト</p>
+<p class="markdown-preserve-lines">ldap/
+  LDAPベースの認証のテスト</p>
+<p class="markdown-preserve-lines">locale/
+  ロケールデータ、エンコーディングなどの健全性チェック</p>
+<p class="markdown-preserve-lines">mb/
+  マルチバイトエンコーディング（UTF-8）サポートのテスト</p>
+<p class="markdown-preserve-lines">modules/
+  テスト目的のみ、または主としてテスト目的で使用される拡張機能。一般に本番データベースへのインストールには適していません</p>
+<p class="markdown-preserve-lines">perl/
+  PerlベースのTAPテスト用の基盤</p>
+<p class="markdown-preserve-lines">recovery/
+  リカバリおよびレプリケーション用のテストスイート</p>
+<p class="markdown-preserve-lines">regress/
+  PostgreSQLのメインのリグレッションテストスイート、pg_regress</p>
+<p class="markdown-preserve-lines">ssl/
+  SSL証明書の処理を実行および検証するためのテスト</p>
+<p class="markdown-preserve-lines">subscription/
+  ロジカルレプリケーションのテスト</p></section></div><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

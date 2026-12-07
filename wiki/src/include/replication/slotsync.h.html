@@ -1,0 +1,50 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/replication/slotsync.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/replication/slotsync.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/replication/slotsync.h.html&quot;}, '*');">src/include/replication/slotsync.h</a></h1>
+<h2>概要</h2>
+<p><a class="wiki-source-link" href="../../../../source/src/include/replication/slotsync.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/replication/slotsync.h.html&quot;}, '*');"><code>src/include/replication/slotsync.h</code></a> は、スタンバイサーバーへの論理レプリケーションスロット同期機能（スロット同期ワーカーおよび関連するSQL関数による処理）に関する外部公開インターフェースを定義するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/replication</code> サブシステムの一部として、スタンバイ側でのフェイルオーバー用論理スロットの取得、作成、定期同期を制御する <a class="wiki-source-link" href="../../../../source/src/backend/replication/logical/slotsync.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/replication/logical/slotsync.c.html&quot;}, '*');"><code>src/backend/replication/logical/slotsync.c</code></a> に対する宣言を提供します。</p>
+<h2>責務</h2>
+<ul>
+<li>スロット同期機能の有効性を制御するグローバル変数やGUCパラメータ（接続情報やスロット名）を公開する。</li>
+<li>スロット同期ワーカーのメインエントリーポイント (<a class="wiki-source-link" href="../../../../source/src/backend/replication/logical/slotsync.c.html#L1620" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__ReplSlotSyncWorkerMain.html&quot;}, '*');"><code>ReplSlotSyncWorkerMain</code></a>) を定義する。</li>
+<li>スロット同期の状態確認、パラメータ検証、メッセージ処理、およびシャットダウンに関する関数群を宣言する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/logical/slotsync.c.html#L133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/replication/logical/slotsync.c.html&quot;}, '*');"><code>sync_replication_slots</code></a>: スロット同期機能が有効かどうかを示すフラグ。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/logical/slotsync.c.html#L160" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/replication/logical/slotsync.c.html&quot;}, '*');"><code>SlotSyncShutdownPending</code></a>: スロット同期用の割り込みシャットダウンフラグ。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/access/transam/xlogrecovery.c.html#L100" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/access/transam/xlogrecovery.c.html&quot;}, '*');"><code>PrimaryConnInfo</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/access/transam/xlogrecovery.c.html#L101" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/access/transam/xlogrecovery.c.html&quot;}, '*');"><code>PrimarySlotName</code></a>: プライマリサーバー接続用のGUC変数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/logical/slotsync.c.html#L1620" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__ReplSlotSyncWorkerMain.html&quot;}, '*');"><code>ReplSlotSyncWorkerMain</code></a>: スロット同期ワーカーのメインループ関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/logical/slotsync.c.html#L2071" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__SyncReplicationSlots.html&quot;}, '*');"><code>SyncReplicationSlots</code></a>: レプリケーションスロットの同期を実行する主要関数。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>本ファイル自体は宣言のみを提供するヘッダーであり、実際の制御フローやデータ処理は対となる <a class="wiki-source-link" href="../../../../source/src/backend/replication/logical/slotsync.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/replication/logical/slotsync.c.html&quot;}, '*');"><code>slotsync.c</code></a> に実装されています。大まかな流れとしては、ワーカー起動 (<a class="wiki-source-link" href="../../../../source/src/backend/replication/logical/slotsync.c.html#L1620" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__replication__logical__slotsync_c__ReplSlotSyncWorkerMain.html&quot;}, '*');"><code>ReplSlotSyncWorkerMain</code></a>) またはSQL関数経由で <code>SyncReplicationSlots()</code> が呼ばれ、プライマリからスロット情報を取得・検証した上でスタンバイ上にスロットを同期します。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>&lt;signal.h&gt;</code></li>
+<li><code>replication/walreceiver.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/replication/logical/slotsync.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/replication/logical/slotsync.c.html&quot;}, '*');"><code>src/backend/replication/logical/slotsync.c</code></a>: ペアとなる実装ファイル。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/replication/walreceiver.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/replication/walreceiver.h.html&quot;}, '*');"><code>src/include/replication/walreceiver.h</code></a>: ウォールレシーバー関連の型定義等を利用するための依存先。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>スロット同期は、プライマリのWAL状態やLSN位置、スタンバイ側のリカバリ状態に依存するため、一時的状態 (<code>RS_TEMPORARY</code>) から同期可能状態 (<code>RS_PERSISTENT</code>) への遷移条件に注意して実装を読む必要があります。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>
