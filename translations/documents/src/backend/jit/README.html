@@ -1,0 +1,89 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/jit/README</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/backend/jit/README</code></p><p><a href="../../../../../source/src/backend/jit/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-complete">Translation complete.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><h1>Just-in-Time Compilationとは何か？</h1>
+<p class="markdown-preserve-lines">Just-in-Timeコンパイル（JIT）とは、何らかのインタープリタ型プログラム評価を実行時にネイティブプログラムへと変換するプロセスのことです。</p>
+<p class="markdown-preserve-lines">例えば、WHERE a.col = 3のようなSQL述語を評価するために任意のSQL式を評価できる機能を使用する代わりに、その式だけを処理するCPUネイティブ実行可能な関数を生成することができ、これによって高速化が図られます。</p>
+<p class="markdown-preserve-lines">これが事前（AOT）コンパイルではなくJITであるのは、クエリ実行時に行われ、場合によっては関連するタスクが何度も繰り返されるケースにのみ行われるためです。PostgreSQLにおけるJITコンパイルの使用方法を考えると、インタープリテーション、AOT、JITの境界線は幾分曖昧です。</p>
+<p class="markdown-preserve-lines">なお、ネイティブプログラムに変換されるインタープリタ型プログラムは、古典的な意味でのプログラムである必要は必ずしもありません。例えば、タプルデフォーミング（tuple deforming）は一般的には「プログラム」とは理解されていませんが、特定の種類のテーブルのみを処理するネイティブ関数へとタプルデフォーミングをJITコンパイルすることは非常に有益です。</p>
+<h1>なぜJITなのか？</h1>
+<p class="markdown-preserve-lines">PostgreSQLの一部は、比較的小さなCPU負荷の高いコードによってボトルネックになることがよくあります。多くの場合、これは関連するコードが非常に汎用的でなければならないためです（例えば、任意の拡張機能がインストールされた、任意のテーブルに対する、任意のSQLレベルの式を処理するなど）。これにより、多くの間接ジャンプや予測不可能な分岐が発生し、一般的に所定のタスクに対する命令数が多くなりがちです。例えば、データベース内の列と整数を比較する式を評価するだけでも、結果的に数百サイクルが必要になります。</p>
+<p class="markdown-preserve-lines">ネイティブコードを生成することにより、間接ジャンプを直接分岐に変換するか（例えば、SQL演算子の実装への間接呼び出しをその関数への直接呼び出しに置き換える）、完全に削除する（例えば、入力が定数であるためにコンパイル時に分岐を評価する）ことで、大量の間接ジャンプを取り除くことができます。同様に、多くの分岐も完全に削除できます（例えば、これも入力が定数であるためにコンパイル時に分岐を評価することによる）。後者は、タプルデフォーミング中の分岐を削減するのに特に有益です。</p>
+<h1>どのようにJITを行うか</h1>
+<p class="markdown-preserve-lines">PostgreSQLは、デフォルトでLLVMを使用してJITを実行します。LLVMが選ばれた理由は、複数の大企業によって開発されており廃止される可能性が低いこと、PostgreSQLと互換性のあるライセンスを持っていること、そしてClangコンパイラを使用してC言語からそのIRを生成できるためです。</p>
+<h2>共有ライブラリの分離</h2>
+<p class="markdown-preserve-lines">OSのパッケージマネージャによってLLVMサポートが独立してインストールされるのを妨げないよう、メインのPostgreSQLバイナリがLLVMに直接依存することを避けるため、LLVMに依存するコードはオンデマンドでロードされる共有ライブラリ内に配置されています。</p>
+<p class="markdown-preserve-lines">このようにすることのさらなる利点は、JITコンパイルの提供に使用される共有ライブラリを交換することにより、LLVMを使用しないJITコンパイルの評価が比較的容易になる点です。</p>
+<p class="markdown-preserve-lines">これを実現するために、JITを実行しようとするコード（式の評価など）は、jit.cにあるLLVM非依存のラッパーを呼び出してそれを行います。JITサポートを提供する共有ライブラリがロード可能な場合（すなわち、PostgreSQLがLLVMサポート付きでコンパイルされており、共有ライブラリがインストールされている場合）、式をJITコンパイルするタスクがその共有ライブラリに引き渡されます。これには当然ながら、JITプロバイダがロードできない場合にjit.c内の関数が失敗することを許容している必要があります。</p>
+<p class="markdown-preserve-lines">どの共有ライブラリがロードされるかはGUCのjit_providerによって決定され、デフォルトは&quot;llvmjit&quot;です。</p>
+<p class="markdown-preserve-lines">JITを実行するコードを共有ライブラリに隔離することは、残念ながら、コードの様々な部分に対してJITコンパイルを行うコードを、JITなしでそれを行うコードとは別の場所に配置しなければならないことも意味します。例えば、execExprInterp.cのJITバージョンはexecutor/ではなくjit/llvm/に配置されています。</p>
+<h2>JITコンテキスト</h2>
+<p class="markdown-preserve-lines">パフォーマンスと利便性の観点から、JITされた関数をまとめて生成および解放できるようにすることが有用です。例えば、クエリの初期化時に複数の関数を作成し、クエリ実行中にそれらを使用し、クエリの終了時にそれらすべてをまとめて解放することは非常によくあります。</p>
+<p class="markdown-preserve-lines">JITされた関数の寿命はJITContextを介して管理されます。作成されたすべてのJIT関数が同じ寿命を持つべき作業に対して、このようなコンテキストが正確に1つ作成される必要があります。例えば、実行されるクエリごとに、そのクエリのEState内に正確に1つのJITContextが存在します。JITContextの作成はJIT実装によってオンデマンドで行われるため、プロバイダ非依存の機能に公開されているのはJITContextの解放のみです。</p>
+<p class="markdown-preserve-lines">個々の関数を別々に生成することは、複数の関数を一度に生成するよりもコストがかかり、まとめて生成することで追加の最適化の機会が得られる可能性があります。これを促進するために、LLVMプロバイダは関数の定義を、実行可能な形での関数の最適化および生成から分離しています。</p>
+<p class="markdown-preserve-lines">現在の変更可能なモジュール（モジュールは本質的にC言語の翻訳単位に相当するLLVMの概念です）への関数の作成は、
+  extern LLVMModuleRef llvm_mutable_module(LLVMJitContext *context);
+を使用して行われ、その後LLVM APIを使用して必要なだけコードを生成できます。関数を実際に呼び出す必要がある場合はいつでも、
+  extern void *llvm_get_function(LLVMJitContext *context, const char *funcname);
+がその関数へのポインタを返します。</p>
+<p class="markdown-preserve-lines">例えば式評価の場合、この構成により、クエリ内のほとんどの関数をExecInitNode()中に生成できるようになり、関数が実際に最初に使用される時まで関数の生成を遅延させることができます。</p>
+<h2>エラーハンドリング</h2>
+<p class="markdown-preserve-lines">エラーハンドリングには2つの側面があります。まず、生成された関数（LLVM IR）および出力された関数（mmap()されたセグメント）は、クエリ実行が成功した後とエラーの後の両方でクリーンアップされる必要があります。これは、作成された各JITContextを現在のリソースオーナーに登録し、エラー時やトランザクション終了時にクリーンアップすることによって行われます。より早い段階でリソースを解放することが望ましい場合は、jit_release_context()を使用できます。</p>
+<p class="markdown-preserve-lines">エラーハンドリングの2つ目の、あまり綺麗ではない側面は、LLVM自体の内部でのOOM（メモリ不足）処理です。上記のresownerに基づく仕組みはERROR発生時に出力されたコードをクリーンアップしますが、LLVM自体がメモリ不足に陥る可能性もあります。LLVMはデフォルトではC++の例外を一切使用*しません*。そのメモリ割り当ては主に標準の&quot;new&quot;ハンドラ、およびmalloc()とmmap()の直接使用を通じて行われます。前者については「newハンドラ」が存在します:
+http://en.cppreference.com/w/cpp/memory/new/set_new_handler
+後者については、失敗時に呼び出されるコールバックをLLVMが提供しています（残念ながらmmap()の失敗はOOMエラーではなく致命的エラーとして扱われます）。
+私たちが現時点で選択した方法は、LLVMコードとやり取りする前にLLVMを使用するコードが使用しなければならない2つの関数を用意することです:
+extern void llvm_enter_fatal_on_oom(void);
+extern void llvm_leave_fatal_on_oom(void);</p>
+<p class="markdown-preserve-lines">libstdc++のnewまたはLLVMのエラーが発生すると、上記の関数によって設定されたハンドラがFATALエラーを発生させます。外部ライブラリの内部状態を破損するリスクを冒さずにライブラリ内部で確実にERRORをスローすることは*できない*ため、ERRORではなくFATALを使用する必要があります。</p>
+<p class="markdown-preserve-lines">上記のセクションの利用者はPG_TRY/CATCHブロックを使用する必要は*なく*、ハンドラは代わりにトップレベルのsigsetjmp()レベルでリセットされます。</p>
+<p class="markdown-preserve-lines">これらのハンドラをグローバルに設定するのではなく、比較的狭いenter/leaveで保護されたコードセクションを使用することで、PostGISなどのC++を使用する可能性のある拡張機能との好ましくない相互作用を回避できます。LLVMのコード生成が任意のコードを実行することは決してないはずなので、これらのハンドラを一時的に設定するだけで十分なはずです。</p>
+<h2>型の同期</h2>
+<p class="markdown-preserve-lines">「インタープリタ型」PostgreSQLによって行われるタスクを実行できるコードを生成するためには、コード生成が少なくともいくつかのPostgreSQLの型について把握していることが当然必要です。C言語コードで手動で再作成することによってLLVMに型定義を通知することは可能ですが、それは失敗しやすく、手間がかかります。</p>
+<p class="markdown-preserve-lines">代わりに、JIT処理に必要なそれぞれの型を参照する1つの小さなファイル（llvmjit_types.c）があります。このファイルはコンパイル時にビットコードに変換され、バックエンドでLLVMが初期化されるときにロードされます。</p>
+<p class="markdown-preserve-lines">これは型の定義を同期させるには非常にうまく機能しますが、残念ながらIRレベルの表現はフィールド名を知らないため、オフセットは同期*されません*。代わりに、必要なオフセットは以下のように元の構造体定義内のdefineとして維持されます:
+#define FIELDNO_TUPLETABLESLOT_NVALID 9
+        int                     tts_nvalid;             /* # of valid values in tts_values */
+これを定義する必要はまだありますが、比較的少数のフィールドに対してのみ必要であり、構造体定義と一緒にまとめられているため、同期を維持するのは容易です。</p>
+<h2>インライン化</h2>
+<p class="markdown-preserve-lines">式をJIT処理することの大きな利点の1つは、呼び出される関数/演算子の本体をインライン化することによって、PostgreSQLの拡張可能な関数/演算子のメカニズムのオーバーヘッドを大幅に削減できる点です。</p>
+<p class="markdown-preserve-lines">単にインライン化の目的のためだけに、頻繁に使用される関数の2つ目の実装を保守することは明らかに望ましくありません。代わりに、ClangコンパイラがLLVM IRを出力できるという事実を利用します。</p>
+<p class="markdown-preserve-lines">この機能により、2重にコピーを保守することなく、すべての演算子（int8eq、float8plなど）のLLVM IRを取得できます。これらのビットコードファイルは、サーバの以下にインストールされます
+  $pkglibdir/bitcode/postgres/
+既存のLLVM機能（並列LTOコンパイル用）を使用して、これらのインデックスも追加で以下に保存されます
+$pkglibdir/bitcode/postgres.index.bc</p>
+<p class="markdown-preserve-lines">同様に、拡張機能はコードを以下にインストールでき、
+  $pkglibdir/bitcode/[extension]/
+これには以下が付属します
+  $pkglibdir/bitcode/[extension].index.bc</p>
+<p class="markdown-preserve-lines">これは実際のライブラリのすぐ隣に配置されます。拡張機能のインデックスは、対応する共有ライブラリ内にあるシンボルを検索するために使用されます。拡張機能の内部で使用されているシンボルは、インライン化される際、最初にメインバイナリから検索され、次にその拡張機能から検索されます。</p>
+<h2>キャッシング</h2>
+<p class="markdown-preserve-lines">現時点では、パフォーマンスの観点からは望ましいものの、生成された関数をキャッシュすることはまだできません。問題は、生成された関数に実行ごとのメモリへのポインタが含まれていることが多い点です。これを回避するには、式評価の機構を少し再設計する必要があります。基本的に、すべての実行ごとのメモリは、メモリへの絶対ポインタではなく、ExprStateに格納された1つのメモリブロックへのオフセットとして参照される必要があります。</p>
+<p class="markdown-preserve-lines">これが解決されれば、生成されたLLVM IRをキーとするLRUキャッシュを追加することで、より高速なクエリに対しても最適化された関数を使用できるようになります。</p>
+<p class="markdown-preserve-lines">より長期的なプロジェクトとしては、式のコンパイルをプランナ段階に移行し、例えばコンパイルされた式をプリペアドステートメントに関連付けられるようにすることが挙げられます。</p>
+<p class="markdown-preserve-lines">さらに高度なアプローチとしては、最初は少ない最適化でJITを使用し、バックグラウンドで最適化されたバージョンを構築することが考えられます。しかし、それはさらに先の話です。</p>
+<h1>何をJITするか</h1>
+<p class="markdown-preserve-lines">現在は、式の評価とタプルデフォーミングがJIT処理されます。これらが選択された理由は、分析クエリにおいて共通して大きなCPUボトルネックになるためですが、効果が見込めるケースは決してこれらだけではありません。</p>
+<p class="markdown-preserve-lines">JIT処理が有益であるためには、あるコードがまず何よりもCPUのボトルネックになっている必要があります。しかし同様に重要なこととして、JIT処理はそれによってオーバーヘッドを取り除くことができる場合にのみ有益となり得ます。例えば、タプルデフォーミングの場合は列数とその型に関する知識によってかなりの数の分岐を削除でき、式評価の場合は大量の間接ジャンプ/呼び出しを削除できます。これらのいずれにも当てはまらない場合、JIT処理はリソースの無駄になります。</p>
+<p class="markdown-preserve-lines">今後のJIT処理の候補としては、タプルのソート、COPYのパース/出力生成、そして将来的にはクエリのより大きな部分のコンパイルが挙げられます。</p>
+<h1>いつJITするか</h1>
+<p class="markdown-preserve-lines">現在、JIT処理に影響を与える多くのGUCが存在します:</p></section><section class="document-translation-chunk translated" data-chunk-order="1"><ul>
+<li>jit_above_cost = -1, 0-DBL_MAX - これより高い総コストを持つすべてのクエリが、最適化（高コストな部分）なしでJITコンパイルされます（-O0に相当）。式やデータの変形（deforming）がボトルネックになっている場合、これだけで通常、大幅な高速化をもたらします（主に動的な分岐が削除されるため）。</li>
+<li>jit_optimize_above_cost = -1, 0-DBL_MAX - これより高い総コストを持つすべてのクエリが、最適化（高コストな部分）を伴ってJITコンパイルされます。</li>
+<li>jit_inline_above_cost = -1, 0-DBL_MAX - クエリのコストがこれより高い場合、インライン化が試みられます。</li>
+</ul>
+<p class="markdown-preserve-lines">クエリの総コストがこれらの制限値を超えると、JITコンパイルが実行されます。</p>
+<p class="markdown-preserve-lines">cpu_* コストが低いクエリの部分に対して個別のパスを生成するなど、別のコストモデルも考えられますが、そうすることによるオーバーヘッドに見合うだけの効果があるかは疑問です。もう一つの代替案として、個々の式が評価されると推測される回数をカウントし、それらの個々の式に対してJITコンパイルを実行する方法があります。</p>
+<p class="markdown-preserve-lines">何度か実行した後に式を個別にJITコンパイルするという、一見して当然と思われるアプローチは、あまりうまく機能しないことが判明しています。主な理由は、多数の小さな関数を個別に生成することに大きなオーバーヘッドがあるためです。副次的な理由として、JITコンパイルが行われるまでの時間が相対的なスローダウンを引き起こし、JITコンパイルによる利益を食いつぶしてしまうためです。</p></section></div><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/catalog/pg_operator.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_operator.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_operator.h.html&quot;}, '*');">src/include/catalog/pg_operator.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLの <code>pg_operator</code> システムカタログ（演算子定義）の構造と、関連するインデックス、システムキャッシュ、C言語関数インターフェースを定義するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/catalog</code> モジュールの一部として、演算子メタデータのスキーマ定義を <a class="wiki-source-link" href="../../../../source/src/backend/catalog/Catalog.pm.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/Catalog.pm.html&quot;}, '*');"><code>Catalog.pm</code></a> 向けに提供します。また、<code>pg_operator_d.h</code> などの自動生成ヘッダーと連携し、バックエンドの演算子操作・作成処理の基礎となります。</p>
+<h2>責務</h2>
+<ul>
+<li><code>pg_operator</code> テーブルの物理構造（<code>FormData_pg_operator</code> および <code>Form_pg_operator</code>）を定義する。</li>
+<li>演算子の検索や一意性制約を保証するためのシステムインデックス（<code>pg_operator_oid_index</code>、<code>pg_operator_oprname_l_r_n_index</code>）を宣言する。</li>
+<li>キャッシュ引き当て用のシステムキャッシュ（<code>OPEROID</code>、<code>OPERNAMENSP</code>）を構成する。</li>
+<li>演算子管理用に関数プロトタイプ（作成、依存関係構築、検証、更新など）を公開する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><code>CATALOG(pg_operator,2617,OperatorRelationId)</code>: 演算子カタログのテーブル名、OID、構造定義の起点。</li>
+<li><code>FormData_pg_operator</code> / <code>Form_pg_operator</code>: 演算子タプル実体およびそのポインタ型。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_operator.c.html#L165" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_operator_c__OperatorLookup.html&quot;}, '*');"><code>OperatorLookup</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_operator.c.html#L322" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_operator_c__OperatorCreate.html&quot;}, '*');"><code>OperatorCreate</code></a>: 演算子の検索および新規作成を行う公開関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_operator.c.html#L997" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_operator_c__makeOperatorDependencies.html&quot;}, '*');"><code>makeOperatorDependencies</code></a>: 演算子に関連する依存関係を構築する関数。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li>バックエンドのパーサやコマンド処理から <a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_operator.c.html#L165" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_operator_c__OperatorLookup.html&quot;}, '*');"><code>OperatorLookup</code></a> や <a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_operator.c.html#L322" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_operator_c__OperatorCreate.html&quot;}, '*');"><code>OperatorCreate</code></a> が呼び出され、<code>pg_operator</code> カタログを操作します。</li>
+<li>検索時には <code>OPERNAMENSP</code> などのシステムキャッシュを経由して効率的にタプルを取得します。</li>
+<li>演算子作成時には <a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_operator.c.html#L997" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_operator_c__makeOperatorDependencies.html&quot;}, '*');"><code>makeOperatorDependencies</code></a> が呼び出され、関数や型、名前空間への依存関係が登録されます。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>catalog/genbki.h</code></li>
+<li><code>catalog/objectaddress.h</code></li>
+<li><code>catalog/pg_operator_d.h</code></li>
+<li><code>nodes/pg_list.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_operator.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/pg_operator.c.html&quot;}, '*');"><code>src/backend/catalog/pg_operator.c</code></a></li>
+<li><code>src/include/catalog/pg_operator_d.h</code></li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>このファイルは <a class="wiki-source-link" href="../../../../source/src/backend/catalog/Catalog.pm.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/Catalog.pm.html&quot;}, '*');"><code>Catalog.pm</code></a> により処理され、ブートストラップ用のBKIデータや派生定義が生成されるため、構造体のフィールド順序やマクロ指定には注意が必要です。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

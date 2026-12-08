@@ -1,0 +1,64 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/utils/inval.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/utils/inval.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/inval.h.html&quot;}, '*');">src/include/utils/inval.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLのシステムキャッシュ（SyscacheおよびRelcache）の無効化とディスパッチに関するパブリックインターフェースを定義するヘッダーファイルです。キャッシュの一貫性を維持するためのコールバック機構や、トランザクション／コマンド境界での無効化メッセージ処理の宣言を提供します。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/utils/</code> モジュールに属し、対となるバックエンド実装ファイル <a class="wiki-source-link" href="../../../../source/src/backend/utils/cache/inval.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/cache/inval.c.html&quot;}, '*');"><code>src/backend/utils/cache/inval.c</code></a> の公開ヘッダーとして機能します。アクセス層 (<code>access/htup.h</code>)、カタログID (<code>catalog/syscache_ids.h</code>)、ストレージ層 (<code>storage/relfilelocator.h</code>)、リレーションキャッシュ (<code>utils/relcache.h</code>) などの定義に依存しています。</p>
+<h2>責務</h2>
+<ul>
+<li>システムキャッシュおよびリレーションキャッシュの無効化関数（<a class="wiki-source-link" href="../../../../source/src/backend/utils/cache/inval.c.html#L1567" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__inval_c__CacheInvalidateHeapTuple.html&quot;}, '*');"><code>CacheInvalidateHeapTuple</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/utils/cache/inval.c.html#L1631" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__inval_c__CacheInvalidateRelcache.html&quot;}, '*');"><code>CacheInvalidateRelcache</code></a> 等）のシグネチャ提供。</li>
+<li>トランザクション境界やサブトランザクション、コマンド境界における無効化イベント処理関数の宣言（<a class="wiki-source-link" href="../../../../source/src/backend/utils/cache/inval.c.html#L1195" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__inval_c__AtEOXact_Inval.html&quot;}, '*');"><code>AtEOXact_Inval</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/utils/cache/inval.c.html#L1405" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__inval_c__CommandEndInvalidationMessages.html&quot;}, '*');"><code>CommandEndInvalidationMessages</code></a> 等）。</li>
+<li>キャッシュ無効化時に呼び出されるコールバック関数型の定義と、それらを登録・実行するためのAPIの提供。</li>
+<li>デバッグ用のキャッシュ破棄制御変数および関連マクロ（<a class="wiki-source-link" href="../../../../source/src/backend/utils/cache/inval.c.html#L260" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/cache/inval.c.html&quot;}, '*');"><code>debug_discard_caches</code></a> 等）の定義。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><code>SyscacheCallbackFunction</code>: システムキャッシュが無効化された際に呼び出されるコールバック関数の型。</li>
+<li><code>RelcacheCallbackFunction</code>: リレーションキャッシュが無効化された際に呼び出されるコールバック関数の型。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/cache/inval.c.html#L1567" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__inval_c__CacheInvalidateHeapTuple.html&quot;}, '*');"><code>CacheInvalidateHeapTuple</code></a>: タプル変更に伴うカタログキャッシュ無効化イベントを登録する関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/cache/inval.c.html#L1631" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__inval_c__CacheInvalidateRelcache.html&quot;}, '*');"><code>CacheInvalidateRelcache</code></a>: リレーション変更に伴うリレーションキャッシュ無効化を指示する関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/cache/inval.c.html#L1812" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__inval_c__CacheRegisterSyscacheCallback.html&quot;}, '*');"><code>CacheRegisterSyscacheCallback</code></a>: システムキャッシュ変更通知を受け取るためのコールバック登録関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/cache/inval.c.html#L929" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__inval_c__AcceptInvalidationMessages.html&quot;}, '*');"><code>AcceptInvalidationMessages</code></a>: 保留中の無効化メッセージを受信・処理する関数。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li>タプルの挿入・更新・削除時には <a class="wiki-source-link" href="../../../../source/src/backend/utils/cache/inval.c.html#L1567" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__inval_c__CacheInvalidateHeapTuple.html&quot;}, '*');"><code>CacheInvalidateHeapTuple</code></a> 等が呼び出され、変更内容が保留リストに蓄積されます。</li>
+<li>コマンド境界に到達すると <code>CommandEndInvalidationMessages()</code> が呼び出され、保留中の無効化メッセージが処理されます。</li>
+<li>トランザクションのコミット／アボート時には <code>AtEOXact_Inval()</code> が呼ばれ、他バックエンドへのメッセージブロードキャストやイベントの破棄が行われます。</li>
+<li>無効化イベント発生時は、<a class="wiki-source-link" href="../../../../source/src/backend/utils/cache/inval.c.html#L1894" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__inval_c__CallSyscacheCallbacks.html&quot;}, '*');"><code>CallSyscacheCallbacks</code></a> 等を通じて登録済みのコールバック関数が順次実行されます。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>access/htup.h</code></li>
+<li><code>catalog/syscache_ids.h</code></li>
+<li><code>storage/relfilelocator.h</code></li>
+<li><code>utils/relcache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/cache/inval.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/cache/inval.c.html&quot;}, '*');"><code>src/backend/utils/cache/inval.c</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/catcache.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/utils/catcache.h.html&quot;}, '*');"><code>src/include/utils/catcache.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/syscache.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/syscache.h.html&quot;}, '*');"><code>src/include/utils/syscache.h</code></a></li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>キャッシュ無効化は可視性規則と密接に関連しているため、即座にフラッシュするのではなくコマンド境界やトランザクション終了時まで遅延される点に注意してください。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__utils__inval_h__Oid.html" target="wiki-view"><code>Oid</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

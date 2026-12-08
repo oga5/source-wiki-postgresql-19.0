@@ -1,0 +1,61 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/catalog/pg_inherits.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_inherits.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_inherits.h.html&quot;}, '*');">src/include/catalog/pg_inherits.h</a></h1>
+<h2>概要</h2>
+<p><code>pg_inherits</code> システムカタログのスキーマ定義と、リレーション（テーブルやパーティション）の継承関係を照会・操作するための関数群を宣言するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/catalog</code> ディレクトリに属し、PostgreSQLのカタログ定義マクロ（<code>CATALOG</code> / <a class="wiki-source-link" href="../../../../source/src/include/catalog/genbki.h.html#L103" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/genbki.h.html&quot;}, '*');"><code>DECLARE_INDEX</code></a>）を利用して <code>pg_inherits</code> のメタデータ構造を定義しています。実装本体はペアファイルである <a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_inherits.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/pg_inherits.c.html&quot;}, '*');"><code>src/backend/catalog/pg_inherits.c</code></a> に存在します。</p>
+<h2>責務</h2>
+<ul>
+<li><code>pg_inherits</code> カタログの行構造（<code>FormData_pg_inherits</code>）と対応するポインタ型（<code>Form_pg_inherits</code>）の定義。</li>
+<li>テーブル継承およびパーティショニング構造を索引するためのユニークインデックスおよび通常インデックスの宣言。</li>
+<li>子テーブル、全継承関係、サブクラスの存在有無などを調べるための検索・判定関数の宣言。</li>
+<li>継承関係の構築および削除、パーティションのデタッチ状態を管理する関数の宣言。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><code>CATALOG(pg_inherits,2611,InheritsRelationId)</code>: <code>pg_inherits</code> カタログのOIDとリレーションIDを定義するマクロ定義ブロック。</li>
+<li><code>FormData_pg_inherits</code>: 継承関係（子リレーションOID、親リレーションOID、シーケンス番号、デタッチ保留フラグ）を表す構造体。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_inherits.c.html#L58" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_inherits_c__find_inheritance_children.html&quot;}, '*');"><code>find_inheritance_children</code></a>: 指定された親リレーションの直分子リレーションのOIDリストを返す関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_inherits.c.html#L255" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_inherits_c__find_all_inheritors.html&quot;}, '*');"><code>find_all_inheritors</code></a>: 指定されたリレーションのすべての継承関係（再帰的）を辿る関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_inherits.c.html#L355" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_inherits_c__has_subclass.html&quot;}, '*');"><code>has_subclass</code></a>: 指定されたリレーションにサブクラスが存在するかを高速に判定する関数。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>このファイル自体はCのヘッダーファイルであるため実行コードは持ちませんが、宣言された関数群は以下のように連動します。</p>
+<ul>
+<li>クエリ最適化やDDL実行時に <code>has_subclass()</code> でサブクラスの有無を迅速にチェックし、存在する場合は <code>find_inheritance_children()</code> や <code>find_all_inheritors()</code> を呼び出して対象のOidリストを取得します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/Catalog.pm.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/Catalog.pm.html&quot;}, '*');"><code>Catalog.pm</code></a> モジュールがビルド時に本ファイルを読み取り、カタログ定義スキーマ情報を派生させます。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>catalog/genbki.h</code></li>
+<li><code>catalog/pg_inherits_d.h</code></li>
+<li><code>nodes/pg_list.h</code></li>
+<li><code>storage/lockdefs.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_inherits.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/pg_inherits.c.html&quot;}, '*');"><code>src/backend/catalog/pg_inherits.c</code></a>: 本ヘッダーで宣言されている関数の実装部。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/tablecmds.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/commands/tablecmds.c.html&quot;}, '*');"><code>src/backend/commands/tablecmds.c</code></a>: テーブルの作成や削除に伴い実際の <code>pg_inherits</code> エントリ操作を行うモジュール。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/Catalog.pm.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/Catalog.pm.html&quot;}, '*');"><code>Catalog.pm</code></a> がスキーマ情報を自動生成するため、構造体のメンバを変更する際は <code>pg_inherits_d.h</code> などの自動生成物との整合性に注意してください。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__catalog__pg_inherits_h__CATALOG.html" target="wiki-view"><code>CATALOG</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

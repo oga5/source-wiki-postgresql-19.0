@@ -1,0 +1,46 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/utils/datum.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/utils/datum.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/datum.h.html&quot;}, '*');">src/include/utils/datum.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLにおける抽象データ型（<code>Datum</code>）を操作するための共通インターフェースを定義するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/utils/</code> ディレクトリに属し、データ型の表現形式（値渡し、参照渡し、可変長、C文字列など）に依存せずに <code>Datum</code> を取り扱うための低レベルなユーティリティ関数群を提供します。実体処理はペアファイルである <a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/datum.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/adt/datum.c.html&quot;}, '*');"><code>src/backend/utils/adt/datum.c</code></a> に実装されています。</p>
+<h2>責務</h2>
+<ul>
+<li><code>Datum</code> の物理的サイズの計算（<a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/datum.c.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datum_c__datumGetSize.html&quot;}, '*');"><code>datumGetSize</code></a>）。</li>
+<li>メモリコンテキストを跨いだ <code>Datum</code> の複製および移送（<a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/datum.c.html#L131" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datum_c__datumCopy.html&quot;}, '*');"><code>datumCopy</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/datum.c.html#L193" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datum_c__datumTransfer.html&quot;}, '*');"><code>datumTransfer</code></a>）。</li>
+<li>値の比較およびハッシュ値の生成（<a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/datum.c.html#L222" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datum_c__datumIsEqual.html&quot;}, '*');"><code>datumIsEqual</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/datum.c.html#L270" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datum_c__datum_image_eq.html&quot;}, '*');"><code>datum_image_eq</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/datum.c.html#L357" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datum_c__datum_image_hash.html&quot;}, '*');"><code>datum_image_hash</code></a>）。</li>
+<li>並列ワーカー連携のためのシリアライズ・デシリアライズ（<a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/datum.c.html#L449" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datum_c__datumEstimateSpace.html&quot;}, '*');"><code>datumEstimateSpace</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/datum.c.html#L496" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datum_c__datumSerialize.html&quot;}, '*');"><code>datumSerialize</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/datum.c.html#L558" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datum_c__datumRestore.html&quot;}, '*');"><code>datumRestore</code></a>）。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/datum.c.html#L64" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datum_c__datumGetSize.html&quot;}, '*');"><code>datumGetSize</code></a>: 型の属性（<code>typByVal</code>, <code>typLen</code>）に基づき、Datumが占める実際のバイト数を返します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/datum.c.html#L131" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datum_c__datumCopy.html&quot;}, '*');"><code>datumCopy</code></a>: 非NULLのDatumのディープコピーを <code>palloc</code> により取得します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/datum.c.html#L222" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datum_c__datumIsEqual.html&quot;}, '*');"><code>datumIsEqual</code></a>: 2つのDatumの論理的な等価性を判定します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/datum.c.html#L270" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datum_c__datum_image_eq.html&quot;}, '*');"><code>datum_image_eq</code></a>: 2つのDatumのバイナリイメージとしての同一性を比較します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/datum.c.html#L496" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datum_c__datumSerialize.html&quot;}, '*');"><code>datumSerialize</code></a> / <a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/datum.c.html#L558" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datum_c__datumRestore.html&quot;}, '*');"><code>datumRestore</code></a>: プロセス間や並列ワーカー間でDatumを受け渡すためのシリアライズ機構を提供します。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>各種操作関数は、呼び出し元から渡される <code>typByVal</code>（値渡しフラグ）と <code>typLen</code>（型の長さ）の情報を入力として受け取り、制御を分岐させます： 1. <code>typByVal</code> が真の場合、<code>Datum</code> 自体に格納された値を直接操作します。 2. <code>typByVal</code> が偽かつ <code>typLen &gt; 0</code> の場合、固定長の参照先バッファを処理します。 3. <code>typLen == -1</code> の場合、<a class="wiki-source-link" href="../../../../source/src/include/c.h.html#L781" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__c_h__varlena.html&quot;}, '*');"><code>varlena</code></a> 構造体として扱い、長さを動的に解決します。</p>
+<h2>直接依存</h2>
+<p>ソースコード上での明示的なインクルード文はありません。</p>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/datum.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/adt/datum.c.html&quot;}, '*');"><code>src/backend/utils/adt/datum.c</code></a>: 本ヘッダーで宣言されている関数の実体実装ファイル。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>src/include/postgres.h</code></a>: <code>Datum</code> 型などの基本型定義元。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<p>各関数はデータ型のメタ情報（<code>typByVal</code> と <code>typLen</code>）を引数に要求します。これは、呼び出し元が一度カタログ等から取得した情報をキャッシュして効率的に再利用できるように設計されているためです。</p><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

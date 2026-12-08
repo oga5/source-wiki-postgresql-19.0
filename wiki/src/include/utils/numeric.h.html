@@ -1,0 +1,60 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/utils/numeric.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/utils/numeric.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/numeric.h.html&quot;}, '*');">src/include/utils/numeric.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLの厳密な数値データ型（<code>numeric</code>）を扱うための、公開インターフェースとマクロを定義するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/utils</code> モジュール内において、高精度数値型のデータ構造の抽象化および関数マネージャ（FMGR）との連携境界を提供します。実際の数値演算や内部表現の実装は、ペアとなる <a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/numeric.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/adt/numeric.c.html&quot;}, '*');"><code>src/backend/utils/adt/numeric.c</code></a> に隠蔽されています。</p>
+<h2>責務</h2>
+<ul>
+<li><code>numeric</code> 型の精度（precision）およびスケール（<a class="wiki-source-link" href="../../../../source/src/bin/pgbench/pgbench.c.html#L182" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/bin/pgbench/pgbench.c.html&quot;}, '*');">scale</a>）に関する制限値や上限・下限マクロの定義。</li>
+<li><code>Datum</code> と <a class="wiki-source-link" href="../../../../source/src/include/utils/numeric.h.html#L57" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__numeric_h__Numeric.html&quot;}, '*');"><code>Numeric</code></a> 間を安全に変換するためのインライン関数および FMGR 用引数・返り値マクロの提供。</li>
+<li><code>numeric.c</code> で実装される算術演算、型変換、およびユーティリティ関数の外部公開プロトタイプの宣言。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/numeric.h.html#L57" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__numeric_h__Numeric.html&quot;}, '*');"><code>Numeric</code></a>: 内部構造が隠蔽された <code>struct NumericData</code> へのポインタ型。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/numeric.h.html#L63" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__numeric_h__DatumGetNumeric.html&quot;}, '*');"><code>DatumGetNumeric</code></a> / <a class="wiki-source-link" href="../../../../source/src/include/utils/numeric.h.html#L75" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__numeric_h__NumericGetDatum.html&quot;}, '*');"><code>NumericGetDatum</code></a>: <code>Datum</code> と <a class="wiki-source-link" href="../../../../source/src/include/utils/numeric.h.html#L57" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__numeric_h__Numeric.html&quot;}, '*');"><code>Numeric</code></a> 間の相互変換を行うインライン関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/numeric.h.html#L81" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/numeric.h.html&quot;}, '*');"><code>PG_GETARG_NUMERIC</code></a> / <a class="wiki-source-link" href="../../../../source/src/include/utils/numeric.h.html#L83" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/numeric.h.html&quot;}, '*');"><code>PG_RETURN_NUMERIC</code></a>: 関数呼び出し時に <code>numeric</code> 引数の取得や返却を行う FMGR マクロ群。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/numeric.c.html#L2888" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__numeric_c__numeric_add_safe.html&quot;}, '*');"><code>numeric_add_safe</code></a> などの <code>_safe</code> 接尾辞を持つ関数群: エラーコンテキスト（<code>Node *escontext</code>）を受け取り、安全に演算を行う関数群。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li>PostgreSQLのSQL関数が呼び出されると、<code>PG_GETARG_NUMERIC(n)</code> マクロが <code>DatumGetNumeric()</code> を経由して <code>PG_DETOAST_DATUM()</code> を実行し、必要に応じてデータ型をデトースト（実体化）して <a class="wiki-source-link" href="../../../../source/src/include/utils/numeric.h.html#L57" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__numeric_h__Numeric.html&quot;}, '*');"><code>Numeric</code></a> ポインタを得ます。</li>
+<li>演算処理は宣言されたプロトタイプを通じて <code>numeric.c</code> 内のルーチンにディスパッチされ、結果は <code>NumericGetDatum()</code> を用いて再び <code>Datum</code> に変換され <code>PG_RETURN_NUMERIC()</code> で返却されます。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>common/pg_prng.h</code>: 乱数生成器の状態構造体（<a class="wiki-source-link" href="../../../../source/src/include/common/pg_prng.h.html#L19" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__common__pg_prng_h__pg_prng_state.html&quot;}, '*');"><code>pg_prng_state</code></a>）の定義。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/fmgr.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/fmgr.h.html&quot;}, '*');"><code>fmgr.h</code></a>: 関数マネージャ（FMGR）の基底マクロおよび <code>Datum</code> 型の定義。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/adt/numeric.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/adt/numeric.c.html&quot;}, '*');"><code>src/backend/utils/adt/numeric.c</code></a>: <a class="wiki-source-link" href="../../../../source/src/include/utils/numeric.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/numeric.h.html&quot;}, '*');"><code>numeric.h</code></a> に宣言されたすべての関数と内部データ構造の実装本体。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/numeric.h.html#L57" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__numeric_h__Numeric.html&quot;}, '*');"><code>Numeric</code></a> の実際の内部データ構造（ショート、ロング、あるいは特殊値の各表現）は <code>numeric.c</code> にカプセル化されており、このファイルからは見えません。</li>
+<li>精度やスケールのマクロ（<code>NUMERIC_MAX_PRECISION</code> など）は SQL の <code>NUMERIC(p, s)</code> 型モッドの検証や計算結果のスケール決定に使用されます。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__utils__numeric_h__Node.html" target="wiki-view"><code>Node</code></a></li>
+<li><a href="../../../symbols/src__include__utils__numeric_h__Numeric.html" target="wiki-view"><code>Numeric</code></a></li>
+<li><a href="../../../symbols/src__include__utils__numeric_h__DatumGetNumeric.html" target="wiki-view"><code>DatumGetNumeric</code></a></li>
+<li><a href="../../../symbols/src__include__utils__numeric_h__DatumGetNumericCopy.html" target="wiki-view"><code>DatumGetNumericCopy</code></a></li>
+<li><a href="../../../symbols/src__include__utils__numeric_h__NumericGetDatum.html" target="wiki-view"><code>NumericGetDatum</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

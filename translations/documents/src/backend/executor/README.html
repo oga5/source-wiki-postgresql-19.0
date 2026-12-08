@@ -1,0 +1,127 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/executor/README</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/backend/executor/README</code></p><p><a href="../../../../../source/src/backend/executor/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-complete">Translation complete.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><p class="markdown-preserve-lines">src/backend/executor/README</p>
+<h1>PostgreSQLの実行エンジン</h1>
+<p class="markdown-preserve-lines">実行エンジンは「プランノード」のツリーを処理します。プランツリーは本質的に、タプル処理操作のデマンドプル型パイプラインです。各ノードは呼び出されると、その出力シーケンスの次のタプルを生成し、利用可能なタプルがなくなった場合はNULLを返します。ノードがプリミティブなリレーションスキャンノードでない場合、入力タプルを取得するために順次呼び出す子ノードを持ちます。</p>
+<p class="markdown-preserve-lines">この基本モデルに対する拡張には以下のようなものがあります。</p>
+<ul>
+<li>スキャン方向の選択（前方または後方）。注意: これは現在あまり十分にサポートされていません。プリミティブなスキャンノードでは機能しますが、結合や集約などではあまりうまく機能しません。</li>
+</ul>
+<ul>
+<li>ノードをリセットし、出力シーケンスを最初から再生成させるリスカンコマンド。</li>
+</ul>
+<ul>
+<li>ノードの結果を変更できるパラメータ。パラメータを調整した後、そのノードおよびその上にあるすべてのノードに対してリスカンコマンドを適用する必要があります。不要なノードの再スキャンを回避するための適度にインテリジェントな仕組みが存在します（たとえば、Sortは、入力のパラメータが変更されていない場合、保存されたソート済みデータを再読み込みするだけでよいため、入力を再スキャンしません）。</li>
+</ul>
+<p class="markdown-preserve-lines">SELECTの場合、トップレベルの結果タプルをクライアントに配信するだけで十分です。INSERT/UPDATE/DELETE/MERGEの場合、実際のテーブル変更操作はトップレベルのModifyTableプランノードで行われます。クエリにRETURNING句が含まれている場合、ModifyTableノードは計算されたRETURNING行を出力として返し、そうでない場合は何も返しません。INSERTの処理は非常に単純です。ModifyTableの下のプランツリーから返されたタプルが、正しい結果リレーションに挿入されます。UPDATEの場合、プランツリーは更新されたカラムの新しい値に加え、どのテーブル行を更新すべきかを特定する「ジャンク」（隠し）カラムを返します。ModifyTableノードはその行を取得して変更されていないカラムの値を取り出し、それらの値を新しい行に組み合わせて、更新を適用します。（ヒープテーブルの場合、行識別のジャンクカラムはCTIDですが、他のテーブルタイプでは別のものが使用される場合があります。）DELETEの場合、プランツリーはジャンクの行識別カラムを配信するだけでよく、ModifyTableノードはそれらの各行にアクセスして行を削除済みとしてマークします。MERGEについては後述します。</p>
+<p class="markdown-preserve-lines">XXX ここにはさらに多くのドキュメントを記述する必要があります...</p>
+<h2>プランツリーとステートツリー</h2>
+<p class="markdown-preserve-lines">プランナーによって配信されるプランツリーには、Planノードのツリー（struct Planから派生した構造体型）が含まれています。実行エンジンの起動時に、実行ステートノードを含む同一構造の並行ツリーを構築します。一般に、すべてのプランノードタイプに対応する実行ステートノードタイプが存在します。ステートツリー内の各ノードは、プランツリー内の対応するノードへのポインタと、そのノードタイプを実装するために必要な実行ステートデータを保持します。この配置により、実行エンジンに関する限り、プランツリーを完全に読み取り専用にすることができます。実行中に変更されるすべてのデータはステートツリー内に存在します。読み取り専用のプランツリーは、プランのキャッシュと再利用を非常にシンプルにします。</p>
+<p class="markdown-preserve-lines">実行時パーティションプルーニングにより一致するレコードが見つからないと判断されたため実行エンジンがサブプラン全体が不要であると判断した場合、対応する実行ステートノードが実行エンジンの起動時に作成されないことがあります。これは現在、AppendノードおよびMergeAppendノードでのみ発生します。この場合、不要なサブプランは無視され、実行ステートのサブノード配列はプランのサブプランリストと順序が一致しなくなります。</p>
+<p class="markdown-preserve-lines">各Planノードは、ターゲットリストや条件式などを表現するために、式ツリーを持つことができます。これらのツリーも実行エンジンにとっては読み取り専用ですが、後述するように、式評価のための実行ステートはPlanの式ツリーの形状をそのまま鏡写しにはしません。むしろ、複雑な式ノードタイプに対してサブノードを持つことはありますが、式ツリーごとに1つのExprStateノードが存在するだけです。</p>
+<p class="markdown-preserve-lines">これらのツリーで使用されるノードは、全部で4つのクラスに分類されます。Planノード、それらに対応するPlanStateノード、Exprノード、およびExprStateノードです。（実際には、3つのツリーベース表現すべてで「接着剤」として使用されるListノードもあります。）</p>
+<h2>式ツリーとExprStateノード</h2>
+<p class="markdown-preserve-lines">式ツリーは、Planツリーとは対照的に、対応するステートノードのツリーに鏡写しされません。代わりに、個別に実行可能な各式ツリー（例：Planのqualやtargetlist）は、1つのExprStateノードによって表現されます。ExprStateノードには、式を評価するために必要な情報がコンパクトで線形な形式で含まれています。そのコンパクトな形式は、ExprState-&gt;steps[]内のフラットな配列（ExprEvalStep *ではなくExprEvalStepの配列）として格納されます。</p>
+<p class="markdown-preserve-lines">このような表現を選択した理由は以下の通りです。</p>
+<ul>
+<li>通常、Expr型のノードを評価するのに必要な作業量は非常に小さいため、評価中にツリーウォークを実行しなければならないオーバーヘッドが無視できません。</li>
+<li>フラットな表現は単一の関数内で非再帰的に評価できるため、スタックの深さと関数呼び出しのオーバーヘッドが軽減されます。</li>
+<li>このような表現は、高速なインタプリタ実行と、ネイティブコードへのコンパイルの両方で使用可能です。</li>
+</ul>
+<p class="markdown-preserve-lines">式のPlanツリー表現は、ExecInitExpr()によってExprStateノードにコンパイルされます。インタプリタ版とコンパイル版の両方がその複雑さに対処する必要がある実行時ではなく、可能な限り多くの複雑さがExecInitExpr()（およびヘルパー）によって処理されるべきです。実行アプローチ間で労力が重複するだけでなく、実行時初期化チェックには、式が評価されるたびに小さくないものの無視できないコストがかかります。したがって、ドメインタイプに適用されるCHECK制約式のセットなど、単一のクエリの実行を通じて変化しないと予想される情報をExecInitExpr()が事前計算することを許可しています。これは、プラン無効化を必要とするイベントの数を大幅に増やすことなくプラン時に行うことはできませんでした。（以前は、この種の情報のいくつかは式評価のたびに再チェックされていましたが、それは不要なオーバーヘッドのように思われます。）</p>
+<h2>式の初期化</h2>
+<p class="markdown-preserve-lines">ExecInitExpr()および類似のルーチンにおいて、Exprツリーはフラットな表現に変換されます。各Exprノードは、0個、1個、またはそれ以上のExprEvalStepsによって表現される場合があります。</p>
+<p class="markdown-preserve-lines">各ExprEvalStepの作業はそのオペコード（enum ExprEvalOp）によって決定され、作業の結果はExprEvalStep-&gt;resvalue/resnullが指すDatum変数およびブール値のnullフラグ変数に格納されます。複雑な式は、複数のステップをチェインして実行されます。たとえば、「a + b」（2つのVar式を持つ1つのOpExpr）は、Varの値を取得するための2つのステップと、+演算子の根底にある関数の評価のための1つのステップとして表現されます。Varのステップは、そのresvalue/resnullが関数評価ステップで使用されるFunctionCallInfoBaseData構造体内の適切な args[].value .isnull 要素を直接指すようにします。これにより、結果の値をあちこちにコピーする余分な作業が回避されます。</p>
+<p class="markdown-preserve-lines">完成したExprState-&gt;steps配列のエントリの最後は常に EEOP_DONE_RETURN または EEOP_DONE_NO_RETURN ステップです。これにより、イテレーション中に配列の終端をテストする必要がなくなります。前者は式が直接値を返す場合に使用され、後者は式の初期化の副作用が目的である場合（例：射影や集約遷移値の計算など）に使用されます。</p>
+<p class="markdown-preserve-lines">また、式に変数参照（ExprContextのINNER、OUTER、またはSCANタプルのユーザーカラムへの参照）が含まれている場合、ステップ配列は EEOP_*_FETCHSOME ステップから始まります。これにより、必要なカラムを直接利用できるように関連するタプルが分解されていることが保証されます（slot_getsomeattrs()を参照）。これにより、個々のVar取得ステップは単なる配列ルックアップに近いものになります。</p>
+<p class="markdown-preserve-lines">ExecInitExpr()の作業のほとんどは、再帰関数 ExecInitExprRec() とそのサブルーチンによって行われます。ExecInitExprRec()は、1つのExprノードを実行に必要なステップにマッピングし、サブ式のために必要に応じて再帰します。</p>
+<p class="markdown-preserve-lines">各 ExecInitExprRec() 呼び出しは、そのサブ式の結果がどこに格納されるかを指定する必要があります（resv/resnullパラメータ経由）。これにより、サブ式を fcinfo-&gt;args[].value/isnull に直接評価する上記のシナリオが可能になりますが、いくつかの注意も必要です。ターゲットの Datum/isnull 変数は、それらのターゲット Datum/isnull 変数のさらなる使用の前に実行されるステップによってのみ結果が必要とされる場合を除き、別の ExecInitExprRec() と共有してはなりません。ExprEvalStep表現が非再帰的であるため、通常これは保証が容易です。</p>
+<p class="markdown-preserve-lines">ExecInitExprRec() は、ExprEvalPushStep() を使用して新しい操作を ExprState-&gt;steps 配列にプッシュします。ステップを連続して配置された配列として維持するため、スペースが十分でない場合、ExprEvalPushStep() は配列全体を repalloc する必要があります。そのため、式の初期化中にいずれかのステップを直接指すことは*許可されていません*。したがって、サブ式の resv/resnull は通常、steps配列とは別に palloc されたストレージを指します。たとえば、関数呼び出しステップの FunctionCallInfoBaseData は、ExprEvalStep配列の一部ではなく、個別に割り当てられます。式全体の一般的な結果は、通常、ExprStateノード自体の resvalue/resnull フィールドに返されます。</p>
+<p class="markdown-preserve-lines">論理式などの一部のステップでは、特定のサブ式の評価をスキップすることができます。フラットな表現では、これは次のステップに続けて進むのではなく、後のステップにジャンプすることに相当します。このようなジャンプのターゲットは、次に実行するステップの ExprState-&gt;steps 配列における整数インデックスで表現されます。（execExprInterp.c の EEO_NEXT および EEO_JUMP マクロと比較してください。）</p>
+<p class="markdown-preserve-lines">通常、ExecInitExprRec() はジャンプステップをステップ配列にプッシュし、次にスキップされる可能性のあるサブ式のステップを再帰的に生成し、その後戻って、サブ式のステップの（現在既知の）長さを利用してジャンプターゲットインデックスを修正する必要があります。これは execExpr.c 内の adjust_jumps リストによって処理されます。</p>
+<p class="markdown-preserve-lines">ExprState を構築する最後のステップは ExecReadyExpr() を適用することであり、これにより選択された実行方法を使用して実行の準備が整います。</p>
+<h2>式の評価</h2>
+<p class="markdown-preserve-lines">さまざまな式評価の方法を可能にし、分岐/ジャンプターゲットの予測を改善するために、式は ExprState-&gt;evalfunc を呼び出すことによって（ExecEvalExpr()などを介して）評価されます。</p>
+<p class="markdown-preserve-lines">ExecReadyExpr() は、evalfunc に適切な関数を設定することで、解釈方法を選択できます。デフォルトの実行関数である ExecInterpExpr は execExprInterp.c に実装されています。詳細はヘッダーコメントを参照してください。特に単純な式には、特殊なケースの evalfunc が使用されます。</p>
+<p class="markdown-preserve-lines">単純なものほどパフォーマンスクリティカルではない、より複雑な式評価ステップの多くは、式実行のファストパスの外側の独立した関数として実装されていることに注意してください。これにより、それらの実装を解釈実行とコンパイル済み式評価の間で共有できるようになります。つまり、これらのヘルパー関数自体が式ステップのディスパッチを実行することは許可されていません。ディスパッチの方法は呼び出し元によって異なるためです。したがって、ヘルパーはサブ式の実行を呼び出すことはできません。必要なすべてのサブ式の評価結果は、前のステップによって計算されている必要があります。そして、ヘルパーからの復帰後には、次の式ステップへのディスパッチが実行されなければなりません。</p>
+<h2>ターゲットリストの評価</h2></section><section class="document-translation-chunk translated" data-chunk-order="1"><p class="markdown-preserve-lines">ExecBuildProjectionInfo は、ターゲットリストを評価してその結果を ExprState-&gt;resultslot に格納する効果を持つ ExprState を構築します。一般的なターゲットリストの式は、前述のように（結果を ExprState の resvalue/resnull フィールドに格納して）評価し、その後 EEOP_ASSIGN_TMP ステップを使用して結果を結果スロットの対応する tts_values[] および tts_isnull[] 配列要素に移動することによって実行されます。ターゲットリストのエントリが単なる Var である場合、2ステップではなく1ステップのみを使用して処理する特殊な高速パスのステップ型番（EEOP_ASSIGN_*_VAR）が存在します。</p>
+<h2>MERGE</h2>
+<p class="markdown-preserve-lines">MERGE は、複数テーブル、複数アクションのコマンドです。ターゲットテーブルとソースリレーションを指定し、複数の WHEN MATCHED および WHEN NOT MATCHED 句を含むことができます。それぞれの句は、UPDATE、INSERT、DELETE、または DO NOTHING アクションのいずれかを指定します。ターゲットテーブルは MERGE によって変更され、ソースリレーションはアクションのための追加データを提供します。各アクションは、オプションで各タプルに対して評価される修飾式を指定します。</p>
+<p class="markdown-preserve-lines">プランナにおいて、transform_MERGE_to_join は、ターゲットテーブルから行を特定するためのジャンク列を含めて、ターゲットテーブルとソースリレーションの間の結合を構築します。この結合は、MERGE コマンドに WHEN NOT MATCHED 句が含まれている場合は外部結合になります。ModifyTable ノードはその結合のプランツリーからタプルを取得します。取得されたタプル内の行を特定する列が NULL である場合、ソースリレーションにはターゲットテーブル内のどのタプルとも一致しないタプルが含まれていることになります。そのため、プランによって返されたそのタプルを前提として、各 WHEN NOT MATCHED 句の修飾式が評価されます。式が真を返した場合、その句で示されたアクションが実行され、それ以降の句は評価されません。一方、行を特定する列が NULL でない場合は、ターゲットテーブルから一致するタプルを取得できます。取得されたタプルとプランによって返されたタプルの両方を前提として、各 WHEN MATCHED 句の修飾式が評価されます。</p>
+<p class="markdown-preserve-lines">WHEN NOT MATCHED 句が存在しない場合、プランナによって構築される結合は内部結合となり、行を特定するジャンク列は常に非 NULL です。</p>
+<p class="markdown-preserve-lines">WHEN MATCHED が、同時に更新または削除された行を処理することになった場合、EvalPlanQual（下記参照）を使用して行の最新バージョンが検索され、再取得されます。それが存在する場合、使用する一致する WHEN MATCHED 句の検索が先頭から開始されます。</p>
+<p class="markdown-preserve-lines">MERGE は独自型のトリガーを許可せず、その代わりに UPDATE、DELETE、および INSERT トリガーを発火させます。行トリガーは、その行に対してアクションが実行されるときに、行ごとに発火されます。文トリガーは、対応する句に一致する行があるかどうかにかかわらず、常に発火されます。</p>
+<h2>メモリ管理</h2>
+<p class="markdown-preserve-lines">「クエリごと」のメモリコンテキストは CreateExecutorState() の実行中に作成されます。エグゼクータの呼び出し中に割り当てられたすべてのストレージは、そのコンテキストまたはその子コンテキストに割り当てられます。これにより、エグゼクータのシャットダウン時のストレージ回収が容易になります。個別の pfree を使ったりメモリリークの可能性に悩んだりする代わりに、単にメモリコンテキストを破棄するだけです。</p>
+<p class="markdown-preserve-lines">特に、前のセクションで説明したプラン状態ツリーと式状態ツリーは、クエリごとのメモリコンテキストに割り当てられます。</p>
+<p class="markdown-preserve-lines">クエリ内のメモリリークを回避するため、クエリ実行中のほとんどの処理は「タプルごと」のメモリコンテキストで行われます。これらは、通常は1タプルにつき1回空にリセットされるためそのように呼ばれます。タプルごとのコンテキストは通常 ExprContext と関連付けられており、一般に各 PlanState ノードは、その qual および targetlist 式を評価するための独自の ExprContext を持ちます。</p>
+<h2>クエリ処理の制御フロー</h2>
+<p class="markdown-preserve-lines">これはフルクエリ処理の制御フローの概略です：</p>
+<p class="markdown-preserve-lines">	CreateQueryDesc</p>
+<p class="markdown-preserve-lines">	ExecutorStart
+		CreateExecutorState
+			クエリごとのコンテキストを作成する
+		ExecInitNodeを実行するためにクエリごとのコンテキストに切り替える
+		AfterTriggerBeginQuery
+		ExecInitNode --- プランツリーを再帰的にスキャンする
+			ExecInitNode
+				子ノードに再帰する
+			CreateExprContext
+				タプルごとのコンテキストを作成する
+			ExecInitExpr</p>
+<p class="markdown-preserve-lines">	ExecutorRun
+		ExecProcNode --- クエリごとのコンテキスト内で再帰的に呼び出される
+			ExecEvalExpr --- タプルごとのコンテキスト内で呼び出される
+			ResetExprContext --- メモリを解放する</p>
+<p class="markdown-preserve-lines">	ExecutorFinish
+		ExecPostprocessPlan --- 未完了の ModifyTable ノードを実行する
+		AfterTriggerEndQuery</p>
+<p class="markdown-preserve-lines">	ExecutorEnd
+		ExecEndNode --- リソースを再帰的に解放する
+		FreeExecutorState
+			クエリごとのコンテキストと子コンテキストを解放する</p>
+<p class="markdown-preserve-lines">	FreeQueryDesc</p>
+<p class="markdown-preserve-lines">上記のコメントの通り、ExecEndNode がメモリを解放することは実際には必須ではありません。どうせ FreeExecutorState で全て消え去るからです。ただし、リレーションをクローズしたり、バッファピンをドロップしたりすることは慎重に行う必要があるため、こうした種類のリソースを見つけるためにプラン状態ツリーをスキャンする必要があります。</p>
+<p class="markdown-preserve-lines">エグゼクータは、Plan ツリーなしで単純な式を評価するためにも使用できます（「単純」とは「集約やサブセレクトがない」という意味ですが、関数呼び出しの中にそのようなものが隠されている可能性はあります）。この場合の制御フローは次のようになります。</p>
+<p class="markdown-preserve-lines">	CreateExecutorState
+		クエリごとのコンテキストを作成する</p>
+<p class="markdown-preserve-lines">	CreateExprContext	-- または GetPerTupleExprContext(estate) を使用する
+		タプルごとのコンテキストを作成する</p>
+<p class="markdown-preserve-lines">	ExecPrepareExpr
+		一時的にクエリごとのコンテキストに切り替える
+		expression_planner を通じて式を実行する
+		ExecInitExpr</p>
+<p class="markdown-preserve-lines">	以下を繰り返す：
+		ExecEvalExprSwitchContext
+			ExecEvalExpr --- タプルごとのコンテキスト内で呼び出される
+		ResetExprContext --- メモリを解放する</p>
+<p class="markdown-preserve-lines">	FreeExecutorState
+		クエリごとのコンテキストおよび ExprContext を解放する
+		（個別の FreeExprContext 呼び出しは不要）</p>
+<h2>EvalPlanQual（READ COMMITTED 更新チェック）</h2>
+<p class="markdown-preserve-lines">単純な SELECT の場合、エグゼクータは現在のトランザクションから見えるスナップショットに従って有効なタプル（つまり、以前にコミットされたトランザクションによって挿入され、以前にコミットされたトランザクションによって削除されていないもの）のみに注意を払う必要があります。しかし、UPDATE、DELETE、および MERGE の場合、実行中または同時にコミットされたトランザクションによって変更されたタプルを変更または削除することは適切ではありません。SERIALIZABLE 隔離レベルで実行している場合は、この条件の発生が確認された時点でエラーを発生させるだけです。READ COMMITTED 隔離レベルでは、より多くの処理を行う必要があります。</p>
+<p class="markdown-preserve-lines">READ COMMITTED モードの基本的な考え方は、（必要に応じてコミットを待った上で）同時トランザクションによってコミットされた変更済みタプルを取得し、クエリの条件（quals）を引き続き満たすかどうかを再評価することです。満たす場合は、（UPDATEを実行している場合は）変更済みタプルから更新されたタプルを再生成し、最終的に変更済みタプルを更新/削除します。SELECT FOR UPDATE/SHARE も同様に動作しますが、そのアクションは単に変更済みタプルをロックし、そのバージョンのタプルに基づく結果を返す点だけが異なります。</p>
+<p class="markdown-preserve-lines">このチェックを実装するために、実際には変更されたタプル（SELECT FOR UPDATEの場合はタプルのセット）ごとに最初からクエリを再実行します。その際、リレーションスキャンノードを調整して、現在のタプル（元のもの、または変更されたタプル形式の更新され、現在はロックされているバージョン）のみを返すようにします。このクエリがタプルを返す場合、変更されたタプルは条件を満たしています（UPDATEを実行している場合は、クエリの出力は適切に変更された更新タプルになります）。タプルが返されない場合、変更されたタプルは条件を満たさないため、現在の結果タプルを無視して元のクエリを継続します。</p>
+<p class="markdown-preserve-lines">UPDATE/DELETE/MERGE では、ターゲットリレーションのみをこのように処理する必要があります。SELECT FOR UPDATE では、FOR UPDATE がフラグ付けされたリレーションが複数存在する可能性があるため、再チェックを実行する前に、そのような各リレーション内の現在のタプルバージョンに対するロックを取得します。</p>
+<p class="markdown-preserve-lines">また、クエリ内にロックされないリレーション（UPDATE/DELETE/MERGEのターゲットでもなく、SELECT FOR UPDATE/SHAREでロックするように指定もされていないもの）が存在する可能性もあります。テストクエリを再実行する際、ロックされた行に結合されていたこれらのリレーションの同じ行を使用したいと考えます。通常のリレーションの場合、これは結合出力に行 TID を含め、その TID を再取得することによって比較的低コストで実装できます。（再取得は高価ですが、再テストが不要な通常のケースを最適化しようとしています。）また、ValuesScan や FunctionScan などの非テーブルリレーションについても考慮する必要があります。これらについては、TID に相当するものがないため、結合出力行に行値全体を含めることが現実的な唯一の解決策のように思われます。</p>
+<p class="markdown-preserve-lines">SELECT FOR UPDATE のターゲットリストでの集合を返す関数（SRF）は、特定のスキャンタプルのセットに対して最大1つのタプルしか返されないようにするために不許可にしています。そうしないと、元のクエリが同じスキャンタプルのセットを複数回返すことによる重複が発生するためです。同様に、UPDATE のターゲットリストでも SRF は不許可です。そこでは、同じ行が複数回更新されるという効果があり、あまり有用ではなく、また最初の更新以降の更新はとにかく効果がありません。</p>
+<h2>非同期実行</h2>
+<p class="markdown-preserve-lines">ForeignScan がネットワーク I/O を待機しているなど、データベースシステム外部のイベントをノードが待機している状況では、ノードがタプルを即座に返すことはできないが、後で返すことができるかもしれないことを示すことが望ましいです。この種の状況を発見したプロセスは、単にブロックすることで常に対応できますが、これでは、すぐに対処して進捗が得られるプランツリーの他の部分を実行するのに費やせる時間を無駄にしてしまう可能性があります。これは、プランツリーに Append ノードが含まれている場合に特に発生しやすくなります。非同期実行は、パフォーマンスを向上させるために、Append ノードの複数の部分を直列ではなく並行して実行します。</p>
+<p class="markdown-preserve-lines">非同期実行のために、Append ノードはまず ExecAsyncRequest を使用して、非同期対応の子ノードにタプルを要求する必要があります。次に、ExecAppendAsyncEventWait を使用して非同期イベントループを実行する必要があります。最終的に、非同期リクエストが行われた子ノードがタプルを生成すると、Append ノードは ExecAsyncResponse を介してイベントループからそれを受け取ります。非同期実行の現在の実装では、非同期対応の子ノードにタプルを要求する唯一のノードタイプは Append であり、非同期対応であり得る唯一のノードタイプは ForeignScan です。</p>
+<p class="markdown-preserve-lines">通常、タプルを非同期に要求したいノードにとって必要なコールバックは ExecAsyncResponse のみです。一方、非同期対応ノードは一般的に3つのメソッドを実装する必要があります。</p>
+<p class="markdown-preserve-lines">1. 非同期リクエストが行われると、ノードの ExecAsyncRequest コールバックが呼び出されます。これは ExecAsyncRequestPending を使用して、後述するコールバックのリクエストが保留中であることを示す必要があります。あるいは、結果がすぐに利用可能な場合は ExecAsyncRequestDone を代わりに使用することもできます。</p>
+<p class="markdown-preserve-lines">2. イベントループがファイルディスクリプタのイベントを待機またはポーリングしたい場合、ノードが待機を希望するファイルディスクリプタのイベントを設定するために、ノードの ExecAsyncConfigureWait コールバックが呼び出されます。</p>
+<p class="markdown-preserve-lines">3. ファイルディスクリプタの準備が整うと、ノードの ExecAsyncNotify コールバックが呼び出されます。#1 と同様に、別のコールバックに対して ExecAsyncRequestPending を使用するか、結果をすぐに返すために ExecAsyncRequestDone を使用する必要があります。</p></section></div><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

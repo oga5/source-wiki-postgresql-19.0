@@ -1,0 +1,54 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/common/pg_prng.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/common/pg_prng.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/common/pg_prng.h.html&quot;}, '*');">src/include/common/pg_prng.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQL の疑似乱数生成器（PRNG）のインターフェースを定義するヘッダーファイルです。Blackman と Vigna による <code>xoroshiro128** 1.0</code> アルゴリズムを採用し、高速かつ高品質な 64 ビット乱数を提供します。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/common</code> ディレクトリに属し、バックエンドおよびフロントエンドの双方から利用される共通の乱数生成ユーティリティを提供します。暗号学的な強度は保証しませんが、汎用的なランダム値の生成を効率的に行います。</p>
+<h2>責務</h2>
+<ul>
+<li>乱数生成器の状態を保持する <a class="wiki-source-link" href="../../../../source/src/include/common/pg_prng.h.html#L19" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__common__pg_prng_h__pg_prng_state.html&quot;}, '*');"><code>pg_prng_state</code></a> 構造体の定義と、プロセス共通の <a class="wiki-source-link" href="../../../../source/src/common/pg_prng.c.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/common/pg_prng.c.html&quot;}, '*');"><code>pg_global_prng_state</code></a> の公開。</li>
+<li>整数、浮動小数点数、ブール値、および指定範囲内の乱数を生成する関数の宣言。</li>
+<li>暗号学的乱数を用いた強固なシード初期化を行うマクロ <a class="wiki-source-link" href="../../../../source/src/include/common/pg_prng.h.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/common/pg_prng.h.html&quot;}, '*');"><code>pg_prng_strong_seed</code></a> の提供。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><code>struct pg_prng_state</code>: 乱数生成器の状態ベクトル（<code>s0</code>, <code>s1</code> の 2 つの 64 ビット整数）を保持する構造体。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/common/pg_prng.c.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/common/pg_prng.c.html&quot;}, '*');"><code>pg_global_prng_state</code></a>: ローカルな状態を必要としない場合に使用されるプロセス共通のインスタンス。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/common/pg_prng.h.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/common/pg_prng.h.html&quot;}, '*');"><code>pg_prng_strong_seed</code></a>: <a class="wiki-source-link" href="../../../../source/src/port/pg_strong_random.c.html#L63" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__port__pg_strong_random_c__pg_strong_random.html&quot;}, '*');"><code>pg_strong_random</code></a> を用いて状態を初期化するマクロ。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li>呼び出し元は、<a class="wiki-source-link" href="../../../../source/src/common/pg_prng.c.html#L88" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__pg_prng_c__pg_prng_seed.html&quot;}, '*');"><code>pg_prng_seed</code></a>、<a class="wiki-source-link" href="../../../../source/src/common/pg_prng.c.html#L101" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__pg_prng_c__pg_prng_fseed.html&quot;}, '*');"><code>pg_prng_fseed</code></a>、または <a class="wiki-source-link" href="../../../../source/src/include/common/pg_prng.h.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/common/pg_prng.h.html&quot;}, '*');"><code>pg_prng_strong_seed</code></a> のいずれかを使用して <a class="wiki-source-link" href="../../../../source/src/include/common/pg_prng.h.html#L19" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__common__pg_prng_h__pg_prng_state.html&quot;}, '*');"><code>pg_prng_state</code></a> を初期化します。</li>
+<li>初期化された状態ポインタを <a class="wiki-source-link" href="../../../../source/src/common/pg_prng.c.html#L133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__pg_prng_c__pg_prng_uint64.html&quot;}, '*');"><code>pg_prng_uint64</code></a> や <a class="wiki-source-link" href="../../../../source/src/common/pg_prng.c.html#L267" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__pg_prng_c__pg_prng_double.html&quot;}, '*');"><code>pg_prng_double</code></a> などの関数に渡すことで、内部アルゴリズムが状態を更新しながら乱数を返します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/common/pg_prng.h.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/common/pg_prng.h.html&quot;}, '*');"><code>pg_prng_strong_seed</code></a> マクロは、不要な依存関係（OpenSSL 等）の強制リンクを防ぐため、実装を <code>.c</code> ファイルではなくマクロとして定義しています。</li>
+</ul>
+<h2>直接依存</h2>
+<p>このファイル自体は他のインクルードファイルを直接伴いませんが、対となる実装ファイル <a class="wiki-source-link" href="../../../../source/src/common/pg_prng.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/common/pg_prng.c.html&quot;}, '*');"><code>src/common/pg_prng.c</code></a> および依存先の実装に影響を与えます。</p>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/common/pg_prng.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/common/pg_prng.c.html&quot;}, '*');"><code>src/common/pg_prng.c</code></a>: 実際の乱数生成アルゴリズム（<a class="wiki-source-link" href="../../../../source/src/common/pg_prng.c.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__pg_prng_c__xoroshiro128ss.html&quot;}, '*');"><code>xoroshiro128ss</code></a> および <a class="wiki-source-link" href="../../../../source/src/common/pg_prng.c.html#L71" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__common__pg_prng_c__splitmix64.html&quot;}, '*');"><code>splitmix64</code></a>）を実装するペアファイル。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/common/cryptohash.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/common/cryptohash.h.html&quot;}, '*');"><code>src/include/common/cryptohash.h</code></a> / <code>port/pg_strong_random.h</code>: 強固なシード生成の背景にある関連モジュール。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>状態ベクトルは全てが 0 になってはならない不変条件があります（初期化関数やチェック機構がこれを保証します）。</li>
+<li>暗号学的なセキュリティが必要な用途には使用しないでください。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__common__pg_prng_h__pg_prng_state.html" target="wiki-view"><code>pg_prng_state</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

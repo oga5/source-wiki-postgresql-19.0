@@ -3,11 +3,11 @@
   "viewer_version": "13",
   "config_digest": "b709809406feeec70d6d196077f0eaa93c073d95ef8e65b4528df9f63ce54971",
   "source_digest": "c9ab90f32cea220056c231434a3cf33d94b93e301f4ccf8617e0aff1a1d4fb1a",
-  "wiki_digest": "87b4dab9749abfe478d3b6960d864c099f62790ea15789c2e23f45feffdc0038",
-  "translation_digest": "6eb80e43392c225d3f0e73bd8291cbcbffd590d9d4a6e0a5dfb89837fd00295f",
-  "source_index_digest": "5da53f4a1226596d298551ff76215e11b09e8b658f5e26f695297a1399e25d74",
+  "wiki_digest": "44117e90fab871f874432fff587f742410772bd3f2588d46db6a77467e36cee5",
+  "translation_digest": "42bd68739527ba5a5861a8551367bf5d7fa677df980286d2de2f3d9b28548f73",
+  "source_index_digest": "32095ab2cba8dadef4c45c8efcae4a7404384288aa96ea9c1edd3566c8ce9439",
   "link_index_digest": "e7851ac6f74a16a18399caa327a467fb12c6791e9ef9281696341045025a6368",
-  "work_digest": "9d6e21369ff5a06f14da86fa64544649ea7cb9fd7d6ffd41fe70e67c8a27b2a7",
+  "work_digest": "34c6ed4de2d11751012aea479c8f039b9b7551d3c4fe983cc02f384804aaf819",
   "inputs": {
     "source": {
       ".dir-locals.el": {
@@ -46160,15 +46160,15 @@
       },
       "Summary.md": {
         "kind": "wiki",
-        "size_bytes": 4384,
-        "mtime_ns": 1796607423768308313,
-        "digest": "28c8750a18d25cab46d99ab705ebf0ce18923d939b42e6d39c67f61f0d8ff527"
+        "size_bytes": 4500,
+        "mtime_ns": 1796693807490348056,
+        "digest": "01b966bc768e1b1d89f1bce9b13a5c56a625bd0c385045c204b46cc732aca25d"
       },
       "index.md": {
         "kind": "wiki",
-        "size_bytes": 685819,
-        "mtime_ns": 1796607423776308296,
-        "digest": "6ff21dad37ff6bac47cdb8b9ae63579834abd88a4d0886bc32f0bead0778ad47"
+        "size_bytes": 733397,
+        "mtime_ns": 1796693807498348039,
+        "digest": "b1162c0b0c9f5f7ed630795c01285ba48c7386e22474281242c5e9fce4788b4d"
       },
       "modules/contrib.md": {
         "kind": "wiki",
@@ -48096,17 +48096,23 @@
         "mtime_ns": 1796606798201654902,
         "digest": "2c16068b42b6d2fde671b6c3e9734591de1bbdc242a005fe1a03fb442bb281b0"
       },
+      "src/backend/optimizer/util/predtest.c.md": {
+        "kind": "wiki",
+        "size_bytes": 7911,
+        "mtime_ns": 1796692443073264799,
+        "digest": "d53c2223e267039b7f23ff1b4ac1f00e58f69c19855611f657e40d79741ec570"
+      },
       "src/backend/storage/aio/aio.c.md": {
         "kind": "wiki",
-        "size_bytes": 7632,
-        "mtime_ns": 1796433705672025058,
-        "digest": "5cdca0674ad547d17c4822396ed3e98a4009211cd9d931b524b85eebf7675b73"
+        "size_bytes": 7662,
+        "mtime_ns": 1796693510250982926,
+        "digest": "3ad1f46dfc4e0812820255b4e248e842479db499c3ea61548537df2e7448a6a8"
       },
       "src/backend/storage/aio/aio_io.c.md": {
         "kind": "wiki",
-        "size_bytes": 8332,
-        "mtime_ns": 1796433473640524378,
-        "digest": "a9d175d4814a519348284548da4d2313340e20cf1fd006d1fb6eeb43980becba"
+        "size_bytes": 8362,
+        "mtime_ns": 1796693705422564882,
+        "digest": "87c445571df2a1ee77a53d940c5dac2e79e0d45201d7e483eb44757081a1abfe"
       },
       "src/backend/storage/aio/method_io_uring.c.md": {
         "kind": "wiki",
@@ -48356,9 +48362,9 @@
       },
       "src/include/access/xlogdefs.h.md": {
         "kind": "wiki",
-        "size_bytes": 3534,
-        "mtime_ns": 1796004209992419480,
-        "digest": "31174fff5523fc1ed41cefc91d9f7649f6b787691d71bc9778b0e4fa4ccebde6"
+        "size_bytes": 3734,
+        "mtime_ns": 1796693315323400446,
+        "digest": "4158ebf3a0686093f21f042eeb2a459963d5e9046a84f7ef65694760484f42f4"
       },
       "src/include/access/xlogreader.h.md": {
         "kind": "wiki",
@@ -48380,9 +48386,9 @@
       },
       "src/include/c.h.md": {
         "kind": "wiki",
-        "size_bytes": 6941,
-        "mtime_ns": 1796004150628547525,
-        "digest": "19a05564d4b673eae845fc06f3842f8cfed1b8e32422a5cfe2ab070b55a6d4e4"
+        "size_bytes": 7595,
+        "mtime_ns": 1796693024732022872,
+        "digest": "3510db54b8f49acc5d9013addd01288aa06719992b50c21ed399a11ebf12a7cf"
       },
       "src/include/catalog/catalog.h.md": {
         "kind": "wiki",
@@ -48407,6 +48413,12 @@
         "size_bytes": 3796,
         "mtime_ns": 1796089268504176488,
         "digest": "9d95d41d1cbc54c6ebc841dc9b2372945b9858df8d078707ac5528561d19c230"
+      },
+      "src/include/catalog/index.h.md": {
+        "kind": "wiki",
+        "size_bytes": 6211,
+        "mtime_ns": 1796692341733480370,
+        "digest": "a1db67a4d14fed78e007ee64c290904a1d0aea51240a78fb7afc320be98f0b07"
       },
       "src/include/catalog/indexing.h.md": {
         "kind": "wiki",
@@ -48438,6 +48450,12 @@
         "mtime_ns": 1796264735336826417,
         "digest": "ce949f12ede0480073f7f59011261b37b31748541e331d3b4150fd9958c79a0d"
       },
+      "src/include/catalog/pg_am.h.md": {
+        "kind": "wiki",
+        "size_bytes": 3377,
+        "mtime_ns": 1796692921652243661,
+        "digest": "59e5d4fddc01118a2989a5acab9ddf5474babbf4c1a97c137a908a588944fb25"
+      },
       "src/include/catalog/pg_attribute.h.md": {
         "kind": "wiki",
         "size_bytes": 3596,
@@ -48450,17 +48468,35 @@
         "mtime_ns": 1796176904506870954,
         "digest": "0851aa9a17119daff4226c7383a9a8c04a58c0a98201e94512ed9e16caf58fbc"
       },
+      "src/include/catalog/pg_constraint.h.md": {
+        "kind": "wiki",
+        "size_bytes": 4234,
+        "mtime_ns": 1796693752626464147,
+        "digest": "2adf41d16f59d56d69ff02121153042b933c9a67bd2412fa37d4f8094197190c"
+      },
       "src/include/catalog/pg_index.h.md": {
         "kind": "wiki",
         "size_bytes": 3200,
         "mtime_ns": 1796260553821855416,
         "digest": "1779191677ef1dfe6f662d13fda734bfa2491035cc6592fda453bb6c9ec0c43c"
       },
+      "src/include/catalog/pg_inherits.h.md": {
+        "kind": "wiki",
+        "size_bytes": 3638,
+        "mtime_ns": 1796693561162873876,
+        "digest": "490faf9f96be73108b6616fc9437ab7b4fbf4d11f4322e8964b70f41252d266f"
+      },
       "src/include/catalog/pg_language.h.md": {
         "kind": "wiki",
         "size_bytes": 3348,
         "mtime_ns": 1796520704872584297,
         "digest": "a8729e0fe4ab1467eaac10e3c1683e37a6cc317aec780b339654035efd4b5815"
+      },
+      "src/include/catalog/pg_operator.h.md": {
+        "kind": "wiki",
+        "size_bytes": 2980,
+        "mtime_ns": 1796692392969371380,
+        "digest": "f9687ff24c908b0ca821981562191073a36c3548b74056746b1e30da699626f4"
       },
       "src/include/catalog/pg_proc.h.md": {
         "kind": "wiki",
@@ -48473,6 +48509,12 @@
         "size_bytes": 5451,
         "mtime_ns": 1796260960668974090,
         "digest": "603ccf653d07ca1361fbfb210aad5bc29349fe4b8307f1f3c3f6de79c6d93a85"
+      },
+      "src/include/catalog/pg_statistic.h.md": {
+        "kind": "wiki",
+        "size_bytes": 3817,
+        "mtime_ns": 1796693361971300530,
+        "digest": "5950dde60015d04616c47d702744f9698ece9cdc62202a1ea9e443daa5a337ff"
       },
       "src/include/catalog/pg_type.h.md": {
         "kind": "wiki",
@@ -48515,6 +48557,12 @@
         "size_bytes": 6981,
         "mtime_ns": 1796173972084993612,
         "digest": "94ed5a4e1b9ef916a1cd3b2ad01de93304d5c2826538eb03d3b0384c7e82334c"
+      },
+      "src/include/common/pg_prng.h.md": {
+        "kind": "wiki",
+        "size_bytes": 3342,
+        "mtime_ns": 1796692197905786320,
+        "digest": "86c8c63c62d6a218d53d40c03f9e7d78c8e6a6685e0c0f9be0eb42195789788a"
       },
       "src/include/common/relpath.h.md": {
         "kind": "wiki",
@@ -48980,9 +49028,9 @@
       },
       "src/include/nodes/nodes.h.md": {
         "kind": "wiki",
-        "size_bytes": 8234,
-        "mtime_ns": 1796003729933519368,
-        "digest": "b2f7485dae3170b9b510b8422fd82fee971c40a40149bfaa579414c28d0f54b2"
+        "size_bytes": 8353,
+        "mtime_ns": 1796692489661165697,
+        "digest": "054604a693d542818df90afa1f9651915b831367c05d0affd6bf2f98c2f818e0"
       },
       "src/include/nodes/params.h.md": {
         "kind": "wiki",
@@ -49004,9 +49052,9 @@
       },
       "src/include/nodes/pg_list.h.md": {
         "kind": "wiki",
-        "size_bytes": 6837,
-        "mtime_ns": 1796003609941934618,
-        "digest": "52aeb7d3294fa0be018cc3254355971586c336ab88b5e146f2442c9778aba564"
+        "size_bytes": 6956,
+        "mtime_ns": 1796692773540560905,
+        "digest": "8b38f05c751ed2236c1805618fc353ad2cf8b8211d58fc87a155df61e373e907"
       },
       "src/include/nodes/plannodes.h.md": {
         "kind": "wiki",
@@ -49026,6 +49074,12 @@
         "mtime_ns": 1796264937384390134,
         "digest": "1947081a0f10d0c40a001d25afd9d6537a419ec07cdb09516003c3f872335271"
       },
+      "src/include/nodes/supportnodes.h.md": {
+        "kind": "wiki",
+        "size_bytes": 9803,
+        "mtime_ns": 1796693463375083330,
+        "digest": "c64d5c10cf6a30518d911d31a652a0046b2ea7b800b7d03af338f4b8a896b892"
+      },
       "src/include/nodes/tidbitmap.h.md": {
         "kind": "wiki",
         "size_bytes": 3617,
@@ -49038,17 +49092,41 @@
         "mtime_ns": 1796090942336645133,
         "digest": "3e26573570dcde45885bf7d0e614b7fa711587b6be5b978904402a3f2ba7c58b"
       },
+      "src/include/optimizer/cost.h.md": {
+        "kind": "wiki",
+        "size_bytes": 4001,
+        "mtime_ns": 1796693219983604657,
+        "digest": "c1c3e591c2c2f772464eac3ce1d4269fe662a0095739fb0e036f99078573043e"
+      },
       "src/include/optimizer/optimizer.h.md": {
         "kind": "wiki",
         "size_bytes": 6011,
         "mtime_ns": 1796606697293872798,
         "digest": "743bae8e1c7c6cd56782a9541e7a9e5b17a481798217256cda6c01777b57e671"
       },
+      "src/include/optimizer/pathnode.h.md": {
+        "kind": "wiki",
+        "size_bytes": 4179,
+        "mtime_ns": 1796693173623703957,
+        "digest": "4dc31bde52b425b9817ad2e25d5f7660511ef5ec1ec46129e80e76badaff1c8c"
+      },
+      "src/include/optimizer/paths.h.md": {
+        "kind": "wiki",
+        "size_bytes": 3750,
+        "mtime_ns": 1796693270915495565,
+        "digest": "4e61be549bf717b6f99c269dd63e74fb843d30ddb609209330b63cef98fbd47d"
+      },
       "src/include/parser/parse_coerce.h.md": {
         "kind": "wiki",
         "size_bytes": 3394,
         "mtime_ns": 1796435337120511151,
         "digest": "44b815068c01c35852ea133ac6344f4632de5e585432b35ef725eb9ff3c7b079"
+      },
+      "src/include/parser/parse_func.h.md": {
+        "kind": "wiki",
+        "size_bytes": 3299,
+        "mtime_ns": 1796693803950355547,
+        "digest": "09b2e184ae7cbbeccf080535ee520fe5e38a4b2874a80cbd35d2d555270c88e4"
       },
       "src/include/parser/parse_node.h.md": {
         "kind": "wiki",
@@ -49070,9 +49148,9 @@
       },
       "src/include/partitioning/partdefs.h.md": {
         "kind": "wiki",
-        "size_bytes": 3408,
-        "mtime_ns": 1796090621305265611,
-        "digest": "946794711e7461270baaea9e3698ccac2cf80bd7b2bcee42dd9328d2faaf38e7"
+        "size_bytes": 3434,
+        "mtime_ns": 1796692981616115223,
+        "digest": "0642205da900fa45802cfa8fa06a7446095dc56a264a6503f9b5333201ee905a"
       },
       "src/include/partitioning/partprune.h.md": {
         "kind": "wiki",
@@ -49184,9 +49262,9 @@
       },
       "src/include/port.h.md": {
         "kind": "wiki",
-        "size_bytes": 6804,
-        "mtime_ns": 1796003884761120989,
-        "digest": "c709f8e163538a3a55e8fb166878a87ac847491bf8fc9eb1310374727347ee3d"
+        "size_bytes": 7171,
+        "mtime_ns": 1796692293725582492,
+        "digest": "3c2e3d670d73db7930aaf7882160356ccd716b1c3015c871ebf3edf58c27693c"
       },
       "src/include/portability/instr_time.h.md": {
         "kind": "wiki",
@@ -49202,9 +49280,9 @@
       },
       "src/include/postgres_ext.h.md": {
         "kind": "wiki",
-        "size_bytes": 5003,
-        "mtime_ns": 1796003995648881809,
-        "digest": "d58e81738c89d5e36b92f5b167478737b42502a4d2e4906ce9e38cfe16480c14"
+        "size_bytes": 5205,
+        "mtime_ns": 1796692093778007821,
+        "digest": "b1976dd4ef44cf23693ca74a58239384e5ff8672249558e5f26a71efe1eefd8c"
       },
       "src/include/postmaster/autovacuum.h.md": {
         "kind": "wiki",
@@ -49277,6 +49355,12 @@
         "size_bytes": 3547,
         "mtime_ns": 1796264533181262933,
         "digest": "fc12ffd0759bd1a52fa91a4b042b7fbecdf9bf77c8035f97aabb87d5420c901d"
+      },
+      "src/include/rewrite/rewriteManip.h.md": {
+        "kind": "wiki",
+        "size_bytes": 3774,
+        "mtime_ns": 1796692978780121297,
+        "digest": "f71f0f38e0794058f6587f92c2f5940203e5174c496fa78441763b873f8d3010"
       },
       "src/include/storage/aio.h.md": {
         "kind": "wiki",
@@ -49632,6 +49716,12 @@
         "mtime_ns": 1796435384888408249,
         "digest": "b97d7ac8f9b9924c4b11622c36b3500eba83e48d2e1095e115a98cc3383c3604"
       },
+      "src/include/utils/datum.h.md": {
+        "kind": "wiki",
+        "size_bytes": 3158,
+        "mtime_ns": 1796692249905675706,
+        "digest": "cd883f86c7e446bd355c76be860aee3b2d169d80b17de2c86ab4306c21d2c92c"
+      },
       "src/include/utils/dsa.h.md": {
         "kind": "wiki",
         "size_bytes": 4184,
@@ -49680,6 +49770,18 @@
         "mtime_ns": 1796433565820326084,
         "digest": "58886cac04593691bc8aa29611f44840ccee775388c919831c4cac6af3c35b8e"
       },
+      "src/include/utils/inval.h.md": {
+        "kind": "wiki",
+        "size_bytes": 4041,
+        "mtime_ns": 1796692150925886256,
+        "digest": "0a712c5d4e67d3ed5991ce7b81ebeb6fc82c454addc5ae323e58a88523cebd0d"
+      },
+      "src/include/utils/jsonb.h.md": {
+        "kind": "wiki",
+        "size_bytes": 7377,
+        "mtime_ns": 1796693660742660583,
+        "digest": "82f43f979b0cf7079a49c2742592a5b155ddb0cb1ecd42ee2fd6adb4225f2b33"
+      },
       "src/include/utils/lsyscache.h.md": {
         "kind": "wiki",
         "size_bytes": 4146,
@@ -49709,6 +49811,12 @@
         "size_bytes": 7415,
         "mtime_ns": 1796519897798356505,
         "digest": "167c6bfb64b021ca5dee197d45a6943964dbe1f51fa79d22beb937c8cc9a222f"
+      },
+      "src/include/utils/numeric.h.md": {
+        "kind": "wiki",
+        "size_bytes": 3695,
+        "mtime_ns": 1796693607554774508,
+        "digest": "a76160bcbf4a2a5ab0d1d31f80022f0ea8f486795b2ee5e6de15c79738329bec"
       },
       "src/include/utils/palloc.h.md": {
         "kind": "wiki",
@@ -49770,6 +49878,12 @@
         "mtime_ns": 1796265241819732765,
         "digest": "898129ece006efff865589b2e2aa78164c80700ea46bb24b1490427573af413f"
       },
+      "src/include/utils/selfuncs.h.md": {
+        "kind": "wiki",
+        "size_bytes": 4408,
+        "mtime_ns": 1796693413779189561,
+        "digest": "ba75548957293af1f6ce79e7cff5801435dd37292f2bf19ba689148b72682a07"
+      },
       "src/include/utils/skipsupport.h.md": {
         "kind": "wiki",
         "size_bytes": 4309,
@@ -49787,6 +49901,12 @@
         "size_bytes": 3332,
         "mtime_ns": 1796176014512740629,
         "digest": "02f7f72833bb3f6e444ab821ef0017f9b1cfab5ee15fc3bfcb704c5a4594ff9e"
+      },
+      "src/include/utils/sortsupport.h.md": {
+        "kind": "wiki",
+        "size_bytes": 4086,
+        "mtime_ns": 1796692047430106412,
+        "digest": "8ec7e9a23b48e45c6db366424ff50f7e033145cdf4b4814435a8cd4e7f38d64d"
       },
       "src/include/utils/syscache.h.md": {
         "kind": "wiki",
@@ -113336,15 +113456,15 @@
       },
       "symbols/src__backend__optimizer__util__predtest_c__predicate_implied_by.md": {
         "kind": "wiki",
-        "size_bytes": 5765,
-        "mtime_ns": 1795846190818780342,
-        "digest": "191aa1a90166528f6758d7e7e25673f747d9f02cca253e25371ea5bfa277fca1"
+        "size_bytes": 7709,
+        "mtime_ns": 1796692548053041486,
+        "digest": "184054d9a60064d87d479dde3c247000fa730e0e64a74e01e1f28d565679bdb1"
       },
       "symbols/src__backend__optimizer__util__predtest_c__predicate_implied_by_recurse.md": {
         "kind": "wiki",
-        "size_bytes": 9370,
-        "mtime_ns": 1795846190826780324,
-        "digest": "6701ca0f931959122d46a74a51a93d1bf37c91071563e8ff8967926b833b4bc5"
+        "size_bytes": 13085,
+        "mtime_ns": 1796692846924403723,
+        "digest": "b564004b8ff0522ea519bc228cfe43b91480d4d4cff99c6c098a2fed86218d5c"
       },
       "symbols/src__backend__optimizer__util__predtest_c__predicate_implied_by_simple_clause.md": {
         "kind": "wiki",
@@ -113354,15 +113474,15 @@
       },
       "symbols/src__backend__optimizer__util__predtest_c__predicate_refuted_by.md": {
         "kind": "wiki",
-        "size_bytes": 4179,
-        "mtime_ns": 1795846190822780333,
-        "digest": "27d7bee624be383abf98dda0953a5b4be748e424739551a7ed34e2ddeff2a271"
+        "size_bytes": 6252,
+        "mtime_ns": 1796692705012707601,
+        "digest": "6cad81882ca5efbc078308a5b85352bf7f3dcfa5617967867e206ab33c525368"
       },
       "symbols/src__backend__optimizer__util__predtest_c__predicate_refuted_by_recurse.md": {
         "kind": "wiki",
-        "size_bytes": 10663,
-        "mtime_ns": 1795846190834780307,
-        "digest": "8e58ad9a4ca7397de85fb5e4ebeb6684343cd692fdb14d7f3e692ad40d2ae0f9"
+        "size_bytes": 16717,
+        "mtime_ns": 1796692616912895007,
+        "digest": "f2714bbd537e43eaff8e2255546c378f7a817109c97e6a27a0ad691757a6f5f8"
       },
       "symbols/src__backend__optimizer__util__predtest_c__predicate_refuted_by_simple_clause.md": {
         "kind": "wiki",
@@ -239900,6 +240020,13 @@
       }
     },
     "translations": {
+      "comments/052c32575cdad062a0fc064b3d9ef57831075bfa306e332d35d9f3a3a7faae91.json": {
+        "kind": "comments",
+        "size_bytes": 2523,
+        "mtime_ns": 1796692096626001763,
+        "digest": "07ce1d84ff05b4045868896b5ac0b007d20af985b9195ee63b38be87307cc537",
+        "source_path": "contrib/pg_trgm/trgm_regexp.c"
+      },
       "comments/056d611a5895bf073a5df0a2206a57b948760e91b4aaa500a4e9966d8e6ebc70.json": {
         "kind": "comments",
         "size_bytes": 7012,
@@ -239921,12 +240048,26 @@
         "digest": "1e56ba2efb1b13d223d136d90afc82f1aadaca9666b471373b6f48f01b82a65a",
         "source_path": "contrib/cube/cube.c"
       },
+      "comments/29ddd3e5f0bc3adddf035ffa8d15df48b2780984db4c75b9b53cd0fdbbcc3600.json": {
+        "kind": "comments",
+        "size_bytes": 3222,
+        "mtime_ns": 1796693612934762984,
+        "digest": "88de20677c5a1b4f046a094f15d60bee6ed6597c70790459ed831e70207a23e2",
+        "source_path": "src/backend/access/brin/brin.c"
+      },
       "comments/2bd241385ad1d1f4aac59c63b1bb4929b93de8bf125965e1583c8460a99cc515.json": {
         "kind": "comments",
         "size_bytes": 3976,
         "mtime_ns": 1796606602242078048,
         "digest": "63a05135975006a3cc617b3b6fbcb78c4d0f654f1688a5527965ad93c1bea9bf",
         "source_path": "contrib/pg_plan_advice/pgpa_walker.h"
+      },
+      "comments/2f19b389afdc551d8d3532290e2bf3bd6a5abc34895cb50f2f2a76f4c6ca7534.json": {
+        "kind": "comments",
+        "size_bytes": 2659,
+        "mtime_ns": 1796693757890453009,
+        "digest": "f64f3740f6fe76c777d9401fd09aafa03be05a8216eb0ea3fd5c2b6a6d374e2c",
+        "source_path": "src/backend/access/brin/brin_bloom.c"
       },
       "comments/3379113155dad4eab6a7f397db41211f6a6bd5512636081d896e2c0a9b2163a9.json": {
         "kind": "comments",
@@ -239970,6 +240111,13 @@
         "digest": "3b5b99f2b1c68436ee82c21dd20cb38c7b7c0121f3d5e0c2f1259d8d44762abd",
         "source_path": "contrib/pg_plan_advice/pgpa_join.c"
       },
+      "comments/50281292a48b0d86e2a339b66ee32d06279077737fba188a84ad7468fe912447.json": {
+        "kind": "comments",
+        "size_bytes": 2763,
+        "mtime_ns": 1796693367395288912,
+        "digest": "b669cb6f3c1dd92bd6a671c78a22a4c4afb00ed4b3f36956c7ebc486927a2279",
+        "source_path": "contrib/postgres_fdw/shippable.c"
+      },
       "comments/522bf280225187fdde50aa16cb5111fb309a2d889c08a8a48b79bede1364eb1f.json": {
         "kind": "comments",
         "size_bytes": 4644,
@@ -240011,6 +240159,20 @@
         "mtime_ns": 1795916714029658930,
         "digest": "c3556ca9f07ee8536324640803b8eedc3e4978ecd97a3496ef5bda9af0f3bfc3",
         "source_path": "src/pl/plpgsql/src/pl_funcs.c"
+      },
+      "comments/99e85e270dce6248c0ee37b6b1964c2de3bac4eeb67c39aaa6dc8fa5d6197e50.json": {
+        "kind": "comments",
+        "size_bytes": 5107,
+        "mtime_ns": 1796692204221772885,
+        "digest": "846788eb1fa530b4b416b0d9fb8b0f217d1977981ae36b40962be49bd1f9c7b5",
+        "source_path": "contrib/pg_visibility/pg_visibility.c"
+      },
+      "comments/9ed7bda5944d72f1491da1c7311ee42afabee85028b71a3cfd978039877a2c2d.json": {
+        "kind": "comments",
+        "size_bytes": 5366,
+        "mtime_ns": 1796693028212015418,
+        "digest": "22ab8083decc9baa4eca5b23edc378500e4b70b612359a94f2188b10b3d0f4dc",
+        "source_path": "contrib/postgres_fdw/deparse.c"
       },
       "comments/9ee990027e29ec8238ca1b9b56546455063b938dc6f335ce319c6e318794a6de.json": {
         "kind": "comments",
@@ -240061,6 +240223,13 @@
         "digest": "45d43298c49262c52077e43e8ea92d09b701d990419069255194dda4dfd0063c",
         "source_path": "contrib/hstore/hstore_io.c"
       },
+      "comments/d91ab86f9aa483159a94b96333acf0771174d3bff4050e5fc9f978084ee08f5f.json": {
+        "kind": "comments",
+        "size_bytes": 6618,
+        "mtime_ns": 1796692624400879079,
+        "digest": "2d96ef72b6fa6c175aa7e6235ef87ab93038b5ef3936779263280e56ab734684",
+        "source_path": "contrib/postgres_fdw/connection.c"
+      },
       "comments/dd69c225cd5dfe0931068b3bdaa123f2deffb9091638b48e68baf5964e7a44cd.json": {
         "kind": "comments",
         "size_bytes": 4228,
@@ -240074,6 +240243,20 @@
         "mtime_ns": 1796606746905765668,
         "digest": "00f189a0dac099a1c6d25b269db0e8b130ff23668a97d38a54c32fc13948ca8c",
         "source_path": "contrib/pg_stash_advice/stashpersist.c"
+      },
+      "comments/e399f5c029192320f310a79f18c20fb18c8e916fee993237f6f82f05dad851c5.json": {
+        "kind": "comments",
+        "size_bytes": 2333,
+        "mtime_ns": 1796693225327593211,
+        "digest": "5adfaf16481177ca97aba90205345290f8f759775821006fc8cc502a5e71518f",
+        "source_path": "contrib/postgres_fdw/postgres_fdw.c"
+      },
+      "comments/e9a8e53a502234709279a601c3e0af5095d683ad13e9288fcaace01c8d67f48c.json": {
+        "kind": "comments",
+        "size_bytes": 1943,
+        "mtime_ns": 1796693513110976800,
+        "digest": "36ffbd50eb0402086e380ceedd00fd6b162460d1782f5ca51c36933b28b88dbb",
+        "source_path": "contrib/test_decoding/test_decoding.c"
       },
       "comments/edfea1734d58e941613d1b98640071f4ff7955b1c702b89016c8ebede0c923bd.json": {
         "kind": "comments",
@@ -240109,6 +240292,13 @@
         "mtime_ns": 1796087407584296995,
         "digest": "821fb53e977c8484ab74ed9ed1081388e502e395eab95b3491f50b725346eca1",
         "source_path": "contrib/README"
+      },
+      "documents/4360004c457aa877a65ffbc9491224ba9d332eef98cdeee25c2fbd73d35284a2.json": {
+        "kind": "documents",
+        "size_bytes": 50260,
+        "mtime_ns": 1796693515578971513,
+        "digest": "63bd77a3ddb5fa8fbcb8b5aa8af0d68e6baec1be52a954aacace24213f445f20",
+        "source_path": "src/backend/jit/README"
       },
       "documents/48daaeda59ab34d19217fd230677c52249634123e575cc84b8ee53a012cdc0c8.json": {
         "kind": "documents",
@@ -240152,6 +240342,13 @@
         "digest": "896a88acc8a06454734620338ac26757e2a06c88a92170720d15e6f1db642bc2",
         "source_path": "README.md"
       },
+      "documents/d803ecaa1bfb2e1beb238c6c6c54da385d6b19186027c5478d87110fa4339ac1.json": {
+        "kind": "documents",
+        "size_bytes": 84733,
+        "mtime_ns": 1796692501325140886,
+        "digest": "e633bdd959085753abbc013849c234c5a89abaf95285a3944c69d7cf6a37671b",
+        "source_path": "src/backend/executor/README"
+      },
       "documents/efd71e642642f7473f8bdc8f146ec9e34fd15e6ec81a99438b913a9ca76a2b2f.json": {
         "kind": "documents",
         "size_bytes": 5288,
@@ -240164,8 +240361,8 @@
       "source_index.json": {
         "kind": "index",
         "size_bytes": 166608425,
-        "mtime_ns": 1796605221392940772,
-        "digest": "0676d8d2cfb8e183d37115ede40b9245a973d397f8f365d1202f63b85ecd0083"
+        "mtime_ns": 1796691638846976336,
+        "digest": "c70b18c31b3287e06e84fab5b7afd2b1b0cfb934616062f3eff334bed5cc5a04"
       },
       "extra_symbols.json": {
         "kind": "index",
@@ -240177,15 +240374,15 @@
     "work": {
       "state.json": {
         "kind": "work",
-        "size_bytes": 7459775,
-        "mtime_ns": 1796607421960312204,
-        "digest": "400be5284f409deb39832526f0e2988f763b1e651758067e46fb300b9266d0a9"
+        "size_bytes": 7964520,
+        "mtime_ns": 1796693805718351805,
+        "digest": "2a152886a8050ac4a20ff2f4b071665761ad763f8e0e8396e8215fdb19aec2bd"
       },
       "cycles/latest.json": {
         "kind": "work",
-        "size_bytes": 24421,
-        "mtime_ns": 1796607445768260966,
-        "digest": "c863971e3ca6d832279d1a2dd5783bc9d15243004e53788ee5d8efcb70035781"
+        "size_bytes": 24402,
+        "mtime_ns": 1796693828334303950,
+        "digest": "c2efd2d4b0a073ca9770f87345b501fbdf1f52544264d0e9811857ba0fdab801"
       }
     }
   },
@@ -250174,18 +250371,6 @@
         "source:contrib/pg_trgm/trgm_op.c"
       ]
     },
-    "source/contrib/pg_trgm/trgm_regexp.c.html": {
-      "digest": "8d8ce8d5d38ad7200074503a414b4645bbf57a5a14effbd38c31dbc0dac5a57f",
-      "dependencies": [
-        "source:contrib/pg_trgm/trgm_regexp.c"
-      ]
-    },
-    "panels/contrib/pg_trgm/trgm_regexp.c.html": {
-      "digest": "806397bf0c00d324a2fa7cd92edf104a040819f44e41cc250fd41fb9fa71fb09",
-      "dependencies": [
-        "source:contrib/pg_trgm/trgm_regexp.c"
-      ]
-    },
     "source/contrib/pg_visibility/.gitignore.html": {
       "digest": "4fdba8640a76a77e1c8753b6a7c76d1ec259ab78fc8c83d9b7f340dca9d99db2",
       "dependencies": [
@@ -250268,18 +250453,6 @@
       "digest": "ba121187f3a89d14a738321b987ee85bae903368e2a830b01b9fed77b1cea04c",
       "dependencies": [
         "source:contrib/pg_visibility/pg_visibility--1.1.sql"
-      ]
-    },
-    "source/contrib/pg_visibility/pg_visibility.c.html": {
-      "digest": "7d55cf1a1a138821f3f967d63162fafbae48f24d62605790663f468d58397986",
-      "dependencies": [
-        "source:contrib/pg_visibility/pg_visibility.c"
-      ]
-    },
-    "panels/contrib/pg_visibility/pg_visibility.c.html": {
-      "digest": "4c1ca94cedd9dd803ee2a4ba53011e2c62e3cc8d238daa697cab89245b7c6472",
-      "dependencies": [
-        "source:contrib/pg_visibility/pg_visibility.c"
       ]
     },
     "source/contrib/pg_visibility/pg_visibility.control.html": {
@@ -252058,30 +252231,6 @@
         "source:contrib/postgres_fdw/Makefile"
       ]
     },
-    "source/contrib/postgres_fdw/connection.c.html": {
-      "digest": "24431404969542fbe941724c426f39ba28cae8afc95a7e6f0a4c9ff7e93f4e38",
-      "dependencies": [
-        "source:contrib/postgres_fdw/connection.c"
-      ]
-    },
-    "panels/contrib/postgres_fdw/connection.c.html": {
-      "digest": "b0ade747e678764bcd1cbc1fa86ee76e824adbfb9c2e527cdf2f37685ec75a41",
-      "dependencies": [
-        "source:contrib/postgres_fdw/connection.c"
-      ]
-    },
-    "source/contrib/postgres_fdw/deparse.c.html": {
-      "digest": "70ed2651184f27977e75679dc8778d19048a50f9b0cb5e10dcdc8b3c3e5bd351",
-      "dependencies": [
-        "source:contrib/postgres_fdw/deparse.c"
-      ]
-    },
-    "panels/contrib/postgres_fdw/deparse.c.html": {
-      "digest": "009164fbe40c8c0d201926073fa9871f63fb0bfea7107771c9e534c3a86ee993",
-      "dependencies": [
-        "source:contrib/postgres_fdw/deparse.c"
-      ]
-    },
     "source/contrib/postgres_fdw/expected/eval_plan_qual.out.html": {
       "digest": "361f2631b7d5b6dc53f419384accaf1ebc91b0984c8a11a1f8c04ceae6b5cc30",
       "dependencies": [
@@ -252202,18 +252351,6 @@
         "source:contrib/postgres_fdw/postgres_fdw--1.2--1.3.sql"
       ]
     },
-    "source/contrib/postgres_fdw/postgres_fdw.c.html": {
-      "digest": "070be37f44bb555d68cc8a621e4d600b79570270934c67e686b75b7fe65a535a",
-      "dependencies": [
-        "source:contrib/postgres_fdw/postgres_fdw.c"
-      ]
-    },
-    "panels/contrib/postgres_fdw/postgres_fdw.c.html": {
-      "digest": "0e76814445f7e9b73d76f6f95d835be1b8c4e2f9633d46774c94ca70e76bb1d8",
-      "dependencies": [
-        "source:contrib/postgres_fdw/postgres_fdw.c"
-      ]
-    },
     "source/contrib/postgres_fdw/postgres_fdw.control.html": {
       "digest": "800825d170205be7c3d8adfb00cf5cea37a8ab1eb904f23fe63a4df6ffa364e1",
       "dependencies": [
@@ -252236,18 +252373,6 @@
       "digest": "0e094f0c165af9cd61a95ef50310af7aa0eda7c31f7ee1330398486d55fa166e",
       "dependencies": [
         "source:contrib/postgres_fdw/postgres_fdw.h"
-      ]
-    },
-    "source/contrib/postgres_fdw/shippable.c.html": {
-      "digest": "c2f4451b3931867be31b638c0418e45f248fe405f0423158117d5068dec875fe",
-      "dependencies": [
-        "source:contrib/postgres_fdw/shippable.c"
-      ]
-    },
-    "panels/contrib/postgres_fdw/shippable.c.html": {
-      "digest": "29f21aeb6e74df88c38e2be52c19fe833ac123902f833d03e79722679bf7417c",
-      "dependencies": [
-        "source:contrib/postgres_fdw/shippable.c"
       ]
     },
     "source/contrib/postgres_fdw/specs/eval_plan_qual.spec.html": {
@@ -254516,18 +254641,6 @@
       "digest": "9d4695e99ba1b3ee6022813773559a64ec8b050863ef1d27b9b6b76c49221124",
       "dependencies": [
         "source:contrib/test_decoding/t/001_repl_stats.pl"
-      ]
-    },
-    "source/contrib/test_decoding/test_decoding.c.html": {
-      "digest": "defa9cd9cbd5bf649c61a7f5b7a40c6124d399ff610321f84ef62434bdbc4b90",
-      "dependencies": [
-        "source:contrib/test_decoding/test_decoding.c"
-      ]
-    },
-    "panels/contrib/test_decoding/test_decoding.c.html": {
-      "digest": "88cdfdb6bbea15b424a476d5ec85b856f07633396e26765e03885788fbe90a02",
-      "dependencies": [
-        "source:contrib/test_decoding/test_decoding.c"
       ]
     },
     "source/contrib/tsm_system_rows/.gitignore.html": {
@@ -261130,30 +261243,6 @@
         "source:src/backend/access/brin/README"
       ]
     },
-    "source/src/backend/access/brin/brin.c.html": {
-      "digest": "9e44db1c50356f64d4941f16c8a26e4f517bc6741d838ac97cbf8cfb2c2c7fbd",
-      "dependencies": [
-        "source:src/backend/access/brin/brin.c"
-      ]
-    },
-    "panels/src/backend/access/brin/brin.c.html": {
-      "digest": "3e58f5839da974d7a5c946e6cbc51ddc5c031a62c63adacd3070ac7a61694bfc",
-      "dependencies": [
-        "source:src/backend/access/brin/brin.c"
-      ]
-    },
-    "source/src/backend/access/brin/brin_bloom.c.html": {
-      "digest": "c780b54535d1664d1e2d841f17187109f232a4d9ff9ea1dd6246b46d421b319f",
-      "dependencies": [
-        "source:src/backend/access/brin/brin_bloom.c"
-      ]
-    },
-    "panels/src/backend/access/brin/brin_bloom.c.html": {
-      "digest": "3550c7b688cbc40b05accecda0836ad79b8984e5481709f5e9081180bfcdb972",
-      "dependencies": [
-        "source:src/backend/access/brin/brin_bloom.c"
-      ]
-    },
     "source/src/backend/access/brin/brin_inclusion.c.html": {
       "digest": "2daf76ca443027f6d026e88d3ce762ad6cfb8e705c2f5202a1afc2c66d79d860",
       "dependencies": [
@@ -265006,18 +265095,6 @@
         "source:src/backend/executor/Makefile"
       ]
     },
-    "source/src/backend/executor/README.html": {
-      "digest": "d2059ca2da36ac1d5fb38de556db77b06b31d28267eeee99e6c49ab7a60ff18d",
-      "dependencies": [
-        "source:src/backend/executor/README"
-      ]
-    },
-    "panels/src/backend/executor/README.html": {
-      "digest": "d98476896c10c342bf8d9f7c1c0de9f33cec6abace6322e827bdefa5154ca6b9",
-      "dependencies": [
-        "source:src/backend/executor/README"
-      ]
-    },
     "source/src/backend/executor/execAmi.c.html": {
       "digest": "7d399386464a07a1bd405a4768b769359c000427676756269562db9053df21de",
       "dependencies": [
@@ -265856,18 +265933,6 @@
       "digest": "8888fb7c0992bd63219dcb8636ad5ec0e3c6033b7da174fbd2fd6bb5fa140cf7",
       "dependencies": [
         "source:src/backend/jit/Makefile"
-      ]
-    },
-    "source/src/backend/jit/README.html": {
-      "digest": "2d756d6eeabd0b7e68b204328ce990be0f67eaa4d4137768f539240a5fd3ddb4",
-      "dependencies": [
-        "source:src/backend/jit/README"
-      ]
-    },
-    "panels/src/backend/jit/README.html": {
-      "digest": "cee7f51ad09dfc5c337ee8b5adbfd92267be844b3de881b23976cb0e72da6b30",
-      "dependencies": [
-        "source:src/backend/jit/README"
       ]
     },
     "source/src/backend/jit/jit.c.html": {
@@ -334067,46 +334132,10 @@
         "wiki:src/backend/executor/nodeHashjoin.c.md"
       ]
     },
-    "wiki/src/include/access/xlogdefs.h.html": {
-      "digest": "1b022da472641545bb42142aeb0699708930b3e36e087fa33640834cfbbf65ed",
-      "dependencies": [
-        "wiki:src/include/access/xlogdefs.h.md"
-      ]
-    },
-    "wiki/src/include/c.h.html": {
-      "digest": "9dca4d97e4b4a78cf1746827724b8f1581d9759dce162bd8b61b5d61551fe3f5",
-      "dependencies": [
-        "wiki:src/include/c.h.md"
-      ]
-    },
-    "wiki/src/include/nodes/nodes.h.html": {
-      "digest": "8b1c03b25399f681c36d1d081c94c1d04aa7f4d6961b7f1e31515401ec483159",
-      "dependencies": [
-        "wiki:src/include/nodes/nodes.h.md"
-      ]
-    },
-    "wiki/src/include/nodes/pg_list.h.html": {
-      "digest": "39ef906c5d6c189ffe2b6b2366a86aee2269e4a8f91a1f9c300f9cab5f5a7a25",
-      "dependencies": [
-        "wiki:src/include/nodes/pg_list.h.md"
-      ]
-    },
     "wiki/src/include/port/win32_port.h.html": {
       "digest": "15e95f0139d5433a5645bd54e91782ace7a949d9b54e884778ce91108b6f8fbd",
       "dependencies": [
         "wiki:src/include/port/win32_port.h.md"
-      ]
-    },
-    "wiki/src/include/port.h.html": {
-      "digest": "19e144f4179b0393fd114858937b4fe62207128fb5b4ef41895115ba4f51de57",
-      "dependencies": [
-        "wiki:src/include/port.h.md"
-      ]
-    },
-    "wiki/src/include/postgres_ext.h.html": {
-      "digest": "1e1b2a9e37192f6b39c09729b5d95d28c960285319e47a51fe6c014da58942c4",
-      "dependencies": [
-        "wiki:src/include/postgres_ext.h.md"
       ]
     },
     "wiki/src/include/storage/block.h.html": {
@@ -397319,34 +397348,10 @@
         "wiki:symbols/src__backend__optimizer__util__predtest_c__predicate_classify.md"
       ]
     },
-    "wiki/symbols/src__backend__optimizer__util__predtest_c__predicate_implied_by.html": {
-      "digest": "baa4b98554332f3b9c6d62bfbaf5d4e9d2862598c3f2a55c1ba28366a54ed77c",
-      "dependencies": [
-        "wiki:symbols/src__backend__optimizer__util__predtest_c__predicate_implied_by.md"
-      ]
-    },
-    "wiki/symbols/src__backend__optimizer__util__predtest_c__predicate_implied_by_recurse.html": {
-      "digest": "54e8383c9f4ad2162078c6262c9f1b8d9cb5140ec8a5fcd9450aa1f5cbe83997",
-      "dependencies": [
-        "wiki:symbols/src__backend__optimizer__util__predtest_c__predicate_implied_by_recurse.md"
-      ]
-    },
     "wiki/symbols/src__backend__optimizer__util__predtest_c__predicate_implied_by_simple_clause.html": {
       "digest": "85ee83be06200522ebdf3ec317e98c4e96227fd7ad220150ca876f345e7363dd",
       "dependencies": [
         "wiki:symbols/src__backend__optimizer__util__predtest_c__predicate_implied_by_simple_clause.md"
-      ]
-    },
-    "wiki/symbols/src__backend__optimizer__util__predtest_c__predicate_refuted_by.html": {
-      "digest": "79229ce0f847d1e4e4b916d18ec8396cc21071f92fcf7f034fb120f38b774167",
-      "dependencies": [
-        "wiki:symbols/src__backend__optimizer__util__predtest_c__predicate_refuted_by.md"
-      ]
-    },
-    "wiki/symbols/src__backend__optimizer__util__predtest_c__predicate_refuted_by_recurse.html": {
-      "digest": "579495be7650135dccd38c858440c04140923691008fc64fcc14be44d54db42d",
-      "dependencies": [
-        "wiki:symbols/src__backend__optimizer__util__predtest_c__predicate_refuted_by_recurse.md"
       ]
     },
     "wiki/symbols/src__backend__optimizer__util__predtest_c__predicate_refuted_by_simple_clause.html": {
@@ -523149,12 +523154,6 @@
         "wiki:src/include/nodes/value.h.md"
       ]
     },
-    "wiki/src/include/partitioning/partdefs.h.html": {
-      "digest": "936178e71bf02abe106dda0a6d82171c6296a6f76814f69a35c6d8abb286fbf2",
-      "dependencies": [
-        "wiki:src/include/partitioning/partdefs.h.md"
-      ]
-    },
     "wiki/src/include/pg_config_manual.h.html": {
       "digest": "d8bfd0c0fe68c584aee4770d2fe0137083e5763d3445394054a9b7f4282ad3ff",
       "dependencies": [
@@ -534237,18 +534236,6 @@
         "wiki:src/backend/jit/jit.c.md"
       ]
     },
-    "wiki/src/backend/storage/aio/aio.c.html": {
-      "digest": "9fbcdbdfc8c91c1b4d6fcdfc53058cb27d919d0450b01f739ee88385326482ce",
-      "dependencies": [
-        "wiki:src/backend/storage/aio/aio.c.md"
-      ]
-    },
-    "wiki/src/backend/storage/aio/aio_io.c.html": {
-      "digest": "98b72f0308967613b2817c353bedda41c0b5261df9c994b6377d7a72af2db733",
-      "dependencies": [
-        "wiki:src/backend/storage/aio/aio_io.c.md"
-      ]
-    },
     "wiki/src/backend/storage/aio/method_io_uring.c.html": {
       "digest": "829f007f52f630f955928132416631de5faf571d1979f4c0d7902d61476751d3",
       "dependencies": [
@@ -534915,54 +534902,6 @@
         "wiki:symbols/src__include__utils__palloc_h__MemoryContextSwitchTo.md"
       ]
     },
-    "styles.css": {
-      "digest": "914c271ceb3a8a9efbe84cecc2f61fd45ab1cf9c5149111dc85e5614a3c59be8",
-      "dependencies": [
-        "global:navigation"
-      ]
-    },
-    "theme.js": {
-      "digest": "587bc931f5ced0ac54c22a07cd46bc937135d34c970a6153386c3f11c6bce6e7",
-      "dependencies": [
-        "global:navigation"
-      ]
-    },
-    "app.js": {
-      "digest": "4b507fd228c84a2d0b3b1207e54d5b408d61341219c3babd736fd288a43b5ec8",
-      "dependencies": [
-        "global:navigation"
-      ]
-    },
-    "blank.html": {
-      "digest": "2f70f0e4258ba83ed2b68a934c4d0b5cb3d7f5290a388ad9ccb970b150f31adc",
-      "dependencies": [
-        "global:navigation"
-      ]
-    },
-    "overview-content.html": {
-      "digest": "33c0840a931ad0b224782ccf402d2deedca835bb9ea182d997c8cf3414b03408",
-      "dependencies": [
-        "global:navigation"
-      ]
-    },
-    "overview.html": {
-      "digest": "6197b157be52d4c5d3a24eabe88671f7c48e950a4a4719a112a75f34c3671adb",
-      "dependencies": [
-        "global:navigation"
-      ]
-    },
-    "source-viewer.html": {
-      "digest": "a08f74619907bf3fa00aa37ba414fecb820780682d9122a88f3f76a5c7cf8ec8",
-      "dependencies": [
-        "global:navigation"
-      ]
-    },
-    "index.html": {
-      "digest": "86d6c240b75bd2c61cd8385566e95565cf24bbd57621f861911c7c563b85afc6",
-      "dependencies": [
-        "global:navigation"
-      ]
-    },
     "source/contrib/pg_plan_advice/pgpa_scan.c.html": {
       "digest": "546fcd2215492afcf60db38b24470cefd31e2ebbdfdcf2cfa5aae304debd1be6",
       "dependencies": [
@@ -535160,18 +535099,6 @@
         "translation:documents/68302684bcb6a2e429817b31d3727894123bc135f923e9ce97604b1916a84afb.json"
       ]
     },
-    "wiki/Summary.html": {
-      "digest": "b9b15b926abadb3a8ee4c8ae0a5fb4cc06f991ffec33c86bdc046f965e048cb6",
-      "dependencies": [
-        "wiki:Summary.md"
-      ]
-    },
-    "wiki/index.html": {
-      "digest": "8d5932a9b2beb9723b387f98594a18c808a6526c6ca11b823ddf0a8388f401ea",
-      "dependencies": [
-        "wiki:index.md"
-      ]
-    },
     "wiki/src/backend/executor/execMain.c.html": {
       "digest": "8477a1f0383fbff6e63430fe13f070ce92bb01462bc771a0975317e0ae94ca97",
       "dependencies": [
@@ -535356,6 +535283,421 @@
       "digest": "65d876eb1e09b18e7e15d4e2afbf44e3fbdf282b9a9709aa3e3da0597dd72873",
       "dependencies": [
         "wiki:symbols/src__backend__storage__lmgr__proc_c__ProcSleep.md"
+      ]
+    },
+    "styles.css": {
+      "digest": "914c271ceb3a8a9efbe84cecc2f61fd45ab1cf9c5149111dc85e5614a3c59be8",
+      "dependencies": [
+        "global:navigation"
+      ]
+    },
+    "theme.js": {
+      "digest": "587bc931f5ced0ac54c22a07cd46bc937135d34c970a6153386c3f11c6bce6e7",
+      "dependencies": [
+        "global:navigation"
+      ]
+    },
+    "app.js": {
+      "digest": "4b507fd228c84a2d0b3b1207e54d5b408d61341219c3babd736fd288a43b5ec8",
+      "dependencies": [
+        "global:navigation"
+      ]
+    },
+    "blank.html": {
+      "digest": "2f70f0e4258ba83ed2b68a934c4d0b5cb3d7f5290a388ad9ccb970b150f31adc",
+      "dependencies": [
+        "global:navigation"
+      ]
+    },
+    "overview-content.html": {
+      "digest": "33c0840a931ad0b224782ccf402d2deedca835bb9ea182d997c8cf3414b03408",
+      "dependencies": [
+        "global:navigation"
+      ]
+    },
+    "overview.html": {
+      "digest": "88cc3cadb333f4d96a1bac9dcfaf33f77377d2ec6299f8707ee006921ab01ecf",
+      "dependencies": [
+        "global:navigation"
+      ]
+    },
+    "source-viewer.html": {
+      "digest": "ec223005690ff53b8ccc5453f871cd5662718cefc9d572422fe4d0141d192899",
+      "dependencies": [
+        "global:navigation"
+      ]
+    },
+    "index.html": {
+      "digest": "86d6c240b75bd2c61cd8385566e95565cf24bbd57621f861911c7c563b85afc6",
+      "dependencies": [
+        "global:navigation"
+      ]
+    },
+    "source/contrib/pg_trgm/trgm_regexp.c.html": {
+      "digest": "3f843279b3f154001a717277e54ad2753b6f40aff9841f3299b581a1d88026de",
+      "dependencies": [
+        "source:contrib/pg_trgm/trgm_regexp.c",
+        "translation:comments/052c32575cdad062a0fc064b3d9ef57831075bfa306e332d35d9f3a3a7faae91.json"
+      ]
+    },
+    "panels/contrib/pg_trgm/trgm_regexp.c.html": {
+      "digest": "806397bf0c00d324a2fa7cd92edf104a040819f44e41cc250fd41fb9fa71fb09",
+      "dependencies": [
+        "source:contrib/pg_trgm/trgm_regexp.c"
+      ]
+    },
+    "source/contrib/pg_visibility/pg_visibility.c.html": {
+      "digest": "cf92fa9fbc84b107ddd1a97eb5e5b3511525662d9ba29ca6e1f4031d75a2eae1",
+      "dependencies": [
+        "source:contrib/pg_visibility/pg_visibility.c",
+        "translation:comments/99e85e270dce6248c0ee37b6b1964c2de3bac4eeb67c39aaa6dc8fa5d6197e50.json"
+      ]
+    },
+    "panels/contrib/pg_visibility/pg_visibility.c.html": {
+      "digest": "4c1ca94cedd9dd803ee2a4ba53011e2c62e3cc8d238daa697cab89245b7c6472",
+      "dependencies": [
+        "source:contrib/pg_visibility/pg_visibility.c"
+      ]
+    },
+    "source/contrib/postgres_fdw/connection.c.html": {
+      "digest": "8508a63fe7f71b932d9c80b40ea5a1543f94e33b8a3ff1e0575dd57b3d7c3a2d",
+      "dependencies": [
+        "source:contrib/postgres_fdw/connection.c",
+        "translation:comments/d91ab86f9aa483159a94b96333acf0771174d3bff4050e5fc9f978084ee08f5f.json"
+      ]
+    },
+    "panels/contrib/postgres_fdw/connection.c.html": {
+      "digest": "b0ade747e678764bcd1cbc1fa86ee76e824adbfb9c2e527cdf2f37685ec75a41",
+      "dependencies": [
+        "source:contrib/postgres_fdw/connection.c"
+      ]
+    },
+    "source/contrib/postgres_fdw/deparse.c.html": {
+      "digest": "2562937d2c0451e19bc0f29457637e5436d8c06a212c708bbb84a9e69b8d6bc0",
+      "dependencies": [
+        "source:contrib/postgres_fdw/deparse.c",
+        "translation:comments/9ed7bda5944d72f1491da1c7311ee42afabee85028b71a3cfd978039877a2c2d.json"
+      ]
+    },
+    "panels/contrib/postgres_fdw/deparse.c.html": {
+      "digest": "009164fbe40c8c0d201926073fa9871f63fb0bfea7107771c9e534c3a86ee993",
+      "dependencies": [
+        "source:contrib/postgres_fdw/deparse.c"
+      ]
+    },
+    "source/contrib/postgres_fdw/postgres_fdw.c.html": {
+      "digest": "d2f627321b3c512cc36e913305a411a51a42c3fab0207b211a6785745a7a40a4",
+      "dependencies": [
+        "source:contrib/postgres_fdw/postgres_fdw.c",
+        "translation:comments/e399f5c029192320f310a79f18c20fb18c8e916fee993237f6f82f05dad851c5.json"
+      ]
+    },
+    "panels/contrib/postgres_fdw/postgres_fdw.c.html": {
+      "digest": "0e76814445f7e9b73d76f6f95d835be1b8c4e2f9633d46774c94ca70e76bb1d8",
+      "dependencies": [
+        "source:contrib/postgres_fdw/postgres_fdw.c"
+      ]
+    },
+    "source/contrib/postgres_fdw/shippable.c.html": {
+      "digest": "103d3d2c4d7c075a3e61ea5f47cd90f40aaef98b4dbc669d276411b41efc0d69",
+      "dependencies": [
+        "source:contrib/postgres_fdw/shippable.c",
+        "translation:comments/50281292a48b0d86e2a339b66ee32d06279077737fba188a84ad7468fe912447.json"
+      ]
+    },
+    "panels/contrib/postgres_fdw/shippable.c.html": {
+      "digest": "29f21aeb6e74df88c38e2be52c19fe833ac123902f833d03e79722679bf7417c",
+      "dependencies": [
+        "source:contrib/postgres_fdw/shippable.c"
+      ]
+    },
+    "source/contrib/test_decoding/test_decoding.c.html": {
+      "digest": "9e6cc01c1f77e7227335c3dfe80b5a4d2dcb08d20770fab645a7fa2574e08be8",
+      "dependencies": [
+        "source:contrib/test_decoding/test_decoding.c",
+        "translation:comments/e9a8e53a502234709279a601c3e0af5095d683ad13e9288fcaace01c8d67f48c.json"
+      ]
+    },
+    "panels/contrib/test_decoding/test_decoding.c.html": {
+      "digest": "88cdfdb6bbea15b424a476d5ec85b856f07633396e26765e03885788fbe90a02",
+      "dependencies": [
+        "source:contrib/test_decoding/test_decoding.c"
+      ]
+    },
+    "source/src/backend/access/brin/brin.c.html": {
+      "digest": "e63208cf189601038b622da42a4dcc3bc00584c877586292521a506b28fd6d5c",
+      "dependencies": [
+        "source:src/backend/access/brin/brin.c",
+        "translation:comments/29ddd3e5f0bc3adddf035ffa8d15df48b2780984db4c75b9b53cd0fdbbcc3600.json"
+      ]
+    },
+    "panels/src/backend/access/brin/brin.c.html": {
+      "digest": "3e58f5839da974d7a5c946e6cbc51ddc5c031a62c63adacd3070ac7a61694bfc",
+      "dependencies": [
+        "source:src/backend/access/brin/brin.c"
+      ]
+    },
+    "source/src/backend/access/brin/brin_bloom.c.html": {
+      "digest": "f95f4cad1ecf5a5bdd2c3855f126c8c0e1709b8bf6d6aefdf68314786de708d7",
+      "dependencies": [
+        "source:src/backend/access/brin/brin_bloom.c",
+        "translation:comments/2f19b389afdc551d8d3532290e2bf3bd6a5abc34895cb50f2f2a76f4c6ca7534.json"
+      ]
+    },
+    "panels/src/backend/access/brin/brin_bloom.c.html": {
+      "digest": "3550c7b688cbc40b05accecda0836ad79b8984e5481709f5e9081180bfcdb972",
+      "dependencies": [
+        "source:src/backend/access/brin/brin_bloom.c"
+      ]
+    },
+    "source/src/backend/executor/README.html": {
+      "digest": "d2059ca2da36ac1d5fb38de556db77b06b31d28267eeee99e6c49ab7a60ff18d",
+      "dependencies": [
+        "source:src/backend/executor/README"
+      ]
+    },
+    "panels/src/backend/executor/README.html": {
+      "digest": "2c3d24df2a1e2666ccb1d6720d1049e8af028e64c5211dd8b4441d42e509d47f",
+      "dependencies": [
+        "source:src/backend/executor/README",
+        "translation:documents/d803ecaa1bfb2e1beb238c6c6c54da385d6b19186027c5478d87110fa4339ac1.json"
+      ]
+    },
+    "translations/documents/src/backend/executor/README.html": {
+      "digest": "b07a2316eb539d67b2cd984aae41f220f254b96c5b9f987c80ab43115e9935be",
+      "dependencies": [
+        "source:src/backend/executor/README",
+        "translation:documents/d803ecaa1bfb2e1beb238c6c6c54da385d6b19186027c5478d87110fa4339ac1.json"
+      ]
+    },
+    "source/src/backend/jit/README.html": {
+      "digest": "2d756d6eeabd0b7e68b204328ce990be0f67eaa4d4137768f539240a5fd3ddb4",
+      "dependencies": [
+        "source:src/backend/jit/README"
+      ]
+    },
+    "panels/src/backend/jit/README.html": {
+      "digest": "6d8c8ebb8eeb50599ef4c65c5a6039c1197220f2d8281a7ea05e7ffe5ec78c6c",
+      "dependencies": [
+        "source:src/backend/jit/README",
+        "translation:documents/4360004c457aa877a65ffbc9491224ba9d332eef98cdeee25c2fbd73d35284a2.json"
+      ]
+    },
+    "translations/documents/src/backend/jit/README.html": {
+      "digest": "4692c2eca6d227bfcd9c7f647e981bf0e54ff4af07eda21aa2113960504044d3",
+      "dependencies": [
+        "source:src/backend/jit/README",
+        "translation:documents/4360004c457aa877a65ffbc9491224ba9d332eef98cdeee25c2fbd73d35284a2.json"
+      ]
+    },
+    "wiki/Summary.html": {
+      "digest": "e2796aff020b52d832eaba18bc496375a883f1f5bb553801591139cb419e99fd",
+      "dependencies": [
+        "wiki:Summary.md"
+      ]
+    },
+    "wiki/index.html": {
+      "digest": "ccd258488fda87c6ccb741d0a221861a555377f165ec65ac74288279dd96e4ec",
+      "dependencies": [
+        "wiki:index.md"
+      ]
+    },
+    "wiki/src/backend/optimizer/util/predtest.c.html": {
+      "digest": "65de8e0505cbc3cc613596c5a11e3d7d5268887c26ec6ddb7257537c8025e773",
+      "dependencies": [
+        "wiki:src/backend/optimizer/util/predtest.c.md"
+      ]
+    },
+    "wiki/src/backend/storage/aio/aio.c.html": {
+      "digest": "9fbcdbdfc8c91c1b4d6fcdfc53058cb27d919d0450b01f739ee88385326482ce",
+      "dependencies": [
+        "wiki:src/backend/storage/aio/aio.c.md"
+      ]
+    },
+    "wiki/src/backend/storage/aio/aio_io.c.html": {
+      "digest": "98b72f0308967613b2817c353bedda41c0b5261df9c994b6377d7a72af2db733",
+      "dependencies": [
+        "wiki:src/backend/storage/aio/aio_io.c.md"
+      ]
+    },
+    "wiki/src/include/access/xlogdefs.h.html": {
+      "digest": "1b022da472641545bb42142aeb0699708930b3e36e087fa33640834cfbbf65ed",
+      "dependencies": [
+        "wiki:src/include/access/xlogdefs.h.md"
+      ]
+    },
+    "wiki/src/include/c.h.html": {
+      "digest": "9dca4d97e4b4a78cf1746827724b8f1581d9759dce162bd8b61b5d61551fe3f5",
+      "dependencies": [
+        "wiki:src/include/c.h.md"
+      ]
+    },
+    "wiki/src/include/catalog/index.h.html": {
+      "digest": "ec0f74312b664506245b055ae57d052277ce58ed3ccf2e9049011447f98b3b50",
+      "dependencies": [
+        "wiki:src/include/catalog/index.h.md"
+      ]
+    },
+    "wiki/src/include/catalog/pg_am.h.html": {
+      "digest": "2982f0c2df1d79c87f46c2aaabf76577d71057a2c2b2c33ba8a37338ee0147a7",
+      "dependencies": [
+        "wiki:src/include/catalog/pg_am.h.md"
+      ]
+    },
+    "wiki/src/include/catalog/pg_constraint.h.html": {
+      "digest": "f089a04ae622d07c44f0a73eb8fa9cdf57b8c3e96f1a9a119efa70193eba5e51",
+      "dependencies": [
+        "wiki:src/include/catalog/pg_constraint.h.md"
+      ]
+    },
+    "wiki/src/include/catalog/pg_inherits.h.html": {
+      "digest": "4a2f538a49d9a1c0ee5de015140400716e13936a7bf492a9eb6bbfd1fcfad0f5",
+      "dependencies": [
+        "wiki:src/include/catalog/pg_inherits.h.md"
+      ]
+    },
+    "wiki/src/include/catalog/pg_operator.h.html": {
+      "digest": "e5a7331f2d93a664161de9112a0aeb361b084f0a056b9b912f59ba2317009244",
+      "dependencies": [
+        "wiki:src/include/catalog/pg_operator.h.md"
+      ]
+    },
+    "wiki/src/include/catalog/pg_statistic.h.html": {
+      "digest": "0456568cb2e13173e51eb4c22c18c5ec2c59bc9a8c4fb50a5c24993c50a868d2",
+      "dependencies": [
+        "wiki:src/include/catalog/pg_statistic.h.md"
+      ]
+    },
+    "wiki/src/include/common/pg_prng.h.html": {
+      "digest": "0fb44e956d3fe40d0acb55d8dbeb878fb58a4de33673c804497e54dbb34ab52c",
+      "dependencies": [
+        "wiki:src/include/common/pg_prng.h.md"
+      ]
+    },
+    "wiki/src/include/nodes/nodes.h.html": {
+      "digest": "6d668c25911556932154f4c4a72b01005829e1cebeca5b8b36476c176392783c",
+      "dependencies": [
+        "wiki:src/include/nodes/nodes.h.md"
+      ]
+    },
+    "wiki/src/include/nodes/pg_list.h.html": {
+      "digest": "39ef906c5d6c189ffe2b6b2366a86aee2269e4a8f91a1f9c300f9cab5f5a7a25",
+      "dependencies": [
+        "wiki:src/include/nodes/pg_list.h.md"
+      ]
+    },
+    "wiki/src/include/nodes/supportnodes.h.html": {
+      "digest": "29083160b0f6b48deac5ae0945654a5bdd4695bc6fd83d0b7ecf4f4e28a3330c",
+      "dependencies": [
+        "wiki:src/include/nodes/supportnodes.h.md"
+      ]
+    },
+    "wiki/src/include/optimizer/cost.h.html": {
+      "digest": "9fa71a6ef4001480b628ee78b07621438ac1c562ade35b15fed6055d4f41822f",
+      "dependencies": [
+        "wiki:src/include/optimizer/cost.h.md"
+      ]
+    },
+    "wiki/src/include/optimizer/pathnode.h.html": {
+      "digest": "5baae646cecfe469afbde9eaabc3366cbd9ccd51d6831a97a9167332dff32bf3",
+      "dependencies": [
+        "wiki:src/include/optimizer/pathnode.h.md"
+      ]
+    },
+    "wiki/src/include/optimizer/paths.h.html": {
+      "digest": "a84e56e6ab8368f5b6e115a87dd78418d5f6e3d97be43917b5228a4af1b1c29e",
+      "dependencies": [
+        "wiki:src/include/optimizer/paths.h.md"
+      ]
+    },
+    "wiki/src/include/parser/parse_func.h.html": {
+      "digest": "6be4e46fa6e0c604b081a466a89925a7bae9177a8e1338287ef8f7491cba472c",
+      "dependencies": [
+        "wiki:src/include/parser/parse_func.h.md"
+      ]
+    },
+    "wiki/src/include/partitioning/partdefs.h.html": {
+      "digest": "7eb9ad2f6e6037d0000332add886d7bd6a4e8d55753dcabfa3cbfbf7d559e61f",
+      "dependencies": [
+        "wiki:src/include/partitioning/partdefs.h.md"
+      ]
+    },
+    "wiki/src/include/port.h.html": {
+      "digest": "19e144f4179b0393fd114858937b4fe62207128fb5b4ef41895115ba4f51de57",
+      "dependencies": [
+        "wiki:src/include/port.h.md"
+      ]
+    },
+    "wiki/src/include/postgres_ext.h.html": {
+      "digest": "1e1b2a9e37192f6b39c09729b5d95d28c960285319e47a51fe6c014da58942c4",
+      "dependencies": [
+        "wiki:src/include/postgres_ext.h.md"
+      ]
+    },
+    "wiki/src/include/rewrite/rewriteManip.h.html": {
+      "digest": "5252ce0e88a5a6baa0d3197ba8392aaac92f958a1aba2727485269174970ac68",
+      "dependencies": [
+        "wiki:src/include/rewrite/rewriteManip.h.md"
+      ]
+    },
+    "wiki/src/include/utils/datum.h.html": {
+      "digest": "bdc15ac82ff6caa32a092fdbbf875ba06581d39f341241ea4f4194394f481864",
+      "dependencies": [
+        "wiki:src/include/utils/datum.h.md"
+      ]
+    },
+    "wiki/src/include/utils/inval.h.html": {
+      "digest": "15171cc5f2ee9bf924f6148a958deb729500b7a9309b7593e6fc1d38d3856fdc",
+      "dependencies": [
+        "wiki:src/include/utils/inval.h.md"
+      ]
+    },
+    "wiki/src/include/utils/jsonb.h.html": {
+      "digest": "49cb01c3c22da28a52f06f96db963bc1196231160211bd65511c99f77db40b9d",
+      "dependencies": [
+        "wiki:src/include/utils/jsonb.h.md"
+      ]
+    },
+    "wiki/src/include/utils/numeric.h.html": {
+      "digest": "1fecfea822986a6b1c8207f9162d8021d5fcba3de1f777179a4537fe49b2d7a2",
+      "dependencies": [
+        "wiki:src/include/utils/numeric.h.md"
+      ]
+    },
+    "wiki/src/include/utils/selfuncs.h.html": {
+      "digest": "06a3e09002eefac7e0a0ba5391ee2c493a5d1655c62baf21a7f0e70b5718e313",
+      "dependencies": [
+        "wiki:src/include/utils/selfuncs.h.md"
+      ]
+    },
+    "wiki/src/include/utils/sortsupport.h.html": {
+      "digest": "e087a27ddd400f55d5ddcf964f02907f8e34802e4dd4e91ceb4665ae990880e9",
+      "dependencies": [
+        "wiki:src/include/utils/sortsupport.h.md"
+      ]
+    },
+    "wiki/symbols/src__backend__optimizer__util__predtest_c__predicate_implied_by.html": {
+      "digest": "704f6278aac34ddd6107af65e9cfdb2bfb462271a26449814567fff58477ab37",
+      "dependencies": [
+        "wiki:symbols/src__backend__optimizer__util__predtest_c__predicate_implied_by.md"
+      ]
+    },
+    "wiki/symbols/src__backend__optimizer__util__predtest_c__predicate_implied_by_recurse.html": {
+      "digest": "538577f09ad564c6b290a85ddbff96cda5c4920a3761c5c6ea07b0b0fef4c437",
+      "dependencies": [
+        "wiki:symbols/src__backend__optimizer__util__predtest_c__predicate_implied_by_recurse.md"
+      ]
+    },
+    "wiki/symbols/src__backend__optimizer__util__predtest_c__predicate_refuted_by.html": {
+      "digest": "68c5aafcfb72f47177711d97bc8a8896a22fc50d7d80ffd4a82d3c4bac8b1b64",
+      "dependencies": [
+        "wiki:symbols/src__backend__optimizer__util__predtest_c__predicate_refuted_by.md"
+      ]
+    },
+    "wiki/symbols/src__backend__optimizer__util__predtest_c__predicate_refuted_by_recurse.html": {
+      "digest": "f915bdaf12b1056fdfe3818848c77f0dff71a8df9cc0d52fb836f4a2378c1bc1",
+      "dependencies": [
+        "wiki:symbols/src__backend__optimizer__util__predtest_c__predicate_refuted_by_recurse.md"
       ]
     }
   }
