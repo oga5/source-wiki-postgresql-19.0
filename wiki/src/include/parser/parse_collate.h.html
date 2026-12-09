@@ -1,0 +1,48 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/parser/parse_collate.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/parser/parse_collate.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/parser/parse_collate.h.html&quot;}, '*');">src/include/parser/parse_collate.h</a></h1>
+<h2>概要</h2>
+<p><a class="wiki-source-link" href="../../../../source/src/include/parser/parse_collate.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/parser/parse_collate.h.html&quot;}, '*');"><code>src/include/parser/parse_collate.h</code></a> は、PostgreSQLのパーサモジュールにおいて、構文木に対する照合順序（Collation）の割り当ておよび解決を行う関数群を宣言するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p>パース解析のポストパス（後処理）として動作する <a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_collate.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/parser/parse_collate.c.html&quot;}, '*');"><code>src/backend/parser/parse_collate.c</code></a> に対する公開インターフェースを提供します。式ツリーの構築中に照合順序を決定するのではなく、構築後に一括して割り当てることで、構文木ノードへの状態保持コストを局所化します。</p>
+<h2>責務</h2>
+<ul>
+<li>クエリ全体、式のリスト、あるいは単一の式に対する照合順序割り当て関数の宣言。</li>
+<li>複数の式の間で共通となる照合順序を選択するAPIの提供。</li>
+<li>パーサ内部で共有されるパース状態（<code>ParseState</code>）と構文木ノード間の型安全な結合の定義。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_collate.c.html#L100" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_collate_c__assign_query_collations.html&quot;}, '*');"><code>assign_query_collations</code></a>: クエリ内の全式に対して照合順序情報を付与します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_collate.c.html#L154" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_collate_c__assign_list_collations.html&quot;}, '*');"><code>assign_list_collations</code></a>: 式のリストに対して照合順序を割り当てます。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_collate.c.html#L176" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_collate_c__assign_expr_collations.html&quot;}, '*');"><code>assign_expr_collations</code></a>: 単一の式ノードに対して照合順序を割り当てます。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_collate.c.html#L207" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_collate_c__select_common_collation.html&quot;}, '*');"><code>select_common_collation</code></a>: 複数の式から共通の照合順序を選択します。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>本ヘッダーは関数宣言のみを提供するため、実際の制御フローはペアとなる <a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_collate.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/parser/parse_collate.c.html&quot;}, '*');"><code>parse_collate.c</code></a> 内のツリーウォーカー（<a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_collate.c.html#L125" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_collate_c__assign_query_collations_walker.html&quot;}, '*');"><code>assign_query_collations_walker</code></a> や <a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_collate.c.html#L254" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_collate_c__assign_collations_walker.html&quot;}, '*');"><code>assign_collations_walker</code></a>）に依存します。エントリポイントとなる関数が呼び出されると、式ツリーを再帰的に走査し、各ノードのデータ型と照合順序の強さ（Derivation）に基づいて最適な照合順序を決定・伝播させます。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>parser/parse_node.h</code>: パース状態を表現する <code>ParseState</code> などの基本定義を利用するためにインクルードしています。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_collate.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/parser/parse_collate.c.html&quot;}, '*');"><code>src/backend/parser/parse_collate.c</code></a>: 実際の照合順序割り当てロジックを実装するペアファイル。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/parser/parse_node.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/parser/parse_node.h.html&quot;}, '*');"><code>src/include/parser/parse_node.h</code></a>: <code>ParseState</code> の定義元。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>照合順序の解決は、式ツリーの構築完了後に実行されるため、ツリー構築フェーズのコードを読む際には直接意識する必要はありません。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

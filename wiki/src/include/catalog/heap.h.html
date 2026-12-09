@@ -1,0 +1,62 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/catalog/heap.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/catalog/heap.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/heap.h.html&quot;}, '*');">src/include/catalog/heap.h</a></h1>
+<h2>概要</h2>
+<p><a class="wiki-source-link" href="../../../../source/src/include/catalog/heap.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/heap.h.html&quot;}, '*');"><code>src/include/catalog/heap.h</code></a> は、PostgreSQLにおけるヒープリレーション（テーブル）およびその構成要素（属性、制約、パーティション情報など）の作成、変更、削除を司る関数のプロトタイプとデータ構造を定義するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/catalog</code> モジュールの一部として、システムカタログに対するテーブル構造の登録・管理インターフェースを提供します。ペアとなる実装ファイル <a class="wiki-source-link" href="../../../../source/src/backend/catalog/heap.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/heap.c.html&quot;}, '*');"><code>src/backend/catalog/heap.c</code></a> と密接に結合しており、リレーション構築時のカタログ登録処理を外部のコマンド処理やDDL実行エンジンに公開します。</p>
+<h2>責務</h2>
+<ul>
+<li>ヒープリレーションの作成（非カタログ化状態およびカタログ登録済み状態）と削除のインターフェース定義。</li>
+<li>列のデフォルト値やチェック制約などを表現するデータ構造（<a class="wiki-source-link" href="../../../../source/src/include/catalog/heap.h.html#L28" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__catalog__heap_h__RawColumnDefault.html&quot;}, '*');"><code>RawColumnDefault</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/catalog/heap.h.html#L35" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__catalog__heap_h__CookedConstraint.html&quot;}, '*');"><code>CookedConstraint</code></a>）の提供。</li>
+<li>システム属性の定義や、属性の型・名前チェックに関するフラグと関数の宣言。</li>
+<li>パーティションキーや境界条件をカタログに格納するためのインターフェース提供。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/catalog/heap.h.html#L28" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__catalog__heap_h__RawColumnDefault.html&quot;}, '*');"><code>RawColumnDefault</code></a>: 変換前の生のカラムデフォルト式を保持する構造体。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/catalog/heap.h.html#L35" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__catalog__heap_h__CookedConstraint.html&quot;}, '*');"><code>CookedConstraint</code></a>: 意味解析済みの制約情報（デフォルト値、チェック制約、非NULL制約など）を保持する構造体。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/heap.c.html#L288" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__heap_c__heap_create.html&quot;}, '*');"><code>heap_create</code></a>: ストレージやカタログ登録を伴わない、純粋な非カタログ化ヒープリレーションを作成する。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/heap.c.html#L1432" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__heap_c__heap_create_with_catalog.html&quot;}, '*');"><code>heap_create_with_catalog</code></a>: テーブル本体、型、インデックス、制約などを一括してシステムカタログに登録し作成する。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/heap.c.html#L2132" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__heap_c__heap_drop_with_catalog.html&quot;}, '*');"><code>heap_drop_with_catalog</code></a>: 指定されたリレーションをカタログおよびストレージから完全に削除する。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li>DDLパーサやコマンドエディタが構築した解析木や制約情報を、<a class="wiki-source-link" href="../../../../source/src/include/catalog/heap.h.html#L35" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__catalog__heap_h__CookedConstraint.html&quot;}, '*');"><code>CookedConstraint</code></a> などの構造体にまとめる。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/heap.c.html#L1432" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__heap_c__heap_create_with_catalog.html&quot;}, '*');"><code>heap_create_with_catalog</code></a> が呼び出されると、<code>pg_class</code> や <code>pg_attribute</code> へのタプル挿入、ストレージの割り当て、制約の保存（<a class="wiki-source-link" href="../../../../source/src/backend/catalog/heap.c.html#L2671" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__heap_c__StoreConstraints.html&quot;}, '*');"><code>StoreConstraints</code></a>など）へと制御が流れる。</li>
+<li>パーティションテーブルの場合は、<a class="wiki-source-link" href="../../../../source/src/backend/catalog/heap.c.html#L4292" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__heap_c__StorePartitionKey.html&quot;}, '*');"><code>StorePartitionKey</code></a> や <a class="wiki-source-link" href="../../../../source/src/backend/catalog/heap.c.html#L4452" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__heap_c__StorePartitionBound.html&quot;}, '*');"><code>StorePartitionBound</code></a> を通じて関連するカタログへメタデータが書き込まれる。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>catalog/indexing.h</code></li>
+<li><code>catalog/objectaddress.h</code></li>
+<li><code>parser/parse_node.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/heap.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/heap.c.html&quot;}, '*');"><code>src/backend/catalog/heap.c</code></a>: 本ヘッダーで宣言された関数の実体を実装するペアファイル。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/commands/tablecmds.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/commands/tablecmds.h.html&quot;}, '*');"><code>src/include/commands/tablecmds.h</code></a>: テーブル作成・変更・削除などのDDLコマンドを実行する上位レイヤー。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>本ファイルで定義されるフラグマクロ（<code>CHKATYPE_*</code>）は、属性の型チェック時の挙動（配列やレコード、仮想生成列の許可など）を制御します。</li>
+<li>バイナリダンプ／リストア（pg_upgrade）向けの変数や関数群も <a class="wiki-source-link" href="../../../../source/src/backend/catalog/heap.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/heap.c.html&quot;}, '*');"><code>heap.c</code></a> 側と連携して定義・利用されます。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__catalog__heap_h__RawColumnDefault.html" target="wiki-view"><code>RawColumnDefault</code></a></li>
+<li><a href="../../../symbols/src__include__catalog__heap_h__CookedConstraint.html" target="wiki-view"><code>CookedConstraint</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

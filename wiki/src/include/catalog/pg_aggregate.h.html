@@ -1,0 +1,59 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/catalog/pg_aggregate.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_aggregate.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_aggregate.h.html&quot;}, '*');">src/include/catalog/pg_aggregate.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLの集約関数（Aggregate Functions）に関するシステムカタログ <code>pg_aggregate</code> の構造定義と関連マクロ、関数宣言を提供するヘッダーファイルです。ビルド時に <a class="wiki-source-link" href="../../../../source/src/backend/catalog/Catalog.pm.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/Catalog.pm.html&quot;}, '*');"><code>Catalog.pm</code></a> によって処理され、ブートストラップ用のデータやスキーマ情報が導出されます。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/catalog</code> サブシステムに属し、集約関数固有のメタデータ（遷移関数、最終関数、並列処理用関数、移動集約モード用設定など）を格納するリレーションを定義します。ペアとなる <a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_aggregate.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/pg_aggregate.c.html&quot;}, '*');"><code>src/backend/catalog/pg_aggregate.c</code></a> と協調し、集約の作成や操作をサポートします。</p>
+<h2>責務</h2>
+<ul>
+<li><code>pg_aggregate</code> システムカタログの行構造体（<code>FormData_pg_aggregate</code>）およびポインタ型（<code>Form_pg_aggregate</code>）の定義。</li>
+<li>カタログのOid、TOASTテーブル、一意制約インデックス、およびシステムキャッシュ（<code>AGGFNOID</code>）の宣言。</li>
+<li>集約関数の種類（通常、順序集合、仮説集合）や、遷移状態の変更特性を表すシンボル定数・マクロの提供。</li>
+<li>集約関数作成のエントリポイントである <a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_aggregate.c.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_aggregate_c__AggregateCreate.html&quot;}, '*');"><code>AggregateCreate</code></a> 関数の宣言。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><code>CATALOG(pg_aggregate,2600,AggregateRelationId)</code>: リレーション名、OID、構造体を定義するメタマクロ。</li>
+<li><code>aggfnoid</code>: 集約関数本体の <code>pg_proc</code> への外部キー（OID）。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_aggregate.h.html#L131" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_aggregate.h.html&quot;}, '*');"><code>AGGKIND_NORMAL</code></a> / <a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_aggregate.h.html#L132" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_aggregate.h.html&quot;}, '*');"><code>AGGKIND_ORDERED_SET</code></a> / <a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_aggregate.h.html#L133" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_aggregate.h.html&quot;}, '*');"><code>AGGKIND_HYPOTHETICAL</code></a>: 集約関数の種類を区別するマクロ。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_aggregate.h.html#L146" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_aggregate.h.html&quot;}, '*');"><code>AGGMODIFY_READ_ONLY</code></a> / <a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_aggregate.h.html#L147" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_aggregate.h.html&quot;}, '*');"><code>AGGMODIFY_SHAREABLE</code></a> / <a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_aggregate.h.html#L148" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_aggregate.h.html&quot;}, '*');"><code>AGGMODIFY_READ_WRITE</code></a>: 最終関数による遷移状態の変更制約を示すマクロ。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_aggregate.c.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_aggregate_c__AggregateCreate.html&quot;}, '*');"><code>AggregateCreate</code></a>: 新規集約関数を登録し依存関係やカタログエントリを構築するバックエンド関数の宣言。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>本ファイルは定義のみを提供するため直接的な制御フローを持ちませんが、データフローの観点では以下の役割を果たします。 1. SQLの <code>CREATE AGGREGATE</code> コマンドを受け取ったパーサ/プランナ/エグゼキュータが、本ファイルで定義される構造体および <a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_aggregate.c.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_aggregate_c__AggregateCreate.html&quot;}, '*');"><code>AggregateCreate</code></a> を経由して <code>pg_aggregate</code> カタログにレコードを書き込みます。 2. 実行時や最適化時には、<code>AGGFNOID</code> システムキャッシュを介して効率的に集約定義（遷移関数や状態型のOidなど）が参照されます。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>catalog/genbki.h</code>: BKI（Bootstrapping Kit）生成用のマクロ定義。</li>
+<li><code>catalog/pg_aggregate_d.h</code>: 自動生成される定数・ID定義。</li>
+<li><code>catalog/objectaddress.h</code>: <code>ObjectAddress</code> 型の定義。</li>
+<li><code>nodes/pg_list.h</code>: PostgreSQLのリスト構造の定義。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_aggregate.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/pg_aggregate.c.html&quot;}, '*');"><code>src/backend/catalog/pg_aggregate.c</code></a>: <a class="wiki-source-link" href="../../../../source/src/backend/catalog/pg_aggregate.c.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_aggregate_c__AggregateCreate.html&quot;}, '*');"><code>AggregateCreate</code></a> などの実体を持ち、カタログ操作を行うペアファイル。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_proc.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_proc.h.html&quot;}, '*');"><code>src/include/catalog/pg_proc.h</code></a>: 集約関数のベースとなるプロシージャ定義カタログ。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_type.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_type.h.html&quot;}, '*');"><code>src/include/catalog/pg_type.h</code></a>: 遷移状態や引数で使用されるデータ型カタログ。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>本ファイル内の構造体定義を変更した場合は、PostgreSQLのカタログバージョン（<a class="wiki-source-link" href="../../../../source/src/include/catalog/catversion.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/catversion.h.html&quot;}, '*');"><code>catversion.h</code></a>）の更新やBKI生成スクリプトの再実行が必要になります。</li>
+<li>クライアント側コードにも一部のマクロを露出させるため、<code>EXPOSE_TO_CLIENT_CODE</code> ブロックが用意されています。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__catalog__pg_aggregate_h__CATALOG.html" target="wiki-view"><code>CATALOG</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

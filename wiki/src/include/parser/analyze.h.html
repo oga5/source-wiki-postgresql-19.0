@@ -1,0 +1,53 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/parser/analyze.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/parser/analyze.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/parser/analyze.h.html&quot;}, '*');">src/include/parser/analyze.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLのパーササブシステムにおいて、生構文木（<code>RawStmt</code>）をオプティマイザが処理可能なクエリツリー（<code>Query</code>）へ変換するパース解析（Parse Analysis）の主要な外部インターフェースを定義するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/parser</code> モジュール内に位置し、パーサの総合的な入口機能を提供します。名前は似ていますが統計情報を生成するバックエンドの <a class="wiki-source-link" href="../../../../source/src/backend/commands/analyze.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/commands/analyze.c.html&quot;}, '*');"><code>src/backend/commands/analyze.c</code></a> とは異なり、本ファイルはSQL文のセマンティクス解析と変換を担当します。</p>
+<h2>責務</h2>
+<ul>
+<li>生のパーサ出力（<code>RawStmt</code>）から実行可能な <code>Query</code> ツリーへの変換関数の宣言。</li>
+<li>サブクエリ解析、INSERT/UPDATEのターゲットリスト変換、RETURNING句処理などの補助的変換関数の公開。</li>
+<li>ロッキング句の適用や競合解決（ON CONFLICT）、プラグイン向けパース解析フックの定義。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L68" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/parser/analyze.c.html&quot;}, '*');"><code>post_parse_analyze_hook</code></a>: パース解析の終了時にプラグインが割り込むためのフック変数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L119" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__parse_analyze_fixedparams.html&quot;}, '*');"><code>parse_analyze_fixedparams</code></a>: 固定パラメータ型を使用してパース解析を実行し <code>Query</code> を生成する関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L236" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__parse_sub_analyze.html&quot;}, '*');"><code>parse_sub_analyze</code></a>: 親のパース状態を引き継いでサブツリーの解析を行う関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L326" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__transformStmt.html&quot;}, '*');"><code>transformStmt</code></a> / <a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L263" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__transformTopLevelStmt.html&quot;}, '*');"><code>transformTopLevelStmt</code></a>: 個別の文やトップレベル文のセマンティクス変換を行う関数。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>外部のパーサ呼び出し元（例: <a class="wiki-source-link" href="../../../../source/src/backend/tcop/postgres.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/tcop/postgres.c.html&quot;}, '*');"><code>postgres.c</code></a> やバックエンドのクエリ処理フロー）は、本ヘッダーで宣言されている <a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L119" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__parse_analyze_fixedparams.html&quot;}, '*');"><code>parse_analyze_fixedparams</code></a> などの関数に <code>RawStmt</code> とソーステキストを渡します。パーサは <code>ParseState</code> を初期化しつつ <a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L326" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__transformStmt.html&quot;}, '*');"><code>transformStmt</code></a> などを呼び出して意味解析を行い、結果として実行計画の基礎となる <code>Query</code> 構造体を返却します。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>nodes/params.h</code></li>
+<li><code>nodes/queryjumble.h</code></li>
+<li><code>parser/parse_node.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/parser/parse_node.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/parser/parse_node.h.html&quot;}, '*');"><code>src/include/parser/parse_node.h</code></a>: パース解析で使用される <code>ParseState</code> などのデータ構造定義。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/parser/parser.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/parser/parser.h.html&quot;}, '*');"><code>src/include/parser/parser.h</code></a>: 字句解析および構文解析（パーサ本体）の入口。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/commands/analyze.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/commands/analyze.c.html&quot;}, '*');"><code>src/backend/commands/analyze.c</code></a>: ファイル名は類似しますが、こちらはANALYZEコマンドによる統計情報生成のバックエンド実装です。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<p>関数名に含まれる <code>transform</code> 接頭辞を持つ関数群は、式や句単位の詳細な意味解析を担当します。クエリ全体の解析フローを追う場合は、まず <a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L119" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__parse_analyze_fixedparams.html&quot;}, '*');"><code>parse_analyze_fixedparams</code></a> や <a class="wiki-source-link" href="../../../../source/src/backend/parser/analyze.c.html#L236" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__analyze_c__parse_sub_analyze.html&quot;}, '*');"><code>parse_sub_analyze</code></a> などのエントリポイントから読み始めるのが効果的です。</p>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__parser__analyze_h__JumbleState.html" target="wiki-view"><code>JumbleState</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

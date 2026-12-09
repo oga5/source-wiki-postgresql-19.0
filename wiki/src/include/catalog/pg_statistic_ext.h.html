@@ -1,0 +1,52 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/catalog/pg_statistic_ext.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_statistic_ext.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_statistic_ext.h.html&quot;}, '*');">src/include/catalog/pg_statistic_ext.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLの拡張統計情報オブジェクトのメタデータを格納するシステムカタログ <code>pg_statistic_ext</code> の構造を定義するヘッダーファイルです。<code>CREATE STATISTICS</code> コマンドで定義された統計オブジェクトの定義を保持し、実際の統計データ（ANALYZEにより生成されるもの）は保持しません。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/catalog</code> ディレクトリに属し、PostgreSQLのシステムカタログ定義ファイルの一つとして機能します。ビルド時に <a class="wiki-source-link" href="../../../../source/src/backend/catalog/Catalog.pm.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/Catalog.pm.html&quot;}, '*');"><code>Catalog.pm</code></a> モジュールによって読み取られ、BKIファイルや関連するC言語のデータ構造、システムキャッシュ定義へと変換されます。</p>
+<h2>責務</h2>
+<ul>
+<li>拡張統計オブジェクトのメタデータ構造（<code>FormData_pg_statistic_ext</code>）の定義。</li>
+<li><code>pg_statistic_ext</code> に対するTOAST領域、各種インデックス（OID、名前、リレーションID）、およびシステムキャッシュの宣言。</li>
+<li>クライアントコード向けに拡張統計の種類を表すマクロ定数の提供。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><code>CATALOG(pg_statistic_ext,3381,StatisticExtRelationId)</code>: カタログの名称、OID、リレーションIDを定義するマクロ。</li>
+<li><code>FormData_pg_statistic_ext</code>: 拡張統計カタログの行構造体。対象リレーション (<code>stxrelid</code>)、名前、名前空間、所有者、対象列 (<code>stxkeys</code>)、統計種別 (<code>stxkind</code>)、式ツリー (<code>stxexprs</code>)などを保持する。</li>
+<li>統計種別マクロ (<a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_statistic_ext.h.html#L88" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_statistic_ext.h.html&quot;}, '*');"><code>STATS_EXT_NDISTINCT</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_statistic_ext.h.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_statistic_ext.h.html&quot;}, '*');"><code>STATS_EXT_DEPENDENCIES</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_statistic_ext.h.html#L90" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_statistic_ext.h.html&quot;}, '*');"><code>STATS_EXT_MCV</code></a>, <a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_statistic_ext.h.html#L91" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_statistic_ext.h.html&quot;}, '*');"><code>STATS_EXT_EXPRESSIONS</code></a>): 構築する拡張統計の種類（多変量Ndistinct、関数依存、最頻値、式）を識別する文字コード。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>実行時の制御フローはこのヘッダーファイルには含まれません。データ構造の定義を通じて、バックエンドおよび <a class="wiki-source-link" href="../../../../source/src/backend/catalog/Catalog.pm.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/Catalog.pm.html&quot;}, '*');"><code>Catalog.pm</code></a> がカタログスキーマを解釈するための静的なデータフローの起点となります。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>catalog/genbki.h</code>: BKI生成マクロの定義。</li>
+<li><code>catalog/pg_statistic_ext_d.h</code>: 定数やOIDなどの自動生成された定義のインポート。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_statistic_ext_data.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/catalog/pg_statistic_ext_data.h.html&quot;}, '*');"><code>src/include/catalog/pg_statistic_ext_data.h</code></a>: 実際の拡張統計データ（ANALYZE結果）を格納するシステムカタログの定義。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>このファイルで定義されるのはメタデータ（定義）のみであり、実データは <code>pg_statistic_ext_data</code> に格納される点に注意してください。</li>
+<li><code>stxkind</code> フィールドは可変長領域にあり、どの種類の拡張統計をビルドするかを指定します。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__catalog__pg_statistic_ext_h__CATALOG.html" target="wiki-view"><code>CATALOG</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

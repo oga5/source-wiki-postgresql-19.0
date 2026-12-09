@@ -1,39 +1,18 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>symbols/src__backend__optimizer__path__clausesel_c__clauselist_selectivity_or.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/optimizer/path/clausesel.c.html#L358" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__clausesel_c__clauselist_selectivity_or.html&quot;}, '*');">clauselist_selectivity_or</a></h1>
-<h2>定義</h2>
+<h2>ソースコード情報</h2>
 <ul>
 <li>種別: <code>function</code></li>
 <li>定義箇所: <code>src/backend/optimizer/path/clausesel.c:358</code></li>
-<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__optimizer__path.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__optimizer__path.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/path/allpaths.c.html&quot;}, '*');"><code>module:src/backend/optimizer/path</code></a></li>
-</ul>
-<h2>目的</h2>
-<p>静的シンボル索引から生成された初期シンボルページです。</p>
-<h2>シグネチャまたは形状</h2>
-<ul>
 <li>シグネチャ: <code>static Selectivity clauselist_selectivity_or(PlannerInfo *root, List *clauses, int varRelid, JoinType jointype, SpecialJoinInfo *sjinfo, bool use_extended_stats)</code></li>
-</ul>
-<h2>入力と出力</h2>
-<ul>
-<li>引数: <code>PlannerInfo *root</code>, <code>List *clauses</code>, <code>int varRelid</code>, <code>JoinType jointype</code>, <code>SpecialJoinInfo *sjinfo</code>, <code>bool use_extended_stats</code></li>
-<li>戻り値: <code>Selectivity</code></li>
-</ul>
-<h2>前提条件と不変条件</h2>
-<p>まだ解析していません。</p>
-<h2>アルゴリズムまたは振る舞い</h2>
-<ul>
-<li>複雑度: <code>high</code> (score 14)</li>
-</ul>
-<p>まだ解析していません。</p>
-<h2>呼び出し元と呼び出し先</h2>
-<ul>
 <li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/optimizer/path/clausesel.c.html#L683" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__clausesel_c__clause_selectivity_ext.html&quot;}, '*');"><code>clause_selectivity_ext</code></a></li>
 <li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/nodes/bitmapset.c.html#L509" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_is_member.html&quot;}, '*');"><code>bms_is_member</code></a>, <a class="wiki-source-link" href="../../source/src/backend/optimizer/path/clausesel.c.html#L683" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__clausesel_c__clause_selectivity_ext.html&quot;}, '*');"><code>clause_selectivity_ext</code></a>, <a class="wiki-source-link" href="../../source/src/backend/optimizer/path/clausesel.c.html#L522" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__clausesel_c__find_single_rel_for_clauses.html&quot;}, '*');"><code>find_single_rel_for_clauses</code></a>, <a class="wiki-source-link" href="../../source/src/backend/statistics/extended_stats.c.html#L2048" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__statext_clauselist_selectivity.html&quot;}, '*');"><code>statext_clauselist_selectivity</code></a></li>
 <li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/optimizer/path/clausesel.c.html#L683" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__clausesel_c__clause_selectivity_ext.html&quot;}, '*');"><code>clause_selectivity_ext</code></a> at <code>src/backend/optimizer/path/clausesel.c:830:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__path__clausesel_c__clauselist_selectivity_or.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__clausesel_c__clauselist_selectivity_or.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/path/clausesel.c.html#L358&quot;}, '*');"><code>symbol:src/backend/optimizer/path/clausesel.c#clauselist_selectivity_or</code></a>)</li>
 <li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/backend/optimizer/path/clausesel.c.html#L522" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__clausesel_c__find_single_rel_for_clauses.html&quot;}, '*');"><code>find_single_rel_for_clauses</code></a> at <code>src/backend/optimizer/path/clausesel.c:376:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__path__clausesel_c__find_single_rel_for_clauses.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__clausesel_c__find_single_rel_for_clauses.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/path/clausesel.c.html#L522&quot;}, '*');"><code>symbol:src/backend/optimizer/path/clausesel.c#find_single_rel_for_clauses</code></a>), <a class="wiki-source-link" href="../../source/src/backend/statistics/extended_stats.c.html#L2048" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__statext_clauselist_selectivity.html&quot;}, '*');"><code>statext_clauselist_selectivity</code></a> at <code>src/backend/optimizer/path/clausesel.c:385:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__statistics__extended_stats_c__statext_clauselist_selectivity.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__statext_clauselist_selectivity.html&quot;, &quot;source&quot;: &quot;source/src/backend/statistics/extended_stats.c.html#L2048&quot;}, '*');"><code>symbol:src/backend/statistics/extended_stats.c#statext_clauselist_selectivity</code></a>), <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L405" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/pg_list.h.html&quot;}, '*');"><code>foreach</code></a> at <code>src/backend/optimizer/path/clausesel.c:399:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/nodes/bitmapset.c.html#L509" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_is_member.html&quot;}, '*');"><code>bms_is_member</code></a> at <code>src/backend/optimizer/path/clausesel.c:409:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__nodes__bitmapset_c__bms_is_member.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_is_member.html&quot;, &quot;source&quot;: &quot;source/src/backend/nodes/bitmapset.c.html#L509&quot;}, '*');"><code>symbol:src/backend/nodes/bitmapset.c#bms_is_member</code></a>), <a class="wiki-source-link" href="../../source/src/backend/optimizer/path/clausesel.c.html#L683" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__clausesel_c__clause_selectivity_ext.html&quot;}, '*');"><code>clause_selectivity_ext</code></a> at <code>src/backend/optimizer/path/clausesel.c:412:8</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__path__clausesel_c__clause_selectivity_ext.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__clausesel_c__clause_selectivity_ext.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/path/clausesel.c.html#L683&quot;}, '*');"><code>symbol:src/backend/optimizer/path/clausesel.c#clause_selectivity_ext</code></a>), <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L172" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/pg_list.h.html&quot;}, '*');"><code>lfirst</code></a> at <code>src/backend/optimizer/path/clausesel.c:412:46</code> (unresolved)</li>
+<li>関連型: <a class="wiki-source-link" href="../../source/src/include/nodes/bitmapset.h.html#L49" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__bitmapset_h__Bitmapset.html&quot;}, '*');"><code>Bitmapset</code></a>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__index.html&quot;}, '*');"><code>index</code></a>, <a class="wiki-source-link" href="../../source/src/include/nodes/nodes.h.html#L295" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__nodes_h__JoinType.html&quot;}, '*');"><code>JoinType</code></a>, <code>List</code>, <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pg_list_h__ListCell.html&quot;}, '*');"><code>ListCell</code></a>, <code>Node</code>, <code>PlannerInfo</code>, <code>RelOptInfo</code>, <code>Selectivity</code>, <code>SpecialJoinInfo</code></li>
+<li>複雑度: <code>high</code> (score 14)</li>
 </ul>
-<h2>関連データ構造</h2>
-<p><a class="wiki-source-link" href="../../source/src/include/nodes/bitmapset.h.html#L49" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__bitmapset_h__Bitmapset.html&quot;}, '*');"><code>Bitmapset</code></a>, <a class="wiki-source-link" href="../../source/src/interfaces/ecpg/preproc/type.h.html#L96" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__interfaces__ecpg__preproc__type_h__index.html&quot;}, '*');"><code>index</code></a>, <a class="wiki-source-link" href="../../source/src/include/nodes/nodes.h.html#L295" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__nodes_h__JoinType.html&quot;}, '*');"><code>JoinType</code></a>, <code>List</code>, <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pg_list_h__ListCell.html&quot;}, '*');"><code>ListCell</code></a>, <code>Node</code>, <code>PlannerInfo</code>, <code>RelOptInfo</code>, <code>Selectivity</code>, <code>SpecialJoinInfo</code></p>
-<h2>ソース抜粋</h2>
+<h3>ソース抜粋</h3>
 <pre><code>static Selectivity
 clauselist_selectivity_or(PlannerInfo *root,
 						  List *clauses,
@@ -94,11 +73,42 @@ clauselist_selectivity_or(PlannerInfo *root,
 		s1 = s1 + s2 - s1 * s2;
 	}
 </code></pre>
-<h2>失敗モードと境界条件</h2>
-<p>まだ解析していません。</p>
-<h2>保守担当者向けメモ</h2>
+<h2>定義</h2>
 <ul>
-<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+<li>種別: <code>function</code></li>
+<li>定義箇所: <code>src/backend/optimizer/path/clausesel.c:358</code></li>
+<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__optimizer__path.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__optimizer__path.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/path/allpaths.c.html&quot;}, '*');"><code>module:src/backend/optimizer/path</code></a></li>
+</ul>
+<h2>目的</h2>
+<p>暗黙のORで結合された節リスト全体の選択率を計算する。</p>
+<h2>入力と出力</h2>
+<ul>
+<li>引数:</li>
+<li><code>PlannerInfo *root</code>: プランナーのグローバル情報</li>
+<li><code>List *clauses</code>: ORで結合された節のリスト</li>
+<li><code>int varRelid</code>: 変数リレーションID</li>
+<li><code>JoinType jointype</code>: ジョイン種別</li>
+<li><code>SpecialJoinInfo *sjinfo</code>: 特殊ジョイン情報</li>
+<li><code>bool use_extended_stats</code>: 拡張統計情報を使用するかどうか</li>
+<li>戻り値:</li>
+<li><code>Selectivity</code>: 計算された選択率</li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<ul>
+<li>拡張統計が適用される場合、<code>estimatedclauses</code> ビットマップに記録された0始まりのリスト位置インデックスに該当する節は、その後の個別ループでの計算から除外される。</li>
+</ul>
+<h2>アルゴリズムまたは振る舞い</h2>
+<p>1. <strong>単一リレーションおよび拡張統計の判定</strong>: <a class="wiki-source-link" href="../../source/src/backend/optimizer/path/clausesel.c.html#L522" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__clausesel_c__find_single_rel_for_clauses.html&quot;}, '*');"><code>find_single_rel_for_clauses</code></a> を呼び出して節群が単一リレーションを参照しているか判定する。条件に合致し、かつ <code>use_extended_stats</code> が真でリレーションの <code>statlist</code> が空でない場合、<a class="wiki-source-link" href="../../source/src/backend/statistics/extended_stats.c.html#L2048" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__statext_clauselist_selectivity.html&quot;}, '*');"><code>statext_clauselist_selectivity</code></a> を呼び出して拡張統計に基づく選択率を初期の <code>s1</code> として算出し、推定済み節のインデックスを <code>estimatedclauses</code> に格納する。 2. <strong>残余節の個別見積もりと確率合成</strong>: リスト内の各節を順に走査し、<code>estimatedclauses</code> に含まれている節はスキップする。含まれていない節に対しては <a class="wiki-source-link" href="../../source/src/backend/optimizer/path/clausesel.c.html#L683" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__clausesel_c__clause_selectivity_ext.html&quot;}, '*');"><code>clause_selectivity_ext</code></a> を呼び出して個別の選択率 <code>s2</code> を求め、選択されたタプル集合の重複を考慮した結合公式 <code>s1 = s1 + s2 - s1 * s2</code> を適用して累積の選択率を更新する。 3. <strong>結果の返却</strong>: 最終的に算出された <code>s1</code> を選択率として返す。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/optimizer/path/clausesel.c.html#L683" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__clausesel_c__clause_selectivity_ext.html&quot;}, '*');"><code>clause_selectivity_ext</code></a></li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/optimizer/path/clausesel.c.html#L522" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__clausesel_c__find_single_rel_for_clauses.html&quot;}, '*');"><code>find_single_rel_for_clauses</code></a>, <a class="wiki-source-link" href="../../source/src/backend/statistics/extended_stats.c.html#L2048" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__statistics__extended_stats_c__statext_clauselist_selectivity.html&quot;}, '*');"><code>statext_clauselist_selectivity</code></a>, <a class="wiki-source-link" href="../../source/src/backend/nodes/bitmapset.c.html#L509" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_is_member.html&quot;}, '*');"><code>bms_is_member</code></a>, <a class="wiki-source-link" href="../../source/src/backend/optimizer/path/clausesel.c.html#L683" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__clausesel_c__clause_selectivity_ext.html&quot;}, '*');"><code>clause_selectivity_ext</code></a></li>
+</ul>
+<h2>関連データ構造</h2>
+<p><code>PlannerInfo</code>, <code>List</code>, <code>SpecialJoinInfo</code>, <code>RelOptInfo</code>, <a class="wiki-source-link" href="../../source/src/include/nodes/bitmapset.h.html#L49" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__bitmapset_h__Bitmapset.html&quot;}, '*');"><code>Bitmapset</code></a>, <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pg_list_h__ListCell.html&quot;}, '*');"><code>ListCell</code></a>, <code>Selectivity</code></p>
+<h2>失敗モードと境界条件</h2>
+<ul>
+<li>該当する節が拡張統計で完全にカバーされている場合、残余節のループで <code>estimatedclauses</code> によりスキップされ、拡張統計による選択率がそのまま維持される。</li>
 </ul><script>
 (function() {
   function notifyParent() {

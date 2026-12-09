@@ -1,0 +1,59 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/nodes/README</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/backend/nodes/README</code></p><p><a href="../../../../../source/src/backend/nodes/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-complete">Translation complete.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><p class="markdown-preserve-lines">src/backend/nodes/README</p>
+<h1>ノード構造体</h1>
+<h2>はじめに</h2>
+<p class="markdown-preserve-lines">Postgresは、パースツリー、プランクツリー、およびエグゼキュータ状態ツリーを構成するために「ノード」型を使用します。こうしたツリーに出現可能なすべてのオブジェクトは、ノード型として宣言されなければなりません。さらに、パース/プラン/実行ノードツリーの一部ではない一部のオブジェクト型も、識別目的のためにとにかくNodeTagを受け取ります。これは通常、同じポインタ経由で複数のオブジェクト型を渡したいAPIに関与しているためです。</p>
+<p class="markdown-preserve-lines">ノード構造体は通常のC構造体であり、最初のフィールドの型はNodeTagです。「継承」は慣例によって実現されます。最初のフィールドを代わりに別のノード型にすることもできます。</p>
+<p class="markdown-preserve-lines">ノード型は通常、copyObject()によるコピー、equal()による比較、outNode()によるシリアライズ、およびnodeRead()によるデシリアライズをサポートします。一部のNodeクラスでは、これらのサポート関数のすべてが必要なわけではありません。たとえば、エグゼキュータ状態ノードには現時点でこれらが一切不要です。システムに関する限り、出力関数と読み取り関数が必要なのは、カタログに格納されるパースツリーに出現可能なノード型、およびパラレルワーカーに渡すためにシリアライズされるプランツリーノードのみです。ただし、他のいくつかのノード型に対しても出力関数を提供しています。デバッグ時に非常に便利だからです。現在、このような対象範囲には生のパースツリーやプランナのほとんどのデータ構造が含まれています。ただし、生のパースツリーの出力対象範囲は不完全であり、特にユーティリティ文はほとんどサポートされていません。</p>
+<h2>関連ファイル</h2>
+<p class="markdown-preserve-lines">ノード構造体を操作するためのユーティリティ関数はこのディレクトリにあります。一部のサポート関数はgen_node_support.plスクリプトによって自動生成され、その他の関数は手動で保守されます。サポート関数の自動生成を制御するために、ノード型とノードフィールドにpg_node_attr()指定で注釈を付けることができます。さらなるドキュメントはsrc/include/nodes/nodes.hを参照してください。</p>
+<p class="markdown-preserve-lines">このディレクトリ内のファイル (src/backend/nodes/)</p>
+<p class="markdown-preserve-lines">    汎用ノード操作関数:
+	copyfuncs.c	- ノードツリーをコピーする (*)
+	equalfuncs.c	- 2つのノードツリーを比較する (*)
+	outfuncs.c	- ノードツリーをテキスト表現に変換する (*)
+	readfuncs.c	- テキスト表現をノードツリーに戻す (*)
+	makefuncs.c	- いくつかの一般的なノード型の生成関数
+	nodeFuncs.c	- その他の汎用操作関数
+	queryjumblefuncs.c - クエリジャンブル用のノードツリーを計算する (*)</p>
+<p class="markdown-preserve-lines">    (*) - これらのファイル内のほとんどの関数はgen_node_support.plによって生成され、そこで#includeされます。</p>
+<p class="markdown-preserve-lines">    特化した操作関数:
+	bitmapset.c	- Bitmapsetのサポート
+	list.c		- 汎用リストのサポート
+	multibitmapset.c - List-of-Bitmapsetのサポート
+	params.c	- Paramのサポート
+	tidbitmap.c	- TIDBitmapのサポート
+	value.c		- 値ノードのサポート</p>
+<p class="markdown-preserve-lines">src/include/nodes/内のファイル</p>
+<p class="markdown-preserve-lines">    ノード定義は主に以下にあります:
+	nodes.h		- ノードタグ (NodeTag) を定義 (*)
+	primnodes.h	- プリミティブノード
+	parsenodes.h	- パースツリーノード
+	pathnodes.h	- パスツリーノードおよびプランナ内部構造体
+	plannodes.h	- プランツリーノード
+	execnodes.h	- エグゼキュータノード
+	memnodes.h	- メモリノード
+	pg_list.h	- 汎用リスト</p>
+<p class="markdown-preserve-lines">    (*) - gen_node_support.plによって生成されたファイルも#includeします。</p>
+<h2>ノードを追加する手順</h2>
+<p class="markdown-preserve-lines">ノードFooを定義したいとします。</p>
+<p class="markdown-preserve-lines">1. 適切なinclude/nodes/???.hファイルに構造体定義を追加します。
+   たとえばPlanノードから継承する場合は、構造体定義の最初のフィールドにPlanを配置します。(T_Fooタグは自動的に作成されます。)
+2. copyfuncs.funcs.c、equalfuncs.funcs.c、outfuncs.funcs.c、queryjumblefuncs.funcs.c、およびreadfuncs.funcs.c内の生成されたサポート関数が正しく見えるか確認します。出力を制御するために必要に応じて属性を追加します。(一部のノード型のクラスでは、すべてのサポート関数が必要なわけではありません。関連するノード型と同様のノード属性を使用してください。)
+3. 必要に応じてnodeFuncs.c内の関数にcaseを追加します。新しいノード型について教える必要がある場所はおそらく他にも多数存在します。最善の方法は、1つか2つの類似した既存のノード型への参照をgrepして、手を加えるべきすべての場所を見つけることです。(頻繁に作成されるノードを除き、makefuncs.cに生成関数をわざわざ書く必要はありません。)
+4. 必要なすべての場所にサポートが追加されていることを確認するために、debug_copy_parse_plan_trees、debug_write_read_parse_plan_trees、およびdebug_raw_expression_coverage_testを使用して新しいコードをテストすることを検討してください(たとえば、PG_TEST_INITDB_EXTRA_OPTS=&#x27;-c debug_...=on&#x27;を指定してテストを実行します)。</p>
+<p class="markdown-preserve-lines">新しいノード型を追加すると既存のタグに関連付けられた番号が移動するため、これを行った後はツリー全体を再コンパイルする必要があります。(--enable-dependが通常役立ちます。) ただし、番号がディスクに書き込まれることはないため、initdbは強制されません。しかし、システムカタログに保存されているシリアライズされたノードツリーの解釈が影響を受けるため、ノード型の変更または削除には通常、initdbを強制するカタログバージョンの変更を伴う必要があります。(例えばPlanノードのように、ノード型が保存されたパースツリーに決して出現しない場合、それを変更するためにcatversionの変更は不要です。)</p></section></div><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

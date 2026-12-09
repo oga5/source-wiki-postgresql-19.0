@@ -1,0 +1,56 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/catalog/pg_amop.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_amop.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_amop.h.html&quot;}, '*');">src/include/catalog/pg_amop.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQL のシステムカタログの一つである <code>pg_amop</code>（アクセスメソッド演算子）のスキーマ定義と関連するマクロ、インデックス、システムキャッシュを定義するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/catalog</code> モジュールの一部として、インデックスアクセスメソッドの演算子ファミリおよび演算子クラスに紐づく演算子情報を定義します。周辺ファイルである <a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_opfamily.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/catalog/pg_opfamily.h.html&quot;}, '*');"><code>pg_opfamily.h</code></a>、<a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_operator.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_operator.h.html&quot;}, '*');"><code>pg_operator.h</code></a>、<a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_am.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_am.h.html&quot;}, '*');"><code>pg_am.h</code></a> と連携してアクセスメソッドのメタデータを構成します。</p>
+<h2>責務</h2>
+<ul>
+<li><code>pg_amop</code> カタログの物理構造（<code>FormData_pg_amop</code>）を <a class="wiki-source-link" href="../../../../source/src/backend/catalog/Catalog.pm.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/Catalog.pm.html&quot;}, '*');"><code>Catalog.pm</code></a> が読み取り可能な形式で宣言する。</li>
+<li>複合主キーや一意制約を満たすためのインデックス（<code>pg_amop_fam_strat_index</code> など）を定義する。</li>
+<li>高速なルックアップを実現するためのシステムキャッシュ（<code>AMOPSTRATEGY</code>、<code>AMOPOPID</code>）を宣言する。</li>
+<li>検索用演算子とソート用演算子を区別する目的（<code>amoppurpose</code>）の識別子を公開する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><code>CATALOG(pg_amop,2602,AccessMethodOperatorRelationId)</code>: <code>pg_amop</code> カタログのテーブル定義および OID を指定するマクロ。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_amop.h.html#L104" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_amop.h.html&quot;}, '*');"><code>AMOP_SEARCH</code></a> / <a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_amop.h.html#L105" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_amop.h.html&quot;}, '*');"><code>AMOP_ORDER</code></a>: 演算子の目的が検索（&#x27;s&#x27;）か順序付け（&#x27;o&#x27;）かを示すマクロ。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li>バックエンドのコード生成やビルド時に <a class="wiki-source-link" href="../../../../source/src/backend/catalog/Catalog.pm.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/Catalog.pm.html&quot;}, '*');"><code>Catalog.pm</code></a> が本ファイルを解析し、C 言語の構造体定義やデータベース初期化用のデータ（BKI）を生成します。</li>
+<li>クエリ最適化やインデックススキャン時に、<code>AMOPSTRATEGY</code> または <code>AMOPOPID</code> のシステムキャッシュを経由して演算子とファミリの関係を高速に参照します。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>catalog/genbki.h</code></li>
+<li><code>catalog/pg_amop_d.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><code>src/include/catalog/pg_amop_d.h</code>: 自動生成される定数や OID 定義ファイル。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_opfamily.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/catalog/pg_opfamily.h.html&quot;}, '*');"><code>src/include/catalog/pg_opfamily.h</code></a>: 演算子ファミリのカタログ定義。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_operator.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_operator.h.html&quot;}, '*');"><code>src/include/catalog/pg_operator.h</code></a>: 演算子自体のカタログ定義。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>本ファイルの構造体は非正規化（<code>amopmethod</code> の保持など）を含んでおり、ルックアップ速度の最適化が図られています。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__catalog__pg_amop_h__CATALOG.html" target="wiki-view"><code>CATALOG</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

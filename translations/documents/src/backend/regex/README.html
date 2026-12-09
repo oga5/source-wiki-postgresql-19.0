@@ -1,0 +1,338 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/regex/README</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/backend/regex/README</code></p><p><a href="../../../../../source/src/backend/regex/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-incomplete">Translation in progress: 1/3 chunks complete. Pending chunks show their original text below.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><h1>Henry Spencer の正規表現ライブラリに関する実装ノート</h1>
+<p class="markdown-preserve-lines">Henry が内部構造のドキュメントを持っていたとしても、彼はそれを公開しませんでした。
+したがって、このファイルはいくつかのドキュメントをリバースエンジニアリングしようとする試みです。</p>
+<h2>ソースファイルの一般的なレイアウト</h2>
+<p class="markdown-preserve-lines">個別にコンパイル可能なソースファイルが6つあり、そのうち5つはそれぞれ1つずつエクスポートされた関数を公開しています：
+	regcomp.c: pg_regcomp
+	regexec.c: pg_regexec
+	regerror.c: pg_regerror
+	regfree.c: pg_regfree
+	regprefix.c: pg_regprefix
+(pg_ プレフィックスは、このライブラリのバージョンを特定のシステムに存在するかもしれない同様のものと区別するために Postgres プロジェクトによって追加されました。ライブラリのスタンドアロン版では、これらを削除するか置き換える必要があります。)</p>
+<p class="markdown-preserve-lines">6番目のファイルである regexport.c は、コンパイル済み正規表現に関する情報の抽出を可能にする複数の関数を公開しています（regexport.h を参照）。</p>
+<p class="markdown-preserve-lines">regcomp に #include される追加のソースファイル regc_*.c があり、同様に regexec に #include される追加のソースファイル rege_*.c があります。
+これは内部シンボルがグローバルに公開されるのを避けるために行われました。ライブラリ API の一部となることを意図していない関数はすべて static です。</p>
+<p class="markdown-preserve-lines">(実際、上記は1点において嘘です。regcomp にはさらに2つのグローバルシンボル、pg_set_regex_collation と pg_reg_getcolor があります。これらは API の一部であることを意図していませんが、regcomp と regexec の両方が呼び出すため、グローバルでなければなりません。必要なロケール状態を正規表現構造体に保持するようにして、pg_set_regex_collation およびそれが設定する静的変数をなくす方が良いでしょう。アプリケーション固有の状態を構造体にどのように追加するかについての設計がないため、私たちはまだこれを行っていません。)</p>
+<p class="markdown-preserve-lines">src/backend/regex/ 内の各ファイルの配置：</p>
+<p class="markdown-preserve-lines">regcomp.c		トップレベルの正規表現コンパイルコード
+regc_color.c		カラーマップ管理
+regc_cvec.c		文字ベクター（cvec）管理
+regc_lex.c		lexer（字句解析器）
+regc_nfa.c		NFA 処理
+regc_locale.c		Tcl プロジェクト由来のアプリケーション固有ロケールコード
+regc_pg_locale.c	Postgres が追加したアプリケーション固有ロケールコード
+regexec.c		トップレベルの正規表現実行コード
+rege_dfa.c		DFA の作成と実行
+regerror.c		pg_regerror：正規表現エラーコードのテキストを生成
+regfree.c		pg_regfree：不要になった regex_t を解放する API
+regexport.c		regex_t から情報を抽出する関数
+regprefix.c		regex_t から共通プレフィックスを抽出するコード</p>
+<p class="markdown-preserve-lines">ロケール固有のコードは、主にケースフォールディング（大文字小文字の正規化）と、[[:alnum:]] のようなロケール固有の文字クラスの展開に関係しています。これが将来スタンドアロンライブラリになるためには、本当にリファクタリングが必要です。</p>
+<p class="markdown-preserve-lines">ライブラリのヘッダーファイルは src/include/regex/ にあります：</p>
+<p class="markdown-preserve-lines">regcustom.h		特定のアプリケーション向けにライブラリをカスタマイズする
+regerrs.h		エラーメッセージリスト
+regex.h			エクスポートされた API
+regexport.h		regexport.c 用のエクスポートされた API
+regguts.h		内部宣言</p>
+<h2>DFA、NFA、およびそれらに関するすべて</h2>
+<p class="markdown-preserve-lines">このライブラリは、ハイブリッド DFA/NFA 正規表現の実装です。（これらの用語のどちらも聞いたことがない場合は、コンピュータ科学の初年度の教科書を読むべきです。）
+一見しただけでは、それが実際に何を意味し、コード内で見られるものとどのように関係しているのかが明確ではないかもしれません。実際に何が起こるかは以下の通りです：</p>
+<ul>
+<li>正規表現の初期パースにより NFA 表現が生成され、状態数は正規表現の長さにほぼ比例します。</li>
+</ul>
+<ul>
+<li>次に NFA は「コンパクト NFA」表現に最適化されます。これは基本的に同じアイデアですが、実行時に必要とされないフィールドが除外されています。また簡素化されており、コンパクト形式では「プレーン（plain）」および「LACON」アーク（遷移）タイプのみが許可されます。cNFA 表現は regcomp から regexec へ渡されるものです。</li>
+</ul>
+<ul>
+<li>従来の NFA ベースの正規表現エンジンとは異なり、NFA 表現から直接実行することはありません。NFA からの実行にはバックトラッキングが必要であり、一部のケースで非常に遅くなるためです。その代わりに DFA を実行します。DFA は理想的には、バックトラッキングなしで線形時間（入力文字 M に対して $O(M)$）に入力文字列を処理できます。DFA の各状態は、NFA の状態のセット、つまり入力文字列内の現在のポイントに到達したときに NFA が入っていた可能性のあるすべての状態に対応します。したがって、NFA が $N$ 個の状態を持つ場合、対応する DFA では最大 $2^N$ 個の状態が必要になる可能性があり、簡単に不合理な量のメモリを要求する可能性があります。これに対処するため、DFA の状態を遅延して（必要なときにのみ）具体化し、サイズ制限付きのキャッシュに保持します。同じ DFA の状態を繰り返し構築する必要が生じる可能性があるため、このアプローチは真の $O(M)$ 時間ではなく、最悪の場合 $O(M*N)$ になります。それでもバックトラッキング NFA エンジンの最悪ケースよりははるかに優れています。</li>
+</ul>
+<p class="markdown-preserve-lines">もしこれで終わりであれば、これは DFA エンジンであり、NFA の使用は単なる実装詳細に過ぎないと片付けることができるでしょう。しかし、DFA エンジンは、キャプチャ用括弧や後方参照（back-reference）などのいくつかの重要な正規表現機能を処理できません。パーサーが正規表現にこれらの機能（コード内では総称して「厄介なケース（messy cases）」と呼ばれる）が使用されていると判断した場合、結局 NFA スタイルのバックトラッキング検索を使用する必要があります。</p>
+<p class="markdown-preserve-lines">NFA モードを使用する場合、パーサーによって構築される表現は、サブ式のツリー（「subre」）で構成されます。ツリーの葉ノードは、プレーンな正規表現（前述の方法で DFA として実行されるもの）か、後方参照（入力と以前の部分文字列とのマッチを試みるもの）のいずれかです。葉以外のノードは、キャプチャノード（子ノードに現在マッチしている部分文字列の位置を保存する）、連結（concatenation）、選択（alternation）、または繰り返し（iteration）ノードです。実行時に、エグゼキューターは再帰的にツリーを走査します。連結、選択、または繰り返しノードでは、入力文字列をマッチさせる可能性のあるすべての代替方法、つまり連結や繰り返しの場合は文字列を分割できる各位置、選択の場合は各子ノードを考慮します。子ノードに従ってマッチが失敗した場合、次の代替方法を試します。これはまさに従来の NFA 正規表現エンジンが行うバックトラッキング検索の種類です。ツリーの階層が深い場合、非常に遅くなる可能性があります。</p>
+<p class="markdown-preserve-lines">しかし、すべてが失われたわけではありません。私たちは依然として一般的な純粋な NFA エンジンよりも賢く振る舞うことができます。これを行うために、各 subre ノードには対応する DFA が関連付けられています。これは、数学的に純粋な正規表現が記述できる限りの範囲で、そのノードがマッチする可能性のあるものを表しており、基本的には「後方参照なし」を意味します。可能なサブマッチの代替案の検索を実行する前に、DFA を実行して、提案された部分文字列が実際にマッチする可能性があるかどうかを確認します。もしそうでなければ、多数の可能性を反復処理することなく、即座にマッチを拒否できます。</p>
+<p class="markdown-preserve-lines">例として、正規表現 &quot;(a[bc]+)\1&quot; を考えてみましょう。コンパイルされた表現は、トップレベルの連結 subre ノードを持ちます。その最初の子は &quot;a[bc]+&quot; のプレーンな DFA ノード（キャプチャノードとしてマークされている）です。連結の2番目の子は \1 の後方参照ノードです。連結ノードに関連付けられた DFA は &quot;a[bc]+a[bc]+&quot; となり、後方参照はその参照先表現の DFA のコピーに置き換えられています。実行時、連結ノードは、2つの子ノードがそれぞれ文字列の部分にマッチすることを可能にする入力文字列の分割の可能性を探す必要があります（この特定のケースは中央で分割されたときのみ成功しますが、コードはそれを知らず、一般的にそれが真であるわけでもありません）。しかし、最初に DFA を実行して、「a」で始まらず、1個の追加の「a」と任意の数の b および c を含まない入力を素早く拒否することができます。DFA がマッチしない場合、考えられるすべての文字列分割点に対して2つの子ノードに再帰する必要はありません。多くの場合、このプレフィルタリングにより、純粋な NFA エンジンよりも検索をはるかに高速に実行できます。スペンサーのライブラリを説明するために「ハイブリッド DFA/NFA エンジン」という表現を使用することを正当化するのは、まさにこの挙動です。</p>
+<p class="markdown-preserve-lines">個別のキャプチャ subre ノードは稀であるということに言及する価値があるかもしれません。通常、私たちは単に subre をキャプチャとしてマークするだけで、それでおしまいです。しかし、「((x))」のような正規表現を書くことは合法であり、同じ部分文字列が複数の括弧のセットによってキャプチャされなければなりません。subre には1つの &quot;capno&quot; フィールドしか収める余裕がないため、単一の subre ではそれを処理できません。このようなケースに対処するため、ベースの subre（最も内側の括弧をキャプチャする）を no-op（何もしない）キャプチャノードでラップするか、「(((x)))」などの場合は複数でラップします。これは、最終的に複数の同一の NFA が生成されるため少し非効率的ですが、このケースは意味がなくめったに発生しないため、より困難な対応をする価値はありません。</p>
+<h2>色とカラーマッピング</h2>
+<p class="markdown-preserve-lines">多くの一般的な正規表現パターンでは、実行エンジンによって同じように扱うことができる文字が多数あります。簡単な例は、識別子のためのパターン &quot;[[:alpha:]][[:alnum:]]*&quot; です。基本的に、エンジンは入力シンボルが文字、数字、またはその他のいずれであるかを気にするだけで十分です。文字や数字ごとに個別のアークを持つ NFA または DFA を構築することもできますが、それはスペースの無駄が多く、実行コストも安くありません。特に何千もの文字を持つ可能性のある Unicode を扱う場合はなおさらです。その代わりに、パーサーは考えられる各入力シンボルを「色（color）」または同値類にマップする「カラーマップ」を構築します。その後、NFA または DFA 表現は、特定の入力シンボルではなく、色でラベル付けされたアークを持つようになります。実行時に、エグゼキューターが各入力シンボルに対して最初に行うことは、カラーマップでその色をルックアップすることであり、その後はすべて色のみに基づいて動作します。</p>
+<p class="markdown-preserve-lines">カラーマップを構築するために、まず考えられるすべての入力シンボルに WHITE という色を割り当てます。これは「その他」を意味します（つまり、パースの終了時に依然として WHITE のままであるシンボルは、正規表現内のどこからも明示的に参照されなかったものです）。正規表現内に単純なリテール文字またはブラケット式（文字クラス）が見つかったとき、その文字、またはブラケット式によって表現されるすべての文字に、一意の新しい色を割り当てたいと考えます。これは、この文字またはブラケット式にマッチするための状態遷移に対応する NFA アークにラベル付けするために使用できます。基本的なアイデアは以下の通りです：
+第1に、文字に割り当てられた色を新しい値に変更します；
+第2に、部分的に構築された NFA 内の既存のすべてのアークを走査し、文字の古い色を参照しているそれぞれに対して、その新しい色を参照する並行アークを追加します（これにより、再割り当てによってすでに構築したもののセマンティクスが変更されるのを防ぎます）；
+そして第3に、現在の NFA 状態のペアに、文字の新しい色を持つ新しいアークを追加します。これは、この文字を見ることで状態遷移を行えることを示します。</p>
+<p class="markdown-preserve-lines">これは、必要以上に多くの色（同値類）を作成したくないという理由から、少し複雑になっています。特に、ブラケット式が以前に同じ色を持っていた2つの文字に言及している場合、区別する必要性が依然としてないため、ブラケットを処理した後もそれらは同じ色を共有するべきです。しかし、以前は同じ色を持っていたにもかかわらずブラケット式にリストされていない他の文字とは、それらを区別する必要があります。これをメカニズム化するために、コードには「親の色（parent colors）」と「サブカラー（subcolors）」という概念があり、ある色のサブカラーとは、現在のアトムをパースしている間にその色のどの文字にも与えている新しい色のことです。（「親（parent）」という言葉は、長期間続く関係を暗示するためここでは少し不適切ですが、サブカラーのリンクは実際には単一のアトムをパースする期間中しか持続しません。）言い換えれば、サブカラーのリンクは、各メンバ文字を現在の正規表現アトムに含めるべきかどうかに応じて、親の色を2つの色（同値類）に分割する処理の最中であることを意味します。</p></section><section class="document-translation-chunk pending" data-chunk-order="1"><h2>Chunk 2: translation pending</h2><p>This chunk has not been translated yet. Original text:</p><pre class="document-translation-text">As an example, suppose we have the regex &quot;a\d\wx&quot;.  Initially all possible
+character codes are labeled WHITE (color 0).  To parse the atom &quot;a&quot;, we
+create a new color (1), update &quot;a&quot;&#x27;s color map entry to 1, and create an
+arc labeled 1 between the first two states of the NFA.  Now we see \d,
+which is really a bracket expression containing the digits &quot;0&quot;-&quot;9&quot;.
+First we process &quot;0&quot;, which is currently WHITE, so we create a new color
+(2), update &quot;0&quot;&#x27;s color map entry to 2, and create an arc labeled 2
+between the second and third states of the NFA.  We also mark color WHITE
+as having the subcolor 2, which means that future relabelings of WHITE
+characters should also select 2 as the new color.  Thus, when we process
+&quot;1&quot;, we won&#x27;t create a new color but re-use 2.  We update &quot;1&quot;&#x27;s color map
+entry to 2, and then find that we don&#x27;t need a new arc because there is
+already one labeled 2 between the second and third states of the NFA.
+Similarly for the other 8 digits, so there will be only one arc labeled 2
+between NFA states 2 and 3 for all members of this bracket expression.
+At completion of processing of the bracket expression, we call okcolors()
+which breaks all the existing parent/subcolor links; there is no longer a
+marker saying that WHITE characters should be relabeled 2.  (Note:
+actually, we did the same creation and clearing of a subcolor link for the
+primitive atom &quot;a&quot;, but it didn&#x27;t do anything very interesting.)  Now we
+come to the &quot;\w&quot; bracket expression, which for simplicity assume expands
+to just &quot;[a-z0-9]&quot;.  We process &quot;a&quot;, but observe that it is already the
+sole member of its color 1.  This means there is no need to subdivide that
+equivalence class more finely, so we do not create any new color.  We just
+make an arc labeled 1 between the third and fourth NFA states.  Next we
+process &quot;b&quot;, which is WHITE and far from the only WHITE character, so we
+create a new color (3), link that as WHITE&#x27;s subcolor, relabel &quot;b&quot; as
+color 3, and make an arc labeled 3.  As we process &quot;c&quot; through &quot;z&quot;, each
+is relabeled from WHITE to 3, but no new arc is needed.  Now we come to
+&quot;0&quot;, which is not the only member of its color 2, so we suppose that a new
+color is needed and create color 4.  We link 4 as subcolor of 2, relabel
+&quot;0&quot; as color 4 in the map, and add an arc for color 4.  Next &quot;1&quot; through
+&quot;9&quot; are similarly relabeled as color 4, with no additional arcs needed.
+Having finished the bracket expression, we call okcolors(), which breaks
+the subcolor links.  okcolors() further observes that we have removed
+every member of color 2 (the previous color of the digit characters).
+Therefore, it runs through the partial NFA built so far and relabels arcs
+labeled 2 to color 4; in particular the arc from NFA state 2 to state 3 is
+relabeled color 4.  Then it frees up color 2, since we have no more use
+for that color.  We now have an NFA in which transitions for digits are
+consistently labeled with color 4.  Last, we come to the atom &quot;x&quot;.
+&quot;x&quot; is currently labeled with color 3, and it&#x27;s not the only member of
+that color, so we realize that we now need to distinguish &quot;x&quot; from other
+letters when we did not before.  We create a new color, which might have
+been 5 but instead we recycle the unused color 2.  &quot;x&quot; is relabeled 2 in
+the color map and 2 is linked as the subcolor of 3, and we add an arc for
+2 between states 4 and 5 of the NFA.  Now we call okcolors(), which breaks
+the subcolor link between colors 3 and 2 and notices that both colors are
+nonempty.  Therefore, it also runs through the existing NFA arcs and adds
+an additional arc labeled 2 wherever there is an arc labeled 3; this
+action ensures that characters of color 2 (i.e., &quot;x&quot;) will still be
+considered as allowing any transitions they did before.  We are now done
+parsing the regex, and we have these final color assignments:
+	color 1: &quot;a&quot;
+	color 2: &quot;x&quot;
+	color 3: other letters
+	color 4: digits
+and the NFA has these arcs:
+	states 1 -&gt; 2 on color 1 (hence, &quot;a&quot; only)
+	states 2 -&gt; 3 on color 4 (digits)
+	states 3 -&gt; 4 on colors 1, 3, 4, and 2 (covering all \w characters)
+	states 4 -&gt; 5 on color 2 (&quot;x&quot; only)
+which can be seen to be a correct representation of the regex.
+
+There is one more complexity, which is how to handle &quot;.&quot;, that is a
+match-anything atom.  We used to do that by generating a &quot;rainbow&quot;
+of arcs of all live colors between the two NFA states before and after
+the dot.  That&#x27;s expensive in itself when there are lots of colors,
+and it also typically adds lots of follow-on arc-splitting work for the
+color splitting logic.  Now we handle this case by generating a single arc
+labeled with the special color RAINBOW, meaning all colors.  Such arcs
+never need to be split, so they help keep NFAs small in this common case.
+(Note: this optimization doesn&#x27;t help in REG_NLSTOP mode, where &quot;.&quot; is
+not supposed to match newline.  In that case we still handle &quot;.&quot; by
+generating an almost-rainbow of all colors except newline&#x27;s color.)
+
+Given this summary, we can see we need the following operations for
+colors:
+
+* A fast way to look up the current color assignment for any character
+  code.  (This is needed during both parsing and execution, while the
+  remaining operations are needed only during parsing.)
+* A way to alter the color assignment for any given character code.
+* We must track the number of characters currently assigned to each
+  color, so that we can detect empty and singleton colors.
+* We must track all existing NFA arcs of a given color, so that we
+  can relabel them at need, or add parallel arcs of a new color when
+  an existing color has to be subdivided.
+
+The last two of these are handled with the &quot;struct colordesc&quot; array and
+the &quot;colorchain&quot; links in NFA arc structs.
+
+Ideally, we&#x27;d do the first two operations using a simple linear array
+storing the current color assignment for each character code.
+Unfortunately, that&#x27;s not terribly workable for large charsets such as
+Unicode.  Our solution is to divide the color map into two parts.  A simple
+linear array is used for character codes up to MAX_SIMPLE_CHR, which can be
+chosen large enough to include all popular characters (so that the
+significantly-slower code paths about to be described are seldom invoked).
+Characters above that need be considered at compile time only if they
+appear explicitly in the regex pattern.  We store each such mentioned
+character or character range as an entry in the &quot;colormaprange&quot; array in
+the colormap.  (Overlapping ranges are split into unique subranges, so that
+each range in the finished list needs only a single color that describes
+all its characters.)  When mapping a character above MAX_SIMPLE_CHR to a
+color at runtime, we search this list of ranges explicitly.
+
+That&#x27;s still not quite enough, though, because of locale-dependent
+character classes such as [[:alpha:]].  In Unicode locales these classes
+may have thousands of entries that are above MAX_SIMPLE_CHR, and we
+certainly don&#x27;t want to be searching large colormaprange arrays at runtime.
+Nor do we even want to spend the time to initialize cvec structures that
+exhaustively describe all of those characters.  Our solution is to compute
+exact per-character colors at regex compile time only up to MAX_SIMPLE_CHR.
+For characters above that, we apply the &lt;ctype.h&gt; or &lt;wctype.h&gt; lookup
+functions at runtime for each locale-dependent character class used in the
+regex pattern, constructing a bitmap that describes which classes the
+runtime character belongs to.  The per-character-range data structure
+mentioned above actually holds, for each range, a separate color entry
+for each possible combination of character class properties.  That is,
+the color map for characters above MAX_SIMPLE_CHR is really a 2-D array,
+whose rows correspond to high characters or character ranges that are
+explicitly mentioned in the regex pattern, and whose columns correspond
+to sets of the locale-dependent character classes that are used in the
+regex.
+
+As an example, given the pattern &#x27;\w\u1234[\U0001D100-\U0001D1FF]&#x27;
+(and supposing that MAX_SIMPLE_CHR is less than 0x1234), we will need
+a high color map with three rows.  One row is for the single character
+U+1234 (represented as a single-element range), one is for the range
+U+1D100..U+1D1FF, and the other row represents all remaining high
+characters.  The color map has two columns, one for characters that
+satisfy iswalnum() and one for those that don&#x27;t.
+
+We build this color map in parallel with scanning the regex.  Each time
+we detect a new explicit high character (or range) or a locale-dependent
+character class, we split existing entry(s) in the high color map so that
+characters we need to be able to distinguish will have distinct entries
+that can be given separate colors.  Often, though, single entries in the
+high color map will represent very large sets of characters.
+
+If there are both explicit high characters/ranges and locale-dependent
+character classes, we may have entries in the high color map array that
+have non-WHITE colors but don&#x27;t actually represent any real characters.
+(For example, in a row representing a singleton range, only one of the
+columns could possibly be a live entry; it&#x27;s the one matching the actual
+locale properties for that single character.)  We don&#x27;t currently make
+any effort to reclaim such colors.  In principle it could be done, but
+it&#x27;s not clear that it&#x27;s worth the trouble.
+
+
+Detailed semantics of an NFA
+----------------------------
+
+When trying to read dumped-out NFAs, it&#x27;s helpful to know these facts:
+
+State 0 (additionally marked with &quot;@&quot; in dumpnfa&#x27;s output) is always the
+goal state, and state 1 (additionally marked with &quot;&gt;&quot;) is the start state.
+(The code refers to these as the post state and pre state respectively.)
+
+The possible arc types are:
+
+    PLAIN arcs, which specify matching of any character of a given &quot;color&quot;
+    (see above).  These are dumped as &quot;[color_number]-&gt;to_state&quot;.
+    In addition there can be &quot;rainbow&quot; PLAIN arcs, which are dumped as
+    &quot;[*]-&gt;to_state&quot;.
+
+    EMPTY arcs, which specify a no-op transition to another state.  These
+    are dumped as &quot;-&gt;to_state&quot;.
+
+    AHEAD constraints, which represent a &quot;next character must be of this
+    color&quot; constraint.  AHEAD differs from a PLAIN arc in that the input
+    character is not consumed when crossing the arc.  These are dumped as
+    &quot;&gt;color_number&gt;-&gt;to_state&quot;, or possibly &quot;&gt;*&gt;-&gt;to_state&quot;.
+
+    BEHIND constraints, which represent a &quot;previous character must be of
+    this color&quot; constraint, which likewise consumes no input.  These are
+    dumped as &quot;&lt;color_number&lt;-&gt;to_state&quot;, or possibly &quot;&lt;*&lt;-&gt;to_state&quot;.
+
+    &#x27;^&#x27; arcs, which specify a beginning-of-input constraint.  These are
+    dumped as &quot;^0-&gt;to_state&quot; or &quot;^1-&gt;to_state&quot; for beginning-of-string and
+    beginning-of-line constraints respectively.
+
+    &#x27;$&#x27; arcs, which specify an end-of-input constraint.  These are dumped
+    as &quot;$0-&gt;to_state&quot; or &quot;$1-&gt;to_state&quot; for end-of-string and end-of-line
+    constraints respectively.
+
+    LACON constraints, which represent &quot;(?=re)&quot;, &quot;(?!re)&quot;, &quot;(?&lt;=re)&quot;, and
+    &quot;(?&lt;!re)&quot; constraints, i.e. the input starting/ending at this point must
+    match (or not match) a given sub-RE, but the matching input is not
+    consumed.  These are dumped as &quot;:subtree_number:-&gt;to_state&quot;.
+
+If you see anything else (especially any question marks) in the display of
+an arc, it&#x27;s dumpnfa() trying to tell you that there&#x27;s something fishy
+about the arc; see the source code.
+
+The regex executor can only handle PLAIN and LACON transitions.  The regex
+optimize() function is responsible for transforming the parser&#x27;s output
+to get rid of all the other arc types.  In particular, ^ and $ arcs that
+are not dropped as impossible will always end up adjacent to the pre or
+post state respectively, and then will be converted into PLAIN arcs that
+mention the special &quot;colors&quot; for BOS, BOL, EOS, or EOL.
+
+</pre></section><section class="document-translation-chunk pending" data-chunk-order="2"><h2>Chunk 3: translation pending</h2><p>This chunk has not been translated yet. Original text:</p><pre class="document-translation-text">To decide whether a thus-transformed NFA matches a given substring of the
+input string, the executor essentially follows these rules:
+1. Start the NFA &quot;looking at&quot; the character *before* the given substring,
+or if the substring is at the start of the input, prepend an imaginary BOS
+character instead.
+2. Run the NFA until it has consumed the character *after* the given
+substring, or an imaginary following EOS character if the substring is at
+the end of the input.
+3. If the NFA is (or can be) in the goal state at this point, it matches.
+
+This definition is necessary to support regexes that begin or end with
+constraints such as \m and \M, which imply requirements on the adjacent
+character if any.  The executor implements that by checking if the
+adjacent character (or BOS/BOL/EOS/EOL pseudo-character) is of the
+right color, and it does that in the same loop that checks characters
+within the match.
+
+So one can mentally execute an untransformed NFA by taking ^ and $ as
+ordinary constraints that match at start and end of input; but plain
+arcs out of the start state should be taken as matches for the character
+before the target substring, and similarly, plain arcs leading to the
+post state are matches for the character after the target substring.
+After the optimize() transformation, there are explicit arcs mentioning
+BOS/BOL/EOS/EOL adjacent to the pre-state and post-state.  So a finished
+NFA for a pattern without anchors or adjacent-character constraints will
+have pre-state outarcs for RAINBOW (all possible character colors) as well
+as BOS and BOL, and likewise post-state inarcs for RAINBOW, EOS, and EOL.
+Also note that LACON arcs will never connect to the pre-state
+or post-state.
+
+
+Look-around constraints (LACONs)
+--------------------------------
+
+The regex compiler doesn&#x27;t have much intelligence about LACONs; it just
+constructs a sub-NFA representing the pattern that the constraint says to
+match or not match, and puts a LACON arc referencing that sub-NFA into the
+main NFA.  At runtime, the executor applies the sub-NFA at each point in
+the string where the constraint is relevant, and then traverses or doesn&#x27;t
+traverse the arc.  (&quot;Traversal&quot; means including the arc&#x27;s to-state in the
+set of NFA states that are considered active at the next character.)
+
+The actual basic matching cycle of the executor is
+1.  Identify the color of the next input character, then advance over it.
+2.  Apply the DFA to follow all the matching &quot;plain&quot; arcs of the NFA.
+    (Notionally, the previous DFA state represents the set of states the
+    NFA could have been in before the character, and the new DFA state
+    represents the set of states the NFA could be in after the character.)
+3.  If there are any LACON arcs leading out of any of the new NFA states,
+    apply each LACON constraint starting from the new next input character
+    (while not actually consuming any input).  For each successful LACON,
+    add its to-state to the current set of NFA states.  If any such
+    to-state has outgoing LACON arcs, process those in the same way.
+    (Mathematically speaking, we compute the transitive closure of the
+    set of states reachable by successful LACONs.)
+
+Thus, LACONs are always checked immediately after consuming a character
+via a plain arc.  This is okay because the NFA&#x27;s &quot;pre&quot; state only has
+plain out-arcs, so we can always consume a character (possibly a BOS
+pseudo-character as described above) before we need to worry about LACONs.
+</pre></section></div><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>
