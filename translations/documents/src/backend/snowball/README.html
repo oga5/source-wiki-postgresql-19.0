@@ -1,0 +1,75 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/snowball/README</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/backend/snowball/README</code></p><p><a href="../../../../../source/src/backend/snowball/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-complete">Translation complete.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><p class="markdown-preserve-lines">src/backend/snowball/README</p>
+<h1>Snowballベースのステミング</h1>
+<p class="markdown-preserve-lines">このモジュールはSnowballプロジェクト (http://snowballstem.org 、以前は http://snowball.tartarus.org)
+によって開発された単語ステミングコードを使用しています。
+これは彼らによってBSDスタイルのライセンスの下でリリースされています。</p>
+<p class="markdown-preserve-lines">Snowballプロジェクトが正式なリリースを行うことは多くありません。
+gitリポジトリから取得するのが最善です。</p>
+<p class="markdown-preserve-lines">git clone https://github.com/snowballstem/snowball.git</p>
+<p class="markdown-preserve-lines">その後、派生ファイルのビルドは次のように簡単に行えます。</p>
+<p class="markdown-preserve-lines">cd snowball
+make</p>
+<p class="markdown-preserve-lines">少なくともLinuxでは、プラットフォーム固有の調整は不要です。</p>
+<p class="markdown-preserve-lines">src/backend/snowball/libstemmer/ および
+src/include/snowball/libstemmer/ の下にあるPostgresのファイルは、
+ファイルインクルードに関するわずかな調整を除いて、
+Snowballのファイルから直接取得されたものです。
+これらのファイルのほとんどは、元のソースではなく派生ファイルであることに注意してください。
+元のソースはSnowball言語で書かれており、Snowballプロジェクトの一部でもある
+Snowball-to-Cコンパイラを使用してビルドされます。
+ほとんどの環境ではSnowballコンパイラが利用できないため、
+PostgreSQLの配布物には派生ファイルを含めること選択しています。</p>
+<p class="markdown-preserve-lines">私たちは現在、2025-12-15のSnowball gitコミット
+2d2e312df56f2ede014a4ffb3e91e6dea43c24be
+と同期しています。</p>
+<p class="markdown-preserve-lines">新しいSnowballバージョンからPostgreSQLソースを更新するには:</p>
+<p class="markdown-preserve-lines">0. まだ行っていない場合は、&quot;make -C snowball&quot; を実行します。</p>
+<p class="markdown-preserve-lines">1. snowball/src_c/ 内の *.c ファイルを src/backend/snowball/libstemmer にコピーします。
+その際、&quot;../runtime/snowball_runtime.h&quot; を &quot;snowball_runtime.h&quot; に置き換えます。
+例えば、次のようにします。</p>
+<p class="markdown-preserve-lines">for f in .../snowball/src_c/*.c
+do
+    sed &#x27;s|\.\./runtime/snowball_runtime\.h|snowball_runtime.h|&#x27; $f &gt;libstemmer/<code>basename $f</code>
+done</p>
+<p class="markdown-preserve-lines">libstemmer/modules.txt に「lovins」などの非標準としてリストされている
+ステマーはコピーしないでください。</p>
+<p class="markdown-preserve-lines">2. snowball/runtime/ 内の *.c ファイルを src/backend/snowball/libstemmer にコピーし、
+&lt;stdio.h&gt; などのシステムヘッダーの直接インクルードを削除するように編集します
+--- これらは &quot;snowball_runtime.h&quot; のみをインクルードする必要があります。
+(この削除により、&lt;stdio.h&gt; が大規模ファイルコンパイルオプションの影響を受ける
+一部のプラットフォームでの移植性の問題を回避できます。)</p>
+<p class="markdown-preserve-lines">3. snowball/src_c/ および snowball/runtime/ 内の *.h ファイルを
+src/include/snowball/libstemmer にコピーします。この執筆時点では、
+ヘッダーファイルに変更は必要ありません。
+ここでも、非標準ステマーの *.h ファイルは除外してください。</p>
+<p class="markdown-preserve-lines">4. ステマーモジュールが追加または削除されていないか確認します。
+もし追加・削除されている場合は、
+Makefileの OBJS リスト、
+meson.build の dict_snowball_sources リスト、
+dict_snowball.c の #include のリストと stemmer_modules[] テーブル、
+textsearch.sgml 内のドキュメントにある有効な言語パラメータのリスト、
+および textsearch.sgml 内のドキュメントにあるサンプル \dFd 出力を編集します。
+また、snowball_create.pl 内の @languages 配列や
+initdb.c 内の tsearch_config_languages[] テーブルの変更も必要になる場合があります。
+通常、全く新しい言語のステマーが追加された場合は後者の2つを拡張する必要がありますが、
+既存の言語に対する代替ステマーはそれらに表現されません。</p>
+<p class="markdown-preserve-lines">5. stopwords/ 内のさまざまなストップワードファイルは、
+snowballstem.org ウェブサイトのページから個別にダウンロードする必要があります。
+これらのファイルは UTF-8 エンコーディングで保存する必要があることに注意してください。
+追加または削除された場合は、Makefile の stop_files リストを更新してください
+(ただし、mesonツール側での調整は不要です)。</p></section></div><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

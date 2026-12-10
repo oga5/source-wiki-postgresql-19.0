@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/replication/README</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/backend/replication/README</code></p><p><a href="../../../../../source/src/backend/replication/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-complete">Translation complete.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><p class="markdown-preserve-lines">src/backend/replication/README</p>
+<h2>Walreceiver - libpqwalreceiver API</h2>
+<p class="markdown-preserve-lines">プライマリサーバーへの接続、WALファイルの受信、およびメッセージの送信を担当するwalreceiverのトランスポート固有の部分は、メインサーバーのバイナリをlibpqとリンクすることを避けるために動的にロードされます。動的にロードされるモジュールはlibpqwalreceiverサブディレクトリにあります。</p>
+<p class="markdown-preserve-lines">動的にロードされるモジュールは一連の関数を実装しており、それらのそれぞれについての詳細はsrc/include/replication/walreceiver.hで提供されています。</p>
+<p class="markdown-preserve-lines">このAPIは現時点では内部的なものと見なされるべきですが、将来的にlibpqwalreceiverのサードパーティによる置き換えに向けて公開し、WALを受信するためのプラガブルな方法を可能にするかもしれません。</p>
+<h2>Walreceiver IPC</h2>
+<p class="markdown-preserve-lines">startupプロセスでのWAL再生が、restore_commandを使用して復元可能なアーカイブ済みWALの終端に達すると、（ストリーミングレプリケーションが設定されている場合）さらにWALを取得するためにwalreceiverプロセスを起動します。</p>
+<p class="markdown-preserve-lines">walreceiverはpostmasterのサブプロセスであるため、startupプロセスが直接forkすることはできません。代わりに、postmasterにシグナルを送信し、起動するようpostmasterに要求します。ただし、その前にstartupプロセスはWalRcvData-&gt;conninfoとWalRcvData-&gt;slotnameを設定し、WalRcvData-&gt;receiveStartで開始点を初期化します。</p>
+<p class="markdown-preserve-lines">walreceiverはプライマリサーバーからWALを受信し、ディスク（pg_wal内）への書き込みおよびフラッシュを行うと、WalRcvData-&gt;flushedUptoを更新し、WAL再生がどこまで進められるかを知らせるためにstartupプロセスにシグナルを送信します。</p>
+<p class="markdown-preserve-lines">walreceiverは、新しいWALの書き込みまたはフラッシュのいずれかを行ったとき、あるいは指定された間隔が経過したときに、レプリケーションの進行状況に関する情報をプライマリサーバーに送信します。これはレポート目的で使用されます。</p>
+<h2>Walsender IPC</h2>
+<p class="markdown-preserve-lines">シャットダウン時、postmasterはwalsenderプロセスを通常のバックエンドとは異なって扱います。postmasterは通常のバックエンドが終了するのを待ってからシャットダウンチェックポイントを書き込み、pgarchやその他の補助プロセスを終了させますが、これはwalsenderにとっては望ましくありません。なぜなら、プライマリがシャットダウンされる前に、スタンバイサーバーがシャットダウンチェックポイントを含むすべてのWALを受信することを望むためです。そのため、postmasterはwalsenderをpgarchプロセスのように扱い、すべての通常のバックエンドが終了し、checkpointerがシャットダウンチェックポイントを発行した後のPM_WAIT_XLOG_ARCHIVALフェーズで終了するよう指示します。</p>
+<p class="markdown-preserve-lines">postmasterが接続を受け付けると、ハンドシェイクと認証を処理するために直ちに新しいプロセスをforkし、そのプロセスはバックエンドになるよう初期化されます。その時点では、postmasterはそのプロセスが通常のバックエンドになるのかwalsenderプロセスになるのかを知りません（それは接続ハンドシェイクで示されます）。そのため、postmasterがwalsenderプロセスを識別できるようにするために、いくつかの追加のシグナリングが必要です。</p>
+<p class="markdown-preserve-lines">walsenderプロセスが起動すると、PMSignal配列内で自身をwalsenderプロセスとしてマークします。そうすることで、postmasterはそれを通常のバックエンドと区別できます。</p>
+<p class="markdown-preserve-lines">postmasterがwalsenderを通常のバックエンドとみなしても大きな害はないことに注意してください。シャットダウンフェーズのより早い段階でwalsenderを終了させるだけです。walsenderは、初期化が完了してPMSignal配列に自身をマークするまで、またプロセス終了時にPMSignalスロットのマークを解除した後は、通常のバックエンドのように見えます。</p>
+<p class="markdown-preserve-lines">各walsenderはWalSndCtl配列からエントリを割り当て、レプリケーションの進行状況に関する情報を追跡します。ユーザーは統計ビューを介してそれらを監視できます。</p>
+<h2>Walsender - walreceiver protocol</h2>
+<p class="markdown-preserve-lines">マニュアルを参照してください。</p></section></div><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>
