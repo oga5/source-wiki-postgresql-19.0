@@ -1,0 +1,63 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/optimizer/planner.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/optimizer/planner.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/optimizer/planner.h.html&quot;}, '*');">src/include/optimizer/planner.h</a></h1>
+<h2>概要</h2>
+<p>クエリ最適化の主要な実装ファイルである <a class="wiki-source-link" href="../../../../source/src/backend/optimizer/plan/planner.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/optimizer/plan/planner.c.html&quot;}, '*');"><code>src/backend/optimizer/plan/planner.c</code></a> に対応する内部ヘッダーファイルです。オプティマイザー内部のモジュール間で共有される関数プロトタイプ、フック関数型、およびデータ構造の前方宣言を提供します。</p>
+<h2>モジュール内での役割</h2>
+<ul>
+<li><code>optimizer/optimizer.h</code> が非オプティマイザーコード向けの外向きインターフェースを定義するのに対し、本ファイルはオプティマイザー内部のサブモジュール間で使われる関数や拡張フックを定義します。</li>
+<li>パス探索、サブクエリ処理、ロウマーク決定など、プラン作成の各フェーズを連携させるためのシグネチャを集約しています。</li>
+</ul>
+<h2>責務</h2>
+<ul>
+<li>オプティマイザー内部向けAPI（<a class="wiki-source-link" href="../../../../source/src/backend/optimizer/plan/planner.c.html#L356" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planner_c__standard_planner.html&quot;}, '*');"><code>standard_planner</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/optimizer/plan/planner.c.html#L780" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planner_c__subquery_planner.html&quot;}, '*');"><code>subquery_planner</code></a> 等）の宣言。</li>
+<li>サードパーティ製プラグインや拡張機能向けのフック関数型（<code>planner_hook_type</code> 等）およびグローバル変数の提供。</li>
+<li>プラン生成・評価の補助関数（<a class="wiki-source-link" href="../../../../source/src/backend/optimizer/plan/planner.c.html#L2818" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planner_c__select_rowmark_type.html&quot;}, '*');"><code>select_rowmark_type</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/optimizer/plan/planner.c.html#L3069" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planner_c__limit_needed.html&quot;}, '*');"><code>limit_needed</code></a> 等）の公開。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><code>ExplainState</code>: クエリ説明用の状態構造体の前方宣言。</li>
+<li><code>PlannedStmt</code>: 最適化処理の結果として生成される実行計画のルート構造体。</li>
+<li><code>RelOptInfo</code>: リレーション（表や結合）の最適化に関するメタデータやパス情報を保持する構造体。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/optimizer/plan/planner.c.html#L74" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/optimizer/plan/planner.c.html&quot;}, '*');"><code>planner_hook</code></a>: プラグインがオプティマイザの処理全体をフックするためのグローバル変数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/optimizer/plan/planner.c.html#L356" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planner_c__standard_planner.html&quot;}, '*');"><code>standard_planner</code></a>: 標準的なクエリ最適化処理を実行するメインエントリポイント関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/optimizer/plan/planner.c.html#L780" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planner_c__subquery_planner.html&quot;}, '*');"><code>subquery_planner</code></a>: サブクエリや再帰クエリのプラン生成を再帰的に処理する関数。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li>外部から呼び出されたオプティマイザー処理は、まず <a class="wiki-source-link" href="../../../../source/src/backend/optimizer/plan/planner.c.html#L74" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/optimizer/plan/planner.c.html&quot;}, '*');"><code>planner_hook</code></a> を経由してプラグインに制御を渡す可能性があります。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/optimizer/plan/planner.c.html#L356" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planner_c__standard_planner.html&quot;}, '*');"><code>standard_planner</code></a> が呼び出されると、内部で <a class="wiki-source-link" href="../../../../source/src/backend/optimizer/plan/planner.c.html#L780" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planner_c__subquery_planner.html&quot;}, '*');"><code>subquery_planner</code></a> を使ってクエリツリーをスキャン・書き換えし、最終的な <code>PlannedStmt</code> を構築して上位（実行エンジン）へ返却します。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>nodes/pathnodes.h</code></li>
+<li><code>nodes/plannodes.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/optimizer/plan/planner.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/optimizer/plan/planner.c.html&quot;}, '*');"><code>src/backend/optimizer/plan/planner.c</code></a>: 本ヘッダーに対応するC言語の実装ファイル。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/optimizer/optimizer.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/optimizer/optimizer.h.html&quot;}, '*');"><code>src/include/optimizer/optimizer.h</code></a>: 非オプティマイザーコード向けの外部インターフェース定義。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>本ファイルに含まれる定義の多くはオプティマイザー内部の結合用であり、パーサーやエグゼキューターからは直接参照されません。外部からの呼び出しを確認する場合は <code>optimizer/optimizer.h</code> を参照してください。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__optimizer__planner_h__ExplainState.html" target="wiki-view"><code>ExplainState</code></a></li>
+<li><a href="../../../symbols/src__include__optimizer__planner_h__PlannedStmt.html" target="wiki-view"><code>PlannedStmt</code></a></li>
+<li><a href="../../../symbols/src__include__optimizer__planner_h__RelOptInfo.html" target="wiki-view"><code>RelOptInfo</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

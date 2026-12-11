@@ -1,0 +1,61 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/parser/parse_oper.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/parser/parse_oper.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/parser/parse_oper.h.html&quot;}, '*');">src/include/parser/parse_oper.h</a></h1>
+<h2>概要</h2>
+<p><a class="wiki-source-link" href="../../../../source/src/include/parser/parse_oper.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/parser/parse_oper.h.html&quot;}, '*');"><code>src/include/parser/parse_oper.h</code></a> は、PostgreSQLパーサーサブシステムにおける演算子（operator）のルックアップ、型解決、および式ツリー構築に関する公開関数と型定義を提供するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/parser/</code> モジュールの一部として、演算子に関するパース処理のインターフェースを定義しています。実装本体であるペアファイル <a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/parser/parse_oper.c.html&quot;}, '*');"><code>src/backend/parser/parse_oper.c</code></a> と密接に結合しており、型変換（<a class="wiki-source-link" href="../../../../source/src/include/parser/parse_coerce.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/parser/parse_coerce.h.html&quot;}, '*');"><code>parse_coerce.h</code></a>）や関数解決（<a class="wiki-source-link" href="../../../../source/src/include/parser/parse_func.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/parser/parse_func.h.html&quot;}, '*');"><code>parse_func.h</code></a>）などの周辺パーサーコンポーネントと協調して演算子呼び出しを解決します。</p>
+<h2>責務</h2>
+<ul>
+<li>演算子名と入力データ型に基づく正確な演算子（<code>Oid</code>）の検索インターフェースの提供。</li>
+<li>入力型の型強制（coercion）を伴う演算子探索関数の宣言。</li>
+<li>ソート・グループ化用の比較演算子（ <code>&lt;</code>, <code>=</code>, <code>&gt;</code> ）やハッシュ可能性を特定するユーティリティの提供。</li>
+<li>演算子呼び出しや配列演算（ScalarArrayOp）に対応する式ノード（<a class="wiki-source-link" href="../../../../source/src/include/nodes/primnodes.h.html#L189" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__Expr.html&quot;}, '*');"><code>Expr</code></a>）構築関数の公開。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li>演算子を表すシステムタプル型 <a class="wiki-source-link" href="../../../../source/src/include/parser/parse_oper.h.html#L22" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__parser__parse_oper_h__Operator.html&quot;}, '*');"><code>Operator</code></a>（<code>HeapTuple</code> の別名）</li>
+<li>厳密な型一致による演算子名検索を行う <a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html#L101" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_oper_c__LookupOperName.html&quot;}, '*');"><code>LookupOperName</code></a></li>
+<li>型強制やバイナリ互換性を考慮して演算子を探索する <a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html#L375" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_oper_c__oper.html&quot;}, '*');"><code>oper</code></a> および <a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html#L458" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_oper_c__compatible_oper.html&quot;}, '*');"><code>compatible_oper</code></a></li>
+<li>演算子タプルからOIDや背後の関数OIDを抽出する <a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html#L240" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_oper_c__oprid.html&quot;}, '*');"><code>oprid</code></a> / <a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html#L247" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_oper_c__oprfuncid.html&quot;}, '*');"><code>oprfuncid</code></a></li>
+<li>演算子呼び出しの式ツリーを構築する <a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html#L710" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_oper_c__make_op.html&quot;}, '*');"><code>make_op</code></a> および <a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html#L842" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_oper_c__make_scalar_array_op.html&quot;}, '*');"><code>make_scalar_array_op</code></a></li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li>パーサーが式中の演算子（例: <code>a + b</code>）に遭遇すると、<a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html#L710" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_oper_c__make_op.html&quot;}, '*');"><code>make_op</code></a> や関連するルックアップ関数（<a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html#L101" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_oper_c__LookupOperName.html&quot;}, '*');"><code>LookupOperName</code></a>, <a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html#L375" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_oper_c__oper.html&quot;}, '*');"><code>oper</code></a>）が呼び出されます。</li>
+<li>入力引数の型情報（<code>Oid</code>）をもとにカタログから適切な演算子を特定・解決し、必要に応じて型変換ノードを挿入した上で、最終的な実行用式ツリー（<a class="wiki-source-link" href="../../../../source/src/include/nodes/primnodes.h.html#L189" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__Expr.html&quot;}, '*');"><code>Expr</code></a>）を生成して上位の構文解析処理へ返します。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>access/htup.h</code>: <code>HeapTuple</code> およびタプル操作の定義</li>
+<li><code>nodes/parsenodes.h</code>: パーサー用ノード構造体の定義</li>
+<li><code>parser/parse_node.h</code>: <code>ParseState</code> などの解析状態管理の定義</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/parser/parse_oper.c.html&quot;}, '*');"><code>src/backend/parser/parse_oper.c</code></a>: このヘッダーに対応する実装本体（キャッシュ機構や探索ロジックを含む）</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/parser/parse_coerce.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/parser/parse_coerce.h.html&quot;}, '*');"><code>src/include/parser/parse_coerce.h</code></a>: 演算子解決に必要な型強制処理</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/parser/parse_func.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/parser/parse_func.h.html&quot;}, '*');"><code>src/include/parser/parse_func.h</code></a>: 関数解決（演算子解決と類似したメカニズム）</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>ヘッダー内の <a class="wiki-source-link" href="../../../../source/src/include/parser/parse_oper.h.html#L22" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__parser__parse_oper_h__Operator.html&quot;}, '*');"><code>Operator</code></a> 型は実際には <code>HeapTuple</code> であり、中身にアクセスする際は <a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html#L240" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_oper_c__oprid.html&quot;}, '*');"><code>oprid</code></a> や <a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html#L247" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_oper_c__oprfuncid.html&quot;}, '*');"><code>oprfuncid</code></a> などのアクセサ関数を使用します。</li>
+<li>検索時に型強制（coercion）が必要かどうかに応じて、<a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html#L101" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_oper_c__LookupOperName.html&quot;}, '*');"><code>LookupOperName</code></a>（厳密一致）と <a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html#L375" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_oper_c__oper.html&quot;}, '*');"><code>oper</code></a> / <a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_oper.c.html#L458" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_oper_c__compatible_oper.html&quot;}, '*');"><code>compatible_oper</code></a>（柔軟・互換性考慮）の使い分けに注意してください。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__parser__parse_oper_h__Operator.html" target="wiki-view"><code>Operator</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

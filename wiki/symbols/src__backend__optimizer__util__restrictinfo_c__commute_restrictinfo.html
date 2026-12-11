@@ -1,39 +1,18 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>symbols/src__backend__optimizer__util__restrictinfo_c__commute_restrictinfo.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/optimizer/util/restrictinfo.c.html#L349" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__restrictinfo_c__commute_restrictinfo.html&quot;}, '*');">commute_restrictinfo</a></h1>
-<h2>定義</h2>
+<h2>ソースコード情報</h2>
 <ul>
 <li>種別: <code>function</code></li>
 <li>定義箇所: <code>src/backend/optimizer/util/restrictinfo.c:349</code></li>
-<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__optimizer__util.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__optimizer__util.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/util/appendinfo.c.html&quot;}, '*');"><code>module:src/backend/optimizer/util</code></a></li>
-</ul>
-<h2>目的</h2>
-<p>静的シンボル索引から生成された初期シンボルページです。</p>
-<h2>シグネチャまたは形状</h2>
-<ul>
 <li>シグネチャ: <code>RestrictInfo * commute_restrictinfo(RestrictInfo *rinfo, Oid comm_op)</code></li>
-</ul>
-<h2>入力と出力</h2>
-<ul>
-<li>引数: <code>RestrictInfo *rinfo</code>, <code>Oid comm_op</code></li>
-<li>戻り値: <code>RestrictInfo *</code></li>
-</ul>
-<h2>前提条件と不変条件</h2>
-<p>まだ解析していません。</p>
-<h2>アルゴリズムまたは振る舞い</h2>
-<ul>
-<li>複雑度: <code>high</code> (score 15)</li>
-</ul>
-<p>まだ解析していません。</p>
-<h2>呼び出し元と呼び出し先</h2>
-<ul>
 <li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/optimizer/path/indxpath.c.html#L2901" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__indxpath_c__match_opclause_to_indexcol.html&quot;}, '*');"><code>match_opclause_to_indexcol</code></a></li>
 <li>呼び出し先: なし</li>
 <li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/optimizer/path/indxpath.c.html#L2901" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__indxpath_c__match_opclause_to_indexcol.html&quot;}, '*');"><code>match_opclause_to_indexcol</code></a> at <code>src/backend/optimizer/path/indxpath.c:2986:17</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__util__restrictinfo_c__commute_restrictinfo.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__restrictinfo_c__commute_restrictinfo.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/util/restrictinfo.c.html#L349&quot;}, '*');"><code>symbol:src/backend/optimizer/util/restrictinfo.c#commute_restrictinfo</code></a>)</li>
 <li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/nodes/nodes.h.html#L178" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/nodes.h.html&quot;}, '*');"><code>castNode</code></a> at <code>src/backend/optimizer/util/restrictinfo.c:354:22</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/optimizer/util/restrictinfo.c:356:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L151" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pg_list_h__list_length.html&quot;}, '*');"><code>list_length</code></a> at <code>src/backend/optimizer/util/restrictinfo.c:356:9</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/nodes/nodes.h.html#L159" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/nodes.h.html&quot;}, '*');"><code>makeNode</code></a> at <code>src/backend/optimizer/util/restrictinfo.c:359:14</code> (unresolved), <code>memcpy</code> at <code>src/backend/optimizer/util/restrictinfo.c:360:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L246" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/pg_list.h.html&quot;}, '*');"><code>list_make2</code></a> at <code>src/backend/optimizer/util/restrictinfo.c:365:20</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L183" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/pg_list.h.html&quot;}, '*');"><code>lsecond</code></a> at <code>src/backend/optimizer/util/restrictinfo.c:365:31</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L178" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/pg_list.h.html&quot;}, '*');"><code>linitial</code></a> at <code>src/backend/optimizer/util/restrictinfo.c:366:10</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/nodes/nodes.h.html#L159" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/nodes.h.html&quot;}, '*');"><code>makeNode</code></a> at <code>src/backend/optimizer/util/restrictinfo.c:369:11</code> (unresolved), <code>memcpy</code> at <code>src/backend/optimizer/util/restrictinfo.c:370:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/c.h.html#L949" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/c.h.html&quot;}, '*');"><code>Assert</code></a> at <code>src/backend/optimizer/util/restrictinfo.c:381:2</code> (unresolved)</li>
+<li>関連型: <a class="wiki-source-link" href="../../source/src/include/nodes/primnodes.h.html#L189" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__Expr.html&quot;}, '*');"><code>Expr</code></a>, <code>Oid</code>, <a class="wiki-source-link" href="../../source/src/include/nodes/primnodes.h.html#L834" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__OpExpr.html&quot;}, '*');"><code>OpExpr</code></a>, <a class="wiki-source-link" href="../../source/src/include/nodes/pathnodes.h.html#L2915" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__RestrictInfo.html&quot;}, '*');"><code>RestrictInfo</code></a></li>
+<li>複雑度: <code>high</code> (score 15)</li>
 </ul>
-<h2>関連データ構造</h2>
-<p><a class="wiki-source-link" href="../../source/src/include/nodes/primnodes.h.html#L189" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__Expr.html&quot;}, '*');"><code>Expr</code></a>, <code>Oid</code>, <a class="wiki-source-link" href="../../source/src/include/nodes/primnodes.h.html#L834" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__OpExpr.html&quot;}, '*');"><code>OpExpr</code></a>, <a class="wiki-source-link" href="../../source/src/include/nodes/pathnodes.h.html#L2915" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__RestrictInfo.html&quot;}, '*');"><code>RestrictInfo</code></a></p>
-<h2>ソース抜粋</h2>
+<h3>ソース抜粋</h3>
 <pre><code>RestrictInfo *
 commute_restrictinfo(RestrictInfo *rinfo, Oid comm_op)
 {
@@ -85,11 +64,45 @@ commute_restrictinfo(RestrictInfo *rinfo, Oid comm_op)
 
 	return result;
 }</code></pre>
-<h2>失敗モードと境界条件</h2>
-<p>まだ解析していません。</p>
-<h2>保守担当者向けメモ</h2>
+<h2>目的</h2>
+<p>2項演算子を持つ <a class="wiki-source-link" href="../../source/src/include/nodes/pathnodes.h.html#L2915" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__RestrictInfo.html&quot;}, '*');"><code>RestrictInfo</code></a> 構造体を受け取り、指定された可換演算子（<code>comm_op</code>）を適用した新しい <a class="wiki-source-link" href="../../source/src/include/nodes/pathnodes.h.html#L2915" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__RestrictInfo.html&quot;}, '*');"><code>RestrictInfo</code></a> ノードを生成して返却します。</p>
+<h2>シグネチャまたは形状</h2>
 <ul>
-<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+<li><code>RestrictInfo * commute_restrictinfo(RestrictInfo *rinfo, Oid comm_op)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>入力:</li>
+<li><code>RestrictInfo *rinfo</code>: 変換元の <a class="wiki-source-link" href="../../source/src/include/nodes/pathnodes.h.html#L2915" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__RestrictInfo.html&quot;}, '*');"><code>RestrictInfo</code></a> ポインタ</li>
+<li><code>Oid comm_op</code>: 新しく適用する可換演算子の Oid</li>
+<li>出力:</li>
+<li><code>RestrictInfo *</code>: 可換演算子を反映して新しく割り当てられた <a class="wiki-source-link" href="../../source/src/include/nodes/pathnodes.h.html#L2915" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__RestrictInfo.html&quot;}, '*');"><code>RestrictInfo</code></a> ポインタ</li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<ul>
+<li><code>rinfo-&gt;clause</code> が指す式の引数の数が正確に 2 つである必要があります。</li>
+<li>変換対象の <a class="wiki-source-link" href="../../source/src/include/nodes/pathnodes.h.html#L2915" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__RestrictInfo.html&quot;}, '*');"><code>RestrictInfo</code></a> は OR 節を含まない（<code>result-&gt;orclause == NULL</code>）必要があります。</li>
+</ul>
+<h2>アルゴリズムまたは振る舞い</h2>
+<p>1. <strong>入力条項の抽出と検証</strong>: <code>rinfo-&gt;clause</code> を <a class="wiki-source-link" href="../../source/src/include/nodes/primnodes.h.html#L834" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__OpExpr.html&quot;}, '*');"><code>OpExpr</code></a> にキャストし、引数の個数が 2 つであることをアサートで検証します。 2. <strong>内部式の複製と反転</strong>: 新しい <a class="wiki-source-link" href="../../source/src/include/nodes/primnodes.h.html#L834" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__OpExpr.html&quot;}, '*');"><code>OpExpr</code></a> ノードを割り当てて元の内容をコピーし、演算子 ID (<code>opno</code>) を <code>comm_op</code> に置き換え、関数 ID (<code>opfuncid</code>) を <a class="wiki-source-link" href="../../source/src/include/postgres_ext.h.html#L35" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres_ext.h.html&quot;}, '*');"><code>InvalidOid</code></a> にクリアします。さらに、左右の引数を入れ替えます。 3. <strong><a class="wiki-source-link" href="../../source/src/include/nodes/pathnodes.h.html#L2915" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__RestrictInfo.html&quot;}, '*');">RestrictInfo</a> の複製とメタデータの調整</strong>: 新しい <a class="wiki-source-link" href="../../source/src/include/nodes/pathnodes.h.html#L2915" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__RestrictInfo.html&quot;}, '*');"><code>RestrictInfo</code></a> ノードを割り当てて元の内容をコピーした後、以下のフィールドを調整します:</p>
+<ul>
+<li><code>clause</code> を新しく生成した <a class="wiki-source-link" href="../../source/src/include/nodes/primnodes.h.html#L834" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__OpExpr.html&quot;}, '*');"><code>OpExpr</code></a> に設定します。</li>
+<li>左右のリレーション識別子 (<code>left_relids</code>, <code>right_relids</code>)、同値クラス (<code>left_ec</code>, <code>right_ec</code>)、同値メンバ (<code>left_em</code>, <code>right_em</code>)、およびバケットサイズや MCV 頻度の設定を左右反転させます。</li>
+<li>キャッシュされた選択度やコスト見積もり、<code>parent_ec</code>、<code>rinfo_serial</code> はそのまま保持します。</li>
+<li><code>scansel_cache</code> は <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L68" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/pg_list.h.html&quot;}, '*');"><code>NIL</code></a> にクリアし、ハッシュ結合演算子が一致する場合は <code>comm_op</code> に更新し、それ以外は <a class="wiki-source-link" href="../../source/src/include/postgres_ext.h.html#L35" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres_ext.h.html&quot;}, '*');"><code>InvalidOid</code></a> に設定します。</li>
+<li>左右のハッシュ等価演算子 (<code>left_hasheqoperator</code>, <code>right_hasheqoperator</code>) を <a class="wiki-source-link" href="../../source/src/include/postgres_ext.h.html#L35" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres_ext.h.html&quot;}, '*');"><code>InvalidOid</code></a> に設定します。</li>
+<p>4. <strong>結果の返却</strong>: 構築された新しい <a class="wiki-source-link" href="../../source/src/include/nodes/pathnodes.h.html#L2915" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__RestrictInfo.html&quot;}, '*');"><code>RestrictInfo</code></a> ポインタを返します。</p>
+</ul>
+<h2>関連データ構造</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../source/src/include/nodes/pathnodes.h.html#L2915" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__RestrictInfo.html&quot;}, '*');"><code>RestrictInfo</code></a></li>
+<li><a class="wiki-source-link" href="../../source/src/include/nodes/primnodes.h.html#L834" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__OpExpr.html&quot;}, '*');"><code>OpExpr</code></a></li>
+<li><a class="wiki-source-link" href="../../source/src/include/nodes/primnodes.h.html#L189" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__Expr.html&quot;}, '*');"><code>Expr</code></a></li>
+</ul>
+<h2>失敗モードと境界条件</h2>
+<ul>
+<li><code>rinfo-&gt;clause</code> が <a class="wiki-source-link" href="../../source/src/include/nodes/primnodes.h.html#L834" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__OpExpr.html&quot;}, '*');"><code>OpExpr</code></a> 以外のノード種別である場合、あるいは引数長が 2 以外の場合はアサートにより失敗します。</li>
+<li>OR 節を含む <a class="wiki-source-link" href="../../source/src/include/nodes/pathnodes.h.html#L2915" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__RestrictInfo.html&quot;}, '*');"><code>RestrictInfo</code></a> が渡された場合、<code>Assert(result-&gt;orclause == NULL)</code> により失敗します。</li>
 </ul><script>
 (function() {
   function notifyParent() {

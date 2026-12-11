@@ -1,0 +1,46 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/statistics/README</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/backend/statistics/README</code></p><p><a href="../../../../../source/src/backend/statistics/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-complete">Translation complete.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><h1>拡張統計情報</h1>
+<p class="markdown-preserve-lines">さまざまな数量（例: 条件の選択率）を推算する場合、デフォルトのアプローチは独立性の仮定に基づいています。実務上、それは多くの場合成り立たず、推算エラーを引き起こします。</p>
+<p class="markdown-preserve-lines">拡張統計情報は列間のさまざまなタイプの依存関係を追跡し、推算を改善してより良いプランを作成することを期待します。</p>
+<h2>統計情報のタイプ</h2>
+<p class="markdown-preserve-lines">現在、いくつかの種類の拡張統計情報があります：</p>
+<p class="markdown-preserve-lines">    (a) ndistinct 係数</p>
+<p class="markdown-preserve-lines">    (b) ソフト関数従属 (README.dependencies)</p>
+<p class="markdown-preserve-lines">    (c) MCV リスト (README.mcv)</p>
+<h2>互換性のある句のタイプ</h2>
+<p class="markdown-preserve-lines">各タイプの統計情報は、句の一部のサブセットを推算するために使用される場合があります。</p>
+<p class="markdown-preserve-lines">    (a) 関数従属 - 等価句 (AND)、および場合によって IS NULL</p>
+<p class="markdown-preserve-lines">    (b) MCV リスト - 等価および非等価句 (AND, OR, NOT)、IS [NOT] NULL</p>
+<p class="markdown-preserve-lines">現在、Var op Const または Const op Var の形式の OpExpr のみがサポートされていますが、後でコードを拡張して、Var op Var などの句の選択率も推算できるようにすることは可能です。</p>
+<h2>複雑な句</h2>
+<p class="markdown-preserve-lines">また、より複雑な句（基本的には、参照されるすべての属性が単一の統計情報オブジェクトでカバーされている限り、(Var op Const) を葉とする AND/OR 句）の推算もサポートしています。</p>
+<p class="markdown-preserve-lines">たとえば、この条件</p>
+<p class="markdown-preserve-lines">    (a=1) AND ((b=2) OR ((c=3) AND (d=4)))</p>
+<p class="markdown-preserve-lines">は、(a,b,c,d) の統計情報を使用して推算することができます。(b,c,d) の統計情報しかない場合は、後半部分を推算し、(a=1) は単純な統計情報を使用して推算することができます。</p>
+<p class="markdown-preserve-lines">(a,b,c) の統計情報しかない場合は、現時点ではまったく適用できませんが、clauselist_selectivity() は再帰的に動作し、後半部分（OR 句）を処理する際に統計情報を適用できるようになることは指摘しておく価値があります。</p>
+<p class="markdown-preserve-lines">注意: 複数統計情報の推算パッチにより、一部の句を「条件」として式ツリーのより深い部分に渡すことも可能になります。</p>
+<h2>選択率の推算</h2>
+<p class="markdown-preserve-lines">プランナー全体を通じて、clauselist_selectivity() が依然としてほとんどの選択率推算要求を担当しています。clauselist_selectivity() は、指定された RelOptInfo に対して任意の拡張統計情報を使用しようとするように指示されることがあり、それは次の場合に行われます：</p>
+<p class="markdown-preserve-lines">    (a) 実際に有効な RelOptInfo が指定されている場合。結合関係は NULL として渡されるため、無効です。</p>
+<p class="markdown-preserve-lines">    (b) 指定された関係に、実際に構築されている拡張統計情報が定義されている場合。</p>
+<p class="markdown-preserve-lines">上記の条件が満たされた場合、clauselist_selectivity() はまず、句リストを拡張統計情報の選択率推算関数に渡そうとします。この関数は、推算を実行できる句を見つけられない場合があります。そのような場合、これらの句は単に無視されます。これらの関数で実際の推算作業が行われる場合、他の推算を実行する関数がどの句をスキップすべきかを把握できるように、推算を実行した句に印を付けることが期待されます。</p>
+<h2>ANALYZE におけるサンプルのサイズ</h2>
+<p class="markdown-preserve-lines">ANALYZE を実行する場合、サンプリングする行数は次のように決定されます：</p>
+<p class="markdown-preserve-lines">    (300 * statistics_target)</p>
+<p class="markdown-preserve-lines">それは個々の列の統計情報に対してはそこほどうまく機能しますが、拡張統計情報に対してはおそらく十分ではありません。推算エラーを分析した論文では、すべてテーブルに比例したサンプルを使用しています（通常、正確な統計情報を構築するにはテーブルの 1〜3% で十分であることがわかっています）。</p>
+<p class="markdown-preserve-lines">サンプルサイズを決定する際には、要求される精度（MCV 項目の数またはヒストグラムのビンの数）も考慮されるべきであり、拡張統計情報ではそれらは必ずしも statistics_target によって制限されません。</p>
+<p class="markdown-preserve-lines">しかし、これはさらなる議論に値します。なぜなら、サンプルの収集は非常にコストが高く、さらに増やすと ANALYZE がさらに面倒になるためです。現在の実装による実験から判断すると、固定サイズは今のところそこほうまく機能しているように思われるため、これは今後の課題として残しておきます。</p></section></div><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

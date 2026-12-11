@@ -1,0 +1,49 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/optimizer/prep.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/optimizer/prep.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/optimizer/prep.h.html&quot;}, '*');">src/include/optimizer/prep.h</a></h1>
+<h2>概要</h2>
+<p><a class="wiki-source-link" href="../../../../source/src/include/optimizer/prep.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/optimizer/prep.h.html&quot;}, '*');"><code>src/include/optimizer/prep.h</code></a> は、PostgreSQLオプティマイザのクエリ前処理（<code>optimizer/prep/</code> 配下）に関する関数プロトタイプを定義するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p>オプティマイザサブシステム（<code>src/include/optimizer</code>）の一部として、パーサー出力（Query構造体）をメインのプラン生成フェーズへ渡す前に正規化・変形する各種前処理関数のインターフェースを提供します。</p>
+<h2>責務</h2>
+<ul>
+<li>ジョイントリーの変形やサブクエリ・サブリンクの引き上げ（pull-up）に関する関数の宣言。</li>
+<li>ターゲットリストの前処理や更新対象列の抽出に関する関数の宣言。</li>
+<li>集約（Aggregate）関数および集合演算（UNION等）の最適化前処理に関する関数の宣言。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/optimizer/prep/prepjointree.c.html#L198" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepjointree_c__transform_MERGE_to_join.html&quot;}, '*');"><code>transform_MERGE_to_join</code></a>: MERGE文をJOINに変換する <a class="wiki-source-link" href="../../../../source/src/backend/optimizer/prep/prepjointree.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/optimizer/prep/prepjointree.c.html&quot;}, '*');"><code>prepjointree.c</code></a> の関数プロトタイプ。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/optimizer/prep/prepjointree.c.html#L1235" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepjointree_c__pull_up_subqueries.html&quot;}, '*');"><code>pull_up_subqueries</code></a>: サブクエリを上位のクエリツリーに引き上げるためのプロトタイプ。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/optimizer/prep/preptlist.c.html#L65" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__preptlist_c__preprocess_targetlist.html&quot;}, '*');"><code>preprocess_targetlist</code></a>: プラン生成向けにターゲットリストを前処理するプロトタイプ。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/optimizer/prep/prepunion.c.html#L97" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepunion_c__plan_set_operations.html&quot;}, '*');"><code>plan_set_operations</code></a>: UNIONなどの集合演算のプランを構築する <a class="wiki-source-link" href="../../../../source/src/backend/optimizer/prep/prepunion.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/prep/prepunion.c.html&quot;}, '*');"><code>prepunion.c</code></a> のプロトタイプ。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>このファイル自体はヘッダーであり実装を含みませんが、クエリ最適化の初期段階において、<a class="wiki-source-link" href="../../../../source/src/include/optimizer/planner.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/optimizer/planner.h.html&quot;}, '*');"><code>planner.h</code></a> などの上位処理から <a class="wiki-source-link" href="../../../../source/src/backend/optimizer/prep/prepjointree.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/optimizer/prep/prepjointree.c.html&quot;}, '*');"><code>prepjointree.c</code></a>、<a class="wiki-source-link" href="../../../../source/src/backend/optimizer/prep/preptlist.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/optimizer/prep/preptlist.c.html&quot;}, '*');"><code>preptlist.c</code></a>、<a class="wiki-source-link" href="../../../../source/src/backend/optimizer/prep/prepagg.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/optimizer/prep/prepagg.c.html&quot;}, '*');"><code>prepagg.c</code></a>、<a class="wiki-source-link" href="../../../../source/src/backend/optimizer/prep/prepunion.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/prep/prepunion.c.html&quot;}, '*');"><code>prepunion.c</code></a> の各前処理ルーチンを呼び出すための関数群を束ねています。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>nodes/pathnodes.h</code></li>
+<li><code>nodes/plannodes.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/optimizer/planner.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/optimizer/planner.h.html&quot;}, '*');"><code>src/include/optimizer/planner.h</code></a>: オプティマイザ全体の統括と前処理フェーズの呼び出し元。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/optimizer/optimizer.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/optimizer/optimizer.h.html&quot;}, '*');"><code>src/include/optimizer/optimizer.h</code></a>: オプティマイザモジュールの主要インターフェース。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>本ファイルに含まれる関数群は、主にクエリツリー（<code>Query</code>）の構造を書き換える非破壊的・破壊的な変形処理を行います。ジョイントリー構造やサブクエリの扱いの変更点を確認する際のエントリポイントとして参照してください。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>
