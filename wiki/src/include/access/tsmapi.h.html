@@ -1,0 +1,63 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/access/tsmapi.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/access/tsmapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/tsmapi.h.html&quot;}, '*');">src/include/access/tsmapi.h</a></h1>
+<h2>概要</h2>
+<p><a class="wiki-source-link" href="../../../../source/src/include/access/tsmapi.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/tsmapi.h.html&quot;}, '*');"><code>src/include/access/tsmapi.h</code></a> は、PostgreSQL におけるテーブルサンプリングメソッド（<code>TABLESAMPLE</code> 句）のための API インターフェースを定義するヘッダーファイルです。プランナとエグゼキュータがカスタムサンプリング手法（BERYSAMPLE や SYSTEM など）と対話するための構造体とコールバック関数型を提供します。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/access</code> ディレクトリ（アクセスメソッドおよびストレージ関連のヘッダー群）に属し、テーブルスキャン時におけるサンプリング処理の共通規約を定めています。実行時の具体的なサンプリングアルゴリズムの実装と、オプティマイザ／実行エンジンをつなぐ抽象レイヤーとして機能します。</p>
+<h2>責務</h2>
+<ul>
+<li>サンプリングメソッドのハンドラが返すべきメインの構造体 <a class="wiki-source-link" href="../../../../source/src/include/access/tsmapi.h.html#L56" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__access__tsmapi_h__TsmRoutine.html&quot;}, '*');"><code>TsmRoutine</code></a> を定義する。</li>
+<li>プランナがサンプルのサイズやページ数・タプル数を推定するためのコールバック関数型を規定する。</li>
+<li>エグゼキュータがサンプルスキャンの初期化、ブロック選択、タプル選択、終了処理を行うためのコールバック関数型を規定する。</li>
+<li>サンプリングハンドラを取得する外部関数 <a class="wiki-source-link" href="../../../../source/src/backend/access/tablesample/tablesample.c.html#L26" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__tablesample__tablesample_c__GetTsmRoutine.html&quot;}, '*');"><code>GetTsmRoutine</code></a> のプロトタイプを宣言する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><code>struct TsmRoutine</code>: サンプリングメソッドのハンドラ関数が返す構造体。パラメータの型情報、再現性フラグ、および各種コールバック関数ポインタを保持する。</li>
+<li><code>SampleScanGetSampleSize_function</code>: プランナ向けにサンプルサイズ（ページ数とタプル数）を計算する関数の型。</li>
+<li><code>InitSampleScan_function</code> / <code>BeginSampleScan_function</code> / <code>EndSampleScan_function</code>: スキャンの初期化、開始、終了を行うライフサイクル関数の型。</li>
+<li><code>NextSampleBlock_function</code> / <code>NextSampleTuple_function</code>: 次に読み込むブロック番号やタプルオフセットを決定する反復処理用関数の型。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li><strong>プランニングフェーズ</strong>: プランナは <code>SampleScanGetSampleSize</code> コールバックを呼び出し、<code>TABLESAMPLE</code> のパラメータ式に基づいてスキャン対象の推計ページ数・タプル数を取得します。</li>
+<li><strong>実行フェーズ</strong>: </li>
+<p>1. エグゼキュータは <code>InitSampleScan</code> および <code>BeginSampleScan</code> によりスキャン状態（<code>SampleScanState</code>）を初期化します。 2. ブロック単位のサンプリングを行う場合、<code>NextSampleBlock</code> が次のブロック番号を返します。 3. ブロック内の各タプルに対して <code>NextSampleTuple</code> が呼び出され、有効なタプルのオフセットを選択します。 4. スキャン終了時に <code>EndSampleScan</code> が呼ばれてリソースが解放されます。</p>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><code>nodes/execnodes.h</code>: 実行時ノード構造体（<code>SampleScanState</code> など）の定義に依存。</li>
+<li><code>nodes/pathnodes.h</code>: プランニング関連ノード構造体（<code>PlannerInfo</code>, <code>RelOptInfo</code> など）の定義に依存。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/access/tablesample/tablesample.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/access/tablesample/tablesample.c.html&quot;}, '*');"><code>src/backend/access/tablesample/tablesample.c</code></a>: <a class="wiki-source-link" href="../../../../source/src/backend/access/tablesample/tablesample.c.html#L26" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__access__tablesample__tablesample_c__GetTsmRoutine.html&quot;}, '*');"><code>GetTsmRoutine</code></a>関数の実装およびサンプリング機構の実装本体。</li>
+<li><code>src/backend/access/tablesample/tsmhandlers.c</code>: 標準的なサンプリングメソッド（BERYSAMPLE, SYSTEM）の実際の実装。</li>
+<li><a class="wiki-source-link" href="../../../../source/doc/src/sgml/tablesample-method.sgml.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/doc/src/sgml/tablesample-method.sgml.html&quot;}, '*');"><code>doc/src/sgml/tablesample-method.sgml</code></a>: サンプリングメソッド作成のための公式ドキュメント。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>新しいサンプリングメソッドのハンドラを作成する際は、フィールドの初期化漏れを防ぐために <code>makeNode(TsmRoutine)</code> を用いて構造体を初期化することが強く推奨されています。</li>
+<li>一部のコールバック（<code>InitSampleScan</code>, <code>NextSampleBlock</code>, <code>EndSampleScan</code> など）は <code>NULL</code> に設定可能です。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__access__tsmapi_h__BlockNumber.html" target="wiki-view"><code>BlockNumber</code></a></li>
+<li><a href="../../../symbols/src__include__access__tsmapi_h__SampleScanState.html" target="wiki-view"><code>SampleScanState</code></a></li>
+<li><a href="../../../symbols/src__include__access__tsmapi_h__OffsetNumber.html" target="wiki-view"><code>OffsetNumber</code></a></li>
+<li><a href="../../../symbols/src__include__access__tsmapi_h__TsmRoutine.html" target="wiki-view"><code>TsmRoutine</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

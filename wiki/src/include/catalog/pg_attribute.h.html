@@ -3,7 +3,7 @@
 <h2>概要</h2>
 <p>PostgreSQLのシステムカタログ <code>pg_attribute</code> のスキーマを定義するヘッダーファイルです。各リレーション（テーブルなど）が持つカラムや属性のメタデータを保持し、コンパイル時に <a class="wiki-source-link" href="../../../../source/src/backend/catalog/genbki.pl.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/genbki.pl.html&quot;}, '*');"><code>genbki.pl</code></a> によってブートストラップデータへと変換されます。</p>
 <h2>モジュール内での役割</h2>
-<p><code>src/include/catalog/</code> モジュールに属し、テーブルやリレーションの定義を構成する基礎的なカタログ定義を提供します。型定義を保持する <a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_type.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/catalog/pg_type.h.html&quot;}, '*');"><code>pg_type.h</code></a> や、リレーション本体を定義する <a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_class.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_class.h.html&quot;}, '*');"><code>pg_class.h</code></a> と緊密に連携します。</p>
+<p><code>src/include/catalog/</code> モジュールに属し、テーブルやリレーションの定義を構成する基礎的なカタログ定義を提供します。型定義を保持する <a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_type.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_type.h.html&quot;}, '*');"><code>pg_type.h</code></a> や、リレーション本体を定義する <a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_class.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_class.h.html&quot;}, '*');"><code>pg_class.h</code></a> と緊密に連携します。</p>
 <h2>責務</h2>
 <ul>
 <li><code>pg_attribute</code> テーブルの物理構造（<code>FormData_pg_attribute</code>）とカタログメタデータの定義。</li>
@@ -28,7 +28,7 @@
 <ul>
 <li><a class="wiki-source-link" href="../../../../source/src/backend/catalog/heap.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/catalog/heap.c.html&quot;}, '*');"><code>src/backend/catalog/heap.c</code></a>: システム属性の構築やヒープ操作に関する関連コード。</li>
 <li><a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_class.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_class.h.html&quot;}, '*');"><code>src/include/catalog/pg_class.h</code></a>: リレーション定義を保持する隣接カタログ。</li>
-<li><a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_type.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/catalog/pg_type.h.html&quot;}, '*');"><code>src/include/catalog/pg_type.h</code></a>: データ型定義を保持するカタログ。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_type.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_type.h.html&quot;}, '*');"><code>src/include/catalog/pg_type.h</code></a>: データ型定義を保持するカタログ。</li>
 </ul>
 <h2>読者向けメモ</h2>
 <ul>
