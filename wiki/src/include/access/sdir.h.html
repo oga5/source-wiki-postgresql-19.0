@@ -3,7 +3,7 @@
 <h2>概要</h2>
 <p><a class="wiki-source-link" href="../../../../source/src/include/access/sdir.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/sdir.h.html&quot;}, '*');"><code>src/include/access/sdir.h</code></a> は、PostgreSQLにおけるテーブルおよびインデックスのスキャン方向（<a class="wiki-source-link" href="../../../../source/src/include/nodes/plannodes.h.html#L536" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__Scan.html&quot;}, '*');">Scan</a> Direction）を定義するヘッダーファイルです。</p>
 <h2>モジュール内での役割</h2>
-<p><code>src/include/access</code> モジュール群の一部として、アクセスメソッド（Heap、B-treeなど）やエグゼキューターが共通して依存するスキャン方向のプリミティブを提供します。他のアクセスメソッド関連ヘッダー（例: <a class="wiki-source-link" href="../../../../source/src/include/access/relscan.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/relscan.h.html&quot;}, '*');"><code>relscan.h</code></a> など）から利用されます。</p>
+<p><code>src/include/access</code> モジュール群の一部として、アクセスメソッド（Heap、B-treeなど）やエグゼキューターが共通して依存するスキャン方向のプリミティブを提供します。他のアクセスメソッド関連ヘッダー（例: <a class="wiki-source-link" href="../../../../source/src/include/access/relscan.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/relscan.h.html&quot;}, '*');"><code>relscan.h</code></a> など）から利用されます。</p>
 <h2>責務</h2>
 <ul>
 <li>スキャン方向を表す列挙型 <code>ScanDirection</code> の定義。</li>
@@ -23,7 +23,7 @@
 <p>直接の <code>#include</code> 依存関係はありません。</p>
 <h2>関連コード</h2>
 <ul>
-<li><a class="wiki-source-link" href="../../../../source/src/include/access/relscan.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/access/relscan.h.html&quot;}, '*');"><code>src/include/access/relscan.h</code></a>: スキャン状態を管理する構造体の中で <code>ScanDirection</code> 型を利用する関連コード。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/access/relscan.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/access/relscan.h.html&quot;}, '*');"><code>src/include/access/relscan.h</code></a>: スキャン状態を管理する構造体の中で <code>ScanDirection</code> 型を利用する関連コード。</li>
 </ul>
 <h2>読者向けメモ</h2>
 <ul>

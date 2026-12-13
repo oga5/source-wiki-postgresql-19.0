@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/test/kerberos/README</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/test/kerberos/README</code></p><p><a href="../../../../../source/src/test/kerberos/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-complete">Translation complete.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><p class="markdown-preserve-lines">src/test/kerberos/README</p>
+<h1>Kerberos/GSSAPI機能のテスト</h1>
+<p class="markdown-preserve-lines">このディレクトリには、Kerberos/GSSAPI機能用のテストスイートが含まれています。これにはサーバおよびクライアントツールを含む完全なMIT Kerberosのインストールが必要であるため、分離して保持されており、デフォルトでは実行されません。</p>
+<p class="markdown-preserve-lines">注意: このテストによって実行されるテストサーバは、localhost上のTCP接続をリッスンするように設定されます。テストの実行中、同じホスト上の任意のユーザがテストサーバにログインできます。すべてのローカルユーザを信頼できないマルチユーザシステムでは、このスイートを実行しないでください！また、このテストスイートは、実質的なアクセス制御なしにlocalhost上のTCP/IP接続をリッスンするKDCサーバを作成します。</p>
+<h1>テストの実行</h1>
+<p class="markdown-preserve-lines">注: configureに--enable-tap-tests引数を指定している必要があります。また、&quot;make installcheck&quot;を使用するには、コアコードに加えてcontrib/dblinkおよびcontrib/postgres_fdwをビルドおよびインストールしている必要があります。</p>
+<p class="markdown-preserve-lines">次を実行するか、
+    make check PG_TEST_EXTRA=kerberos
+または
+    make installcheck PG_TEST_EXTRA=kerberos
+事前に&quot;make install&quot;を実行していた場合は、&quot;make installcheck&quot;を使用できます。その場合、インストールツリー内のコードがテストされます。&quot;make check&quot;では、現在のソースから一時的なインストールツリーがビルドされ、テストされます。</p>
+<p class="markdown-preserve-lines">どちらの方法でも、このテストはテスト用のPostgresクラスタとテスト用のKDCサーバを初期化、起動、停止します。</p>
+<p class="markdown-preserve-lines">これらのテストの実行に関する詳細については、src/test/perl/READMEを参照してください。</p>
+<h1>要件</h1>
+<p class="markdown-preserve-lines">MIT Kerberosのサーバおよびクライアントツールが必要です。Heimdalはサポートされていません。</p>
+<p class="markdown-preserve-lines">Debian/Ubuntuパッケージ: krb5-admin-server krb5-kdc krb5-user</p>
+<p class="markdown-preserve-lines">RHEL/CentOS/Fedoraパッケージ: krb5-server krb5-workstation</p>
+<p class="markdown-preserve-lines">FreeBSD port: krb5 (ベースシステムにはHeimdalがあります)</p></section></div><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>
