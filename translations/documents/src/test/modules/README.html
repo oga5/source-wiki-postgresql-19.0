@@ -1,0 +1,20 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/test/modules/README</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/test/modules/README</code></p><p><a href="../../../../../source/src/test/modules/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-complete">Translation complete.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><h1>テスト用拡張機能とライブラリ</h1>
+<p class="markdown-preserve-lines">src/test/modulesには、主にまたは完全にPostgreSQLをテストすること、および/またはサンプルコードとして機能することを目的としたPostgreSQL拡張機能が含まれています。ここにある拡張機能は本番サーバーにインストールすることを意図しておらず、「実業務」には適していません。</p>
+<p class="markdown-preserve-lines">さらに、このディレクトリまたはその子ディレクトリで&quot;make install&quot;や&quot;make installcheck&quot;を実行することはできますが、価値のあるデータを含むサーバーに対してそうすることは決して推奨されません。これらのテストの一部は、テスト対象サーバー内のロールやその他のグローバルオブジェクトに対して望ましくない副作用を及ぼす可能性があります。トップレベルでの&quot;make installcheck-world&quot;は、このディレクトリへと再帰しません。</p>
+<p class="markdown-preserve-lines">ほとんどの拡張機能には独自のpg_regressテストまたはisolationtesterスペックがあります。一部はツリー内の他の場所にあるテストからも使用されています。</p>
+<p class="markdown-preserve-lines">CレベルAPIとして公開される新しいフックやその他の機能を追加する場合は、そのテストをここに追加します。</p></section></div><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

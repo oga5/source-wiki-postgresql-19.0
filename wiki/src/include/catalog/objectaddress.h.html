@@ -3,7 +3,7 @@
 <h2>概要</h2>
 <p>PostgreSQLのデータベース内のあらゆるオブジェクト（リポジトリ、関数、型、制約など）を普遍的に識別するための構造体 <code>ObjectAddress</code> と、それに関連する操作関数を提供するヘッダーファイルです。</p>
 <h2>モジュール内での役割</h2>
-<p><code>src/include/catalog</code> サブシステムの一部として、システムカタログ間で共通のオブジェクト参照表現を提供します。個別のカタログ定義（<a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_class.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_class.h.html&quot;}, '*');"><code>pg_class.h</code></a> や <a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_proc.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/catalog/pg_proc.h.html&quot;}, '*');"><code>pg_proc.h</code></a> など）に依存せず、横断的なオブジェクト処理や依存関係管理の基礎となります。</p>
+<p><code>src/include/catalog</code> サブシステムの一部として、システムカタログ間で共通のオブジェクト参照表現を提供します。個別のカタログ定義（<a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_class.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_class.h.html&quot;}, '*');"><code>pg_class.h</code></a> や <a class="wiki-source-link" href="../../../../source/src/include/catalog/pg_proc.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/catalog/pg_proc.h.html&quot;}, '*');"><code>pg_proc.h</code></a> など）に依存せず、横断的なオブジェクト処理や依存関係管理の基礎となります。</p>
 <h2>責務</h2>
 <ul>
 <li>任意のデータベースオブジェクトを一意に指し示す基本データ構造（<code>ObjectAddress</code>）の定義。</li>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/test/ldap/README</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/test/ldap/README</code></p><p><a href="../../../../../source/src/test/ldap/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-complete">Translation complete.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><p class="markdown-preserve-lines">src/test/ldap/README</p>
+<h1>LDAP機能のテスト</h1>
+<p class="markdown-preserve-lines">このディレクトリには、LDAP機能用のテストスイートが含まれています。これにはサーバおよびクライアントツールを含む完全なOpenLDAPのインストールが必要であるため、分離して保持されており、デフォルトでは実行されません。想定外の場所にあるOpenLDAPを見つけられるように、テストファイル内のいくつかのパスを調整する必要があるかもしれません。</p>
+<p class="markdown-preserve-lines">また、このテストスイートは実質的なアクセス制御なしにlocalhost上のTCP/IP接続をリッスンするLDAPサーバを作成するため、信頼できないローカルユーザが存在する可能性があるシステムで実行するのは安全ではありません。</p>
+<h1>テストの実行</h1>
+<p class="markdown-preserve-lines">注意: configureに--enable-tap-tests引数を指定している必要があります。</p>
+<p class="markdown-preserve-lines">以下を実行します。
+    make check PG_TEST_EXTRA=ldap
+または
+    make installcheck PG_TEST_EXTRA=ldap
+以前に&quot;make install&quot;を実行している場合は、&quot;make installcheck&quot;を使用できます。その場合、インストールツリー内のコードがテストされます。&quot;make check&quot;では、現在のソースから一時的なインストールツリーがビルドされ、テストされます。</p>
+<p class="markdown-preserve-lines">どちらの方法でも、このテストはテスト用のLDAPサーバだけでなく、テスト用のPostgresクラスタを初期化、起動、停止します。</p>
+<p class="markdown-preserve-lines">これらのテストの実行に関する詳細については、src/test/perl/READMEを参照してください。</p>
+<h1>要件</h1>
+<p class="markdown-preserve-lines">LDAPサーバおよびクライアントツールが必要です。</p>
+<p class="markdown-preserve-lines">Debian/Ubuntuパッケージ: slapd ldap-utils</p>
+<p class="markdown-preserve-lines">RHEL/CentOS/Fedoraパッケージ: openldap-clients openldap-servers
+（ビルドのために、すでにopenldapおよびopenldap-develが必要だったはずです。）</p>
+<p class="markdown-preserve-lines">FreeBSD: openldap-server
+（ビルドのために、すでにopenldap-clientが必要だったはずです。portsソースツリーからビルドする場合は、net/openldap24-clientおよびnet/openldap24-serverをビルドすることになります。）</p>
+<p class="markdown-preserve-lines">macOS: Apple提供のバージョンのOpenLDAPを使用することは推奨されません。非常に古く、さらにAppleはslapdの起動規則を変更したようです。テストファイル内のパスは、HomebrewまたはMacPortsを使用してOpenLDAPをインストールしたことを前提として設定されています。</p></section></div><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>
