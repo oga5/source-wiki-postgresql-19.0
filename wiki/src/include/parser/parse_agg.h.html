@@ -1,0 +1,51 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/parser/parse_agg.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/parser/parse_agg.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/parser/parse_agg.h.html&quot;}, '*');">src/include/parser/parse_agg.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLのパーサーサブシステムにおいて、集約関数（Aggregate Functions）およびウィンドウ関数（Window Functions）の構文木変換や解析を宣言するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/parser/</code> ディレクトリに属し、パーサーが関数呼び出しをスキャン・検証する過程で、集約とウィンドウ関数に特化した処理インターフェースを提供します。実装ファイルである <a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_agg.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/parser/parse_agg.c.html&quot;}, '*');"><code>src/backend/parser/parse_agg.c</code></a> と密に連携しています。</p>
+<h2>責務</h2>
+<ul>
+<li>集約関数呼び出し（<code>Aggref</code>）の初期変換と引数分離の定義 (<a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_agg.c.html#L112" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_agg_c__transformAggregateCall.html&quot;}, '*');"><code>transformAggregateCall</code></a>)。</li>
+<li>ウィンドウ関数呼び出し（<a class="wiki-source-link" href="../../../../source/src/include/nodes/primnodes.h.html#L590" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__WindowFunc.html&quot;}, '*');"><code>WindowFunc</code></a>）の解析とウィンドウ定義の紐付け (<a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_agg.c.html#L878" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_agg_c__transformWindowFuncCall.html&quot;}, '*');"><code>transformWindowFuncCall</code></a>)。</li>
+<li>グルーピング関数（<a class="wiki-source-link" href="../../../../source/src/include/nodes/primnodes.h.html#L555" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__GroupingFunc.html&quot;}, '*');"><code>GroupingFunc</code></a>）やグルーピングセットの展開処理の提供。</li>
+<li>集約関数の遷移関数・入出力型解決・シリアライズ関数の式構築インターフェースの公開。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_agg.c.html#L112" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_agg_c__transformAggregateCall.html&quot;}, '*');"><code>transformAggregateCall</code></a>: <code>Aggref</code> ノードの引数、順序、重複排除の各仕様を整理・変換します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_agg.c.html#L878" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_agg_c__transformWindowFuncCall.html&quot;}, '*');"><code>transformWindowFuncCall</code></a>: ウィンドウ関数の構文木をウィンドウ定義とともに解析・構築します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_agg.c.html#L1138" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_agg_c__parseCheckAggregates.html&quot;}, '*');"><code>parseCheckAggregates</code></a>: クエリ全体における集約関数のネストや制約違反を検証します。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_agg.c.html#L2142" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_agg_c__resolve_aggregate_transtype.html&quot;}, '*');"><code>resolve_aggregate_transtype</code></a>: 集約関数の状態遷移型（transition type）を解決します。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>パーサーが式やクエリを解析する際、通常の関数として認識された集約やウィンドウ関数が本ファイルで宣言される関数群へ渡されます。データは <code>ParseState</code> を通じて渡され、<code>Aggref</code> や <a class="wiki-source-link" href="../../../../source/src/include/nodes/primnodes.h.html#L590" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__WindowFunc.html&quot;}, '*');"><code>WindowFunc</code></a> などのパースツリーノードに対して型チェックや順序付け（<code>aggorder</code> / <code>aggdistinct</code>）が行われ、最適化や書き換えフェーズへ引き渡されます。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>parser/parse_node.h</code>: パーサーの基本構造体（<code>ParseState</code> など）の定義。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_agg.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/parser/parse_agg.c.html&quot;}, '*');"><code>src/backend/parser/parse_agg.c</code></a>: 本ヘッダーで宣言された関数の実体を実装するメインのソースコード。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/parser/parse_expr.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/parser/parse_expr.h.html&quot;}, '*');"><code>src/include/parser/parse_expr.h</code></a>: 式全体の解析処理を行う関連ヘッダー。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/parser/parse_clause.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/parser/parse_clause.h.html&quot;}, '*');"><code>src/include/parser/parse_clause.h</code></a>: 句（GROUP BY や HAVING など）の解析処理を行う関連ヘッダー。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>集約関数特有の複雑な順序付きセット（ordered-set aggregates）やフィルタ句の処理は、実装側（<a class="wiki-source-link" href="../../../../source/src/backend/parser/parse_agg.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/parser/parse_agg.c.html&quot;}, '*');"><code>parse_agg.c</code></a>）でカプセル化されています。</li>
+<li>ウィンドウ関数のフレーム指定やパーティション定義を扱う際の起点となるため、ウィンドウ処理を追う際にも参照すべきファイルです。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

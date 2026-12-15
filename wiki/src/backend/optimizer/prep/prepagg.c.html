@@ -1,0 +1,104 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/optimizer/prep/prepagg.c.md</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/prep/prepagg.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/prep/prepagg.c.html&quot;}, '*');">src/backend/optimizer/prep/prepagg.c</a></h1>
+<h2>概要</h2>
+<p>クエリ内の集約関数呼び出し（<code>Aggref</code>）の事前処理および重複排除を行う。同一の集約や、遷移状態（transition state）を共有できる集約を検出し、<code>PlannerInfo</code> 内の <code>agginfos</code> および <code>aggtransinfos</code> に登録することで、実行時の計算コストを削減する。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/backend/optimizer/prep</code> サブシステムの一部として、クエリツリー内の集約表現をオプティマイザが扱いやすい形に正規化する。生成されたメタデータ（<code>aggno</code>, <code>aggtransno</code>）は、後続のコスト見積もりやプラン作成フェーズで利用される。</p>
+<h2>責務</h2>
+<ul>
+<li><strong>集約の重複排除と共有化</strong>:</li>
+<li>同一の引数・修飾子を持つ集約関数呼び出しをまとめ、1回だけ計算させる。</li>
+<li>異なる最終関数（<a class="wiki-source-link" href="../../../../../source/src/common/hashfn.c.html#L116" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/common/hashfn.c.html&quot;}, '*');">final</a> function）を持つ場合でも、同一の遷移関数と初期値を持つ集約間で遷移状態を共有させる。</li>
+<li><strong>型解決</strong>:</li>
+<li>多態的（polymorphic）な遷移型を解決し、<code>Aggref-&gt;aggtranstype</code> を設定する。</li>
+<li><strong>コスト情報の提供</strong>:</li>
+<li>集約の遷移関数、結合関数、シリアライズ／デシリアライズ関数、最終関数の実行コストや、メモリ上の遷移状態サイズを見積もる。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<h3>集約前処理のオーケストレーション</h3>
+<ul>
+<li><strong><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/prep/prepagg.c.html#L109" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepagg_c__preprocess_aggrefs.html&quot;}, '*');"><code>preprocess_aggrefs</code></a></strong>:</li>
+<li>外部から呼び出されるエントリポイント。式ツリー全体を再帰的に走査し、集約参照の事前処理を実行する。</li>
+<li><strong><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/prep/prepagg.c.html#L115" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepagg_c__preprocess_aggref.html&quot;}, '*');"><code>preprocess_aggref</code></a></strong>:</li>
+<li>個々の <code>Aggref</code> ノードを処理する中心関数。システムカタログ <code>pg_aggregate</code> からメタデータを取得し、多態型の解決、重複アグリゲートの検索、遷移状態の共有判定を行い、<code>Aggref</code> に <code>aggno</code> と <code>aggtransno</code> を割り当てる。<strong>注意</strong>: 入力された <code>Aggref</code> ノードをインプレースで書き換える。</li>
+<li><strong><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/prep/prepagg.c.html#L343" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepagg_c__preprocess_aggrefs_walker.html&quot;}, '*');"><code>preprocess_aggrefs_walker</code></a></strong>:</li>
+<li>式ツリーを走査し、<code>Aggref</code> ノードを発見した際に <a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/prep/prepagg.c.html#L115" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepagg_c__preprocess_aggref.html&quot;}, '*');"><code>preprocess_aggref</code></a> を呼び出すツリーウォーカー。サブリンク（<a class="wiki-source-link" href="../../../../../source/src/include/nodes/primnodes.h.html#L1026" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__primnodes_h__SubLink.html&quot;}, '*');"><code>SubLink</code></a>）が含まれていないことをアサートで検証する。</li>
+</ul>
+<h3>互換性および状態共有の検出</h3>
+<ul>
+<li><strong><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/prep/prepagg.c.html#L378" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepagg_c__find_compatible_agg.html&quot;}, '*');"><code>find_compatible_agg</code></a></strong>:</li>
+<li>既に処理された <code>AggInfo</code> リストを走査し、引数やフィルタなどが完全に一致する既存の集約がないか検索する。揮発性関数（volatile <a class="wiki-source-link" href="../../../../../source/src/backend/regex/regcomp.c.html#L358" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/regex/regcomp.c.html&quot;}, '*');">functions</a>）を含む場合は再利用しない。一致するものがない場合でも、状態共有可能な既存トランジション番号のリストを集める。</li>
+<li><strong><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/prep/prepagg.c.html#L456" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepagg_c__find_compatible_trans.html&quot;}, '*');"><code>find_compatible_trans</code></a></strong>:</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/prep/prepagg.c.html#L378" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepagg_c__find_compatible_agg.html&quot;}, '*');"><code>find_compatible_agg</code></a> で同一の集約が見つからなかった場合に、遷移関数、遷移型、初期値、シリアライズ／デシリアライズ関数が一致し、かつ共有許可されている（<code>shareable</code>）既存の <a class="wiki-source-link" href="../../../../../source/src/include/nodes/pathnodes.h.html#L3816" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__AggTransInfo.html&quot;}, '*');"><code>AggTransInfo</code></a> が存在するかを探索する。</li>
+</ul>
+<h3>ユーティリティとコスト計算</h3>
+<ul>
+<li><strong><code>GetAggInitVal</code></strong>:</li>
+<li>システムカタログにテキスト形式で格納されている初期値（<code>textInitVal</code>）を、指定された遷移型（<code>transtype</code>）の <code>Datum</code> に変換する。</li>
+<li><strong><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/prep/prepagg.c.html#L558" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepagg_c__get_agg_clause_costs.html&quot;}, '*');"><code>get_agg_clause_costs</code></a></strong>:</li>
+<li><code>agginfos</code> および <code>aggtransinfos</code> を走査し、集約の遷移・結合・最終関数、引数評価、フィルタ評価、シリアライズ／デシリアライズにかかるコスト（<a class="wiki-source-link" href="../../../../../source/src/include/nodes/pathnodes.h.html#L131" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__AggClauseCosts.html&quot;}, '*');"><code>AggClauseCosts</code></a>）を累算する。また、ハッシュ集約などで必要となる遷移状態のメモリ見積もりサイズを計算する。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>1. <strong>エントリー</strong>: クエリ最適化の初期段階で <code>preprocess_aggrefs(root, clause)</code> が呼び出される。 2. <strong>走査</strong>: <a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/prep/prepagg.c.html#L343" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepagg_c__preprocess_aggrefs_walker.html&quot;}, '*');"><code>preprocess_aggrefs_walker</code></a> が式ツリーをたどり、<code>Aggref</code> ノードを検出し次第 <a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/prep/prepagg.c.html#L115" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepagg_c__preprocess_aggref.html&quot;}, '*');"><code>preprocess_aggref</code></a> に渡す。 3. <strong>カタログ参照</strong>: <a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/prep/prepagg.c.html#L115" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepagg_c__preprocess_aggref.html&quot;}, '*');"><code>preprocess_aggref</code></a> は <code>AGGFNOID</code> システムキャッシュから <code>pg_aggregate</code> タプルを取得し、遷移関数、最終関数、初期値などを抽出する。 4. <strong>型解決</strong>: <a class="wiki-source-link" href="../../../../../source/src/backend/parser/parse_agg.c.html#L2100" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_agg_c__get_aggregate_argtypes.html&quot;}, '*');"><code>get_aggregate_argtypes</code></a> と <a class="wiki-source-link" href="../../../../../source/src/backend/parser/parse_agg.c.html#L2142" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__parser__parse_agg_c__resolve_aggregate_transtype.html&quot;}, '*');"><code>resolve_aggregate_transtype</code></a> により、多態的な遷移型を具体的な型に確定する。 5. <strong>重複排除と共有判定</strong>:</p>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/prep/prepagg.c.html#L378" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepagg_c__find_compatible_agg.html&quot;}, '*');"><code>find_compatible_agg</code></a> により、完全一致する <code>Aggref</code> があれば同じ <code>aggno</code> を割り当てる。</li>
+<li>完全一致しない場合でも、<a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/prep/prepagg.c.html#L456" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepagg_c__find_compatible_trans.html&quot;}, '*');"><code>find_compatible_trans</code></a> により遷移関数と初期値が一致していれば既存の <code>aggtransno</code>（遷移状態）を共有する。</li>
+<li>新規作成が必要な場合は、<code>root-&gt;agginfos</code> や <code>root-&gt;aggtransinfos</code> に新しいノードを追加する。</li>
+<p>6. <strong>コスト評価</strong>: 後続のプラン作成において <a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/prep/prepagg.c.html#L558" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepagg_c__get_agg_clause_costs.html&quot;}, '*');"><code>get_agg_clause_costs</code></a> が呼ばれ、各種関数実行コストやメモリ消費量が算出し直される。</p>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>catalog/pg_aggregate.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>nodes/pathnodes.h</code></li>
+<li><code>optimizer/cost.h</code></li>
+<li><code>optimizer/optimizer.h</code></li>
+<li><code>optimizer/plancat.h</code></li>
+<li><code>optimizer/prep.h</code></li>
+<li><code>parser/parse_agg.h</code></li>
+<li><code>utils/builtins.h</code></li>
+<li><code>utils/datum.h</code></li>
+<li><code>utils/fmgroids.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/memutils.h</code></li>
+<li><code>utils/syscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/prep/prepjointree.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/optimizer/prep/prepjointree.c.html&quot;}, '*');"><code>src/backend/optimizer/prep/prepjointree.c</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/prep/prepunion.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/prep/prepunion.c.html&quot;}, '*');"><code>src/backend/optimizer/prep/prepunion.c</code></a></li>
+<li><code>src/parser/parse_agg.h</code></li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><strong>インプレース修正</strong>: <a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/prep/prepagg.c.html#L109" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepagg_c__preprocess_aggrefs.html&quot;}, '*');"><code>preprocess_aggrefs</code></a> は渡された式ツリー内の <code>Aggref</code> ノードのフィールド（<code>aggno</code>, <code>aggtransno</code>, <code>aggtranstype</code>）を直接書き換える。</li>
+<li><strong>メモリ管理</strong>: ここで生成される <code>AggInfo</code> および <a class="wiki-source-link" href="../../../../../source/src/include/nodes/pathnodes.h.html#L3816" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__AggTransInfo.html&quot;}, '*');"><code>AggTransInfo</code></a> 構造体はプランニングフェーズでのみ使用され、プラン作成後に破棄される（エグゼキュータ起動時には再度ルックアップが必要となる場合がある）。</li>
+<li><strong><code>INTERNAL</code> 型の扱い</strong>: 遷移型が <code>INTERNAL</code> の場合、値自体は pass-by-value だが実体はポインタであるため、<code>aggtransspace</code> が未指定の場合はデフォルトサイズ（<a class="wiki-source-link" href="../../../../../source/src/include/utils/memutils.h.html#L158" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/memutils.h.html&quot;}, '*');"><code>ALLOCSET_DEFAULT_INITSIZE</code></a>）としてメモリ見積もりに加算される。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__optimizer__prep__prepagg_c__preprocess_aggrefs.html" target="wiki-view"><code>preprocess_aggrefs</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__prep__prepagg_c__preprocess_aggref.html" target="wiki-view"><code>preprocess_aggref</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__prep__prepagg_c__preprocess_aggrefs_walker.html" target="wiki-view"><code>preprocess_aggrefs_walker</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__prep__prepagg_c__find_compatible_agg.html" target="wiki-view"><code>find_compatible_agg</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__prep__prepagg_c__find_compatible_trans.html" target="wiki-view"><code>find_compatible_trans</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__prep__prepagg_c__GetAggInitVal.html" target="wiki-view"><code>GetAggInitVal</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__prep__prepagg_c__get_agg_clause_costs.html" target="wiki-view"><code>get_agg_clause_costs</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>
