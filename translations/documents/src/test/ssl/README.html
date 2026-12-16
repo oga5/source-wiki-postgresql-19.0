@@ -1,0 +1,92 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/test/ssl/README</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/test/ssl/README</code></p><p><a href="../../../../../source/src/test/ssl/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-complete">Translation complete.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><p class="markdown-preserve-lines">src/test/ssl/README</p>
+<h1>SSLリグレッションテスト</h1>
+<p class="markdown-preserve-lines">このディレクトリにはSSLサポート用のテストスイートが含まれています。これには、
+サーバ証明書の検証といったクライアント側の機能と、証明書による認証といった
+サーバ側の機能の両方のテストが含まれます。</p>
+<p class="markdown-preserve-lines">警告: このテストによって実行されるテストサーバは、localhostでTCP接続を
+待ち受けるように設定されています。テストの実行中、同じホスト上のすべての
+ユーザがテストサーバにログインできます。すべてのローカルユーザを信頼できる
+わけではないマルチユーザシステムでは、このテストスイートを実行しないでください！</p>
+<h1>テストの実行</h1>
+<p class="markdown-preserve-lines">注意: configureに--enable-tap-tests引数を指定しておく必要があります。
+また、&quot;make installcheck&quot;を使用するには、コアコードに加えて
+contrib/sslinfoをビルドおよびインストールしておく必要があります。</p>
+<p class="markdown-preserve-lines">実行するには
+    make check PG_TEST_EXTRA=ssl
+または
+    make installcheck PG_TEST_EXTRA=ssl
+以前に&quot;make install&quot;を実行していた場合は、&quot;make installcheck&quot;を使用できます。
+その場合、インストールツリー内のコードがテストされます。&quot;make check&quot;では、
+現在のソースから一時的なインストールツリーが構築され、テストされます。</p>
+<p class="markdown-preserve-lines">いずれの方法でも、このテストは他のローカルユーザがアクセス可能なテスト用の
+Postgresクラスタを初期化、起動、停止します！</p>
+<p class="markdown-preserve-lines">これらのテストの実行に関する詳細については、src/test/perl/READMEを参照してください。</p>
+<h1>証明書</h1>
+<p class="markdown-preserve-lines">テストスイートの実行には、一連の公開鍵/秘密鍵のペアおよび証明書が必要です:</p>
+<p class="markdown-preserve-lines">root_ca
+	ルートCA。サーバおよびクライアントのCA証明書に署名するために使用されます。</p>
+<p class="markdown-preserve-lines">server_ca
+	サーバ証明書に署名するために使用されるCA。</p>
+<p class="markdown-preserve-lines">client_ca
+	クライアント証明書に署名するために使用されるCA。</p>
+<p class="markdown-preserve-lines">server-cn-only
+server-cn-and-alt-names
+server-single-alt-name
+server-multiple-alt-names
+server-no-names
+	サーバ証明書。証明書に含まれるホスト名にわずかなバリエーションが
+        あります。server_caによって署名されています。</p>
+<p class="markdown-preserve-lines">server-password
+	server-cn-onlyと同じですが、パスワードで保護されています。</p>
+<p class="markdown-preserve-lines">client
+	クライアント証明書。ユーザ&quot;ssltestuser&quot;用です。client_caによって署名されています。</p>
+<p class="markdown-preserve-lines">client-revoked
+	&quot;client&quot;と同様ですが、クライアントCAのCRLで失効としてマークされています。</p>
+<p class="markdown-preserve-lines">さらに、複数の証明書を同一ファイルに結合したファイルもいくつかあります:</p>
+<p class="markdown-preserve-lines">both-cas-1
+	root_ca.crt、client_ca.crt、server_ca.crtがこの順で含まれています。</p>
+<p class="markdown-preserve-lines">both-cas-2
+	root_ca.crt、server_ca.crt、client_ca.crtがこの順で含まれています。</p>
+<p class="markdown-preserve-lines">root+server_ca
+	root_crtとserver_ca.crtが含まれています。クライアントの&quot;sslrootcert&quot;
+	オプションとしての使用を想定しています。</p>
+<p class="markdown-preserve-lines">root+client_ca
+	root_crtとclient_ca.crtが含まれています。サーバの&quot;ssl_ca_file&quot;としての使用を想定しています。</p>
+<p class="markdown-preserve-lines">client+client_ca
+	client.crtとclient_ca.crtがこの順で含まれています。クライアントの
+	証明書チェーンとしての使用を想定しています。</p>
+<p class="markdown-preserve-lines">また、各CAに対するCRLもあります: root.crl、server.crl、client.crl。</p>
+<p class="markdown-preserve-lines">利便性のため、これらの鍵ペアと証明書はすべてssl/サブディレクトリに含まれています。
+Makefileには、変更を加える必要がある場合にそれらを再作成するためのルール
+&quot;make sslfiles&quot;も含まれています。鍵ペアと証明書の完全なセットを再作成するには、
+&quot;make sslfiles-clean&quot;が必要です。個別のファイルを再構築するには、該当するファイルを
+touch（または削除）して&quot;make sslfiles&quot;を実行します。このステップには少なくとも
+OpenSSL 1.1.1が必要です。</p>
+<h1>注意</h1>
+<p class="markdown-preserve-lines">これらの証明書は、LDAPテストなど、他のテストでも使用されます。</p>
+<h1>TODO</h1>
+<ul>
+<li>テストのクライアント側を別のホストで簡単に実行できるようにすること。</li>
+<p class="markdown-preserve-lines">  現在は、適切なホスト名用に証明書を手動で設定し、サーバのセットアップを
+  スキップするようにテストファイルを変更する必要があります。また、クライアント
+  ホストからの接続を受け入れるようにサーバを変更する必要があります。</p>
+</ul>
+<ul>
+<li>秘密鍵によってクライアントに提示する証明書が選択されるように、複数の</li>
+<p class="markdown-preserve-lines">  サーバ証明書を持つテストを行うこと。（クライアント側でも同様。）</p>
+</ul></section></div><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

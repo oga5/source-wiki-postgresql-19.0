@@ -1,39 +1,18 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>symbols/src__backend__optimizer__plan__analyzejoins_c__query_supports_distinctness.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/analyzejoins.c.html#L764" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__analyzejoins_c__query_supports_distinctness.html&quot;}, '*');">query_supports_distinctness</a></h1>
-<h2>定義</h2>
+<h2>ソースコード情報</h2>
 <ul>
 <li>種別: <code>function</code></li>
 <li>定義箇所: <code>src/backend/optimizer/plan/analyzejoins.c:764</code></li>
-<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__optimizer__plan.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__optimizer__plan.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/plan/analyzejoins.c.html&quot;}, '*');"><code>module:src/backend/optimizer/plan</code></a></li>
-</ul>
-<h2>目的</h2>
-<p>静的シンボル索引から生成された初期シンボルページです。</p>
-<h2>シグネチャまたは形状</h2>
-<ul>
 <li>シグネチャ: <code>bool query_supports_distinctness(Query *query)</code></li>
-</ul>
-<h2>入力と出力</h2>
-<ul>
-<li>引数: <code>Query *query</code></li>
-<li>戻り値: <code>bool</code></li>
-</ul>
-<h2>前提条件と不変条件</h2>
-<p>まだ解析していません。</p>
-<h2>アルゴリズムまたは振る舞い</h2>
-<ul>
-<li>複雑度: <code>medium</code> (score 8)</li>
-</ul>
-<p>まだ解析していません。</p>
-<h2>呼び出し元と呼び出し先</h2>
-<ul>
 <li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/analyzejoins.c.html#L601" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__analyzejoins_c__rel_supports_distinctness.html&quot;}, '*');"><code>rel_supports_distinctness</code></a></li>
 <li>呼び出し先: なし</li>
 <li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/analyzejoins.c.html#L601" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__analyzejoins_c__rel_supports_distinctness.html&quot;}, '*');"><code>rel_supports_distinctness</code></a> at <code>src/backend/optimizer/plan/analyzejoins.c:631:7</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__plan__analyzejoins_c__query_supports_distinctness.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__analyzejoins_c__query_supports_distinctness.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/plan/analyzejoins.c.html#L764&quot;}, '*');"><code>symbol:src/backend/optimizer/plan/analyzejoins.c#query_supports_distinctness</code></a>)</li>
 <li>呼び出しサイト: なし</li>
+<li>関連型: <code>Query</code></li>
+<li>複雑度: <code>medium</code> (score 8)</li>
 </ul>
-<h2>関連データ構造</h2>
-<p><code>Query</code></p>
-<h2>ソース抜粋</h2>
+<h3>ソース抜粋</h3>
 <pre><code>bool
 query_supports_distinctness(Query *query)
 {
@@ -53,11 +32,41 @@ query_supports_distinctness(Query *query)
 
 	return false;
 }</code></pre>
-<h2>失敗モードと境界条件</h2>
-<p>まだ解析していません。</p>
-<h2>保守担当者向けメモ</h2>
+<h2>目的</h2>
+<p>サブクエリが、一意性を証明可能な機能（<code>DISTINCT</code>、<code>GROUP BY</code>、集約など）を持っているかを事前チェックする。</p>
+<h2>シグネチャまたは形状</h2>
 <ul>
-<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+<li>シグネチャ: <code>bool query_supports_distinctness(Query *query)</code></li>
+</ul>
+<h2>入力と出力</h2>
+<ul>
+<li>引数:</li>
+<li><code>Query *query</code>: 検査対象のサブクエリを表す <code>Query</code> 構造体へのポインタ</li>
+<li>戻り値:</li>
+<li><code>bool</code>: クエリが一意性をサポートしている場合は <a class="wiki-source-link" href="../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');"><code>true</code></a>、それ以外の場合は <a class="wiki-source-link" href="../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');"><code>false</code></a></li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<ul>
+<li>ターゲットリストに集合返却関数（SRF）が含まれており、かつ通常の <code>DISTINCT</code> ではない（すなわち <code>distinctClause == NIL</code> であるか、または <code>hasDistinctOn</code> が有効である）場合、一意性は破綻するため偽が返される。</li>
+</ul>
+<h2>アルゴリズムまたは振る舞い</h2>
+<p>1. <code>query-&gt;hasTargetSRFs</code> が真であり、かつ <code>query-&gt;distinctClause == NIL</code> または <code>query-&gt;hasDistinctOn</code> が真であるかを最初に検証し、該当する場合は <a class="wiki-source-link" href="../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');"><code>false</code></a> を返す。 2. 次に、一意性を証明できる以下の特徴のいずれかが存在するかをチェックする：</p>
+<ul>
+<li><code>query-&gt;distinctClause != NIL</code></li>
+<li><code>query-&gt;groupClause != NIL</code></li>
+<li><code>query-&gt;groupingSets != NIL</code></li>
+<li><code>query-&gt;hasAggs</code></li>
+<li><code>query-&gt;havingQual</code></li>
+<li><code>query-&gt;setOperations</code></li>
+<p>3. 上記のいずれかの特徴を満たす場合は <a class="wiki-source-link" href="../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');"><code>true</code></a> を返し、いずれも満たさない場合は <a class="wiki-source-link" href="../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');"><code>false</code></a> を返す。</p>
+</ul>
+<h2>関連データ構造</h2>
+<ul>
+<li><code>Query</code></li>
+</ul>
+<h2>失敗モードと境界条件</h2>
+<ul>
+<li>エラー送出や例外発生を伴うパスはなく、条件判定の結果として真偽値を返す。</li>
 </ul><script>
 (function() {
   function notifyParent() {

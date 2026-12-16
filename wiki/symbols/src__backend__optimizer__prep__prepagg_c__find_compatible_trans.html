@@ -1,39 +1,18 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>symbols/src__backend__optimizer__prep__prepagg_c__find_compatible_trans.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/optimizer/prep/prepagg.c.html#L456" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepagg_c__find_compatible_trans.html&quot;}, '*');">find_compatible_trans</a></h1>
-<h2>定義</h2>
+<h2>ソースコード情報</h2>
 <ul>
 <li>種別: <code>function</code></li>
 <li>定義箇所: <code>src/backend/optimizer/prep/prepagg.c:456</code></li>
-<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__optimizer__prep.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__optimizer__prep.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/prep/prepagg.c.html&quot;}, '*');"><code>module:src/backend/optimizer/prep</code></a></li>
-</ul>
-<h2>目的</h2>
-<p>静的シンボル索引から生成された初期シンボルページです。</p>
-<h2>シグネチャまたは形状</h2>
-<ul>
 <li>シグネチャ: <code>static int find_compatible_trans(PlannerInfo *root, Aggref *newagg, bool shareable, Oid aggtransfn, Oid aggtranstype, int transtypeLen, bool transtypeByVal, Oid aggcombinefn, Oid aggserialfn, Oid aggdeserialfn, Datum initValue, bool initValueIsNull, List *transnos)</code></li>
-</ul>
-<h2>入力と出力</h2>
-<ul>
-<li>引数: <code>PlannerInfo *root</code>, <code>Aggref *newagg</code>, <code>bool shareable</code>, <code>Oid aggtransfn</code>, <code>Oid aggtranstype</code>, <code>int transtypeLen</code>, <code>bool transtypeByVal</code>, <code>Oid aggcombinefn</code>, <code>Oid aggserialfn</code>, <code>Oid aggdeserialfn</code>, <code>Datum initValue</code>, <code>bool initValueIsNull</code>, <code>List *transnos</code></li>
-<li>戻り値: <code>int</code></li>
-</ul>
-<h2>前提条件と不変条件</h2>
-<p>まだ解析していません。</p>
-<h2>アルゴリズムまたは振る舞い</h2>
-<ul>
-<li>複雑度: <code>high</code> (score 16)</li>
-</ul>
-<p>まだ解析していません。</p>
-<h2>呼び出し元と呼び出し先</h2>
-<ul>
 <li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/optimizer/prep/prepagg.c.html#L115" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepagg_c__preprocess_aggref.html&quot;}, '*');"><code>preprocess_aggref</code></a></li>
 <li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/utils/adt/datum.c.html#L222" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datum_c__datumIsEqual.html&quot;}, '*');"><code>datumIsEqual</code></a></li>
 <li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/optimizer/prep/prepagg.c.html#L115" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepagg_c__preprocess_aggref.html&quot;}, '*');"><code>preprocess_aggref</code></a> at <code>src/backend/optimizer/prep/prepagg.c:260:13</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__prep__prepagg_c__find_compatible_trans.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepagg_c__find_compatible_trans.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/prep/prepagg.c.html#L456&quot;}, '*');"><code>symbol:src/backend/optimizer/prep/prepagg.c#find_compatible_trans</code></a>)</li>
 <li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L405" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/pg_list.h.html&quot;}, '*');"><code>foreach</code></a> at <code>src/backend/optimizer/prep/prepagg.c:471:2</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L173" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/pg_list.h.html&quot;}, '*');"><code>lfirst_int</code></a> at <code>src/backend/optimizer/prep/prepagg.c:473:19</code> (unresolved), <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L359" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/pg_list.h.html&quot;}, '*');"><code>list_nth_node</code></a> at <code>src/backend/optimizer/prep/prepagg.c:474:28</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/utils/adt/datum.c.html#L222" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datum_c__datumIsEqual.html&quot;}, '*');"><code>datumIsEqual</code></a> at <code>src/backend/optimizer/prep/prepagg.c:513:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__utils__adt__datum_c__datumIsEqual.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datum_c__datumIsEqual.html&quot;, &quot;source&quot;: &quot;source/src/backend/utils/adt/datum.c.html#L222&quot;}, '*');"><code>symbol:src/backend/utils/adt/datum.c#datumIsEqual</code></a>)</li>
+<li>関連型: <code>Aggref</code>, <a class="wiki-source-link" href="../../source/src/include/nodes/pathnodes.h.html#L3816" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__AggTransInfo.html&quot;}, '*');"><code>AggTransInfo</code></a>, <code>Datum</code>, <code>List</code>, <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pg_list_h__ListCell.html&quot;}, '*');"><code>ListCell</code></a>, <code>Oid</code>, <code>PlannerInfo</code>, <code>state</code></li>
+<li>複雑度: <code>high</code> (score 16)</li>
 </ul>
-<h2>関連データ構造</h2>
-<p><code>Aggref</code>, <a class="wiki-source-link" href="../../source/src/include/nodes/pathnodes.h.html#L3816" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__AggTransInfo.html&quot;}, '*');"><code>AggTransInfo</code></a>, <code>Datum</code>, <code>List</code>, <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L45" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pg_list_h__ListCell.html&quot;}, '*');"><code>ListCell</code></a>, <code>Oid</code>, <code>PlannerInfo</code>, <code>state</code></p>
-<h2>ソース抜粋</h2>
+<h3>ソース抜粋</h3>
 <pre><code>static int
 find_compatible_trans(PlannerInfo *root, Aggref *newagg, bool shareable,
 					  Oid aggtransfn, Oid aggtranstype,
@@ -94,11 +73,46 @@ find_compatible_trans(PlannerInfo *root, Aggref *newagg, bool shareable,
 			datumIsEqual(initValue, pertrans-&gt;initValue,
 						 transtypeByVal, transtypeLen))
 			return transno;</code></pre>
-<h2>失敗モードと境界条件</h2>
-<p>まだ解析していません。</p>
-<h2>保守担当者向けメモ</h2>
+<h2>目的</h2>
+<p>遷移状態の共有が許可されている場合に、指定された条件に一致する既存の遷移状態情報（<a class="wiki-source-link" href="../../source/src/include/nodes/pathnodes.h.html#L3816" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__AggTransInfo.html&quot;}, '*');"><code>AggTransInfo</code></a>）を既存のリストから探索し、合致するトランジション番号を返す。</p>
+<h2>入力と出力</h2>
 <ul>
-<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+<li>引数:</li>
+<li><code>PlannerInfo *root</code>: プランナー全体の情報を格納する構造体ポインタ</li>
+<li><code>Aggref *newagg</code>: 新規に処理する集約関数参照ノード</li>
+<li><code>bool shareable</code>: 遷移状態の共有が許可されているかどうかを示すフラグ</li>
+<li><code>Oid aggtransfn</code>: 遷移関数の OID</li>
+<li><code>Oid aggtranstype</code>: 遷移状態のデータ型 OID</li>
+<li><code>int transtypeLen</code>: 遷移状態の型の長さ</li>
+<li><code>bool transtypeByVal</code>: 遷移状態の型が値渡し（by-value）か否か</li>
+<li><code>Oid aggcombinefn</code>: 結合関数の OID</li>
+<li><code>Oid aggserialfn</code>: シリアライズ関数の OID</li>
+<li><code>Oid aggdeserialfn</code>: デシリアライズ関数の OID</li>
+<li><code>Datum initValue</code>: 初期値の Datum</li>
+<li><code>bool initValueIsNull</code>: 初期値が NULL かどうかを示すフラグ</li>
+<li><code>List *transnos</code>: 探索対象となるトランジション番号（整数）のリスト</li>
+<li>戻り値:</li>
+<li><code>int</code>: 一致する遷移状態が見つかった場合はそのトランジション番号 (<code>transno</code>)、見つからなかった場合は <code>-1</code> を返す。</li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<ul>
+<li><code>shareable</code> が <a class="wiki-source-link" href="../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');"><code>false</code></a> の場合、探索を行わずに直ちに <code>-1</code> を返す。</li>
+</ul>
+<h2>アルゴリズムまたは振る舞い</h2>
+<p>1. <code>shareable</code> が偽であれば <code>-1</code> を返す。 2. <code>transnos</code> リスト内の各要素（トランジション番号 <code>transno</code>）を順番に走査する。 3. 各 <code>transno</code> に対応する <code>root-&gt;aggtransinfos</code> 内の <a class="wiki-source-link" href="../../source/src/include/nodes/pathnodes.h.html#L3816" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__AggTransInfo.html&quot;}, '*');"><code>AggTransInfo</code></a>（<code>pertrans</code>）を取得する。 4. 以下の条件を順に比較し、いずれか一つでも不一致であれば現在の候補をスキップして次のループへ進む:</p>
+<ul>
+<li>遷移関数 (<code>aggtransfn</code> と <code>pertrans-&gt;transfn_oid</code>) または遷移状態の型 (<code>aggtranstype</code> と <code>pertrans-&gt;aggtranstype</code>) が一致しない場合。</li>
+<li>シリアライズ関数 (<code>aggserialfn</code> と <code>pertrans-&gt;serialfn_oid</code>) またはデシリアライズ関数 (<code>aggdeserialfn</code> と <code>pertrans-&gt;deserialfn_oid</code>) が一致しない場合。</li>
+<li>結合関数 (<code>aggcombinefn</code> と <code>pertrans-&gt;combinefn_oid</code>) が一致しない場合。</li>
+<p>5. 初期値の条件を評価する:</p>
+<li><code>initValueIsNull</code> と <code>pertrans-&gt;initValueIsNull</code> が共に真であれば、一致するものとみなして該当する <code>transno</code> を返す。</li>
+<li>双方の初期値が非 NULL である場合は、<a class="wiki-source-link" href="../../source/src/backend/utils/adt/datum.c.html#L222" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__adt__datum_c__datumIsEqual.html&quot;}, '*');"><code>datumIsEqual</code></a> を用いて初期値が等しいか比較し、等しければ <code>transno</code> を返す。</li>
+<p>6. リスト内のすべての候補を走査しても一致するものが見つからなかった場合は <code>-1</code> を返す。</p>
+</ul>
+<h2>失敗モードと境界条件</h2>
+<ul>
+<li>一致する互換性を持つ遷移状態が存在しない場合は <code>-1</code> が返る。</li>
+<li><code>shareable</code> が偽である場合や、シリアライズ、デシリアライズ、結合関数、初期値の比較で条件から外れた場合は再利用されずスキップされる。</li>
 </ul><script>
 (function() {
   function notifyParent() {
