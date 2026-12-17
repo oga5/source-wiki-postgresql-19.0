@@ -1,0 +1,72 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/tools/ci/README</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/tools/ci/README</code></p><p><a href="../../../../../source/src/tools/ci/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-complete">Translation complete.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><h1>Postgres 継続的インテグレーション (CI)</h1>
+<p class="markdown-preserve-lines">Postgresには2種類のCIがあります：</p>
+<p class="markdown-preserve-lines">1) メインのpostgresリポジトリのサポートされているすべてのブランチが、
+   ビルドファームを通じて継続的にテストされます。これはメインリポジトリのみを
+   対象としているため、機能の開発中には使用できません。</p>
+<p class="markdown-preserve-lines">   詳細は https://buildfarm.postgresql.org/ を参照してください。</p>
+<p class="markdown-preserve-lines">2) まだマージされていない開発中の作業については、一部のgitホスティングプロバイダで
+   CIを有効にできます。これにより、開発者はパッチがマージされる（あるいは提出される）前に、
+   多くのプラットフォームでテストを行うことができます。</p>
+<h1>個人リポジトリでのCIの設定</h1>
+<p class="markdown-preserve-lines">現在、postgresにはGitHub Actionsを利用したCIサポートが含まれています。</p>
+<h1>GitHubリポジトリでのCI使用の設定</h1>
+<p class="markdown-preserve-lines">GitHub ActionsベースのCIワークフローは、リポジトリがフォークされた時期に応じて、
+デフォルトで有効になっている場合と無効になっている場合があります。</p>
+<p class="markdown-preserve-lines">リポジトリでCIワークフローを無効にするには、
+https://github.com/&lt;username&gt;/&lt;reponame&gt;/actions/workflows/pg-ci.yml
+に移動し、右上にある「...」をクリックして「Disable workflow」を選択します。</p>
+<p class="markdown-preserve-lines">ワークフローを有効にするには、同じページに移動し、上部にある「Enable workflow」をクリックします。</p>
+<p class="markdown-preserve-lines">ただし、postgres/postgresリポジトリの数千のフォークが次回postgres/postgresと
+再同期したときにCIの実行が開始されることで発生する問題を回避するため、
+実際に完全なCIテストを実行するには、各リポジトリが明示的にオプトインする必要があります。</p>
+<p class="markdown-preserve-lines">CIにオプトインするには、
+https://github.com/&lt;username&gt;/&lt;reponame&gt;/settings/variables/actions に移動し、
+値に 1 を設定した PG_CI_RUNS_ON_LINUX という名前の新しいリポジトリ変数を作成します（※原文の変数名説明に準拠し、値1を持つ PG_CI_ENABLED 変数を作成します）。</p>
+<h1>GitHubリポジトリでのCI結果の確認</h1>
+<p class="markdown-preserve-lines">CIの実行結果は https://github.com/&lt;username&gt;/&lt;reponame&gt;/actions で確認できます。</p>
+<p class="markdown-preserve-lines">パブリックリポジトリでのワークフロー実行の概要ステータスは、GitHubにログインしていなくても
+確認できますが、ログを含む詳細を表示するにはログインが必要です。</p>
+<h1>CIで使用されるコンテナ / イメージ</h1>
+<p class="markdown-preserve-lines">CIの実行時間を許容範囲内に保つため、いくつかのプラットフォームでは事前生成されたコンテナ / イメージを
+使用しています。コンテナとイメージはCIの実行とは別に生成されます。そうしないと、
+テスト対象の各gitリポジトリが独自のコンテナセットをビルドする必要があり、（容量と時間の両面で）
+無駄になってしまいます。</p>
+<p class="markdown-preserve-lines">これらのコンテナ / イメージは、github.com/anarazel/pg-vm-images/ の仕様に基づいて
+毎日ビルドされます。</p>
+<h1>コミットメッセージによるCIの制御</h1>
+<p class="markdown-preserve-lines">CIの動作は、コミットメッセージ内の特別なコンテンツによって制御できます。
+現在、以下の制御を利用できます：</p>
+<ul>
+<li>ci-os-only: {(compilerwarnings|linux|macos|mingw|sanitycheck|windows)}</li>
+</ul>
+<p class="markdown-preserve-lines">  指定されたオペレーティングシステムでのみCIを実行します。これは、プラットフォームの
+  一部のみに影響する移植性の問題に対処する際に役立ちます。</p>
+<h1>CIで使用するランナーの制御</h1>
+<p class="markdown-preserve-lines">デフォルトでは、各ジョブはそのオペレーティングシステムに適したGitHubホステッドランナーで実行されます。
+これは、https://github.com/&lt;username&gt;/&lt;reponame&gt;/settings/variables/actions にある
+リポジトリまたは組織変数を作成することで、オペレーティングシステムごとに上書きできます。</p>
+<p class="markdown-preserve-lines">これは、より高速なGitHubホステッドランナーや、セルフホステッドランナーで実行する場合に便利です。</p>
+<p class="markdown-preserve-lines">以下の変数が認識されます。変数が未設定または空の場合、そのオペレーティングシステムに
+適したデフォルトのランナーが使用されます：</p>
+<ul>
+<li>PG_CI_RUNS_ON_LINUX:   SanityCheckやCompilerWarningsを含むLinuxジョブ</li>
+<li>PG_CI_RUNS_ON_WINDOWS: Windows (VS) および MinGW ジョブ</li>
+<li>PG_CI_RUNS_ON_MACOS:   macOS ジョブ</li>
+<li>PG_CI_RUNS_ON_SETUP:   軽量なブックキーピングジョブ（オプトイン警告および</li>
+<p class="markdown-preserve-lines">                         ジョブセットアップ）</p>
+</ul></section></div><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/optimizer/extendplan.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/optimizer/extendplan.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/optimizer/extendplan.h.html&quot;}, '*');">src/include/optimizer/extendplan.h</a></h1>
+<h2>概要</h2>
+<p>ロード可能なプランナー拡張モジュールが、コアのプランナーデータ構造（<a class="wiki-source-link" href="../../../../source/src/include/nodes/pathnodes.h.html#L168" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__PlannerGlobal.html&quot;}, '*');"><code>PlannerGlobal</code></a>、<code>PlannerInfo</code>、<code>RelOptInfo</code>）の中に独自のプライベート状態を格納・取得できるようにするためのインターフェースを提供します。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/optimizer</code> サブシステムの一部として、オプティマイザのコア構造体を拡張可能にする基盤を提供します。ペアとなる実装ファイルは <a class="wiki-source-link" href="../../../../source/src/backend/optimizer/util/extendplan.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/util/extendplan.c.html&quot;}, '*');"><code>src/backend/optimizer/util/extendplan.c</code></a> です。</p>
+<h2>責務</h2>
+<ul>
+<li>拡張モジュールの名前を一意の整数 ID（<code>extension_id</code>）に動的に割り当てる。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/nodes/pathnodes.h.html#L168" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__PlannerGlobal.html&quot;}, '*');"><code>PlannerGlobal</code></a>、<code>PlannerInfo</code>、<code>RelOptInfo</code> の各構造体における拡張状態配列へのアクセスと、インライン関数による効率的な取得を提供する。</li>
+<li>必要に応じた拡張状態用メモリ領域の動的確保・拡張を管理する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/optimizer/extendplan.h.html#L24" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__optimizer__extendplan_h__GetPlannerGlobalExtensionState.html&quot;}, '*');"><code>GetPlannerGlobalExtensionState</code></a>: <a class="wiki-source-link" href="../../../../source/src/include/nodes/pathnodes.h.html#L168" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__PlannerGlobal.html&quot;}, '*');"><code>PlannerGlobal</code></a> から拡張固有の状態ポインタを取得するインライン関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/optimizer/extendplan.h.html#L38" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__optimizer__extendplan_h__GetPlannerInfoExtensionState.html&quot;}, '*');"><code>GetPlannerInfoExtensionState</code></a>: <code>PlannerInfo</code> から拡張固有の状態ポインタを取得するインライン関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/optimizer/extendplan.h.html#L52" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__optimizer__extendplan_h__GetRelOptInfoExtensionState.html&quot;}, '*');"><code>GetRelOptInfoExtensionState</code></a>: <code>RelOptInfo</code> から拡張固有の状態ポインタを取得するインライン関数。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>1. 拡張モジュールは初期化時などに <a class="wiki-source-link" href="../../../../source/src/backend/optimizer/util/extendplan.c.html#L40" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__extendplan_c__GetPlannerExtensionId.html&quot;}, '*');"><code>GetPlannerExtensionId</code></a> を呼び出し、自身の識別子（ID）を取得します。 2. オプティマイザの処理中（フック関数など）、拡張モジュールは対応する <code>Set...ExtensionState</code> 関数を呼んで構造体にプライベート状態を格納します。 3. 後続の処理で <code>Get...ExtensionState</code> インライン関数を呼び出すことにより、オーバーヘッドを抑えながら迅速にプライベート状態を取り出して再利用します。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>nodes/pathnodes.h</code>: <a class="wiki-source-link" href="../../../../source/src/include/nodes/pathnodes.h.html#L168" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__PlannerGlobal.html&quot;}, '*');"><code>PlannerGlobal</code></a>、<code>PlannerInfo</code>、<code>RelOptInfo</code> などのプランナーノード構造体定義。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/optimizer/util/extendplan.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/util/extendplan.c.html&quot;}, '*');"><code>src/backend/optimizer/util/extendplan.c</code></a>: 本ヘッダーで宣言されている関数の実体を実装するペアファイル。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>インライン関数（<code>Get...</code> 系）は、パフォーマンスクリティカルなオプティマイザのループ内での高速な状態参照を可能にするために提供されています。</li>
+<li>拡張 ID はバックエンドのライフタイム中のみ有効であり、永続的な識別子として他のバックエンドへ持ち越すことはできません。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__optimizer__extendplan_h__GetPlannerGlobalExtensionState.html" target="wiki-view"><code>GetPlannerGlobalExtensionState</code></a></li>
+<li><a href="../../../symbols/src__include__optimizer__extendplan_h__GetPlannerInfoExtensionState.html" target="wiki-view"><code>GetPlannerInfoExtensionState</code></a></li>
+<li><a href="../../../symbols/src__include__optimizer__extendplan_h__GetRelOptInfoExtensionState.html" target="wiki-view"><code>GetRelOptInfoExtensionState</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>
