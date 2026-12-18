@@ -1,0 +1,61 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/optimizer/geqo/geqo_px.c.md</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/geqo/geqo_px.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/geqo/geqo_px.c.html&quot;}, '*');">src/backend/optimizer/geqo/geqo_px.c</a></h1>
+<h2>概要</h2>
+<p><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/geqo/geqo_px.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/geqo/geqo_px.c.html&quot;}, '*');"><code>src/backend/optimizer/geqo/geqo_px.c</code></a> は、PostgreSQLの遺伝的クエリ最適化（GEQO）モジュールにおいて、位置交叉（Position Crossover: PX）アルゴリズムを実装するソースファイルです。Syswerdaの提案およびGenitorアルゴリズムに基づき、親世代の遺伝子（ツアー）から新しい子世代の遺伝子を生成します。</p>
+<h2>モジュール内での役割</h2>
+<p>GEQOモジュール内に複数存在する交叉演算子（CX, <a class="wiki-source-link" href="../../../../../source/src/include/optimizer/geqo.h.html#L46" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/optimizer/geqo.h.html&quot;}, '*');">ERX</a>, OX1, OX2, PMX など）の1つです。<code>#if defined(PX)</code> プレプロセッサ条件によって囲まれており、コンパイル時または設定に応じて選択的に有効化される recombination（遺伝子再結合）の一部として機能します。</p>
+<h2>責務</h2>
+<ul>
+<li>2つの親遺伝子（<code>tour1</code>, <code>tour2</code>）と都市テーブル（<code>city_table</code>）を入力として受け取る。</li>
+<li><code>tour1</code> からランダムな位置の遺伝子を直接子孫（<code>offspring</code>）に継承させる。</li>
+<li>残りの位置を <code>tour2</code> の順序を維持しながら埋め、有効な巡回路を構築する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/geqo/geqo_px.c.html#L50" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__geqo__geqo_px_c__px.html&quot;}, '*');"><code>px</code></a>: ポジション交叉を実行するメイン関数。親の遺伝子から遺伝情報を組み合わせ、重複のない新しい遺伝子を作り出します。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>1. <strong>初期化</strong>:</p>
+<ul>
+<li><code>city_table</code> 内のすべての都市の <code>used</code> フラグをクリアします。</li>
+<p>2. <strong>ランダム位置の継承</strong>:</p>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/geqo/geqo_random.c.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__geqo__geqo_random_c__geqo_randint.html&quot;}, '*');"><code>geqo_randint</code></a> を使用して継承する遺伝子の数（一般に全遺伝子の 1/3 から 2/3 の間）と位置をランダムに決定します。</li>
+<li><code>tour1</code> の該当位置の遺伝子を <code>offspring</code> にコピーし、<code>city_table</code> を使用済み（<code>used = 1</code>）にマークします。</li>
+<p>3. <strong>残りの遺伝子の埋め込み</strong>:</p>
+<li><code>offspring_index</code> と <code>tour2_index</code> を用いてループを回します。</li>
+<li><code>offspring</code> の未設定位置に対し、<code>tour2</code> の都市がまだ使用されていなければ順番に割り当てます。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a>: PostgreSQLの基本システムヘッダー。</li>
+<li><code>optimizer/geqo.h</code>: GEQOの基本データ構造および型定義。</li>
+<li><code>optimizer/geqo_random.h</code>: 乱数生成関数（<a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/geqo/geqo_random.c.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__geqo__geqo_random_c__geqo_randint.html&quot;}, '*');"><code>geqo_randint</code></a>）。</li>
+<li><code>optimizer/geqo_recombination.h</code>: 再結合処理に関する定義。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/geqo/geqo_recombination.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/geqo/geqo_recombination.c.html&quot;}, '*');"><code>src/backend/optimizer/geqo/geqo_recombination.c</code></a>: 交叉演算子を統括・呼び出す親モジュール。</li>
+<li>その他の交叉実装ファイル（<a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/geqo/geqo_cx.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/geqo/geqo_cx.c.html&quot;}, '*');"><code>geqo_cx.c</code></a>, <a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/geqo/geqo_erx.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/geqo/geqo_erx.c.html&quot;}, '*');"><code>geqo_erx.c</code></a>, <a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/geqo/geqo_ox1.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/geqo/geqo_ox1.c.html&quot;}, '*');"><code>geqo_ox1.c</code></a>, <a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/geqo/geqo_ox2.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/geqo/geqo_ox2.c.html&quot;}, '*');"><code>geqo_ox2.c</code></a>, <a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/geqo/geqo_pmx.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/geqo/geqo_pmx.c.html&quot;}, '*');"><code>geqo_pmx.c</code></a>）</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>このファイルの実装全体は <code>#if defined(PX)</code> マクロで条件付きコンパイルされています。デフォルトのビルド構成によっては有効になっていない場合があります。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__optimizer__geqo__geqo_px_c__px.html" target="wiki-view"><code>px</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

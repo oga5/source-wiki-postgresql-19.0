@@ -1,0 +1,51 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>doc/src/sgml/images/README</title><script src="../../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>doc/src/sgml/images/README</code></p><p><a href="../../../../../../source/doc/src/sgml/images/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-complete">Translation complete.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><h1>Images</h1>
+<p class="markdown-preserve-lines">このディレクトリには、ドキュメントで使用する画像が含まれています。</p>
+<h2>画像の作成</h2>
+<p class="markdown-preserve-lines">画像を作成するには、さまざまなツールを使用できます。適切な選択は、画像の性質によって異なります。差分を取ることが可能なソースファイルを含むワークフローを推奨します。</p>
+<p class="markdown-preserve-lines">以下のツールを使用できます：</p>
+<ul>
+<li>Graphviz (https://graphviz.org/)</li>
+<li>Ditaa v0.11.0 以降 (https://github.com/stathissideris/ditaa)</li>
+</ul>
+<p class="markdown-preserve-lines">ドキュメントの最終的な出力形式（HTML、PDFなど）に画像を統合するためのフォーマットとして、SVGを使用します。したがって、使用するツールはSVGを生成できる必要があります。</p>
+<p class="markdown-preserve-lines">このディレクトリには、一般的なスタイリングを適用しつつ、一般的な入力フォーマットからSVGをビルドするための makefile および meson のルールが含まれています。</p>
+<p class="markdown-preserve-lines">fixup-svg.xsl は、それらの外部ツールによって生成された SVG ファイルに対して、さまざまな問題を解決するための後処理を適用します。そこのコメントを参照し、必要に応じて調整および拡張してください。</p>
+<p class="markdown-preserve-lines">ソースファイルと SVG 出力ファイルの双方がこのディレクトリにコミットされます。これにより、すべての開発者がすべてのツールをインストールしておく必要がなくなります。特定のツールに応じて SVG 出力に不要な差分が生じる可能性があることは認識していますが、それに注意を払い、最小限に抑えるようにしましょう。</p>
+<h2>DocBook での画像の使用</h2>
+<p class="markdown-preserve-lines">DocBook で画像を使用する例を次に示します：</p>
+<p class="markdown-preserve-lines">    &lt;figure id=&quot;gin-internals-figure&quot;&gt;
+     &lt;title&gt;GIN Internals&lt;/title&gt;
+     &lt;mediaobject&gt;
+      &lt;imageobject&gt;
+       &lt;imagedata fileref=&quot;images/gin.svg&quot; format=&quot;SVG&quot; width=&quot;100%&quot;/&gt;
+      &lt;/imageobject&gt;
+     &lt;/mediaobject&gt;
+    &lt;/figure&gt;</p>
+<p class="markdown-preserve-lines">注意点：</p>
+<ul>
+<li>実際の本体は &lt;mediaobject&gt; 要素ですが、通常はその周囲を &lt;figure&gt; で囲み、ドキュメント内のどこかにその図への &lt;xref&gt; を配置する必要があります。リンクや説明なしに、単に画像をドキュメントに配置しないでください。</li>
+</ul>
+<ul>
+<li>異なる出力形式であっても、1つの &lt;imagedata&gt; 要素だけで済むように設定されています。</li>
+</ul>
+<ul>
+<li>属性 format=&quot;SVG&quot; は必須です。省略しても動作しているように見える場合がありますが、画像をSVGとして明示的に宣言した方がスタイルシートの処理が向上します。</li>
+</ul>
+<ul>
+<li>幅（width）には何らかの値を設定する必要があります。これにより、PDF出力時にページに収まるように画像が確実にスケーリングされます（100%以外の幅が適切な場合もあります）。</li>
+</ul></section></div><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

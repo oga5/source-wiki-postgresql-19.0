@@ -1,0 +1,64 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/optimizer/geqo_gene.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/optimizer/geqo_gene.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/optimizer/geqo_gene.h.html&quot;}, '*');">src/include/optimizer/geqo_gene.h</a></h1>
+<h2>概要</h2>
+<p><a class="wiki-source-link" href="../../../../source/src/include/optimizer/geqo_gene.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/optimizer/geqo_gene.h.html&quot;}, '*');"><code>src/include/optimizer/geqo_gene.h</code></a> は、PostgreSQLの遺伝的クエリ最適化（GEQO）モジュールにおけるゲノム表現および適応度（フィットネス）のデータ構造を定義するヘッダーファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p>GEQOサブシステムにおいて、結合順序の探索空間を表現する基礎的なデータ型と、個体の評価値を比較・検証するためのインライン関数を提供します。プールや個体を操作する他のGEQO関連ファイル（<a class="wiki-source-link" href="../../../../source/src/include/optimizer/geqo_pool.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/optimizer/geqo_pool.h.html&quot;}, '*');"><code>geqo_pool.h</code></a>や各種変異・選択アルゴリズムなど）の共通基盤として機能します。</p>
+<h2>責務</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/optimizer/geqo_gene.h.html#L36" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__optimizer__geqo_gene_h__Gene.html&quot;}, '*');"><code>Gene</code></a> 型を定義し、遺伝子情報を保持する（内部的には <code>int</code> を使用）。</li>
+<li>候補となる結合順序の評価値を表す <a class="wiki-source-link" href="../../../../source/src/include/optimizer/geqo_gene.h.html#L44" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__optimizer__geqo_gene_h__Fitness.html&quot;}, '*');"><code>Fitness</code></a> 構造体を定義する。</li>
+<li>適応度の有効性を判定するインライン関数 <a class="wiki-source-link" href="../../../../source/src/include/optimizer/geqo_gene.h.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__optimizer__geqo_gene_h__fitness_is_valid.html&quot;}, '*');"><code>fitness_is_valid</code></a> を提供する。</li>
+<li>2つの適応度を比較して優劣を決定するインライン関数 <a class="wiki-source-link" href="../../../../source/src/include/optimizer/geqo_gene.h.html#L62" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__optimizer__geqo_gene_h__fitness_compare.html&quot;}, '*');"><code>fitness_compare</code></a> を提供する。</li>
+<li>遺伝子列と適応度を束ねる <a class="wiki-source-link" href="../../../../source/src/include/optimizer/geqo_gene.h.html#L72" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__optimizer__geqo_gene_h__Chromosome.html&quot;}, '*');"><code>Chromosome</code></a> 構造体と、個体群を管理する <a class="wiki-source-link" href="../../../../source/src/include/optimizer/geqo_gene.h.html#L78" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__optimizer__geqo_gene_h__Pool.html&quot;}, '*');"><code>Pool</code></a> 構造体を定義する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/optimizer/geqo_gene.h.html#L36" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__optimizer__geqo_gene_h__Gene.html&quot;}, '*');"><code>Gene</code></a>: ゲノム内の各要素（結合対象の識別子など）を表現する型。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/optimizer/geqo_gene.h.html#L44" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__optimizer__geqo_gene_h__Fitness.html&quot;}, '*');"><code>Fitness</code></a>: 無効なノード数 (<code>disabled_nodes</code>) とコスト (<code>cost</code>) を保持する構造体。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/optimizer/geqo_gene.h.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__optimizer__geqo_gene_h__fitness_is_valid.html&quot;}, '*');"><code>fitness_is_valid</code></a>: 個体が有効なプランを構築可能かどうかを判定する関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/optimizer/geqo_gene.h.html#L62" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__optimizer__geqo_gene_h__fitness_compare.html&quot;}, '*');"><code>fitness_compare</code></a>: 2つの <a class="wiki-source-link" href="../../../../source/src/include/optimizer/geqo_gene.h.html#L44" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__optimizer__geqo_gene_h__Fitness.html&quot;}, '*');"><code>Fitness</code></a> 値の大小を比較する関数。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/optimizer/geqo_gene.h.html#L72" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__optimizer__geqo_gene_h__Chromosome.html&quot;}, '*');"><code>Chromosome</code></a>: 遺伝子文字列（<code>string</code>）と適応度（<code>worth</code>）のペア。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/optimizer/geqo_gene.h.html#L78" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__optimizer__geqo_gene_h__Pool.html&quot;}, '*');"><code>Pool</code></a>: 複数の染色体を保持する個体群プール。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>このファイルはデータ構造とインライン関数のみを定義しており、複雑な制御フローやデータ処理のロジックは持ちません。GEQOのアルゴリズム実行時に、各個体（<a class="wiki-source-link" href="../../../../source/src/include/optimizer/geqo_gene.h.html#L72" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__optimizer__geqo_gene_h__Chromosome.html&quot;}, '*');"><code>Chromosome</code></a>）の適応度（<a class="wiki-source-link" href="../../../../source/src/include/optimizer/geqo_gene.h.html#L44" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__optimizer__geqo_gene_h__Fitness.html&quot;}, '*');"><code>Fitness</code></a>）評価や、個体群プール（<a class="wiki-source-link" href="../../../../source/src/include/optimizer/geqo_gene.h.html#L78" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__optimizer__geqo_gene_h__Pool.html&quot;}, '*');"><code>Pool</code></a>）内でのソート・比較処理（<a class="wiki-source-link" href="../../../../source/src/include/optimizer/geqo_gene.h.html#L62" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__optimizer__geqo_gene_h__fitness_compare.html&quot;}, '*');"><code>fitness_compare</code></a> の呼び出し）のデータ型として利用されます。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>&lt;float.h&gt;</code></li>
+<li><code>&lt;limits.h&gt;</code></li>
+<li><code>&quot;nodes/nodes.h&quot;</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/optimizer/geqo.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/optimizer/geqo.h.html&quot;}, '*');"><code>src/include/optimizer/geqo.h</code></a>: GEQO全体のインターフェース定義</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/optimizer/geqo_pool.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/include/optimizer/geqo_pool.h.html&quot;}, '*');"><code>src/include/optimizer/geqo_pool.h</code></a>: 個体群プールを操作する関連コード</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/include/optimizer/geqo_gene.h.html#L36" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__optimizer__geqo_gene_h__Gene.html&quot;}, '*');"><code>Gene</code></a> は <code>Relid</code> ではなく <code>int</code> 型として表現される前提で設計されているため、変更しないよう注意してください。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/optimizer/geqo_gene.h.html#L44" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__optimizer__geqo_gene_h__Fitness.html&quot;}, '*');"><code>Fitness</code></a> において、無効なツアーは <code>disabled_nodes = INT_MAX</code> および <code>cost = DBL_MAX</code> として表現されます。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__optimizer__geqo_gene_h__Gene.html" target="wiki-view"><code>Gene</code></a></li>
+<li><a href="../../../symbols/src__include__optimizer__geqo_gene_h__Fitness.html" target="wiki-view"><code>Fitness</code></a></li>
+<li><a href="../../../symbols/src__include__optimizer__geqo_gene_h__fitness_is_valid.html" target="wiki-view"><code>fitness_is_valid</code></a></li>
+<li><a href="../../../symbols/src__include__optimizer__geqo_gene_h__fitness_compare.html" target="wiki-view"><code>fitness_compare</code></a></li>
+<li><a href="../../../symbols/src__include__optimizer__geqo_gene_h__Chromosome.html" target="wiki-view"><code>Chromosome</code></a></li>
+<li><a href="../../../symbols/src__include__optimizer__geqo_gene_h__Pool.html" target="wiki-view"><code>Pool</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/optimizer/geqo/geqo_recombination.c.md</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/geqo/geqo_recombination.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/geqo/geqo_recombination.c.html&quot;}, '*');">src/backend/optimizer/geqo/geqo_recombination.c</a></h1>
+<h2>概要</h2>
+<p>遺伝的クエリ最適化（GEQO）における、個体（ツアー）の初期化および組換え（recombination）操作のための共通基盤を提供するソースファイルです。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/backend/optimizer/geqo</code> サブシステムの一部として動作し、主に巡回セールスマン問題（TSP）の文脈におけるランダムなツアー生成や、各種交叉アルゴリズム（CX, PX, OX1, OX2等）で利用される補助的なデータ構造のメモリ管理を担当します。ペアとなるヘッダは <a class="wiki-source-link" href="../../../../../source/src/include/optimizer/geqo_recombination.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/optimizer/geqo_recombination.h.html&quot;}, '*');"><code>src/include/optimizer/geqo_recombination.h</code></a> です。</p>
+<h2>責務</h2>
+<ul>
+<li>1から <code>num_gene</code> までの遺伝子のランダムな順列（リーガルなツアー）を生成する。</li>
+<li>各種交叉アルゴリズムで必要となる <a class="wiki-source-link" href="../../../../../source/src/include/optimizer/geqo_recombination.h.html#L63" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__optimizer__geqo_recombination_h__City.html&quot;}, '*');"><code>City</code></a> テーブルのメモリ割り当ておよび解放を行う。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/geqo/geqo_recombination.c.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__geqo__geqo_recombination_c__init_tour.html&quot;}, '*');"><code>init_tour</code></a>: Fisher-Yates のシャッフルアルゴリズム変種を用いて、ツアーをランダムに生成する関数。</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/geqo/geqo_recombination.c.html#L70" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__geqo__geqo_recombination_c__alloc_city_table.html&quot;}, '*');"><code>alloc_city_table</code></a>: 交叉演算で利用される <a class="wiki-source-link" href="../../../../../source/src/include/optimizer/geqo_recombination.h.html#L63" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__optimizer__geqo_recombination_h__City.html&quot;}, '*');"><code>City</code></a> 構造体の配列をアロケートする関数。</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/geqo/geqo_recombination.c.html#L89" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__geqo__geqo_recombination_c__free_city_table.html&quot;}, '*');"><code>free_city_table</code></a>: アロケートされた <a class="wiki-source-link" href="../../../../../source/src/include/optimizer/geqo_recombination.h.html#L63" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__optimizer__geqo_recombination_h__City.html&quot;}, '*');"><code>City</code></a> テーブルのメモリを解放する関数。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/geqo/geqo_recombination.c.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__geqo__geqo_recombination_c__init_tour.html&quot;}, '*');"><code>init_tour</code></a> は、<code>num_gene</code> に基づいてツアーの先頭要素を初期化後、ループ内で <a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/geqo/geqo_random.c.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__geqo__geqo_random_c__geqo_randint.html&quot;}, '*');"><code>geqo_randint</code></a> を呼び出してランダムな位置と要素をスワップし、重複のない順列を構築します。</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/geqo/geqo_recombination.c.html#L70" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__geqo__geqo_recombination_c__alloc_city_table.html&quot;}, '*');"><code>alloc_city_table</code></a> は、1-origin でインデックスアクセスできるよう <code>num_gene + 1</code> サイズのメモリ領域を <code>palloc_array</code> で確保し返却します。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>optimizer/geqo_random.h</code></li>
+<li><code>optimizer/geqo_recombination.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/geqo/geqo_main.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/optimizer/geqo/geqo_main.c.html&quot;}, '*');"><code>src/backend/optimizer/geqo/geqo_main.c</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/geqo/geqo_cx.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/geqo/geqo_cx.c.html&quot;}, '*');"><code>src/backend/optimizer/geqo/geqo_cx.c</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/geqo/geqo_ox1.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/geqo/geqo_ox1.c.html&quot;}, '*');"><code>src/backend/optimizer/geqo/geqo_ox1.c</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/geqo/geqo_px.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/geqo/geqo_px.c.html&quot;}, '*');"><code>src/backend/optimizer/geqo/geqo_px.c</code></a></li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/optimizer/geqo_recombination.h.html#L63" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__optimizer__geqo_recombination_h__City.html&quot;}, '*');"><code>City</code></a> テーブル関連の関数群は、特定の交叉方式（CX, PX, OX1, OX2）の有効化状態に応じてコンパイルされる条件付きコンパイルブロックに含まれています。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__optimizer__geqo__geqo_recombination_c__init_tour.html" target="wiki-view"><code>init_tour</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__geqo__geqo_recombination_c__alloc_city_table.html" target="wiki-view"><code>alloc_city_table</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__geqo__geqo_recombination_c__free_city_table.html" target="wiki-view"><code>free_city_table</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

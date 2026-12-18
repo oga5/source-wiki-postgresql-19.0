@@ -1,0 +1,52 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/optimizer/geqo/geqo_cx.c.md</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/geqo/geqo_cx.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/geqo/geqo_cx.c.html&quot;}, '*');">src/backend/optimizer/geqo/geqo_cx.c</a></h1>
+<h2>概要</h2>
+<p><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/geqo/geqo_cx.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/geqo/geqo_cx.c.html&quot;}, '*');"><code>src/backend/optimizer/geqo/geqo_cx.c</code></a> は、遺伝的クエリ最適化（GEQO）におけるサイクル交叉（Cycle Crossover: CX）アルゴリズムを実装するソースファイルです。Oliverらが提唱し、Genitorアルゴリズムを基にした手法を提供します。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/backend/optimizer/geqo</code> モジュール内において、多様な交叉演算子（<a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/geqo/geqo_erx.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/geqo/geqo_erx.c.html&quot;}, '*');"><code>geqo_erx.c</code></a>, <a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/geqo/geqo_ox1.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/geqo/geqo_ox1.c.html&quot;}, '*');"><code>geqo_ox1.c</code></a>, <a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/geqo/geqo_pmx.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/geqo/geqo_pmx.c.html&quot;}, '*');"><code>geqo_pmx.c</code></a>など）の1つとして位置づけられます。親世代の遺伝子から子世代への形質継承をサイクル単位で行うための選択肢を提供します。</p>
+<h2>責務</h2>
+<ul>
+<li>2つの親ツアー（<code>tour1</code>, <code>tour2</code>）の間でサイクル交叉を実行し、子ツアー（<code>offspring</code>）を生成する。</li>
+<li><code>city_table</code> を用いて各都市の位置と使用状況を追跡する。</li>
+<li>交叉処理の結果として、親と子孫の間の差異の数を算出して返す。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/geqo/geqo_cx.c.html#L51" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__geqo__geqo_cx_c__cx.html&quot;}, '*');"><code>cx</code></a>: サイクル交叉のメインエントリポイントとなる関数（コンパイル時に <code>CX</code> が定義されている場合のみ有効）。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>1. <strong>初期化</strong>: 渡された都市テーブルを走査し、<code>tour1</code> および <code>tour2</code> における各都市の位置情報や使用フラグを初期化する。 2. <strong>サイクルの開始</strong>: 乱数を用いて交叉の開始位置を決定し、最初の都市を <code>tour1</code> から子孫（<code>offspring</code>）へ継承する。 3. <strong>ステップ1（サイクル構築）</strong>: <code>tour2</code> の値から対応する <code>tour1</code> の位置を辿りながら、サイクルを形成する都市を <code>tour1</code> から順次子孫へコピーする。 4. <strong>ステップ2（残り遺伝子の補完）</strong>: 生成された子孫の遺伝子数が総数に満たない場合、未使用の都市を <code>tour2</code> の位置情報に基づいて補完する。 5. <strong>ステップ3（差異の計算）</strong>: 完全なツアー構築後、親 (<code>tour1</code>) と子孫 (<code>offspring</code>) の間の差異をカウントし、その数を返す。</p>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>optimizer/geqo.h</code></li>
+<li><code>optimizer/geqo_random.h</code></li>
+<li><code>optimizer/geqo_recombination.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/geqo/geqo_main.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/optimizer/geqo/geqo_main.c.html&quot;}, '*');"><code>src/backend/optimizer/geqo/geqo_main.c</code></a>: GEQOの全体処理を統括する親ファイル。</li>
+<li><code>src/backend/optimizer/geqo/geqo_recombination.h</code>: 組み換え処理全般のインターフェース定義。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>コード全体が <code>#if defined(CX)</code> で囲まれており、特定のビルド構成や設定でのみ有効化される実装になっています。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__optimizer__geqo__geqo_cx_c__cx.html" target="wiki-view"><code>cx</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

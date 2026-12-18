@@ -1,0 +1,44 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/tools/pginclude/README</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/tools/pginclude/README</code></p><p><a href="../../../../../source/src/tools/pginclude/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-complete">Translation complete.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><p class="markdown-preserve-lines">src/tools/pginclude/README</p>
+<p class="markdown-preserve-lines">このディレクトリには、PostgreSQLのソースコードにおけるヘッダファイルやインクルードを管理するためのいくつかのスクリプトと情報が含まれています。</p>
+<h1>include-what-you-use</h1>
+<p class="markdown-preserve-lines">include-what-you-use (IWYU) (&lt;https://include-what-you-use.org/&gt;) は、Cソースファイル内で不足している、または余計なインクルードを見つけるためのツールです。</p>
+<p class="markdown-preserve-lines">コンパイルデータベース（mesonによって生成されるcompile_commands.json）を使用すると、ソースツリー全体に対して次のように実行できます。</p>
+<p class="markdown-preserve-lines">    iwyu_tool.py -p build .</p>
+<p class="markdown-preserve-lines">（これはおそらく非常にノイズが多くなります）あるいは個別のファイルに対して実行することもできます。</p>
+<p class="markdown-preserve-lines">    iwyu_tool.py -p build src/bin/psql/startup.c</p>
+<p class="markdown-preserve-lines">他にも様々な起動オプションが利用可能です。</p>
+<p class="markdown-preserve-lines">少なくともバージョン0.23を使用することが推奨されます。それより前のバージョンでは、コンパイラの警告オプション-Wmissing-variable-declarationsと互換性のない助言が出力されます。</p>
+<p class="markdown-preserve-lines">clangd（言語サーバー）は自動的にIWYUスタイルの助言を提供できます。&lt;https://clangd.llvm.org/guides/include-cleaner&gt;を参照してください。</p>
+<p class="markdown-preserve-lines">ソースコードには、PostgreSQLのインクルードファイルに関するいくつかの規約（たとえば、&quot;postgres.h&quot;のようなヘッダは、特定のソースファイルで使用されるシンボルを何も提供していなくても常にインクルードされるべきである、など）をIWYUに伝え、修正が困難な少数の警告を抑止するために、いくつかの&quot;IWYU pragma&quot;コメントが含まれています。これらに関するドキュメントについては、&lt;https://github.com/include-what-you-use/include-what-you-use/blob/master/docs/IWYUPragmas.md&gt;を参照してください。</p>
+<p class="markdown-preserve-lines">当然ながら、このツールや他のツールによって提案されたインクルードの変更は慎重に確認および検証する必要があります。一部のインクルードは特定のプラットフォームや特定のコンパイルオプションでのみ使用されるため、出力された助言に盲目的に従うことは推奨されません。</p>
+<h1>headerscheck</h1>
+<p class="markdown-preserve-lines">このスクリプトを実行して、すべてのPostgresインクルードファイルが、「スタンドアロン」でコンパイル可能である、つまりpostgres.h（または状況に応じてpostgres_fe.hやc.h）以外の前提ヘッダなしでコンパイルできるというプロジェクトの規約を満たしていることを検証できます。</p>
+<p class="markdown-preserve-lines">少数のヘッダファイルはこの要件から除外されており、headerscheckスクリプトによってスキップされます。</p>
+<p class="markdown-preserve-lines">スクリプトを実行する簡単な方法は、ビルドの完了後にトップレベルのビルドディレクトリで&quot;make -s headerscheck&quot;を実行することです。少なくとも</p>
+<p class="markdown-preserve-lines">    --with-llvm --with-perl --with-python</p>
+<p class="markdown-preserve-lines">をconfigureオプションに含めておく必要があります。さもないと、関連するヘッダが見つからないというエラーが発生する可能性が高くなります。</p>
+<p class="markdown-preserve-lines">mesonを使用している場合は、&quot;meson compile -C build headerscheck&quot;または&quot;ninja -C build headerscheck&quot;を実行してください。</p>
+<p class="markdown-preserve-lines">現在のスクリプトの制限事項として、どのヘッダがフロントエンド用かバックエンド用かを正確に把握していない点が挙げられます。確証がない場合は、postgres_fe.hやc.hの方が適切であっても、前提条件としてpostgres.hを使用します。また、マクロの内容はチェックされないことにも注意してください。これは意図的なものです。</p>
+<h1>headerscheck --cplusplus</h1>
+<p class="markdown-preserve-lines">--cplusplusモードでのheaderscheckを実行すると、すべてのPostgresインクルードファイルがC++コードとしてコンパイル可能であるというプロジェクトの規約を満たしていることを検証できます。プロジェクトのコーディング言語はCですが、C++で拡張機能を作成する人もいるため、インクルードファイルがC++-cleanであることは有用です。</p>
+<p class="markdown-preserve-lines">少数のヘッダファイルはこの要件から除外されており、--cplusplusモードのスクリプトによってスキップされます。</p>
+<p class="markdown-preserve-lines">スクリプトを実行する簡単な方法は、ビルドの完了後にトップレベルのビルドディレクトリで&quot;make -s cpluspluscheck&quot;を実行することです。少なくとも</p>
+<p class="markdown-preserve-lines">    --with-llvm --with-perl --with-python</p>
+<p class="markdown-preserve-lines">をconfigureオプションに含めておく必要があります。さもないと、関連するヘッダが見つからないというエラーが発生する可能性が高くなります。</p>
+<p class="markdown-preserve-lines">mesonを使用している場合は、&quot;meson compile -C build cpluspluscheck&quot;または&quot;ninja -C build cpluspluscheck&quot;を実行してください。</p>
+<p class="markdown-preserve-lines">現在のスクリプトの制限事項として、どのヘッダがフロントエンド用かバックエンド用かを正確に把握していない点が挙げられます。確証がない場合は、postgres_fe.hやc.hの方が適切であっても、前提条件としてpostgres.hを使用します。また、マクロの内容はチェックされないことにも注意してください。これは意図的なものです。</p></section></div><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

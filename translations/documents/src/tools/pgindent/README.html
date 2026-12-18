@@ -1,0 +1,129 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/tools/pgindent/README</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/tools/pgindent/README</code></p><p><a href="../../../../../source/src/tools/pgindent/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-complete">Translation complete.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><h1>PostgreSQLソースツリーでのpgindentの実行</h1>
+<p class="markdown-preserve-lines">pgindentは、CおよびPerlコードのレイアウトスタイルを統一するために使用され、すべてのコミットで実行する必要があります。また、リリースサイクルごとに少なくとも1回実行すべき、追加のコード整形タスクもあります。</p>
+<p class="markdown-preserve-lines">次のブログ記事が参考になるかもしれません：
+http://adpgtech.blogspot.com/2015/05/running-pgindent-on-non-core-code-or.html</p>
+<p class="markdown-preserve-lines">前提条件：</p>
+<p class="markdown-preserve-lines">1) パス（PATH）の通った場所に pg_bsd_indent をインストールします。そのソースコードは
+   兄弟ディレクトリである src/tools/pg_bsd_indent にあります。そのディレクトリの
+   README ファイルの指示を参照してください。</p>
+<p class="markdown-preserve-lines">2) perltidy をインストールします。バージョン 20230309 であることを確認してください
+   （古いバージョンや新しいバージョンでは異なるフォーマット選択が行われるため、一貫性を保つためです）。
+   正しいバージョンは以下から取得できます：
+   https://cpan.metacpan.org/authors/id/S/SH/SHANCOCK/
+   インストールするには、Perlモジュールの通常のインストール手順に従ってください
+   （&quot;man perlmodinstall&quot; で説明されています）。または、cpan がインストールされている場合は、
+   次のように実行できます：
+   cpan SHANCOCK/Perl-Tidy-20230309.tar.gz
+   あるいは cpanm がインストールされている場合は、単に次のように使用できます：
+   cpanm https://cpan.metacpan.org/authors/id/S/SH/SHANCOCK/Perl-Tidy-20230309.tar.gz</p>
+<p class="markdown-preserve-lines">通常のコミット前にインデントを実行する：</p>
+<p class="markdown-preserve-lines">1) ソースツリーのトップディレクトリに移動します。</p>
+<p class="markdown-preserve-lines">2) Cファイルに対して pgindent を実行します：</p>
+<p class="markdown-preserve-lines">	src/tools/pgindent/pgindent .</p>
+<p class="markdown-preserve-lines">   エラーが発生するファイルがある場合は、&quot;git checkout&quot; で元のバージョンに戻し、
+   後述のクリーンアップのアイデアを参照してください。</p>
+<p class="markdown-preserve-lines">3) &quot;git status&quot; を使用して、新しく作成されたファイルがないか確認します。
+   （存在しないはずです）。（pgindentで問題が発生した場合、*.BAK ファイルが残ります。
+   一方、perltidy は *.LOG ファイルを残します。）</p>
+<p class="markdown-preserve-lines">4) コミットが変更していない部分を pgindent が変更しようとする場合は、
+   立ち止まって理由を確認してください。コミットで追加された typedef の周囲に
+   不快な空白の変更が加えられている場合は、それらの typedef を
+   src/tools/pgindent/typedefs.list に追加する必要があります。</p>
+<p class="markdown-preserve-lines">5) 根気があるなら、&quot;git diff&quot; の出力をざっと確認して、
+   著しく醜い変更がないか目視確認することをお勧めします。
+   クリーンアップのアイデアについては、以下を参照してください。</p>
+<p class="markdown-preserve-lines">6) 完全なテストビルドを実行します：</p>
+<p class="markdown-preserve-lines">	make -s clean
+	make -s all	# 予期しない警告、およびもちろんエラーを探す
+	make check-world</p>
+<p class="markdown-preserve-lines">   設定スイッチには少なくとも --enable-tap-tests を含める必要があります。
+   含めない場合、Perlコードの多くが実行されません。
+   ecpgのリグレッションテストは、ecpgの出力にコピーされるヘッダーファイルの
+   pgindentによる更新が原因で失敗する可能性が十分にあります。その場合は、
+   期待されるファイル（expected-files）を一致するように調整してください。</p>
+<p class="markdown-preserve-lines">リリースサイクルごとに少なくとも1回：</p>
+<p class="markdown-preserve-lines">1) ビルドファームから最新の typedef ファイルをダウンロードします：</p>
+<p class="markdown-preserve-lines">	wget -O src/tools/pgindent/typedefs.list https://buildfarm.postgresql.org/cgi-bin/typedefs.pl</p>
+<p class="markdown-preserve-lines">   この手順により、インクリメンタルに更新されるバージョンのファイルと、
+   クリーンな自動生成されたファイルとの間の差異が解消されます。
+   （いくつかの古いブランチのインデントを行いたい場合は、typedef ファイルの完全なリストについて
+   https://buildfarm.postgresql.org/cgi-bin/typedefs.pl?show_list を参照してください。）</p>
+<p class="markdown-preserve-lines">2) 上記と同様に pgindent を実行します。</p>
+<p class="markdown-preserve-lines">3) perltidy を使用して Perl コードのインデントを行います：</p>
+<p class="markdown-preserve-lines">	src/tools/pgindent/pgperltidy .</p>
+<p class="markdown-preserve-lines">   パスに含まれていないバージョンの perltidy を使用したい場合は、
+   最初に PERLTIDY 環境変数をそれに設定してください。</p>
+<p class="markdown-preserve-lines">4) ブートストラップカタログデータファイルを再フォーマットします：</p>
+<p class="markdown-preserve-lines">	./configure     # 未設定のツリーでは &quot;make&quot; は動作しません
+	src/include/catalog に移動
+	make reformat-dat-files
+	cd ../../..</p>
+<p class="markdown-preserve-lines">5) 完了したら、使用した typedefs.list ファイルも含めて、すべてを &quot;git commit&quot; します。</p>
+<p class="markdown-preserve-lines">6) 新しく作成したコミットを .git-blame-ignore-revs ファイルに追加し、
+   （無視ファイルの使用を選択したユーザーに対して）&quot;git blame&quot; がそれらのコミットを
+   無視するようにします。.git-blame-ignore-revs ファイルの先頭にある指示に従ってください。</p>
+<p class="markdown-preserve-lines">無視ファイルの変更に対して、もう一度 &quot;git commit&quot; が必要になります。</p>
+<p class="markdown-preserve-lines">---------------------------------------------------------------------------</p>
+<h2>失敗または不格好な出力が発生した場合のクリーンアップ</h2>
+<p class="markdown-preserve-lines">特定のファイルの結果が気に入らない場合は、そのファイルを &quot;git checkout&quot; して
+変更を元に戻し、必要に応じてファイルにパッチを当ててから、インデントプロセスを繰り返します。</p>
+<p class="markdown-preserve-lines">pgindent は、左マージンにないコメントブロックを再配置します。
+維持されるべき手動フォーマットがこれにより乱れてしまう場合は、
+いくつかのダッシュでコメントブロックを保護してください：</p>
+<p class="markdown-preserve-lines">	/*----------</p>
+<ul>
+<li>ここにあるテキストは pgindent によって変更されません。</li>
+<p class="markdown-preserve-lines">	 */</p>
+</ul>
+<p class="markdown-preserve-lines">typedef 名の周囲の奇妙な間隔は、不完全な typedefs リストを示している可能性があります。</p>
+<p class="markdown-preserve-lines">pgindent は、名前に一致する typedef を持つ C 関数の宣言と定義の両方を破損させる可能性があります。
+現在、最善の回避策は競合しない名前を選択することです。</p>
+<p class="markdown-preserve-lines">pgindent は、コンパイラには正しく見えるが、全体として見なした場合に
+対応が取れていない中括弧や括弧を持つ #if シーケンスによって混乱することがあります。
+通常、それは人間にとっても非常に読みにくいため、
+それを避けるように #if テストを再配置するのがベストプラクティスです。</p>
+<p class="markdown-preserve-lines">時々、pgindent や perltidy が奇妙に見える出力を生成するのは、
+余分なカンマなどの細かいバグが原因です。
+作業ついでにそこをクリーンアップすることを躊躇しないでください。</p>
+<p class="markdown-preserve-lines">---------------------------------------------------------------------------</p>
+<h2>BSD indent</h2>
+<p class="markdown-preserve-lines">私たちは FreeBSD の indent を標準とし、pg_bsd_indent と改名しました。
+pg_bsd_indent は FreeBSD のバージョンとは若干異なり、主に
+非 BSD プラットフォームへより簡単に移植できるようになっています。
+兄弟ディレクトリの src/tools/pg_bsd_indent にあります。</p>
+<p class="markdown-preserve-lines">GNU indent バージョン 2.2.6 にはいくつかの問題があり、推奨されません。
+50万行を超えるコードを処理する場合、これらのバグは非常に大きくなります。
+信じられないなら、あるディレクトリをコピーして作成してください。
+GNU indent を使用してコピー上で pgindent を実行し、diff -r を実行します。
+私の言っている意味が分かるでしょう。GNU indent はいくつかの点をより良く処理しますが、
+破損もさせます。詳細は以下を参照してください：</p>
+<p class="markdown-preserve-lines">	http://archives.postgresql.org/pgsql-hackers/2003-10/msg00374.php
+	http://archives.postgresql.org/pgsql-hackers/2011-04/msg01436.php</p>
+<p class="markdown-preserve-lines">---------------------------------------------------------------------------</p>
+<h2>どのファイルが処理されるか</h2>
+<p class="markdown-preserve-lines">pgindent の実行は（ほぼ）すべての PostgreSQL の *.c および *.h ファイルを処理しますが、
+現在 *.y および *.l ファイル、ならびに *.y および *.l ファイルから派生した
+*.c および *.h ファイルは除外しています。
+追加の除外事項は exclude_file_patterns にリストされています。
+その理由は、そこにあるノートを参照してください。</p>
+<p class="markdown-preserve-lines">実行から ecpg のヘッダーファイルを除外していないことに注意してください。
+それらのいくつかは ecpg の出力にそのままコピーされるため、
+ecpg の期待されるファイルを一致するように更新する必要がある場合があります。</p>
+<p class="markdown-preserve-lines">perltidy の実行は、すべての *.pl および *.pm ファイルに加え、
+そのようには命名されていない少数の実行可能な Perl スクリプトを処理します。
+詳細は pgperltidy の &quot;find&quot; ルールを参照してください。</p></section></div><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/optimizer/geqo/geqo_ox2.c.md</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/geqo/geqo_ox2.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/geqo/geqo_ox2.c.html&quot;}, '*');">src/backend/optimizer/geqo/geqo_ox2.c</a></h1>
+<h2>概要</h2>
+<p>Syswerda の手法に基づく順序交叉（Order Crossover: OX2）アルゴリズムの実装ファイルです。遺伝的アルゴリズム（GEQO）において、親となる2つのツアーから子孫のツアーを生成するための組換え処理を提供します。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/backend/optimizer/geqo</code> モジュールの一部として、遺伝子プールの探索空間を広げるための交叉演算子の一つとして機能します。コード全体は条件付きコンパイル（<code>#if defined(OX2)</code>）で囲まれており、有効化された場合にビルド・実行されます。</p>
+<h2>責務</h2>
+<ul>
+<li>2つの親ツアー（<code>tour1</code>, <code>tour2</code>）を受け取り、指定された遺伝子数に基づいて交叉を行い、子孫（<code>offspring</code>）を生成する。</li>
+<li><code>tour1</code> からランダムに選択された遺伝子の位置情報を抽出し、<code>city_table</code> を用いて整理・統合する。</li>
+<li>選択されなかった遺伝子を <code>tour2</code> の順序を維持しながら子孫に継承させる。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/geqo/geqo_ox2.c.html#L50" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__geqo__geqo_ox2_c__ox2.html&quot;}, '*');"><code>ox2</code></a>: 親ツアーから遺伝子を受け継ぎ、順序交叉を行うメインの関数。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>1. <strong>初期化</strong>:</p>
+<ul>
+<li><code>city_table</code> を走査し、使用フラグや選択リストを初期化します。</li>
+<p>2. <strong>位置の選択</strong>:</p>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/geqo/geqo_random.c.html#L34" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__geqo__geqo_random_c__geqo_randint.html&quot;}, '*');"><code>geqo_randint</code></a> を用いて、<code>tour1</code> から継承する遺伝子の数（<code>num_positions</code>）と位置をランダムに決定し、対応する都市を使用済みとしてマークします。</li>
+<p>3. <strong>リストの整理</strong>:</p>
+<li>選択された都市の位置情報を連続した位置に詰め替えるように <code>select_list</code> を調整します。</li>
+<p>4. <strong>子孫の構築</strong>:</p>
+<li><code>tour2</code> を走査し、<code>city_table</code> で使用済みとマークされている位置には <code>tour1</code> 由来の選択リストの値を順に割り当て、それ以外の場合は <code>tour2</code> の値をそのまま子孫に継承させます。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>optimizer/geqo.h</code></li>
+<li><code>optimizer/geqo_random.h</code></li>
+<li><code>optimizer/geqo_recombination.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/geqo/geqo_ox1.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/geqo/geqo_ox1.c.html&quot;}, '*');"><code>src/backend/optimizer/geqo/geqo_ox1.c</code></a>: 別の順序交叉（OX1）の実装。</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/geqo/geqo_recombination.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/geqo/geqo_recombination.c.html&quot;}, '*');"><code>src/backend/optimizer/geqo/geqo_recombination.c</code></a>: 交叉処理全体を統括するモジュール。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>このファイルの内容は <code>#if defined(OX2)</code> マクロによって保護されているため、ビルド構成によってはコンパイルされない場合があります。</li>
+<li><code>city_table</code> は都市の選択状態や順序を一時的に保持するための作業用バッファとして利用されます。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__optimizer__geqo__geqo_ox2_c__ox2.html" target="wiki-view"><code>ox2</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>
