@@ -1,0 +1,255 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/access/gin/README</title><script src="../../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/backend/access/gin/README</code></p><p><a href="../../../../../../source/src/backend/access/gin/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-complete">Translation complete.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><p class="markdown-preserve-lines">src/backend/access/gin/README</p>
+<h1>PostgreSQLのGin</h1>
+<p class="markdown-preserve-lines">Ginは jfg://networks (http://www.jfg-networks.com/) によってスポンサーされました。</p>
+<p class="markdown-preserve-lines">GinとはGeneralized Inverted Index（一般化転置インデックス）の略であり、飲み物ではなく、魔法のランプの精（ジーニー）のように考えるべきものです。</p>
+<p class="markdown-preserve-lines">「一般化」とは、インデックスがどの操作を高速化するのかをあらかじめ知っていないことを意味します。その代わりに、特定のデータ型に対して定義されたカスタムストラテジーを使用します（PostgreSQLドキュメントの「インデックスメソッドのストラテジー」をお読みください）。その意味で、GinはGiSTに似ており、事前定義された比較ベースの操作を持つbtreeインデックスとは異なります。</p>
+<p class="markdown-preserve-lines">転置インデックスとは、（キー, ポスティングリスト）ペアのセットを格納するインデックス構造であり、ここで「ポスティングリスト」とは、そのキーが出現するヒープ行のセットです。（テキスト文書には通常、多くのキーが含まれます。）Ginインデックスの主な目的は、PostgreSQLにおける拡張性の高い全文検索のサポートです。</p>
+<p class="markdown-preserve-lines">Ginインデックスは、キー値上に構築されたB樹（B-tree）インデックスで構成されます。ここで、各キーはインデックス付けされたアイテムの要素（配列の要素、tsvectorの語彙素）であり、葉ページの各タプルには、アイテムポインタのB樹へのポインタ（ポスティングツリー）、またはリストが十分に小さい場合はアイテムポインタの単純なリスト（ポスティングリスト）のいずれかが含まれます。</p>
+<p class="markdown-preserve-lines">注意: キー（エントリ）ツリーには削除操作がありません。この理由は、私たちの経験では、大規模なコーパスにおける一意の単語のセットは非常にゆっくりと変化するためです。これにより、コードと並行性アルゴリズムが大幅に簡素化されます。</p>
+<p class="markdown-preserve-lines">コアPostgreSQLには、一次元配列（例：integer[], text[]）に対する組み込みのGinサポートが含まれています。以下の操作が利用可能です。</p>
+<ul>
+<li>包含（contains）: value_array @&gt; query_array</li>
+<li>オーバーラップ（overlaps）: value_array &amp;&amp; query_array</li>
+<li>被包含（is contained by）: value_array &lt;@ query_array</li>
+</ul>
+<h2>概要（Synopsis）</h2>
+<p class="markdown-preserve-lines">=# create index txt_idx on aa using gin(a);</p>
+<h2>機能（Features）</h2>
+<ul>
+<li>並行性（Concurrency）</li>
+<li>先行書き込みログ（WAL: Write-Ahead Logging）。（クラッシュからの復旧性。）</li>
+<li>ユーザー定義のopclass。（スキームはGiSTに似ています。）</li>
+<li>最適化されたインデックス作成（メモリ内にポスティングを蓄積するために maintenance_work_mem を利用します。）</li>
+<li>opclassを通じたテキスト検索のサポート</li>
+<li>GUC変数を使用した、返される結果セットに対するソフトな上限:</li>
+<p class="markdown-preserve-lines">    gin_fuzzy_search_limit</p>
+</ul>
+<h2>Ginファジーリミット</h2>
+<p class="markdown-preserve-lines">全文検索が非常に大量の結果セットを返す状況はよくあります。ディスクからタプルを読み取ってソートするには多大な時間がかかる可能性があるため、これは本番環境では許容できません。（検索自体は非常に高速であることに注意してください。）</p>
+<p class="markdown-preserve-lines">このようなクエリには通常、非常に頻繁に出現する語彙素が含まれているため、結果があまり役に立ちません。このようなクエリの実行を容易にするために、Ginには、返されるセットのサイズに対する設定可能なソフトな上限があり、これは &#x27;gin_fuzzy_search_limit&#x27; GUC変数によって決定されます。これはデフォルトで0（制限なし）に設定されています。</p>
+<p class="markdown-preserve-lines">非ゼロの検索制限が設定されている場合、返されるセットは、ランダムに選択された結果セット全体のサブセットになります。</p>
+<p class="markdown-preserve-lines">「ソフト」とは、クエリやシステムの乱数生成器の品質に応じて、実際に返される結果の数が指定された制限と異なる可能性があることを意味します。</p>
+<p class="markdown-preserve-lines">経験上、&#x27;gin_fuzzy_search_limit&#x27; の値は数千（例: 5000-20000）がうまく機能します。これは、&#x27;gin_fuzzy_search_limit&#x27; が、この数よりも少ないタプルを含む結果セットを返すクエリに対しては効果がないことを意味します。</p>
+<h2>インデックス構造</h2>
+<p class="markdown-preserve-lines">GINインデックスがインデックス付けする「アイテム」とは、0個以上の「キー」を含む複合値です。例えば、アイテムが整数配列である場合、キーは個々の整数値になります。インデックスが実際に格納し検索するのは、アイテムそのものではなくキー値です。GIN opclassの pg_opclass エントリにおいて、 opcintype はアイテムのデータ型であり、 opckeytype はキーのデータ型です。GINは、アイテムに多くのキーが含まれ、同じキー値が多くの異なるアイテムに出現する場合に最適化されています。</p>
+<p class="markdown-preserve-lines">GINインデックスには、メタページ、キーエントリのbtree、および、キーエントリがbtreeページに収まりきらないほど多くのヒープタプルポインタを取得したときのオーバーフローを保持する「ポスティングツリー」ページが含まれる場合があります。さらに、高速更新（fast-update）機能が有効な場合、メインのbtreeにまだマージされていない「保留中（pending）」のキーエントリを保持する「リストページ」が存在する可能性があります。リストページは検索時に線形走査する必要があるため、保留中のエントリ数が多すぎなくなる前にメインのbtreeにマージする必要があります。保留中リストの利点は、数千のエントリのバルク挿入が、個別挿入よりもはるかに高速になることです。（利点は主に、同じキーが複数の新しいヒープタプルに出現する場合に、複数の検索/挿入を行う必要がないことから得られます。）</p>
+<p class="markdown-preserve-lines">キーエントリは名目上、他のインデックスタイプで使用されているものと同じ IndexTuple フォーマットですが、葉のキーエントリは通常複数のヒープタプルを参照するため、大きな違いがあります。（「正常な」インデックスタプルを構築してからそれを変更することで機能する GinFormTuple を参照してください。）知っておくべきポイントは以下の通りです。</p>
+<ul>
+<li>単一列インデックスでは、キータプルにはキーデータのみが含まれますが、複数列インデックスでは、キータプルには（列番号, キーデータ）のペアが含まれ、列番号は int2 として格納されます。これは、異なる列で異なるキーデータ型をサポートするために必要です。タプルのこの部分は、通常のルールに従って index_form_tuple によって構築されます。列番号（存在する場合）がNULLになることはありませんが、キーデータはNULLになる可能性があり、その場合、通常どおりNULLビットマップが存在します。（インデックスタプルで通常どおり、NULLビットマップのサイズは INDEX_MAX_KEYS に固定されています。）</li>
+</ul>
+<ul>
+<li>キーデータがNULLの場合（つまり IndexTupleHasNulls() が真の場合）、名目上のインデックスデータの直後（つまりオフセット IndexInfoFindDataOffset または IndexInfoFindDataOffset + sizeof(int2)）に、NULLエントリの「カテゴリ」を示すバイトがあります。これらは可能なカテゴリです：</li>
+<p class="markdown-preserve-lines">	1 = インデックス可能なアイテムから抽出された通常のNULLキー値
+	2 = ゼロキーのインデックス可能アイテムのプレースホルダー
+	3 = NULLのインデックス可能アイテムのプレースホルダー
+プレースホルダーのNULLエントリがインデックスに挿入されるのは、そうしないと空またはNULLのインデックス可能アイテムに対してインデックスエントリがまったく存在せず、完全インデックススキャンを実行できなくなったり、さまざまなコーナーケースで誤った答えが得られたりするためです。異なるカテゴリのNULLエントリはbtreeによって別個のキーとして扱われますが、同じカテゴリのNULLエントリのヒープアイテムポインタは、通常のキーエントリの場合と同様に1つのインデックスエントリにマージされます。</p>
+</ul>
+<ul>
+<li>btreeの葉レベルのキーエントリにおいて、次の SHORTALIGN 境界には、圧縮形式（ポスティングリストの圧縮セクションを参照）のアイテムポインタのリストがあり、インデックス可能なアイテムにこのキーが含まれているヒープタプルを指しています。これは「ポスティングリスト」と呼ばれます。</li>
+</ul>
+<p class="markdown-preserve-lines">リストが大きすぎてインデックスページにインデックスタプルが収まりきらない場合、ItemPointerは個別のポスティングページに押し出され、キーエントリ自体には何も現れません。個別のページは「ポスティングツリー」と呼ばれます（下記参照）。どちらの場合でも、キーに関連付けられたItemPointerをソートされた順序で簡単に読み出すことができることに注意してください。これはスキャンアルゴリズムによって依存されています。</p>
+<ul>
+<li>葉キーエントリのインデックスタプルヘッダーフィールドは、次のように流用されています：</li>
+</ul>
+<p class="markdown-preserve-lines">1) ポスティングリストの場合：</p>
+<ul>
+<li>ItemPointerGetBlockNumber(&amp;itup-&gt;t_tid) には、インデックスタプルの開始からポスティングリストまでのオフセットが含まれます。</li>
+<p class="markdown-preserve-lines">  アクセスマクロ: GinGetPostingOffset(itup) / GinSetPostingOffset(itup,n)</p>
+</ul>
+<ul>
+<li>ItemPointerGetOffsetNumber(&amp;itup-&gt;t_tid) には、ポスティングリスト内の要素の数（ヒープアイテムポインタの数）が含まれます。</li>
+<p class="markdown-preserve-lines">  アクセスマクロ: GinGetNPosting(itup) / GinSetNPosting(itup,n)</p>
+</ul>
+<ul>
+<li>IndexTupleHasNulls(itup) が真の場合、NULLカテゴリバイトは GinGetNullCategory(itup,gs) / GinSetNullCategory(itup,gs,c) でアクセス/設定できます。</li>
+</ul>
+<ul>
+<li>ポスティングリストには GinGetPosting(itup) でアクセスできます。</li>
+</ul>
+<ul>
+<li>GinItupIsCompressed(itup) の場合、ポスティングリストは圧縮形式で格納されます。そうでない場合は単なるItemPointerの配列です。新しいタプルは常に圧縮形式で格納され、データベースが9.3以前のバージョンから移行された場合は非圧縮アイテムが存在する可能性があります。</li>
+</ul>
+<p class="markdown-preserve-lines">2) ポスティングツリーの場合：</p>
+<ul>
+<li>ItemPointerGetBlockNumber(&amp;itup-&gt;t_tid) には、ポスティングツリーのルートのインデックスブロック番号が含まれます。</li>
+<p class="markdown-preserve-lines">  アクセスマクロ: GinGetPostingTree(itup) / GinSetPostingTree(itup, blkno)</p>
+</ul>
+<ul>
+<li>ItemPointerGetOffsetNumber(&amp;itup-&gt;t_tid) にはマジックナンバー GIN_TREE_POSTING が含まれており、これによりポスティングリストの場合と区別されます（これほど多数のヒープアイテムポインタがインデックスページに収まるはずがないほど大きいです）。この値は GinSetPostingTree マクロによって自動的に挿入されます。</li>
+</ul>
+<ul>
+<li>IndexTupleHasNulls(itup) が真の場合、NULLカテゴリバイトは GinGetNullCategory(itup,gs) / GinSetNullCategory(itup,gs,c) でアクセス/設定できます。</li>
+</ul>
+<ul>
+<li>ポスティングリストは存在せず、アクセスしてはなりません。</li>
+</ul>
+<p class="markdown-preserve-lines">どちらのケースが適用されるかを判断するには、マクロ GinIsPostingTree(itup) を使用してください。</p>
+<p class="markdown-preserve-lines">どちらの場合も、 itup-&gt;t_info &amp; INDEX_SIZE_MASK にはタプルの実際の合計サイズが含まれ、 INDEX_VAR_MASK および INDEX_NULL_MASK ビットは index_form_tuple によって設定される通常の意味を持ちます。</p>
+<p class="markdown-preserve-lines">btreeの非葉レベルのインデックスタプルには、上記のようなオプションの列番号、キーデータ、およびNULLカテゴリバイトが含まれます。これらにはポスティングリストは含まれません。 ItemPointerGetBlockNumber(&amp;itup-&gt;t_tid) は下位のbtreeレベルへのダウンリンクであり、 ItemPointerGetOffsetNumber(&amp;itup-&gt;t_tid) は InvalidOffsetNumber です。ダウンリンクを取得/設定するには、アクセスマクロ GinGetDownlink/GinSetDownlink を使用してください。</p>
+<p class="markdown-preserve-lines">「保留中リスト（pending list）」ページに出現するインデックスエントリも、少し動作が異なります。オプションの列番号、キーデータ、およびNULLカテゴリバイトは、他のGINインデックスエントリと同じです。ただし、保留中エントリに関連付けられているヒープアイテムポインタは常に正確に1つであり、非GINインデックスと同様に t_tid ヘッダーフィールドに格納されます。ポスティングリストはありません。さらに、保留中リストを検索するコードは、特定のヒープタプルのすべてのエントリが保留中リストに連続して出現し、列番号プラスキーデータによってソートされていることを前提としています。 GIN_LIST_FULLROW ページフラグビットは、特定のヒープタプルのエントリが複数の保留中リストページに分散しているかどうかを示します。 GIN_LIST_FULLROW が設定されている場合、ページには1つ以上のヒープタプルのすべてのエントリが含まれます。 GIN_LIST_FULLROW がクリアされている場合、ページには1つのヒープタプルのエントリのみが含まれており、*かつ*それらがそのタプルのすべてのエントリではありません。（したがって、すべてのエントリが1つの保留中リストページに収まらないヒープタプルは、先行するページおよびタプルの最後のページの多くのスペースを無駄にする結果になったとしても、それらのページを自分自身専用に占有する必要があります。）</p>
+<p class="markdown-preserve-lines">GINは、nbtreeとは異なる方法で内部ページタプルにダウンリンクとピボットキーをパッキングします。 Lehman &amp; Yao は次のように定義しています。</p>
+<p class="markdown-preserve-lines">P_0, K_1, P_1, K_2, P_2, ... , K_n, P_n, K_{n+1}</p>
+<p class="markdown-preserve-lines">ここで P_i はダウンリンクであり、 K_i はキーです。 K_i は P_{i-1} と P_i （0 &lt;= i &lt;= n）の間でキー空間を分割します。 K_{n+1} はハイキーです。</p>
+<p class="markdown-preserve-lines">内部ページタプルでは、キーとダウンリンクがグループ化されます。nbtreeは、次のようにキーとダウンリンクをタプルにパッキングします。</p>
+<p class="markdown-preserve-lines">(K_{n+1}, None), (-Inf, P_0), (K_1, P_1), ... , (K_n, P_n)</p>
+<p class="markdown-preserve-lines">ここでタプルは括弧内に示されています。したがって、ハイキーは個別に格納されます。 P_i は K_i とグループ化されます。 P_0 は -Inf キーとグループ化されます。</p>
+<p class="markdown-preserve-lines">GINは、キーとダウンリンクを別の方法でタプルにパッキングします。</p>
+<p class="markdown-preserve-lines">(P_0, K_1), (P_1, K_2), ... , (P_n, K_{n+1})</p>
+<p class="markdown-preserve-lines">P_i は K_{n+1} とグループ化されます。 -Inf キーは必要ありません。</p>
+<p class="markdown-preserve-lines">K_{n+1} キーに関する追加の注意がいくつかあります。
+1) エントリツリーの最右ページでは、 P_n と結合されたキーは実際には重要ではありません。ハイキーは無限大であると仮定されます。
+2) ポスティングツリーでは、 P_n と結合されたキーは常に重要ではありません。最右ページ以外のハイキーは個別に格納され、 GinDataPageGetRightBound() を介してアクセスされます。</p>
+<h2>ポスティングツリー</h2>
+<p class="markdown-preserve-lines">ポスティングリストが大きすぎてキーエントリ内にインラインで格納できない場合、ポスティングツリーが作成されます。ポスティングツリーはB樹構造であり、ItemPointerがキーとして使用されます。</p></section><section class="document-translation-chunk translated" data-chunk-order="1"><p class="markdown-preserve-lines">内部ポスティングツリーページは、標準のPageHeaderと他のGINページと同じ&quot;opaque&quot;構造体を使用しますが、通常のインデックスタプルは含みません。その代わりに、ページの内容はPostingItem構造体の配列です。各PostingItemは、子ページへのブロック番号と、その子ページの右端境界をItemPointerとして保持します。ページの右端境界は、ページヘッダの直後、PostingItem配列の前に格納されます。</p>
+<p class="markdown-preserve-lines">ポスティングツリーリーフページも標準のPageHeaderとopaque構造体を使用し、ページの右端境界はページヘッダの直後に格納されますが、ページの内容は複数の圧縮されたポスティングリストで構成されます。圧縮されたポスティングリストは、ページヘッダとpd_lowerの間に順次格納されます。pd_lowerとpd_upperの間の領域は未使用であり、これによりポスティングツリーリーフページのフルページイメージにおいて中央の未使用領域をスキップできます（XLogRecData内のbuffer_std = true）。</p>
+<p class="markdown-preserve-lines">アイテムポインタは、1つの大きなリストではなく、複数の独立した圧縮ポスティングリスト（セグメントとも呼ばれます）に格納されます。これは、特定のアイテムポインタへのランダムアクセスを高速化するためです。圧縮リスト内のアイテムを見つけるには、リストを最初から読み取る必要がありますが、アイテムが複数のリストに分割されている場合、探しているアイテムを含むリストまで最初にスキップして、そのセグメントのみを読み取ることができます。また、更新時にも影響を受けるセグメントのみを再エンコードすれば済みます。</p>
+<h2>Posting List Compression</h2>
+<p class="markdown-preserve-lines">可能な限り多くのアイテムポインタを1ページに収めるため、ポスティングツリーリーフページと、エントリツリーリーフタプル内にインラインで格納されるポスティングリストでは、軽量な形式の圧縮が使用されます。アイテムポインタがソートされた順序で格納されるという事実を利用します。各アイテムポインタのブロック番号とオフセット番号を個別に格納する代わりに、直前のアイテムからの差分を格納します。それ自体では大きな効果はありませんが、これによりいわゆるvarbyteエンコーディングを使用してそれらを圧縮できるようになります。</p>
+<p class="markdown-preserve-lines">varbyteエンコーディングは整数をエンコードする手法であり、より大きな数値を犠牲にして、より小さな数値の専有領域を小さく抑えることができます。各整数は可変長バイトで表されます。varbyteエンコーディングにおける各バイトの上位ビットは、次のバイトがまだこの数値の一部であるかどうかを決定します。したがって、varbyteエンコードされた単一の数値を読み取るには、上位ビットがセットされていないバイトが見つかるまでバイトを読み取る必要があります。</p>
+<p class="markdown-preserve-lines">エンコード時、アイテムポインタを構成するブロック番号とオフセット番号は単一の整数に結合されます。オフセット番号は下位11ビットに格納され（ginpostinglist.cのMaxHeapTuplesPerPageBitsを参照）、ブロック番号は上位ビットに格納されます。これには合計43ビットが必要ですが、都合の良いことに最大でも6バイトに収まります。</p>
+<p class="markdown-preserve-lines">圧縮されたポスティングリストは、GinPostingList構造体で受け渡され、ディスク上に格納されます。リスト内の最初のアイテムは、通常のItemPointerDataとして非圧縮で格納され、その後にバイト単位のリスト長が続き、その後にパックされたアイテムが続きます。</p>
+<h2>Concurrency</h2>
+<p class="markdown-preserve-lines">エントリツリーおよび各ポスティングツリーはBツリーであり、同じレベルの兄弟ページを接続する右リンク（right-link）を備えています。これは通常のBツリーindexam（Lehman &amp; Yaoにより考案）で使用されているのと同じ構造ですが、GINツリーでは後方スキャンをサポートしていないため、左リンク（left-link）は不要です。エントリツリーのリーフには専用のハイキー（high key）はなく、代わりに最大のリーフタプルがハイキーとして機能します。エントリツリーからタプルが削除されることはないため、これで機能します。</p>
+<p class="markdown-preserve-lines">エントリツリーおよびポスティングツリーを操作するために使用されるアルゴリズムについて、以下で検討します。</p>
+<h3>Locating the leaf page</h3>
+<p class="markdown-preserve-lines">読み取りを実行するためにGIN btreeでリーフページを検索する際、一度に1つのページに対してピンと共有ロックを取得しながら、ダウンリンクを使用してルートページからリーフへと下降します。したがって、次のページでピンと共有ロックを取得する前に、直前のページのピンと共有ロックを解放します。</p>
+<p class="markdown-preserve-lines">下図は、リーフページを見つけた後のツリーの状態を示しています。小文字のアルファベットはツリーのページを示します。&#x27;S&#x27;はページ上の共有ロックを示します。</p>
+<p class="markdown-preserve-lines">               a
+           /   |   \
+       b       c       d
+     / | \     | \     | \
+   eS  f   g   h   i   j   k</p>
+<h3>Steping right</h3>
+<p class="markdown-preserve-lines">並行するページ分割によってキー空間は右へと移動するため、ダウンリンクを辿った後、探しているキーを実際に含んでいるページは、到達したページの右側のどこかにある可能性があります。その場合、探しているページが見つかるまで右リンクを辿ります。</p>
+<p class="markdown-preserve-lines">右へのステップ中、現在のページからピンと共有ロックを解放する前に、右の兄弟ページでピンと共有ロックを取得します。この仕組みは、削除されたページへのステップを防ぐために設計されました。そこを指しているrightlinkのロックを保持したまま、右の兄弟ページへステップします。したがって、誰も並行してrightlinkを更新せず、それに応じて右の兄弟ページが削除されないことが保証されます。</p>
+<p class="markdown-preserve-lines">下図は、右へのステップ中に2つのページが同時にロックされている様子を示しています。</p>
+<p class="markdown-preserve-lines">               a
+           /   |   \
+       b       c       d
+     / | \     | \     | \
+   eS  fS  g   h   i   j   k</p>
+<h3>Insert</h3>
+<p class="markdown-preserve-lines">挿入に適したリーフを見つける間も、一度に1つのページを共有ロックしながら、ルートからリーフへと下降します。ただし、挿入中はルートページおよび内部ページからのピンを解放しません。並行する分割によって親ページが変更されていないと仮定すると、これによりダウンリンク挿入のためのバッファハッシュテーブルの検索をいくらか省くことができます。リーフに到達したら、そのページを排他モードで再ロックします。</p>
+<p class="markdown-preserve-lines">下図は、リーフページが排他モードでロックされ、挿入の準備が整った状態を示しています。&#x27;P&#x27;および&#x27;E&#x27;は、それぞれピンおよび排他ロックを示します。</p>
+<p class="markdown-preserve-lines">               aP
+           /   |   \
+       b       cP      d
+     / | \     | \     | \
+   e   f   g   hE  i   j   k</p>
+<p class="markdown-preserve-lines">挿入によってページ分割が発生した場合、左の子ページのロックを解除する前に親ページが排他モードでロックされます。したがって、挿入アルゴリズムは、子ページから始めて親ページと子ページの両方を同時に排他ロックできます。</p>
+<p class="markdown-preserve-lines">下図は、リーフページ分割後のツリーの状態を示しています。&#x27;q&#x27;は分割によって生成された新しいページです。親&#x27;c&#x27;にはダウンリンクが挿入されようとしています。</p>
+<p class="markdown-preserve-lines">                  aP
+            /     |   \
+       b          cE      d
+     / | \      / | \     | \
+   e   f   g  hE  q   i   j   k</p>
+<h3>Page deletion</h3>
+<p class="markdown-preserve-lines">VACUUMがエントリツリーからタプルやページを削除することは決してありません。エントリツリーのリーフをrightlinksによる論理的順序で走査し、ポスティングリストから削除可能なTIDを削除します。ポスティングツリーは、エントリツリーのリーフからのリンクによって処理されます。それらは2つの段階でバキュームされます。第1段階では、リーフから削除可能なTIDが削除されます。第1段階で空のページが少なくとも1つ検出された場合、第2段階でginScanPostingTreeToDelete()が空のページを削除します。</p>
+<p class="markdown-preserve-lines">ginScanPostingTreeToDelete()は、深さ優先でツリー全体を走査します。ツリーのルートに対するフルクリーンアップロックから開始します。このロックは、ページを削除している間、このツリーへのすべての並行挿入を防ぎます。ただし、ルートをロックする前にそれを走査した、進行中の読み取り処理がまだ存在する可能性があります。</p>
+<p class="markdown-preserve-lines">下図は、ページ削除アルゴリズムがツリーの最も左のリーフまで走査した後のツリーの状態を示しています。</p>
+<p class="markdown-preserve-lines">               aE
+           /   |   \
+       bE      c       d
+     / | \     | \     | \
+   eE  f   g   h   i   j   k</p>
+<p class="markdown-preserve-lines">削除アルゴリズムは、現在調査中のパスを構成するページの左の兄弟ページに対する排他ロックを保持し続けます。これにより、現在のページが削除される場合、ダウンリンクとrightlinkの両方を削除するために必要なすべてのページがすでにロックされています。これにより、並行する右へのステップとデッドロックを引き起こす可能性がある、右から左へのページロック順序を回避できます。</p>
+<p class="markdown-preserve-lines">ページ削除と並行する検索は、削除されるページへのポインタをすでに読み取っており、それをまさに辿ろうとしている可能性があります。ページには、その左の兄弟ページの右リンク経由、または親ページ内のダウンリンク経由で到達できます。</p>
+<p class="markdown-preserve-lines">バックエンドが右リンク経由で削除されたページに到達するのを防ぐため、右へのステップアルゴリズムは、右のページのロックが取得されるまで現在のページのロックを解放しません。</p>
+<p class="markdown-preserve-lines">ダウンリンクはよりトリッキーです。ツリーを下降する検索は、子ページをロックする前に親ページのロックを解放しなければならず、さもなければ子ページの並行分割とデッドロックを起こす可能性があります。ページ分割は、子ページのロックをすでに保持した状態で親ページをロックするためです。したがって、削除されたページを直ちに再利用することはできません。代わりに、このページを参照するために待機している可能性のあるすべてのトランザクションが終了するのを待つ必要があります。対応するプロセスは、ページが削除済みとマークされていることを認識し、それに応じて回復する必要があります。</p>
+<p class="markdown-preserve-lines">下図は、ページ削除アルゴリズムがツリーをさらに走査した後のツリーの状態を示しています。現在調査中のパスは&#x27;a-c-h&#x27;です。&#x27;c&#x27;および&#x27;h&#x27;の左の兄弟ページである&#x27;b&#x27;および&#x27;g&#x27;も、それぞれ排他ロックされています。</p>
+<p class="markdown-preserve-lines">               aE
+           /   |   \
+       bE      cE      d
+     / | \     | \     | \
+   e   f   gE  hE  i   j   k</p>
+<p class="markdown-preserve-lines">次の図は、ページ&#x27;h&#x27;が削除された後のツリーの状態を示しています。これには&#x27;deleted&#x27;フラグと、アクセスする可能性のある最新のxidがマークされます。&#x27;c&#x27;から&#x27;h&#x27;へのダウンリンクも削除されます。</p>
+<p class="markdown-preserve-lines">               aE
+           /   |   \
+       bE      cE      d
+     / | \       \     | \
+   e   f   gE  hD  iE  j   k</p>
+<p class="markdown-preserve-lines">ただし、並行するリーダーが、削除される前に&#x27;c&#x27;から&#x27;h&#x27;へのダウンリンクを確認していた可能性はまだあります。その場合、このリーダーは削除されていないページが見つかるまで&#x27;h&#x27;から右へとステップします。ページ&#x27;h&#x27;のxidマーキングにより、そのようなリーダーがすべていなくなるまで、このページが再利用されないことが保証されます。次に調査するリーフページは&#x27;i&#x27;です。&#x27;g&#x27;は&#x27;i&#x27;の左の兄弟ページとなるため、ロックされたままとなります。</p>
+<p class="markdown-preserve-lines">次の図は、&#x27;i&#x27;および&#x27;c&#x27;が削除された後のツリーの状態を示しています。内部ページ&#x27;c&#x27;は、ダウンリンクが存在しなくなったため削除されました。調査中のパスは&#x27;a-d-j&#x27;です。ページ&#x27;b&#x27;および&#x27;g&#x27;は、&#x27;d&#x27;および&#x27;j&#x27;の左の兄弟ページとしてロックされています。</p>
+<p class="markdown-preserve-lines">               aE
+           /       \
+       bE      cD      dE
+     / | \             | \
+   e   f   gE  hD  iD  jE  k</p>
+<p class="markdown-preserve-lines">スタンバイでのページ削除の再生中、ページの左の兄弟ページ、対象のページ、およびその親ページが、この順序でロックされます。この順序により、並行する読み取りとのデッドロックが発生しないことが保証されます。</p>
+<h2>Predicate Locking</h2>
+<p class="markdown-preserve-lines">GINは、シリアライザブルスナップショット分離のための述語ロックをサポートしています。述語ロックは、スキャンが一連の値の範囲をスキャンしたことを表します。これらは物理ページそのものではなく、論理的なキー値に関係します。ページに対する述語ロックは、現在そこに一致するタプルが存在するかどうかに関係なく、そのページに属することになるキー範囲をカバーします。言い換えると、インデックスページに対する述語ロックは、インデックスタプル間の「ギャップ」をカバーします。誤検知を最小限に抑えるため、述語ロックは可能な限り最も細かいレベルで取得されます。</p>
+<ul>
+<li>Bツリーインデックスと同様に、すべての挿入はリーフレベルで発生するため、リーフページのみをロックすれば十分です。</li>
+</ul>
+<ul>
+<li>完全一致検索（つまり部分一致検索ではない）において、キーエントリがポスティングツリーを持つ場合、そのキーエントリのみに対するロックを表すために、ポスティングツリーのルートページをロックします。そうでない場合は、エントリツリーページをロックします。また、一致が見つからない場合にも、エントリが存在していた場合にそれが配置されたはずの「ギャップ」をロックするために、エントリツリーページをロックします。</li>
+</ul>
+<ul>
+<li>部分一致検索では、値の間の「ギャップ」を表すために、ポスティングツリーのルートに対するロックに加えて、スキャンするすべてのエントリリーフページをロックします。</li>
+</ul>
+<ul>
+<li>エントリリーフページおよびポスティングツリーのルートに対するロックに加えて、すべてのスキャンはメタページのロックを取得します。これは、高速更新保留リスト（fast update pending list）への挿入とインターロックするためです。保留リストへの挿入はツリー内の実質的にどこにでも属する可能性があり、メタページに対するロックがそれを表します。</li>
+</ul>
+<p class="markdown-preserve-lines">fastupdate保留リストに対するインターロックは、fastupdate=onの場合、事実上常にインデックス全体のロックを取得することを意味するため、多くの誤検知が発生する可能性があります。</p>
+<h2>Compatibility</h2>
+<p class="markdown-preserve-lines">TIDの圧縮は9.4で導入されました。9.3以前のバージョンからのpg_upgradeが原因で、一部のGINインデックスが非圧縮形式のまま残っている可能性があります。互換性のため、古い非圧縮形式もサポートされています。これを処理するために以下の規則が使用されます。</p></section><section class="document-translation-chunk translated" data-chunk-order="2"><ul>
+<li>GIN_ITUP_COMPRESSED フラグは、ポスティングリストを含むインデックスタプルにマークを付けます。</li>
+<p class="markdown-preserve-lines">このフラグは ItemPointerGetBlockNumber(&amp;itup-&gt;t_tid) の上位ビットに格納されます。
+フラグを確認するには GinItupIsCompressed(itup) を使用してください。</p>
+</ul>
+<ul>
+<li>新しいフォーマットのポスティングツリーページには、GIN_COMPRESSED フラグがマークされます。</li>
+<p class="markdown-preserve-lines">  マクロ GinPageIsCompressed(page) および GinPageSetCompressed(page) は、
+  このフラグの確認と設定に使用されます。</p>
+</ul>
+<ul>
+<li>すべてのスキャン操作はポスティングリストのフォーマットを確認し、</li>
+<p class="markdown-preserve-lines">  その内容を読み取るために対応するコードを使用します。</p>
+</ul>
+<ul>
+<li>非圧縮ポスティングリストを含むインデックスタプルを更新する場合、</li>
+<p class="markdown-preserve-lines">  それは圧縮リストを含む新しいインデックスタプルに置き換えられます。</p>
+</ul>
+<ul>
+<li>非圧縮のポスティングツリーリーフページを更新する場合、それは圧縮されます。</li>
+</ul>
+<ul>
+<li>バキュームが非圧縮ポスティングリスト内にいくつかの不要な TID を見つけた場合、</li>
+<p class="markdown-preserve-lines">  それらは圧縮ポスティングリストに変換されます。これは、圧縮されたポスティングリストが、
+  非圧縮リストが占めていたスペースに収まることを前提としています。
+  言い換えれば、不要な項目が削除されたページの圧縮版は、
+  古い非圧縮版よりも少ないスペースを取るものと仮定しています。</p>
+</ul>
+<h2>制限事項</h2>
+<ul>
+<li>Gin は scan-&gt;kill_prior_tuple および scan-&gt;ignore_killed_tuples を使用しません。</li>
+<li>Gin は、等価マッチング、または「部分一致」機能を使用した単純な範囲マッチングによってのみ、</li>
+<p class="markdown-preserve-lines">    エントリを検索します。</p>
+</ul>
+<h2>TODO</h2>
+<p class="markdown-preserve-lines">近い将来:</p>
+<ul>
+<li>より多くの型のためのオプクラス（プログラミングは不要で、多くのカタログ変更のみ）</li>
+</ul>
+<p class="markdown-preserve-lines">遠い将来:</p>
+<ul>
+<li>エントリの B ツリーを GiST のようなものに置き換える</li>
+</ul>
+<h2>作者</h2>
+<p class="markdown-preserve-lines">原著作の作業は、Teodor Sigaev (teodor@sigaev.ru) と Oleg Bartunov
+(oleg@sai.msu.su) によって行われました。</p></section></div><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>
