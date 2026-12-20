@@ -1,5 +1,5 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/access/gist/README</title><script src="../../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/backend/access/gist/README</code></p><p><a href="../../../../../../source/src/backend/access/gist/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-incomplete">Translation in progress: 1/2 chunks complete. Pending chunks show their original text below.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><p class="markdown-preserve-lines">src/backend/access/gist/README</p>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/access/gist/README</title><script src="../../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/backend/access/gist/README</code></p><p><a href="../../../../../../source/src/backend/access/gist/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-complete">Translation complete.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><p class="markdown-preserve-lines">src/backend/access/gist/README</p>
 <h1>GiST インデックス作成</h1>
 <p class="markdown-preserve-lines">このディレクトリには、Postgres の GiST インデックス作成の実装が含まれています。</p>
 <p class="markdown-preserve-lines">GiST は Generalized Search Tree (一般化検索木) の略です。これは、1995年のJoseph M. Hellerstein、Jeffrey F. Naughton、Avi Pfeffer による記念碑的な論文「Generalized Search Trees for Database Systems」で導入されました。</p>
@@ -109,231 +109,77 @@
 	end
 	return newkeys</p>
 <h2>同時実行制御</h2>
-<p class="markdown-preserve-lines">経験則として、複数のページに対するロックを同時に保持する必要がある場合、ロックは次の順序で取得されるべきです: 子ページは親より先に、同じレベルでは左から右へ。常に同じ順序でロックを取得することで、デッドロックを回避します。</p></section><section class="document-translation-chunk pending" data-chunk-order="1"><h2>Chunk 2: translation pending</h2><p>This chunk has not been translated yet. Original text:</p><pre class="document-translation-text">The search algorithm only looks at and locks one page at a time. Consequently
-there&#x27;s a race condition between a search and a page split. A page split
-happens in two phases: 1. The page is split 2. The downlink is inserted to the
-parent. If a search looks at the parent page between those steps, before the
-downlink is inserted, it will still find the new right half by following the
-rightlink on the left half. But it must not follow the rightlink if it saw the
-downlink in the parent, or the page will be visited twice!
-
-A split initially marks the left page with the F_FOLLOW_RIGHT flag. If a scan
-sees that flag set, it knows that the right page is missing the downlink, and
-should be visited too. When split inserts the downlink to the parent, it
-clears the F_FOLLOW_RIGHT flag in the child, and sets the NSN field in the
-child page header to match the LSN of the insertion on the parent. If the
-F_FOLLOW_RIGHT flag is not set, a scan compares the NSN on the child and the
-LSN it saw in the parent. If the child&#x27;s NSN is greater than the LSN seen on
-the parent, the scan looked at the parent page before the downlink was
-inserted, so it should follow the rightlink. Otherwise the scan saw the
-downlink in the parent page, and will/did follow that as usual.
-
-A scan can&#x27;t normally see a page with the F_FOLLOW_RIGHT flag set, because
-a page split keeps the child pages locked until the downlink has been inserted
-to the parent and the flag cleared again. But if a crash happens in the middle
-of a page split, before the downlinks are inserted into the parent, that will
-leave a page with F_FOLLOW_RIGHT in the tree. Scans handle that just fine,
-but we&#x27;ll eventually want to fix that for performance reasons. And more
-importantly, dealing with pages with missing downlink pointers in the parent
-would complicate the insertion algorithm. So when an insertion sees a page
-with F_FOLLOW_RIGHT set, it immediately tries to bring the split that
-crashed in the middle to completion by adding the downlink in the parent.
-
-Buffering build algorithm
--------------------------
-
-In the buffering index build algorithm, some or all internal nodes have a
-buffer attached to them. When a tuple is inserted at the top, the descent down
-the tree is stopped as soon as a buffer is reached, and the tuple is pushed to
-the buffer. When a buffer gets too full, all the tuples in it are flushed to
-the lower level, where they again hit lower level buffers or leaf pages. This
-makes the insertions happen in more of a breadth-first than depth-first order,
-which greatly reduces the amount of random I/O required.
-
-In the algorithm, levels are numbered so that leaf pages have level zero,
-and internal node levels count up from 1. This numbering ensures that a page&#x27;s
-level number never changes, even when the root page is split.
-
-Level                    Tree
-
-3                         *
+<p class="markdown-preserve-lines">経験則として、複数のページに対するロックを同時に保持する必要がある場合、ロックは次の順序で取得されるべきです: 子ページは親より先に、同じレベルでは左から右へ。常に同じ順序でロックを取得することで、デッドロックを回避します。</p></section><section class="document-translation-chunk translated" data-chunk-order="1"><p class="markdown-preserve-lines">検索アルゴリズムは、一度に1つのページのみを参照してロックします。したがって、検索とページ分割の間には競合状態が存在します。ページ分割は2つのフェーズで発生します。1. ページが分割される 2. 親にダウンリンクが挿入される。もし検索がこれらのステップの間、つまりダウンリンクが挿入される前に親ページを参照した場合でも、左半分のrightlinkをたどることで新しい右半分を見つけることができます。しかし、親でダウンリンクを確認していた場合はrightlinkをたどってはならず、さもないとそのページが2回訪問されてしまいます！</p>
+<p class="markdown-preserve-lines">分割は最初、左側のページにF_FOLLOW_RIGHTフラグを付けます。スキャンでそのフラグが設定されているのを確認した場合、右側のページにはダウンリンクが存在せず、同様に訪問する必要があることが分かります。分割処理が親にダウンリンクを挿入すると、子ページのF_FOLLOW_RIGHTフラグをクリアし、親への挿入時のLSNと一致するように子ページヘッダのNSNフィールドを設定します。F_FOLLOW_RIGHTフラグが設定されていない場合、スキャンは子ページのNSNと親で確認したLSNを比較します。子ページのNSNが親で確認したLSNより大きい場合、スキャンはダウンリンクが挿入される前に親ページを参照したことになるため、rightlinkをたどる必要があります。それ以外の場合、スキャンは親ページでダウンリンクを確認済みであり、通常どおりそれをたどる予定であるか、すでにたどっています。</p>
+<p class="markdown-preserve-lines">通常、ページ分割ではダウンリンクが親に挿入されてフラグが再度クリアされるまで子ページがロックされたままになるため、スキャンがF_FOLLOW_RIGHTフラグが設定されたページを見ることはありません。しかし、親にダウンリンクが挿入される前のページ分割の途中でクラッシュが発生した場合、ツリー内にF_FOLLOW_RIGHTを持つページが残されます。スキャンはそれを問題なく処理しますが、最終的にはパフォーマンス上の理由から修復することが望まれます。そしてより重要なことに、親におけるダウンリンクポインタの欠落したページを扱うことは、挿入アルゴリズムを複雑にします。そのため、挿入処理でF_FOLLOW_RIGHTが設定されたページが見つかると、親にダウンリンクを追加することで、途中でクラッシュした分割を即座に完了させようと試みます。</p>
+<h2>Buffering build algorithm</h2>
+<p class="markdown-preserve-lines">バッファリングインデックス構築アルゴリズムでは、一部またはすべての内部ノードにバッファが関連付けられています。タプルが最上位で挿入されると、バッファに到達した時点でツリーの下降が停止し、タプルはバッファにプッシュされます。バッファが過度に一杯になると、その中のすべてのタプルが下位レベルにフラッシュされ、そこで再び下位レベルのバッファまたはリーフページに到達します。これにより、挿入が深さ優先というよりは幅優先に近い順序で行われるようになり、必要なランダムI/Oの量が大幅に削減されます。</p>
+<p class="markdown-preserve-lines">このアルゴリズムでは、リーフページのレベルが0となり、内部ノードのレベルが1からカウントアップされるようにレベル番号が付けられます。このナンバリングにより、ルートページが分割された場合でも、ページのレベル番号が変更されることはありません。</p>
+<p class="markdown-preserve-lines">Level                    Tree</p>
+<p class="markdown-preserve-lines">3                         *
                       /       \
 2                *                 *
               /  |  \           /  |  \
 1          *     *     *     *     *     *
           / \   / \   / \   / \   / \   / \
-0        o   o o   o o   o o   o o   o o   o
-
-* - internal page
-o - leaf page
-
-Internal pages that belong to certain levels have buffers associated with
-them. Leaf pages never have buffers. Which levels have buffers is controlled
-by &quot;level step&quot; parameter: level numbers that are multiples of level_step
-have buffers, while others do not. For example, if level_step = 2, then
-pages on levels 2, 4, 6, ... have buffers. If level_step = 1 then every
-internal page has a buffer.
-
-Level        Tree (level_step = 1)                Tree (level_step = 2)
-
-3                      *                                     *
+0        o   o o   o o   o o   o o   o o   o</p>
+<ul>
+<li>- 内部ページ</li>
+<p class="markdown-preserve-lines">o - リーフページ</p>
+</ul>
+<p class="markdown-preserve-lines">特定のレベルに属する内部ページには、バッファが関連付けられています。リーフページがバッファを持つことはありません。どのレベルがバッファを持つかは「level step」パラメータによって制御されます。level_stepの倍数であるレベル番号がバッファを持ち、それ以外は持ちません。たとえば、level_step = 2の場合、レベル2、4、6、...のページがバッファを持ちます。level_step = 1の場合、すべての内部ページがバッファを持ちます。</p>
+<p class="markdown-preserve-lines">Level        Tree (level_step = 1)                Tree (level_step = 2)</p>
+<p class="markdown-preserve-lines">3                      *                                     *
                    /       \                             /       \
 2             *(b)              *(b)                *(b)              *(b)
            /  |  \           /  |  \             /  |  \           /  |  \
 1       *(b)  *(b)  *(b)  *(b)  *(b)  *(b)    *     *     *     *     *     *
        / \   / \   / \   / \   / \   / \     / \   / \   / \   / \   / \   / \
-0     o   o o   o o   o o   o o   o o   o   o   o o   o o   o o   o o   o o   o
-
-(b) - buffer
-
-Logically, a buffer is just bunch of tuples. Physically, it is divided in
-pages, backed by a temporary file. Each buffer can be in one of two states:
-a) Last page of the buffer is kept in main memory. A node buffer is
-automatically switched to this state when a new index tuple is added to it,
-or a tuple is removed from it.
-b) All pages of the buffer are swapped out to disk. When a buffer becomes too
-full, and we start to flush it, all other buffers are switched to this state.
-
-When an index tuple is inserted, its initial processing can end in one of the
-following points:
-1) Leaf page, if the depth of the index &lt;= level_step, meaning that
-   none of the internal pages have buffers associated with them.
-2) Buffer of topmost level page that has buffers.
-
-New index tuples are processed until one of the buffers in the topmost
-buffered level becomes half-full. When a buffer becomes half-full, it&#x27;s added
-to the emptying queue, and will be emptied before a new tuple is processed.
-
-Buffer emptying process means that index tuples from the buffer are moved
-into buffers at a lower level, or leaf pages. First, all the other buffers are
-swapped to disk to free up the memory. Then tuples are popped from the buffer
-one by one, and cascaded down the tree to the next buffer or leaf page below
-the buffered node.
-
-Emptying a buffer has the interesting dynamic property that any intermediate
-pages between the buffer being emptied, and the next buffered or leaf level
-below it, become cached. If there are no more buffers below the node, the leaf
-pages where the tuples finally land on get cached too. If there are, the last
-buffer page of each buffer below is kept in memory. This is illustrated in
-the figures below:
-
-   Buffer being emptied to
-     lower-level buffers               Buffer being emptied to leaf pages
-
-               +(fb)                                 +(fb)
+0     o   o o   o o   o o   o o   o o   o   o   o o   o o   o o   o o   o o   o</p>
+<p class="markdown-preserve-lines">(b) - バッファ</p>
+<p class="markdown-preserve-lines">論理的には、バッファは単なるタプルの集まりです。物理的には、一時ファイルを背後にもつページに分割されています。各バッファは次の2つの状態のいずれかになります。
+a) バッファの最終ページがメインメモリに保持されている。新しいインデックスタプルがノードバッファに追加されたり、バッファからタプルが削除されたりすると、ノードバッファはこの状態に自動的に切り替わります。
+b) バッファのすべてのページがディスクにスワップアウトされている。あるバッファが過度に一杯になり、それをフラッシュし始めると、他のすべてのバッファはこの状態に切り替わります。</p>
+<p class="markdown-preserve-lines">インデックスタプルが挿入されたとき、その初期処理は以下のいずれかのポイントで終了します。
+1) インデックスの深さ &lt;= level_step の場合はリーフページ。これは、どの内部ページにもバッファが関連付けられていないことを意味します。
+2) バッファを持つ最上位レベルのページのバッファ。</p>
+<p class="markdown-preserve-lines">新しいインデックスタプルは、最上位のバッファ付きレベルにあるバッファのいずれかが半分満たされるまで処理されます。バッファが半分満たされると空き作成キュー（emptying queue）に追加され、新しいタプルが処理される前に空にされます。</p>
+<p class="markdown-preserve-lines">バッファの空き作成プロセスとは、バッファ内のインデックスタプルを下位レベルのバッファまたはリーフページに移動することを意味します。まず、メモリを解放するために他のすべてのバッファがディスクにスワップされます。次に、タプルがバッファから1つずつポップされ、バッファ付きノードの下にある次のバッファまたはリーフページへとツリーをカスケード状に下っていきます。</p>
+<p class="markdown-preserve-lines">バッファを空にする処理には、空にされるバッファと、その下にある次のバッファ付きレベルまたはリーフレベルとの間にあるすべての中間ページがキャッシュされるという、興味深い動的特性があります。ノードの下にバッファがもう存在しない場合、タプルが最終的に到達するリーフページもキャッシュされます。存在する場合は、その下にある各バッファの最後のバッファページがメモリに保持されます。これは以下の図に示されています。</p>
+<p class="markdown-preserve-lines">   下位レベルのバッファへと
+     空にされているバッファ          リーフページへと空にされているバッファ</p>
+<p class="markdown-preserve-lines">               +(fb)                                 +(fb)
             /     \                                /     \
         +             +                        +             +
       /   \         /   \                    /   \         /   \
-    *(ab)   *(ab) *(ab)   *(ab)            x       x     x       x
-
-+    - cached internal page
-x    - cached leaf page
-*    - non-cached internal page
-(fb) - buffer being emptied
-(ab) - buffers being appended to, with last page in memory
-
-In the beginning of the index build, the level-step is chosen so that all those
-pages involved in emptying one buffer fit in cache, so after each of those
-pages have been accessed once and cached, emptying a buffer doesn&#x27;t involve
-any more I/O. This locality is where the speedup of the buffering algorithm
-comes from.
-
-Emptying one buffer can fill up one or more of the lower-level buffers,
-triggering emptying of them as well. Whenever a buffer becomes too full, it&#x27;s
-added to the emptying queue, and will be emptied after the current buffer has
-been processed.
-
-To keep the size of each buffer limited even in the worst case, buffer emptying
-is scheduled as soon as a buffer becomes half-full, and emptying it continues
-until 1/2 of the nominal buffer size worth of tuples has been emptied. This
-guarantees that when buffer emptying begins, all the lower-level buffers
-are at most half-full. In the worst case that all the tuples are cascaded down
-to the same lower-level buffer, that buffer therefore has enough space to
-accommodate all the tuples emptied from the upper-level buffer. There is no
-hard size limit in any of the data structures used, though, so this only needs
-to be approximate; small overfilling of some buffers doesn&#x27;t matter.
-
-If an internal page that has a buffer associated with it is split, the buffer
-needs to be split too. All tuples in the buffer are scanned through and
-relocated to the correct sibling buffers, using the penalty function to decide
-which buffer each tuple should go to.
-
-After all tuples from the heap have been processed, there are still some index
-tuples in the buffers. At this point, final buffer emptying starts. All buffers
-are emptied in top-down order. This is slightly complicated by the fact that
-new buffers can be allocated during the emptying, due to page splits. However,
-the new buffers will always be siblings of buffers that haven&#x27;t been fully
-emptied yet; tuples never move upwards in the tree. The final emptying loops
-through buffers at a given level until all buffers at that level have been
-emptied, and then moves down to the next level.
-
-Sorted build method
--------------------
-
-Sort all input tuples, pack them into GiST leaf pages in the sorted order,
-and create downlinks and internal pages as we go. This method builds the index
-from the bottom up, similar to how the B-tree index is built.
-
-The sorted method is used if the operator classes for all columns have a
-&quot;sortsupport&quot; defined. Otherwise, we fall back on inserting tuples one by one
-with optional buffering.
-
-Sorting GiST build requires good linearization of the sort opclass. That is not
-always the case in multidimensional data. To tackle the anomalies, we buffer
-index tuples and apply a picksplit function that can be multidimensional-aware.
-
-Bulk delete algorithm (VACUUM)
-------------------------------
-
-VACUUM works in two stages:
-
-In the first stage, we scan the whole index in physical order. To make sure
-that we don&#x27;t miss any dead tuples because a concurrent page split moved them,
-we check the F_FOLLOW_RIGHT flags and NSN on each page, to detect if the
-page has been concurrently split. If a concurrent page split is detected, and
-one half of the page was moved to a position that we already scanned, we
-&quot;jump backwards&quot; to scan the page again. This is the same mechanism that
-B-tree VACUUM uses, but because we already have NSNs on pages, to detect page
-splits during searches, we don&#x27;t need a &quot;vacuum cycle ID&quot; concept for that
-like B-tree does.
-
-While we scan all the pages, we also make note of any completely empty leaf
-pages. We will try to unlink them from the tree after the scan. We also record
-the block numbers of all internal pages; they are needed to locate parents of
-the empty pages while unlinking them.
-
-We try to unlink any empty leaf pages from the tree, so that their space can
-be reused. In order to delete an empty page, its downlink must be removed from
-the parent. We scan all the internal pages, whose block numbers we memorized
-in the first stage, and look for downlinks to pages that we have memorized as
-being empty. Whenever we find one, we acquire a lock on the parent and child
-page and re-check that the child page is still empty. Then we remove the
-downlink, mark the child as deleted, and release the locks.
-
-The insertion algorithm would get confused, if an internal page was completely
-empty. So we never delete the last child of an internal page, even if it&#x27;s
-empty. Currently, we only support deleting leaf pages.
-
-This page deletion algorithm works on a best-effort basis. It might fail to
-find a downlink, if a concurrent page split moved it after the first stage.
-In that case, we won&#x27;t be able to remove all empty pages. That&#x27;s OK, it&#x27;s
-not expected to happen very often, and hopefully the next VACUUM will clean
-it up.
-
-When we have deleted a page, it&#x27;s possible that an in-progress search will
-still descend on the page, if it saw the downlink before we removed it. The
-search will see that it is deleted, and ignore it, but as long as that can
-happen, we cannot reuse the page. To &quot;wait out&quot; any in-progress searches, when
-a page is deleted, it&#x27;s labeled with the current next-transaction counter
-value. The page is not recycled, until that XID is no longer visible to
-anyone. That&#x27;s much more conservative than necessary, but let&#x27;s keep it
-simple.
-
-
-Authors:
+    *(ab)   *(ab) *(ab)   *(ab)            x       x     x       x</p>
+<p class="markdown-preserve-lines">+    - キャッシュされた内部ページ
+x    - キャッシュされたリーフページ</p>
+<ul>
+<li>- キャッシュされていない内部ページ</li>
+<p class="markdown-preserve-lines">(fb) - 空にされているバッファ
+(ab) - メモリ内に最終ページを持ち、追加先のバッファ</p>
+</ul>
+<p class="markdown-preserve-lines">インデックス構築の開始時に、1つのバッファを空にするのに関与するすべてのページがキャッシュに収まるようにlevel-stepが選択されるため、それらのページがそれぞれ1回アクセスされてキャッシュされた後は、バッファを空にするのにそれ以上のI/Oは発生しません。この局所性こそが、バッファリングアルゴリズムの高速化をもたらす要因です。</p>
+<p class="markdown-preserve-lines">1つのバッファを空にすると、1つ以上の下位レベルバッファが満杯になり、それらのバッファの空き作成もトリガーされる可能性があります。バッファが過度に一杯になると、空き作成キューに追加され、現在のバッファが処理された後に空にされます。</p>
+<p class="markdown-preserve-lines">最悪のケースでも各バッファのサイズを制限された状態に保つために、バッファが半分満たされた時点ですぐにバッファの空き作成がスケジュールされ、公称バッファサイズの1/2に相当するタプルが空にされるまで空き作成が続きます。これにより、バッファの空き作成が開始される際、下位レベルのすべてのバッファが高々半分しか満たされていないことが保証されます。すべてのタプルが同一の下位レベルバッファへとカスケードされる最悪のケースでも、したがってそのバッファには上位レベルのバッファから空にされたすべてのタプルを収容するのに十分な空き容量があります。ただし、使用されるどのデータ構造にも厳格なサイズ制限はないため、これは概算で十分であり、一部のバッファがわずかにオーバーフィルしても問題ありません。</p>
+<p class="markdown-preserve-lines">バッファが関連付けられている内部ページが分割された場合、バッファも分割する必要があります。バッファ内のすべてのタプルがスキャンされ、各タプルがどのバッファに送られるべきかを決定するためにペナルティ関数を使用して、正しい兄弟バッファに再配置されます。</p>
+<p class="markdown-preserve-lines">ヒープからのすべてのタプルが処理された後も、バッファ内にはまだ一部のインデックスタプルが残っています。この時点で、最終的なバッファの空き作成が始まります。すべてのバッファはトップダウンの順序で空にされます。これは、ページの分割により空き作成中に新しいバッファが割り当てられる可能性があるという事実により、わずかに複雑になります。ただし、新しいバッファは常にまだ完全に空にされていないバッファの兄弟になります。タプルがツリー内を上方向に移動することはありません。最終的な空き作成では、特定のレベルのすべてのバッファが空になるまでそのレベルのバッファをループし、その後次のレベルへと下ります。</p>
+<h2>Sorted build method</h2>
+<p class="markdown-preserve-lines">すべての入力タプルをソートし、ソート順にGiSTリーフページに詰め込み、処理を進めながらダウンリンクと内部ページを作成します。この方法は、B-treeインデックスが構築される方法と同様に、ボトムアップでインデックスを構築します。</p>
+<p class="markdown-preserve-lines">ソートされた手法は、すべての列の演算子クラスに「sortsupport」が定義されている場合に使用されます。それ以外の場合は、オプションのバッファリングを使用してタプルを1つずつ挿入する方法にフォールバックします。</p>
+<p class="markdown-preserve-lines">ソートによるGiST構築には、ソートopclassの優れた線形化が必要です。これは多次元データにおいて常に当てはまるとは限りません。この変則性に対処するために、インデックスタプルをバッファリングし、多次元を認識できるpicksplit関数を適用します。</p>
+<h2>Bulk delete algorithm (VACUUM)</h2>
+<p class="markdown-preserve-lines">VACUUMは2つの段階で機能します。</p>
+<p class="markdown-preserve-lines">第1段階では、インデックス全体を物理的な順序でスキャンします。並行するページ分割によってデッドタプルが移動したために見逃すことがないように、各ページのF_FOLLOW_RIGHTフラグとNSNをチェックして、ページが並行して分割されたかどうかを検出します。並行ページ分割が検出され、ページの半分がすでにスキャン済みの位置に移動していた場合、「後方にジャンプ」してそのページを再度スキャンします。これはB-treeのVACUUMが使用するものと同じメカニズムですが、検索中のページ分割を検出するためにページ上にNSNがすでにあるため、B-treeのようにそのための「vacuum cycle ID」の概念を必要としません。</p>
+<p class="markdown-preserve-lines">すべてのページをスキャンする際、完全に空のリーフページも記録します。スキャン後にツリーからそれらのリンクを解除することを試みます。また、すべての内部ページのブロック番号も記録します。これらは、リンクを解除する際に空ページの親を特定するために必要となります。</p>
+<p class="markdown-preserve-lines">領域を再利用できるように、空のリーフページがあればツリーからリンクを解除することを試みます。空のページを削除するには、そのダウンリンクを親から削除する必要があります。第1段階でブロック番号を記憶したすべての内部ページをスキャンし、空であると記憶したページへのダウンリンクを探します。見つかるたびに、親ページと子ページのロックを取得し、子ページがまだ空であることを再確認します。その後ダウンリンクを削除し、子ページを削除済みとしてマークして、ロックを解放します。</p>
+<p class="markdown-preserve-lines">内部ページが完全に空になると、挿入アルゴリズムが混乱します。そのため、内部ページの最後の子は、たとえ空であっても決して削除しません。現在、リーフページの削除のみをサポートしています。</p>
+<p class="markdown-preserve-lines">このページ削除アルゴリズムはベストエフォートベースで動作します。第1段階の後に並行するページ分割によってダウンリンクが移動された場合、ダウンリンクの検出に失敗することがあります。その場合、すべての空ページを削除できるわけではありません。それは問題ありません。頻繁に発生することは想定されておらず、うまくいけば次のVACUUMでクリーンアップされます。</p>
+<p class="markdown-preserve-lines">ページを削除した際、ダウンリンクを削除する前にそれを確認していた進行中の検索があれば、その検索が依然としてそのページに下降してくる可能性があります。検索はそれが削除されていることを確認して無視しますが、それが発生しうる限り、そのページを再利用することはできません。進行中の検索が「終了するのを待つ」ため、ページが削除されると、現在の次トランザクションカウンタの値でラベル付けされます。そのXIDが誰からも見えなくなるまで、ページは再利用されません。これは必要以上に保守的ですが、シンプルにしておきます。</p>
+<p class="markdown-preserve-lines">Authors:
 	Teodor Sigaev	&lt;teodor@sigaev.ru&gt;
-	Oleg Bartunov	&lt;oleg@sai.msu.su&gt;
-</pre></section></div><script>
+	Oleg Bartunov	&lt;oleg@sai.msu.su&gt;</p></section></div><script>
 (function() {
   function notifyParent() {
     if (parent === window) return;
