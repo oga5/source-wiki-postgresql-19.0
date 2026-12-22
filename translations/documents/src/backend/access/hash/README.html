@@ -1,0 +1,521 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/access/hash/README</title><script src="../../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/backend/access/hash/README</code></p><p><a href="../../../../../../source/src/backend/access/hash/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-incomplete">Translation in progress: 1/3 chunks complete. Pending chunks show their original text below.</p><div class="document-translation-body"><section class="document-translation-chunk pending" data-chunk-order="0"><h2>Chunk 1: translation pending</h2><p>This chunk has not been translated yet. Original text:</p><pre class="document-translation-text">src/backend/access/hash/README
+
+Hash Indexing
+=============
+
+This directory contains an implementation of hash indexing for Postgres.
+Most of the core ideas are taken from Margo Seltzer and Ozan Yigit,
+A New Hashing Package for UNIX, Proceedings of the Winter USENIX Conference,
+January 1991.  (Our in-memory hashtable implementation,
+src/backend/utils/hash/dynahash.c, also relies on some of the same concepts;
+it is derived from code written by Esmond Pitt and later improved by Margo
+among others.)
+
+A hash index consists of two or more &quot;buckets&quot;, into which tuples are
+placed whenever their hash key maps to the bucket number.  The
+key-to-bucket-number mapping is chosen so that the index can be
+incrementally expanded.  When a new bucket is to be added to the index,
+exactly one existing bucket will need to be &quot;split&quot;, with some of its
+tuples being transferred to the new bucket according to the updated
+key-to-bucket-number mapping.  This is essentially the same hash table
+management technique embodied in src/backend/utils/hash/dynahash.c for
+in-memory hash tables.
+
+Each bucket in the hash index comprises one or more index pages.  The
+bucket&#x27;s first page is permanently assigned to it when the bucket is
+created.  Additional pages, called &quot;overflow pages&quot;, are added if the
+bucket receives too many tuples to fit in the primary bucket page.
+The pages of a bucket are chained together in a doubly-linked list
+using fields in the index page special space.
+
+There is currently no provision to shrink a hash index, other than by
+rebuilding it with REINDEX.  Overflow pages can be recycled for reuse
+in other buckets, but we never give them back to the operating system.
+There is no provision for reducing the number of buckets, either.
+
+As of PostgreSQL 8.4, hash index entries store only the hash code, not the
+actual data value, for each indexed item.  This makes the index entries
+smaller (perhaps very substantially so) and speeds up various operations.
+In particular, we can speed searches by keeping the index entries in any
+one index page sorted by hash code, thus allowing binary search to be used
+within an index page.  Note however that there is *no* assumption about the
+relative ordering of hash codes across different index pages of a bucket.
+
+
+Page Addressing
+---------------
+
+There are four kinds of pages in a hash index: the meta page (page zero),
+which contains statically allocated control information; primary bucket
+pages; overflow pages; and bitmap pages, which keep track of overflow
+pages that have been freed and are available for re-use.  For addressing
+purposes, bitmap pages are regarded as a subset of the overflow pages.
+
+Primary bucket pages and overflow pages are allocated independently (since
+any given index might need more or fewer overflow pages relative to its
+number of buckets).  The hash code uses an interesting set of addressing
+rules to support a variable number of overflow pages while not having to
+move primary bucket pages around after they are created.
+
+Primary bucket pages (henceforth just &quot;bucket pages&quot;) are allocated in
+power-of-2 groups, called &quot;split points&quot; in the code.  That means at every new
+splitpoint we double the existing number of buckets.  Allocating huge chunks
+of bucket pages all at once isn&#x27;t optimal and we will take ages to consume
+those.  To avoid this exponential growth of index size, we did use a trick to
+break up allocation of buckets at the splitpoint into 4 equal phases.  If
+(2 ^ x) are the total buckets need to be allocated at a splitpoint (from now on
+we shall call this as a splitpoint group), then we allocate 1/4th (2 ^ (x - 2))
+of total buckets at each phase of splitpoint group.  Next quarter of allocation
+will only happen if buckets of the previous phase have been already consumed.
+For the initial splitpoint groups &lt; 10 we will allocate all of their buckets in
+single phase only, as number of buckets allocated at initial groups are small
+in numbers.  And for the groups &gt;= 10 the allocation process is distributed
+among four equal phases.  At group 10 we allocate (2 ^ 9) buckets in 4
+different phases {2 ^ 7, 2 ^ 7, 2 ^ 7, 2 ^ 7}, the numbers in curly braces
+indicate the number of buckets allocated within each phase of splitpoint group
+10.  And, for splitpoint group 11 and 12 allocation phases will be
+{2 ^ 8, 2 ^ 8, 2 ^ 8, 2 ^ 8} and {2 ^ 9, 2 ^ 9, 2 ^ 9, 2 ^ 9} respectively.  We
+can see that at each splitpoint group we double the total number of buckets
+from the previous group but in an incremental phase.  The bucket pages
+allocated within one phase of a splitpoint group will appear consecutively in
+the index.  This addressing scheme allows the physical location of a bucket
+page to be computed from the bucket number relatively easily, using only a
+small amount of control information.  If we look at the function
+_hash_spareindex for a given bucket number we first compute the
+splitpoint group it belongs to and then the phase to which the bucket belongs
+to.  Adding them we get the global splitpoint phase number S to which the
+bucket belongs and then simply add &quot;hashm_spares[S] + 1&quot; (where hashm_spares[]
+is an array stored in the metapage) with given bucket number to compute its
+physical address.  The hashm_spares[S] can be interpreted as the total number
+of overflow pages that have been allocated before the bucket pages of
+splitpoint phase S.  The hashm_spares[0] is always 0, so that buckets 0 and 1
+always appear at block numbers 1 and 2, just after the meta page.  We always
+have hashm_spares[N] &lt;= hashm_spares[N+1], since the latter count includes the
+former.  The difference between the two represents the number of overflow pages
+appearing between the bucket page groups of splitpoints phase N and N+1.
+(Note: the above describes what happens when filling an initially minimally
+sized hash index.  In practice, we try to estimate the required index size and
+allocate a suitable number of splitpoints phases immediately, to avoid
+expensive re-splitting during initial index build.)
+
+When S splitpoints exist altogether, the array entries hashm_spares[0]
+through hashm_spares[S] are valid; hashm_spares[S] records the current
+total number of overflow pages.  New overflow pages are created as needed
+at the end of the index, and recorded by incrementing hashm_spares[S].
+When it is time to create a new splitpoint phase&#x27;s worth of bucket pages, we
+copy hashm_spares[S] into hashm_spares[S+1] and increment S (which is
+stored in the hashm_ovflpoint field of the meta page).  This has the
+effect of reserving the correct number of bucket pages at the end of the
+index, and preparing to allocate additional overflow pages after those
+bucket pages.  hashm_spares[] entries before S cannot change anymore,
+since that would require moving already-created bucket pages.
+
+The last page nominally used by the index is always determinable from
+hashm_spares[S].  To avoid complaints from smgr, the logical EOF as seen by
+the filesystem and smgr must always be greater than or equal to this page.
+We have to allow the case &quot;greater than&quot; because it&#x27;s possible that during
+an index extension we crash after allocating filesystem space and before
+updating the metapage.  Note that on filesystems that allow &quot;holes&quot; in
+files, it&#x27;s entirely likely that pages before the logical EOF are not yet
+allocated: when we allocate a new splitpoint phase&#x27;s worth of bucket pages, we
+physically zero the last such page to force the EOF up, and the first such
+page will be used immediately, but the intervening pages are not written
+until needed.
+
+Since overflow pages may be recycled if enough tuples are deleted from
+their bucket, we need a way to keep track of currently-free overflow
+pages.  The state of each overflow page (0 = available, 1 = not available)
+is recorded in &quot;bitmap&quot; pages dedicated to this purpose.  The entries in
+the bitmap are indexed by &quot;bit number&quot;, a zero-based count in which every
+overflow page has a unique entry.  We can convert between an overflow
+page&#x27;s physical block number and its bit number using the information in
+hashm_spares[] (see hashovfl.c for details).  The bit number sequence
+includes the bitmap pages, which is the reason for saying that bitmap
+pages are a subset of the overflow pages.  It turns out in fact that each
+bitmap page&#x27;s first bit represents itself --- this is not an essential
+property, but falls out of the fact that we only allocate another bitmap
+page when we really need one.  Bit number zero always corresponds to the
+first bitmap page, which is allocated during index creation just after all
+the initially created buckets.
+
+
+Lock Definitions
+----------------
+
+Concurrency control for hash indexes is provided using buffer content
+locks, buffer pins, and cleanup locks.   Here as elsewhere in PostgreSQL,
+cleanup lock means that we hold an exclusive lock on the buffer and have
+observed at some point after acquiring the lock that we hold the only pin
+on that buffer.  For hash indexes, a cleanup lock on a primary bucket page
+represents the right to perform an arbitrary reorganization of the entire
+bucket.  Therefore, scans retain a pin on the primary bucket page for the
+bucket they are currently scanning.  Splitting a bucket requires a cleanup
+lock on both the old and new primary bucket pages.  VACUUM therefore takes
+a cleanup lock on every bucket page in order to remove tuples.  It can also
+remove tuples copied to a new bucket by any previous split operation, because
+the cleanup lock taken on the primary bucket page guarantees that no scans
+which started prior to the most recent split can still be in progress.  After
+cleaning each page individually, it attempts to take a cleanup lock on the
+primary bucket page in order to &quot;squeeze&quot; the bucket down to the minimum
+possible number of pages.
+
+To avoid deadlocks, we must be consistent about the lock order in which we
+lock the buckets for operations that requires locks on two different buckets.
+We choose to always lock the lower-numbered bucket first.  The metapage is
+only ever locked after all bucket locks have been taken.
+
+
+Metapage Caching
+----------------
+
+Both scanning the index and inserting tuples require locating the bucket
+where a given tuple ought to be located.  To do this, we need the bucket
+count, highmask, and lowmask from the metapage; however, it&#x27;s undesirable
+for performance reasons to have to lock and pin the metapage for every such
+operation.  Instead, we retain a cached copy of the metapage in each backend&#x27;s
+relcache entry.  This will produce the correct bucket mapping as long as the
+target bucket hasn&#x27;t been split since the last cache refresh.
+
+To guard against the possibility that such a split has occurred, the
+primary page of each bucket chain stores the number of buckets that
+existed as of the time the bucket was last split, or if never split as
+of the time it was created, in the space normally used for the
+previous block number (that is, hasho_prevblkno).  This doesn&#x27;t cost
+anything because the primary bucket page is always the first page in
+the chain, and the previous block number is therefore always, in
+reality, InvalidBlockNumber.
+
+After computing the ostensibly-correct bucket number based on our cached
+copy of the metapage, we lock the corresponding primary bucket page and
+check whether the bucket count stored in hasho_prevblkno is greater than
+the number of buckets stored in our cached copy of the metapage.  If
+so, the bucket has certainly been split, because the count must originally
+have been less than the number of buckets that existed at that time and
+can&#x27;t have increased except due to a split.  If not, the bucket can&#x27;t have
+been split, because a split would have created a new bucket with a higher
+bucket number than any we&#x27;d seen previously.  In the latter case, we&#x27;ve
+locked the correct bucket and can proceed; in the former case, we must
+release the lock on this bucket, lock the metapage, update our cache,
+unlock the metapage, and retry.
+
+</pre></section><section class="document-translation-chunk pending" data-chunk-order="1"><h2>Chunk 2: translation pending</h2><p>This chunk has not been translated yet. Original text:</p><pre class="document-translation-text">Needing to retry occasionally might seem expensive, but the number of times
+any given bucket can be split is limited to a few dozen no matter how
+many times the hash index is accessed, because the total number of
+buckets is limited to less than 2^32.  On the other hand, the number of
+times we access a bucket is unbounded and will be several orders of
+magnitude larger even in unsympathetic cases.
+
+(The metapage cache is new in v10.  Older hash indexes had the primary
+bucket page&#x27;s hasho_prevblkno initialized to InvalidBuffer.)
+
+Pseudocode Algorithms
+---------------------
+
+Various flags that are used in hash index operations are described as below:
+
+The bucket-being-split and bucket-being-populated flags indicate that split
+operation is in progress for a bucket.  During split operation, a
+bucket-being-split flag is set on the old bucket and bucket-being-populated
+flag is set on new bucket.  These flags are cleared once the split operation
+is finished.
+
+The split-cleanup flag indicates that a bucket which has been recently split
+still contains tuples that were also copied to the new bucket; it essentially
+marks the split as incomplete.  Once we&#x27;re certain that no scans which
+started before the new bucket was fully populated are still in progress, we
+can remove the copies from the old bucket and clear the flag.  We insist that
+this flag must be clear before splitting a bucket; thus, a bucket can&#x27;t be
+split again until the previous split is totally complete.
+
+The moved-by-split flag on a tuple indicates that tuple is moved from old to
+new bucket.  Concurrent scans will skip such tuples until the split operation
+is finished.  Once the tuple is marked as moved-by-split, it will remain so
+forever but that does no harm.  We have intentionally not cleared it as that
+can generate an additional I/O which is not necessary.
+
+The operations we need to support are: readers scanning the index for
+entries of a particular hash code (which by definition are all in the same
+bucket); insertion of a new tuple into the correct bucket; enlarging the
+hash table by splitting an existing bucket; and garbage collection
+(deletion of dead tuples and compaction of buckets).  Bucket splitting is
+done at conclusion of any insertion that leaves the hash table more full
+than the target load factor, but it is convenient to consider it as an
+independent operation.  Note that we do not have a bucket-merge operation
+--- the number of buckets never shrinks.  Insertion, splitting, and
+garbage collection may all need access to freelist management, which keeps
+track of available overflow pages.
+
+The reader algorithm is:
+
+    lock the primary bucket page of the target bucket
+	if the target bucket is still being populated by a split:
+		release the buffer content lock on current bucket page
+		pin and acquire the buffer content lock on old bucket in shared mode
+		release the buffer content lock on old bucket, but not pin
+		retake the buffer content lock on new bucket
+		arrange to scan the old bucket normally and the new bucket for
+         tuples which are not moved-by-split
+-- then, per read request:
+	reacquire content lock on current page
+	step to next page if necessary (no chaining of content locks, but keep
+	the pin on the primary bucket throughout the scan)
+	save all the matching tuples from current index page into an items array
+	release pin and content lock (but if it is primary bucket page retain
+	its pin till the end of the scan)
+	get tuple from an item array
+-- at scan shutdown:
+	release all pins still held
+
+Holding the buffer pin on the primary bucket page for the whole scan prevents
+the reader&#x27;s current-tuple pointer from being invalidated by splits or
+compactions.  (Of course, other buckets can still be split or compacted.)
+
+To minimize lock/unlock traffic, hash index scan always searches the entire
+hash page to identify all the matching items at once, copying their heap tuple
+IDs into backend-local storage. The heap tuple IDs are then processed while not
+holding any page lock within the index thereby, allowing concurrent insertion
+to happen on the same index page without any requirement of re-finding the
+current scan position for the reader. We do continue to hold a pin on the
+bucket page, to protect against concurrent deletions and bucket split.
+
+To allow for scans during a bucket split, if at the start of the scan, the
+bucket is marked as bucket-being-populated, it scan all the tuples in that
+bucket except for those that are marked as moved-by-split.  Once it finishes
+the scan of all the tuples in the current bucket, it scans the old bucket from
+which this bucket is formed by split.
+
+The insertion algorithm is rather similar:
+
+    lock the primary bucket page of the target bucket
+-- (so far same as reader, except for acquisition of buffer content lock in
+	exclusive mode on primary bucket page)
+	if the bucket-being-split flag is set for a bucket and pin count on it is
+	 one, then finish the split
+		release the buffer content lock on current bucket
+		get the &quot;new&quot; bucket which was being populated by the split
+		scan the new bucket and form the hash table of TIDs
+		conditionally get the cleanup lock on old and new buckets
+		if we get the lock on both the buckets
+			finish the split using algorithm mentioned below for split
+		release the pin on old bucket and restart the insert from beginning.
+	if current page is full, first check if this page contains any dead tuples.
+	if yes, remove dead tuples from the current page and again check for the
+	availability of the space. If enough space found, insert the tuple else
+	release lock but not pin, read/exclusive-lock
+     next page; repeat as needed
+	&gt;&gt; see below if no space in any page of bucket
+	take buffer content lock in exclusive mode on metapage
+	insert tuple at appropriate place in page
+	mark current page dirty
+	increment tuple count, decide if split needed
+	mark meta page dirty
+	write WAL for insertion of tuple
+	release the buffer content lock on metapage
+	release buffer content lock on current page
+	if current page is not a bucket page, release the pin on bucket page
+	if split is needed, enter Split algorithm below
+	release the pin on metapage
+
+To speed searches, the index entries within any individual index page are
+kept sorted by hash code; the insertion code must take care to insert new
+entries in the right place.  It is okay for an insertion to take place in a
+bucket that is being actively scanned, because readers can cope with this
+as explained above.  We only need the short-term buffer locks to ensure
+that readers do not see a partially-updated page.
+
+To avoid deadlock between readers and inserters, whenever there is a need
+to lock multiple buckets, we always take in the order suggested in Lock
+Definitions above.  This algorithm allows them a very high degree of
+concurrency.  (The exclusive metapage lock taken to update the tuple count
+is stronger than necessary, since readers do not care about the tuple count,
+but the lock is held for such a short time that this is probably not an
+issue.)
+
+When an inserter cannot find space in any existing page of a bucket, it
+must obtain an overflow page and add that page to the bucket&#x27;s chain.
+Details of that part of the algorithm appear later.
+
+The page split algorithm is entered whenever an inserter observes that the
+index is overfull (has a higher-than-wanted ratio of tuples to buckets).
+The algorithm attempts, but does not necessarily succeed, to split one
+existing bucket in two, thereby lowering the fill ratio:
+
+    pin meta page and take buffer content lock in exclusive mode
+    check split still needed
+    if split not needed anymore, drop buffer content lock and pin and exit
+    decide which bucket to split
+    try to take a cleanup lock on that bucket; if fail, give up
+    if that bucket is still being split or has split-cleanup work:
+       try to finish the split and the cleanup work
+       if that succeeds, start over; if it fails, give up
+	mark the old and new buckets indicating split is in progress
+	mark both old and new buckets as dirty
+	write WAL for allocation of new page for split
+	copy the tuples that belongs to new bucket from old bucket, marking
+     them as moved-by-split
+	write WAL record for moving tuples to new page once the new page is full
+	or all the pages of old bucket are finished
+	release lock but not pin for primary bucket page of old bucket,
+	 read/shared-lock next page; repeat as needed
+	clear the bucket-being-split and bucket-being-populated flags
+	mark the old bucket indicating split-cleanup
+	write WAL for changing the flags on both old and new buckets
+
+The split operation&#x27;s attempt to acquire cleanup-lock on the old bucket number
+could fail if another process holds any lock or pin on it.  We do not want to
+wait if that happens, because we don&#x27;t want to wait while holding the metapage
+exclusive-lock.  So, this is a conditional LWLockAcquire operation, and if
+it fails we just abandon the attempt to split.  This is all right since the
+index is overfull but perfectly functional.  Every subsequent inserter will
+try to split, and eventually one will succeed.  If multiple inserters failed
+to split, the index might still be overfull, but eventually, the index will
+not be overfull and split attempts will stop.  (We could make a successful
+splitter loop to see if the index is still overfull, but it seems better to
+distribute the split overhead across successive insertions.)
+
+If a split fails partway through (e.g. due to insufficient disk space or an
+interrupt), the index will not be corrupted.  Instead, we&#x27;ll retry the split
+every time a tuple is inserted into the old bucket prior to inserting the new
+tuple; eventually, we should succeed.  The fact that a split is left
+unfinished doesn&#x27;t prevent subsequent buckets from being split, but we won&#x27;t
+try to split the bucket again until the prior split is finished.  In other
+words, a bucket can be in the middle of being split for some time, but it can&#x27;t
+be in the middle of two splits at the same time.
+
+The fourth operation is garbage collection (bulk deletion):
+
+	next bucket := 0
+	pin metapage and take buffer content lock in exclusive mode
+	fetch current max bucket number
+	release meta page buffer content lock and pin
+	while next bucket &lt;= max bucket do
+		acquire cleanup lock on primary bucket page
+		loop:
+			scan and remove tuples
+			mark the target page dirty
+			write WAL for deleting tuples from target page
+			if this is the last bucket page, break out of loop
+			pin and x-lock next page
+			release prior lock and pin (except keep pin on primary bucket page)
+		if the page we have locked is not the primary bucket page:
+			release lock and take exclusive lock on primary bucket page
+		if there are no other pins on the primary bucket page:
+			squeeze the bucket to remove free space
+		release the pin on primary bucket page
+		next bucket ++
+	end loop
+	pin metapage and take buffer content lock in exclusive mode
+	check if number of buckets changed
+	if so, release content lock and pin and return to for-each-bucket loop
+	else update metapage tuple count
+	mark meta page dirty and write WAL for update of metapage
+	release buffer content lock and pin
+
+Note that this is designed to allow concurrent splits and scans.  If a split
+occurs, tuples relocated into the new bucket will be visited twice by the
+scan, but that does no harm.  See also &quot;Interlocking Between Scans and
+VACUUM&quot;, below.
+
+We must be careful about the statistics reported by the VACUUM operation.
+What we can do is count the number of tuples scanned, and believe this in
+preference to the stored tuple count if the stored tuple count and number of
+buckets did *not* change at any time during the scan.  This provides a way of
+correcting the stored tuple count if it gets out of sync for some reason.  But
+if a split or insertion does occur concurrently, the scan count is
+untrustworthy; instead, subtract the number of tuples deleted from the stored
+tuple count and use that.
+
+</pre></section><section class="document-translation-chunk translated" data-chunk-order="2"><h2>スキャンとVACUUMの間のインターロック</h2>
+<p class="markdown-preserve-lines">バケットのクリーンアップスキャン中にバケットページのロックを解放するため、バケットのバキュームが完了する前に、そのバケット内で同時実行スキャンが開始される可能性があります。スキャンがクリーンアップを追い越した場合、次のような問題が発生する可能性があります。(1) スキャンがVACUUMによって処理される前に削除されようとしているヒープTIDを参照する、(2) スキャンがそれらのTIDの1つ以上をデッドであると判断する、(3) VACUUMが完了する、(4) スキャンがデッドと判断したTIDの1つ以上が無関係なタプルに再利用される、そして最後に (5) スキャンが起きて誤って新しいタプルをkillする。</p>
+<p class="markdown-preserve-lines">これにはVACUUMとスキャンが同じバケット内で同時にアクティブである必要があることに注意してください。スキャンが開始される前にVACUUMが完了した場合、スキャンがデッドタプルを参照する機会は決してありません。VACUUMが開始される前にスキャンが完了した場合、その間にヒープTIDが再利用されているはずはありません。さらに、アクティブなスキャンが存在するバケットではVACUUMを開始できません。なぜなら、スキャンはプライマリバケットページに対するピンを保持しており、VACUUMはクリーンアップを開始するためにそのページに対するクリーンアップロックを取得しなければならないからです。したがって、この問題が発生し得るのは、VACUUMがバケットに対するクリーンアップロックを解放した後、かつバケット全体の処理を完了する前にスキャンが開始され、その後クリーンアップ処理を追い越した場合のみです。</p>
+<p class="markdown-preserve-lines">現在、ロックチェーンを使用してこれを防止しています。クリーンアップは、処理したばかりのページのロックとピンを解放する前に、チェーン内の次のページをロックします。</p>
+<h2>空き領域管理</h2>
+<p class="markdown-preserve-lines">（疑問：なぜこれがこれほど複雑なのか？ メタページにリストの先頭を置いた空きページの連結リストを持つだけでは駄目なのか？ これらすべてによってメタページの変更が不要になるわけでもない。）</p>
+<p class="markdown-preserve-lines">空き領域管理は2つのサブアルゴリズムから構成されます。1つはバケットチェーンに追加するためのオーバーフローページを予約するもので、もう1つは空のオーバーフローページを空きプールに返却するものです。</p>
+<p class="markdown-preserve-lines">オーバーフローページの取得：</p>
+<p class="markdown-preserve-lines">	take metapage content lock in exclusive mode
+	determine next bitmap page number; if none, exit loop
+	release meta page content lock
+	pin bitmap page and take content lock in exclusive mode
+	search for a free page (zero bit in bitmap)
+	if found:
+		set bit in bitmap
+		mark bitmap page dirty
+		take metapage buffer content lock in exclusive mode
+		if first-free-bit value did not change,
+			update it and mark meta page dirty
+	else (not found):
+	release bitmap page buffer content lock
+	loop back to try next bitmap page, if any
+-- here when we have checked all bitmap pages; we hold meta excl. lock
+	extend index to add another overflow page; update meta information
+	mark meta page dirty
+	return page number</p>
+<p class="markdown-preserve-lines">メタページのロックを何度も解放および再取得するのは少々煩わしいですが、インデックスに入ったばかりのプロセスに対する同時実行性の低下を最小限に抑えるためには、そのようにするのが最善と思われます。ビットマップページの読み込み中にメタページの排他ロックを保持することは避けたいです。（ここでは少なくとも、バッファのピン留め／ピン留め解除の繰り返しを回避できます。）</p>
+<p class="markdown-preserve-lines">インデックスを拡張するための通常のパスでは、メタページのロックを保持したままI/Oを実行する必要はありません。拡張によって必要なオーバーフローページに加えて新しいビットマップページを追加する必要がある場合にはI/Oを実行しなければなりませんが...それは頻度の低いケースであるため、同時実行性の低下は許容できるように思われます。</p>
+<p class="markdown-preserve-lines">上記のサブルーチンを呼び出すタプル挿入の部分は次のようになります：</p>
+<p class="markdown-preserve-lines">	-- having determined that no space is free in the target bucket:
+	remember last page of bucket, drop write lock on it
+	re-write-lock last page of bucket
+	if it is not last anymore, step to the last page
+	execute free-page-acquire (obtaining an overflow page) mechanism
+      described above
+	update (former) last page to point to the new page and mark buffer dirty
+	write-lock and initialize new page, with back link to former last page
+	write WAL for addition of overflow page
+	release the locks on meta page and bitmap page acquired in
+      free-page-acquire algorithm
+	release the lock on former last page
+	release the lock on new overflow page
+	insert tuple into new page
+	-- etc.</p>
+<p class="markdown-preserve-lines">これは、2つの同時挿入処理が同じバケットを拡張しようとするケースを処理することに注意してください。これらは、おそらく領域効率は良くないものの、有効な構成になります。つまり、バケットに2つのオーバーフローページが追加され、それぞれに1つのタプルが含まれることになります。</p>
+<p class="markdown-preserve-lines">この最後の部分は2つのページに対する書き込みロックを同時に保持することに関する規則に違反していますが、以前は空きであったページを書き込みロックすることは問題ないはずです。そのページに対するロックを保持している他のプロセスは存在し得ないからです。</p>
+<p class="markdown-preserve-lines">バケットの分割は、新しいバケットを拡張する必要がある場合に同様のアルゴリズムを使用しますが、新しいバケットに対する排他モードのバッファコンテンツロックを保持しているため、同時の拡張について心配する必要はありません。</p>
+<p class="markdown-preserve-lines">オーバーフローページを解放するには、プロセスが対象バケットに対する排他モードのバッファコンテンツロックを保持する必要があるため、バケット内のページに対する他のアクセサについて心配する必要はありません。アルゴリズムは次のとおりです：</p>
+<p class="markdown-preserve-lines">	delink overflow page from bucket chain
+	(this requires read/update/write/release of fore and aft siblings)
+	pin meta page and take buffer content lock in shared mode
+	determine which bitmap page contains the free space bit for page
+	release meta page buffer content lock
+	pin bitmap page and take buffer content lock in exclusive mode
+	retake meta page buffer content lock in exclusive mode
+	move (insert) tuples that belong to the overflow page being freed
+	update bitmap bit
+	mark bitmap page dirty
+	if page number is still less than first-free-bit,
+		update first-free-bit field and mark meta page dirty
+	write WAL for delinking overflow page operation
+	release buffer content lock and pin
+	release meta page buffer content lock and pin</p>
+<p class="markdown-preserve-lines">first-free-bitフィールド（hashm_firstfree）を変更する前にビットマップのビットをクリアする必要があるため、このようにする必要があります。first-free-bitを小さすぎる値に設定してしまう可能性がありますが（解放したばかりのページがすでに誰かに再利用されているため）、それは問題ありません。唯一のコストは、次にオーバーフローページを取得するプロセスが必要以上のビットマップビットをスキャンすることだけです。避けなければならないのは、first-free-bitが実際の最初の空きビットより大きくなることであり、そうなるとその空きページは検索者によって決して見つけられなくなってしまいます。</p>
+<p class="markdown-preserve-lines">後者をリンク解除する最中にオーバーフローページからタプルを移動する理由は、それをアトミックな操作にするためです。そうしないと、スタンバイで誤った読み取りが発生する可能性があります。基本的には、ユーザーが同じタプルを2回見てしまう可能性があります。</p>
+<h2>WALに関する考慮事項</h2>
+<p class="markdown-preserve-lines">インデックス作成、挿入、削除、バケット分割、オーバーフローページの割り当て、およびsqueezeといったハッシュインデックス操作自体は、クラッシュ後のハッシュインデックスの一貫性を保証しません。堅牢性を提供するために、これらの各操作に対してWALを書き込みます。</p>
+<p class="markdown-preserve-lines">CREATE INDEXは複数のWALレコードを書き込みます。まず、メタページの初期化を対象とするレコードを書き込み、次に新しく作成されたバケットごとに1つのレコードが続き、最後に初期ビットマップページ用のレコードが続きます。インデックスの作成がアトミックに見えることは重要ではありません。インデックスはまだ他のトランザクションから可視ではなく、クラッシュ時には作成中のトランザクションがロールバックされるためです。いずれにせよ、現在のXLog機構ではXLR_MAX_BLOCK_ID（32）で指定される固定数のページしかログに記録できないため、操作全体を単一の先行書き込みログレコードでカバーすることは困難です。</p>
+<p class="markdown-preserve-lines">通常のアイテム挿入（ページ分割を強制せず、新しいオーバーフローページも必要としないもの）は単一のWALエントリです。これらは単一のバケットページとメタページにアクセスします。メタページは、元の操作中に更新されるのと同様に、リプレイ中に更新されます。</p>
+<p class="markdown-preserve-lines">挿入によってオーバーフローページが追加される場合、新しいオーバーフローページ用のWALエントリが1つと、挿入自体のための2つ目のエントリが存在します。</p>
+<p class="markdown-preserve-lines">挿入によってバケット分割が発生する場合、挿入自体のWALエントリが1つあり、続いて新しいバケットを割り当てるためのWALエントリ、続いて古いバケットからタプルが移動される新しいバケット内の各オーバーフローバケットページ用のWALエントリ、そして分割が古いバケットと新しいバケットの両方で完了したことを示すWALエントリが続きます。操作を完了するためにオーバーフローページを必要とする分割操作では、オーバーフローページの新しい割り当てごとにWALレコードを書き込む必要があります。</p>
+<p class="markdown-preserve-lines">分割には複数のアトミックなアクションが含まれるため、古いバケットのバケットページから新しいバケットへタプルを移動している最中にシステムがクラッシュする可能性があります。そのような場合、リカバリ後、古いバケットと新しいバケットにはそれぞれbucket-being-splitフラグとbucket-being-populatedフラグがマークされ、それらのバケットで分割が進行中であることが示されます。上記のリーダーアルゴリズムのセクションで説明したように、分割が進行中の場合は古いバケットと新しいバケットの両方をスキャンするため、リーダーアルゴリズムは正常に機能します。</p>
+<p class="markdown-preserve-lines">上記の挿入および分割アルゴリズムで説明したように、古いバケットに対する次の挿入または分割操作時に分割を完了します。検索中に実行することも可能ですが、本来は読み取り専用の操作であるものに余計な更新を追加しないのが最善と思われます（そもそもホットスタンバイモードでは更新は不可能です）。VACUUM内で分割を完了するのが自然に思えるかもしれませんが、バケットの分割には新しいページの割り当てが必要になる場合があるため、ディスク容量が不足していると失敗する可能性があります。それはVACUUM中には好ましくありません。そもそもVACUUMを実行している理由がディスク容量不足である可能性があり、ディスク容量不足が原因でVACUUMが完了しなくなってしまうためです。対照的に、挿入ではいずれにせよ物理ファイルの拡張が必要になる場合があります。</p>
+<p class="markdown-preserve-lines">バケットからのタプルの削除は、デッドタプルを削除することと、バケット分割によって移動されたタプルを削除することの2つの理由で実行されます。タプルが削除された各バケットページに対してWALエントリが作成され、needs-split-cleanupフラグをクリアする際に別のWALエントリが作成されます。デッドタプルが削除された場合は、メタページを更新するために個別のWALエントリが作成されます。</p>
+<p class="markdown-preserve-lines">削除には複数のアトミックな操作が含まれるため、(a) 一部のバケットページからタプルを削除した後、(b) ガベージフラグをクリアする前、あるいは (c) メタページを更新する前にシステムがクラッシュすることは大いにあり得ます。システムが(b)を完了する前にクラッシュした場合、リカバリ後の次のvacuumまたはinsertの実行時に再びバケットのクリーンアップが試行されます。これは多少のパフォーマンスへの影響があるかもしれませんが、正常に動作します。システムが(c)を完了する前にクラッシュした場合、リカバリ後に次のvacuumがメタページを更新するまで追加の分割が発生する可能性がありますが、insert、delete、scanなどの他の操作は正常に動作します。リプレイ中にdelete操作に基づいて実際にメタページを更新することでこの問題を修正できますが、複雑化に見合う価値があるかどうかは明らかではありません。</p>
+<p class="markdown-preserve-lines">squeeze操作は、チェーンの後方にあるバケットの1つからチェーンの前方にあるバケットの1つへとタプルを移動し、タプルを書き込んでいるバケットがいっぱいになったとき、またはタプルを削除しているバケットが空になったときのいずれかでWALレコードを書き込みます。</p>
+<p class="markdown-preserve-lines">squeeze操作には複数のアトミックな操作の書き込みが含まれるため、バケット全体に対する操作が完了する前にシステムがクラッシュすることは大いにあり得ます。リカバリ後、各操作は正常に動作しますが、インデックスは肥大化したままとなり、次のvacuumがバケットを完全にsqueezeするまで、read操作やinsert操作のパフォーマンスに影響を与える可能性があります。</p>
+<h2>その他の注意事項</h2>
+<p class="markdown-preserve-lines">クリーンアップロックは、*他の*プロセスが特定のバケットで停止している間に分割が発生することを防ぎます。また、*自身の*バックエンドのスキャンの1つがバケット内で停止していないことも保証します。</p></section></div><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>
