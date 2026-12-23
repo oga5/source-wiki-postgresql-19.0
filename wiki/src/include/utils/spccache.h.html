@@ -1,0 +1,51 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/utils/spccache.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/utils/spccache.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/spccache.h.html&quot;}, '*');">src/include/utils/spccache.h</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLのテーブルスペースオプション（ページコストやI/O並行性設定など）を効率的に取得・キャッシュするための公開インターフェースヘッダーファイルです。実体はペアとなる <a class="wiki-source-link" href="../../../../source/src/backend/utils/cache/spccache.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/cache/spccache.c.html&quot;}, '*');"><code>src/backend/utils/cache/spccache.c</code></a> に実装されています。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/include/utils</code> ユーティリティモジュールの一部として、ストレージおよびオプティマイザサブシステムに対してテーブルスペース固有の構成パラメータへのアクセスを提供します。システムカタログの繰り返し参照を防ぐキャッシュ層として機能します。</p>
+<h2>責務</h2>
+<ul>
+<li>テーブルスペースのOIDをキーにして、ランダム/シーケンシャルページコストを取得する公開関数を宣言する。</li>
+<li>テーブルスペースのI/O並行性（通常およびメンテナンス用）を取得する公開関数を宣言する。</li>
+<li>ヘッダー自体にはデータ構造やマクロの定義を最小限に抑え、公開APIのシグネチャのみを提示する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/cache/spccache.c.html#L182" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__spccache_c__get_tablespace_page_costs.html&quot;}, '*');"><code>get_tablespace_page_costs</code></a>: 指定されたテーブルスペースOIDに対応するランダムページコストとシーケンシャルページコストを取得する。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/cache/spccache.c.html#L215" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__spccache_c__get_tablespace_io_concurrency.html&quot;}, '*');"><code>get_tablespace_io_concurrency</code></a>: 指定されたテーブルスペースのI/O並行性設定値を取得する。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/cache/spccache.c.html#L229" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__utils__cache__spccache_c__get_tablespace_maintenance_io_concurrency.html&quot;}, '*');"><code>get_tablespace_maintenance_io_concurrency</code></a>: 指定されたテーブルスペースのメンテナンス用I/O並行性設定値を取得する。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li>オプティマイザやバッファ管理等の呼び出し元が本ヘッダーの関数を呼び出す。</li>
+<li>呼び出された関数はペアファイル側の内部キャッシュ（ハッシュテーブル <a class="wiki-source-link" href="../../../../source/src/backend/utils/cache/spccache.c.html#L36" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/cache/spccache.c.html&quot;}, '*');"><code>TableSpaceCacheHash</code></a>）を参照し、ヒットすればパース済みオプションを即座に返す。</li>
+<li>キャッシュミスの場合はシステムカタログ (<code>pg_tablespace</code>) を参照してオプションを抽出し、キャッシュを構築した上で値を返す。</li>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li>ヘッダーファイル自体にはインクルード文はなく、単体でインガード (<a class="wiki-source-link" href="../../../../source/src/include/utils/spccache.h.html#L14" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/spccache.h.html&quot;}, '*');"><code>SPCCACHE_H</code></a>) を定義しています。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/cache/spccache.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/cache/spccache.c.html&quot;}, '*');"><code>src/backend/utils/cache/spccache.c</code></a>: テーブルスペースキャッシュの実体およびハッシュテーブル管理、無効化コールバックを実装するペアファイル。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/syscache.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/syscache.h.html&quot;}, '*');"><code>src/include/utils/syscache.h</code></a>: システムキャッシュ（<code>TABLESPACEOID</code>）を引くために使用される関連ヘッダー。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>本ファイルは関数宣言のみを含むシンプルなインターフェースです。詳細なキャッシュ機構やメモリ管理の挙動を確認したい場合は、ペアファイルの <a class="wiki-source-link" href="../../../../source/src/backend/utils/cache/spccache.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/cache/spccache.c.html&quot;}, '*');"><code>spccache.c</code></a> を参照してください。</li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

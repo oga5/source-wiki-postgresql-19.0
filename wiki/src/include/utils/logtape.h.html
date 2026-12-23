@@ -1,0 +1,57 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/include/utils/logtape.h.md</title><script src="../../../../theme.js"></script><link rel="stylesheet" href="../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../source/src/include/utils/logtape.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/logtape.h.html&quot;}, '*');">src/include/utils/logtape.h</a></h1>
+<h2>概要</h2>
+<p><a class="wiki-source-link" href="../../../../source/src/include/utils/logtape.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/utils/logtape.h.html&quot;}, '*');"><code>src/include/utils/logtape.h</code></a> は、一時ファイル内における「論理テープ（logical tapes）」の管理インターフェースを提供するヘッダーファイルです。単一の物理・一時ファイル（または共有ファイルセット）の空間を再利用し、複数の独立したテープデバイスの抽象化を <a class="wiki-source-link" href="../../../../source/src/backend/utils/sort/tuplesort.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/sort/tuplesort.c.html&quot;}, '*');"><code>tuplesort.c</code></a> などのソート処理向けに提供します。</p>
+<h2>モジュール内での役割</h2>
+<p>PostgreSQLの <code>src/include/utils</code> ユーティリティ群の一部として、外部ソート処理におけるディスク領域の効率的な節約とストリーミング読み書きを支えます。実態の定義と実装はペアファイルである <a class="wiki-source-link" href="../../../../source/src/backend/utils/sort/logtape.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/sort/logtape.c.html&quot;}, '*');"><code>src/backend/utils/sort/logtape.c</code></a> にカプセル化されており、本ヘッダーは外部モジュールに対して不透明型（Opaque Types）と関数プロトタイプを公開します。</p>
+<h2>責務</h2>
+<ul>
+<li>複数の論理テープを管理する <code>LogicalTapeSet</code> および個々のテープを表す <code>LogicalTape</code> の不透明型定義の公開。</li>
+<li>ワーカープロセス間でソート結果を共有するためのメタデータ構造体 <a class="wiki-source-link" href="../../../../source/src/include/utils/logtape.h.html#L48" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__logtape_h__TapeShare.html&quot;}, '*');"><code>TapeShare</code></a> の定義。</li>
+<li>テープの作成、クローズ、読み込み、書き込み、巻き戻し、凍結（Freeze）、および並列ソート時のインポートを行う公開関数の宣言。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><code>struct LogicalTapeSet</code>: 複数の論理テープやブロックのフリーリストを管理する全体構造体（詳細非公開）。</li>
+<li><code>struct LogicalTape</code>: 個々の論理テープの状態を表す構造体（詳細非公開）。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/include/utils/logtape.h.html#L48" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__logtape_h__TapeShare.html&quot;}, '*');"><code>TapeShare</code></a>: 並列ソートにおいて、ワーカーが生成したマテリアライズ済みテープの先頭ブロック番号をリーダーへ引き渡すためのメタデータ構造体。</li>
+<li><code>LogicalTapeSetCreate()</code>: 新規の論理テープセットを作成する。共有ファイルセットや並列ワーカーの指定をサポート。</li>
+<li><code>LogicalTapeImport()</code>: ワーカーがエクスポートしたテープをリーダー側でインポートする。</li>
+<li><code>LogicalTapeFreeze()</code>: テープの書き込みを完了し、読み取り専用の凍結状態にして <a class="wiki-source-link" href="../../../../source/src/include/utils/logtape.h.html#L48" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__logtape_h__TapeShare.html&quot;}, '*');"><code>TapeShare</code></a> を出力する。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>1. <strong>初期化</strong>: 呼び出し元（<a class="wiki-source-link" href="../../../../source/src/backend/utils/sort/tuplesort.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/sort/tuplesort.c.html&quot;}, '*');"><code>tuplesort.c</code></a> 等）が <code>LogicalTapeSetCreate()</code> を呼び出してテープセットを確保します。 2. <strong>書き込み・読み出し</strong>: <code>LogicalTapeCreate()</code> で個別のテープを作り、<code>LogicalTapeWrite()</code> や <code>LogicalTapeRead()</code> を通じてデータを逐次処理します。 3. <strong>マージと空間再利用</strong>: 読み終えたブロックの領域は内部で自動的に回収・再利用され、ディスク使用量を抑制します。 4. <strong>並列ソート時のフロー</strong>: ワーカーが <code>LogicalTapeFreeze()</code> でテープを凍結し <a class="wiki-source-link" href="../../../../source/src/include/utils/logtape.h.html#L48" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__logtape_h__TapeShare.html&quot;}, '*');"><code>TapeShare</code></a> を生成します。リーダー側は <code>LogicalTapeImport()</code> と <a class="wiki-source-link" href="../../../../source/src/include/utils/logtape.h.html#L48" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__utils__logtape_h__TapeShare.html&quot;}, '*');"><code>TapeShare</code></a> を用いてそれらを統合し、単一の論理テープセットとして扱います。</p>
+<h2>直接依存</h2>
+<ul>
+<li><code>storage/sharedfileset.h</code>: 複数プロセス間で一時ファイルを共有するための <a class="wiki-source-link" href="../../../../source/src/include/storage/sharedfileset.h.html#L26" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__storage__sharedfileset_h__SharedFileSet.html&quot;}, '*');"><code>SharedFileSet</code></a> 定義。</li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/sort/logtape.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/sort/logtape.c.html&quot;}, '*');"><code>src/backend/utils/sort/logtape.c</code></a>: 本ヘッダーに対応する実際の実装ファイル。</li>
+<li><a class="wiki-source-link" href="../../../../source/src/backend/utils/sort/tuplesort.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/sort/tuplesort.c.html&quot;}, '*');"><code>src/backend/utils/sort/tuplesort.c</code></a>: 論理テープを利用する主なコンシューマ（外部ソートの実装）。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><code>LogicalTapeSet</code> と <code>LogicalTape</code> の内部構造は隠蔽されているため、詳細なアルゴリズム（フリーリストの最小ヒープ管理やブロックチェーニング）を理解するには <a class="wiki-source-link" href="../../../../source/src/backend/utils/sort/logtape.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/utils/sort/logtape.c.html&quot;}, '*');"><code>logtape.c</code></a> を参照してください。</li>
+<li>リソース管理は <code>palloc</code> コンテキストに依存しているため、エラー発生時も適切にクリーンアップされますが、同一の <code>LogicalTapeSet</code> に対する操作は同一のメモリコンテキストで行う必要があります。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../symbols/src__include__utils__logtape_h__LogicalTapeSet.html" target="wiki-view"><code>LogicalTapeSet</code></a></li>
+<li><a href="../../../symbols/src__include__utils__logtape_h__LogicalTape.html" target="wiki-view"><code>LogicalTape</code></a></li>
+<li><a href="../../../symbols/src__include__utils__logtape_h__TapeShare.html" target="wiki-view"><code>TapeShare</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

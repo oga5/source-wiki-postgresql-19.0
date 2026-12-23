@@ -1,5 +1,5 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/access/nbtree/README</title><script src="../../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/backend/access/nbtree/README</code></p><p><a href="../../../../../../source/src/backend/access/nbtree/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-incomplete">Translation in progress: 3/6 chunks complete. Pending chunks show their original text below.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><p class="markdown-preserve-lines">src/backend/access/nbtree/README</p>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/access/nbtree/README</title><script src="../../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/backend/access/nbtree/README</code></p><p><a href="../../../../../../source/src/backend/access/nbtree/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-complete">Translation complete.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><p class="markdown-preserve-lines">src/backend/access/nbtree/README</p>
 <h1>Btree インデックス</h1>
 <p class="markdown-preserve-lines">このディレクトリには、Lehman と Yao による高並行性 B-tree 管理アルゴリズム（P. Lehman and S. Yao,
 Efficient Locking for Concurrent Operations on B-Trees, ACM Transactions
@@ -159,501 +159,59 @@ TID の再利用が行われる懸念はないため、これは安全です -- 
 <h2>ボトムアップ削除</h2>
 <p class="markdown-preserve-lines">連続するUPDATEによるバージョン変動が原因であると疑われる重複がページ上に存在する場合、その重複を削除しようと試みます。これは、heapamのHOTのような最適化がインデックスに対して機能しなかったことを示すエグゼキュータヒントを受け取った場合にのみ発生します。受信したツプルはMVCCの目的で必要な論理的に変更のない重複である必要があり、このことは、それが当該リーフページにおける新しいインデックスツプルの主要な発生源である可能性が高いことを示唆しています。（また、ボトムアップ削除は、外部ヒントがなくても容易に検出できるため、INSERTおよびDELETEに関連する継続的な変動があるケースにおいて一意性インデックス内でもトリガーされます。）</p>
 <p class="markdown-preserve-lines">ボトムアップ削除パスが実行される時点では、単純削除はすでにページ分割の防止に失敗しています（ページ上でLP_DEADビットが一度も設定されなかったことが多いためです）。これら2つのメカニズムは密接に関連する実装を持っています。各操作に同じWALレコードが使用され、どのTID/ツプルが実際に削除しても安全であるかを判断するために同じtableamインフラストラクチャが使用されます。実装の違いは、削除を検討するTIDをどのように選択するか、およびtableamがすべてのテーブルブロックにアクセスする前に諦めるかどうか（ボトムアップ削除は、失敗時のコストを低く抑えることで成功の不確実性を許容します）という点だけです。それでもなお、2つのメカニズムは概念レベルでは明確に異なっています。</p>
-<p class="markdown-preserve-lines">ボトムアップのインデックス削除は完全にヒューリスティクスによって駆動されます（これに対して、単純削除は少なくとも既にLP_DEADマークが付けられたインデックスツプルを削除することが保証されています。少なくとも1つは存在するはずです）。削除対象のインデックスツプルが1つでも見つかるという確証はありません。そのため、tableamが負担するコストと得られる利益とのバランスを保つよう、tableamと緊密に連携します。これに使用するインターフェースはaccess/tableam.hで詳細に説明されています。</p></section><section class="document-translation-chunk pending" data-chunk-order="3"><h2>Chunk 4: translation pending</h2><p>This chunk has not been translated yet. Original text:</p><pre class="document-translation-text">Bottom-up index deletion can be thought of as a backstop mechanism against
-unnecessary version-driven page splits.  It is based in part on an idea
-from generational garbage collection: the &quot;generational hypothesis&quot;.  This
-is the empirical observation that &quot;most objects die young&quot;.  Within
-nbtree, new index tuples often quickly appear in the same place, and then
-quickly become garbage.  There can be intense concentrations of garbage in
-relatively few leaf pages with certain workloads (or there could be in
-earlier versions of PostgreSQL without bottom-up index deletion, at
-least).  See doc/src/sgml/btree.sgml for a high-level description of the
-design principles behind bottom-up index deletion in nbtree, including
-details of how it complements VACUUM.
-
-We expect to find a reasonably large number of tuples that are safe to
-delete within each bottom-up pass.  If we don&#x27;t then we won&#x27;t need to
-consider the question of bottom-up deletion for the same leaf page for
-quite a while (usually because the page splits, which resolves the
-situation for the time being).  We expect to perform regular bottom-up
-deletion operations against pages that are at constant risk of unnecessary
-page splits caused only by version churn.  When the mechanism works well
-we&#x27;ll constantly be &quot;on the verge&quot; of having version-churn-driven page
-splits, but never actually have even one.
-
-Our duplicate heuristics work well despite being fairly simple.
-Unnecessary page splits only occur when there are truly pathological
-levels of version churn (in theory a small amount of version churn could
-make a page split occur earlier than strictly necessary, but that&#x27;s pretty
-harmless).  We don&#x27;t have to understand the underlying workload; we only
-have to understand the general nature of the pathology that we target.
-Version churn is easy to spot when it is truly pathological.  Affected
-leaf pages are fairly homogeneous.
-
-WAL Considerations
-------------------
-
-The insertion and deletion algorithms in themselves don&#x27;t guarantee btree
-consistency after a crash.  To provide robustness, we depend on WAL
-replay.  A single WAL entry is effectively an atomic action --- we can
-redo it from the log if it fails to complete.
-
-Ordinary item insertions (that don&#x27;t force a page split) are of course
-single WAL entries, since they only affect one page.  The same for
-leaf-item deletions (if the deletion brings the leaf page to zero items,
-it is now a candidate to be deleted, but that is a separate action).
-
-An insertion that causes a page split is logged as a single WAL entry for
-the changes occurring on the insertion&#x27;s level --- including update of the
-right sibling&#x27;s left-link --- followed by a second WAL entry for the
-insertion on the parent level (which might itself be a page split, requiring
-an additional insertion above that, etc).
-
-For a root split, the follow-on WAL entry is a &quot;new root&quot; entry rather than
-an &quot;insertion&quot; entry, but details are otherwise much the same.
-
-Because splitting involves multiple atomic actions, it&#x27;s possible that the
-system crashes between splitting a page and inserting the downlink for the
-new half to the parent.  After recovery, the downlink for the new page will
-be missing.  The search algorithm works correctly, as the page will be found
-by following the right-link from its left sibling, although if a lot of
-downlinks in the tree are missing, performance will suffer.  A more serious
-consequence is that if the page without a downlink gets split again, the
-insertion algorithm will fail to find the location in the parent level to
-insert the downlink.
-
-Our approach is to create any missing downlinks on-the-fly, when searching
-the tree for a new insertion.  It could be done during searches, too, but
-it seems best not to put any extra updates in what would otherwise be a
-read-only operation (updating is not possible in hot standby mode anyway).
-It would seem natural to add the missing downlinks in VACUUM, but since
-inserting a downlink might require splitting a page, it might fail if you
-run out of disk space.  That would be bad during VACUUM - the reason for
-running VACUUM in the first place might be that you run out of disk space,
-and now VACUUM won&#x27;t finish because you&#x27;re out of disk space.  In contrast,
-an insertion can require enlarging the physical file anyway.  There is one
-minor exception: VACUUM finishes interrupted splits of internal pages when
-deleting their children.  This allows the code for re-finding parent items
-to be used by both page splits and page deletion.
-
-To identify missing downlinks, when a page is split, the left page is
-flagged to indicate that the split is not yet complete (INCOMPLETE_SPLIT).
-When the downlink is inserted to the parent, the flag is cleared atomically
-with the insertion.  The child page is kept locked until the insertion in
-the parent is finished and the flag in the child cleared, but can be
-released immediately after that, before recursing up the tree if the parent
-also needs to be split.  This ensures that incompletely split pages should
-not be seen under normal circumstances; only if insertion to the parent
-has failed for some reason. (It&#x27;s also possible for a reader to observe
-a page with the incomplete split flag set during recovery; see later
-section on &quot;Scans during Recovery&quot; for details.)
-
-We flag the left page, even though it&#x27;s the right page that&#x27;s missing the
-downlink, because it&#x27;s more convenient to know already when following the
-right-link from the left page to the right page that it will need to have
-its downlink inserted to the parent.
-
-When splitting a non-root page that is alone on its level, the required
-metapage update (of the &quot;fast root&quot; link) is performed and logged as part
-of the insertion into the parent level.  When splitting the root page, the
-metapage update is handled as part of the &quot;new root&quot; action.
-
-Each step in page deletion is logged as a separate WAL entry: marking the
-leaf as half-dead and removing the downlink is one record, and unlinking a
-page is a second record.  If vacuum is interrupted for some reason, or the
-system crashes, the tree is consistent for searches and insertions.  The
-next VACUUM will find the half-dead leaf page and continue the deletion.
-
-Before 9.4, we used to keep track of incomplete splits and page deletions
-during recovery and finish them immediately at end of recovery, instead of
-doing it lazily at the next insertion or vacuum.  However, that made the
-recovery much more complicated, and only fixed the problem when crash
-recovery was performed.  An incomplete split can also occur if an otherwise
-recoverable error, like out-of-memory or out-of-disk-space, happens while
-inserting the downlink to the parent.
-
-Scans during Recovery
----------------------
-
-nbtree indexes support read queries in Hot Standby mode. Every atomic
-action/WAL record makes isolated changes that leave the tree in a
-consistent state for readers. Readers lock pages according to the same
-rules that readers follow on the primary. (Readers may have to move
-right to recover from a &quot;concurrent&quot; page split or page deletion, just
-like on the primary.)
-
-However, there are a couple of differences in how pages are locked by
-replay/the startup process as compared to the original write operation
-on the primary. The exceptions involve page splits and page deletions.
-The first phase and second phase of a page split are processed
-independently during replay, since they are independent atomic actions.
-We do not attempt to recreate the coupling of parent and child page
-write locks that took place on the primary. This is safe because readers
-never care about the incomplete split flag anyway. Holding on to an
-extra write lock on the primary is only necessary so that a second
-writer cannot observe the incomplete split flag before the first writer
-finishes the split. If we let concurrent writers on the primary observe
-an incomplete split flag on the same page, each writer would attempt to
-complete the unfinished split, corrupting the parent page.  (Similarly,
-replay of page deletion records does not hold a write lock on the target
-leaf page throughout; only the primary needs to block out concurrent
-writers that insert on to the page being deleted.)
-
-WAL replay holds same-level locks in a way that matches the approach
-taken during original execution, though. This prevent readers from
-observing same-level inconsistencies. It&#x27;s probably possible to be more
-lax about how same-level locks are acquired during recovery (most kinds
-of readers could still move right to recover if we didn&#x27;t couple
-same-level locks), but we prefer to be conservative here.
-
-During recovery all index scans start with ignore_killed_tuples = false
-and we never set kill_prior_tuple. We do this because the oldest xmin
-on the standby server can be older than the oldest xmin on the primary
-server, which means tuples can be marked LP_DEAD even when they are
-still visible on the standby. We don&#x27;t WAL log tuple LP_DEAD bits, but
-they can still appear in the standby because of full page writes. So
-we must always ignore them in standby, and that means it&#x27;s not worth
-setting them either.  (When LP_DEAD-marked tuples are eventually deleted
-on the primary, the deletion is WAL-logged.  Queries that run on a
-standby therefore get much of the benefit of any LP_DEAD setting that
-takes place on the primary.)
-
-Note that we talk about scans that are started during recovery. We go to
-a little trouble to allow a scan to start during recovery and end during
-normal running after recovery has completed. This is a key capability
-because it allows running applications to continue while the standby
-changes state into a normally running server.
-
-The interlocking required to avoid returning incorrect results from
-non-MVCC scans is not required on standby nodes. We still get a full
-cleanup lock when replaying VACUUM records during recovery, but recovery
-does not need to lock every leaf page (only those leaf pages that have
-items to delete) -- that&#x27;s sufficient to avoid breaking index-only scans
-during recovery (see section above about making TID recycling safe). That
-leaves concern only for plain index scans. (XXX: Not actually clear why
-this is totally unnecessary during recovery.)
-
-MVCC snapshot plain index scans are always safe, for the same reasons that
-they&#x27;re safe during original execution.  HeapTupleSatisfiesToast() doesn&#x27;t
-use MVCC semantics, though that&#x27;s because it doesn&#x27;t need to - if the main
-heap row is visible then the toast rows will also be visible. So as long
-as we follow a toast pointer from a visible (live) tuple the corresponding
-toast rows will also be visible, so we do not need to recheck MVCC on
-them.
-
-Other Things That Are Handy to Know
------------------------------------
-
-Page zero of every btree is a meta-data page.  This page stores the
-location of the root page --- both the true root and the current effective
-root (&quot;fast&quot; root).  To avoid fetching the metapage for every single index
-search, we cache a copy of the meta-data information in the index&#x27;s
-relcache entry (rd_amcache).  This is a bit ticklish since using the cache
-implies following a root page pointer that could be stale.  However, a
-backend following a cached pointer can sufficiently verify whether it
-reached the intended page; either by checking the is-root flag when it
-is going to the true root, or by checking that the page has no siblings
-when going to the fast root.  At worst, this could result in descending
-some extra tree levels if we have a cached pointer to a fast root that is
-now above the real fast root.  Such cases shouldn&#x27;t arise often enough to
-be worth optimizing; and in any case we can expect a relcache flush will
-discard the cached metapage before long, since a VACUUM that&#x27;s moved the
-fast root pointer can be expected to issue a statistics update for the
-index.
-
-</pre></section><section class="document-translation-chunk pending" data-chunk-order="4"><h2>Chunk 5: translation pending</h2><p>This chunk has not been translated yet. Original text:</p><pre class="document-translation-text">The algorithm assumes we can fit at least three items per page
-(a &quot;high key&quot; and two real data items).  Therefore it&#x27;s unsafe
-to accept items larger than 1/3rd page size.  Larger items would
-work sometimes, but could cause failures later on depending on
-what else gets put on their page.
-
-&quot;ScanKey&quot; data structures are used in two fundamentally different ways
-in this code, which we describe as &quot;search&quot; scankeys and &quot;insertion&quot;
-scankeys.  A search scankey is the kind passed to btbeginscan() or
-btrescan() from outside the btree code.  The sk_func pointers in a search
-scankey point to comparison functions that return boolean, such as int4lt.
-There might be more than one scankey entry for a given index column, or
-none at all.  (We require the keys to appear in index column order, but
-the order of multiple keys for a given column is unspecified.)  An
-insertion scankey (&quot;BTScanInsert&quot; data structure) uses a similar
-array-of-ScanKey data structure, but the sk_func pointers point to btree
-comparison support functions (ie, 3-way comparators that return int4 values
-interpreted as &lt;0, =0, &gt;0).  In an insertion scankey there is at most one
-entry per index column.  There is also other data about the rules used to
-locate where to begin the scan, such as whether or not the scan is a
-&quot;nextkey&quot; scan.  Insertion scankeys are built within the btree code (eg, by
-_bt_mkscankey()) and are used to locate the starting point of a scan, as
-well as for locating the place to insert a new index tuple.  (Note: in the
-case of an insertion scankey built from a search scankey or built from a
-truncated pivot tuple, there might be fewer keys than index columns,
-indicating that we have no constraints for the remaining index columns.)
-After we have located the starting point of a scan, the original search
-scankey is consulted as each index entry is sequentially scanned to decide
-whether to return the entry and whether the scan can stop (see
-_bt_checkkeys()).
-
-Notes about suffix truncation
------------------------------
-
-We truncate away suffix key attributes that are not needed for a page high
-key during a leaf page split.  The remaining attributes must distinguish
-the last index tuple on the post-split left page as belonging on the left
-page, and the first index tuple on the post-split right page as belonging
-on the right page.  Tuples logically retain truncated key attributes,
-though they implicitly have &quot;negative infinity&quot; as their value, and have no
-storage overhead.  Since the high key is subsequently reused as the
-downlink in the parent page for the new right page, suffix truncation makes
-pivot tuples short.  INCLUDE indexes are guaranteed to have non-key
-attributes truncated at the time of a leaf page split, but may also have
-some key attributes truncated away, based on the usual criteria for key
-attributes.  They are not a special case, since non-key attributes are
-merely payload to B-Tree searches.
-
-The goal of suffix truncation of key attributes is to improve index
-fan-out.  The technique was first described by Bayer and Unterauer (R.Bayer
-and K.Unterauer, Prefix B-Trees, ACM Transactions on Database Systems, Vol
-2, No. 1, March 1977, pp 11-26).  The Postgres implementation is loosely
-based on their paper.  Note that Postgres only implements what the paper
-refers to as simple prefix B-Trees.  Note also that the paper assumes that
-the tree has keys that consist of single strings that maintain the &quot;prefix
-property&quot;, much like strings that are stored in a suffix tree (comparisons
-of earlier bytes must always be more significant than comparisons of later
-bytes, and, in general, the strings must compare in a way that doesn&#x27;t
-break transitive consistency as they&#x27;re split into pieces).  Suffix
-truncation in Postgres currently only works at the whole-attribute
-granularity, but it would be straightforward to invent opclass
-infrastructure that manufactures a smaller attribute value in the case of
-variable-length types, such as text.  An opclass support function could
-manufacture the shortest possible key value that still correctly separates
-each half of a leaf page split.
-
-There is sophisticated criteria for choosing a leaf page split point.  The
-general idea is to make suffix truncation effective without unduly
-influencing the balance of space for each half of the page split.  The
-choice of leaf split point can be thought of as a choice among points
-*between* items on the page to be split, at least if you pretend that the
-incoming tuple was placed on the page already (you have to pretend because
-there won&#x27;t actually be enough space for it on the page).  Choosing the
-split point between two index tuples where the first non-equal attribute
-appears as early as possible results in truncating away as many suffix
-attributes as possible.  Evenly balancing space among each half of the
-split is usually the first concern, but even small adjustments in the
-precise split point can allow truncation to be far more effective.
-
-Suffix truncation is primarily valuable because it makes pivot tuples
-smaller, which delays splits of internal pages, but that isn&#x27;t the only
-reason why it&#x27;s effective.  Even truncation that doesn&#x27;t make pivot tuples
-smaller due to alignment still prevents pivot tuples from being more
-restrictive than truly necessary in how they describe which values belong
-on which pages.
-
-While it&#x27;s not possible to correctly perform suffix truncation during
-internal page splits, it&#x27;s still useful to be discriminating when splitting
-an internal page.  The split point that implies a downlink be inserted in
-the parent that&#x27;s the smallest one available within an acceptable range of
-the fillfactor-wise optimal split point is chosen.  This idea also comes
-from the Prefix B-Tree paper.  This process has much in common with what
-happens at the leaf level to make suffix truncation effective.  The overall
-effect is that suffix truncation tends to produce smaller, more
-discriminating pivot tuples, especially early in the lifetime of the index,
-while biasing internal page splits makes the earlier, smaller pivot tuples
-end up in the root page, delaying root page splits.
-
-Logical duplicates are given special consideration.  The logic for
-selecting a split point goes to great lengths to avoid having duplicates
-span more than one page, and almost always manages to pick a split point
-between two user-key-distinct tuples, accepting a completely lopsided split
-if it must.  When a page that&#x27;s already full of duplicates must be split,
-the fallback strategy assumes that duplicates are mostly inserted in
-ascending heap TID order.  The page is split in a way that leaves the left
-half of the page mostly full, and the right half of the page mostly empty.
-The overall effect is that leaf page splits gracefully adapt to inserts of
-large groups of duplicates, maximizing space utilization.  Note also that
-&quot;trapping&quot; large groups of duplicates on the same leaf page like this makes
-deduplication more efficient.  Deduplication can be performed infrequently,
-without merging together existing posting list tuples too often.
-
-Notes about deduplication
--------------------------
-
-We deduplicate non-pivot tuples in non-unique indexes to reduce storage
-overhead, and to avoid (or at least delay) page splits.  Note that the
-goals for deduplication in unique indexes are rather different; see later
-section for details.  Deduplication alters the physical representation of
-tuples without changing the logical contents of the index, and without
-adding overhead to read queries.  Non-pivot tuples are merged together
-into a single physical tuple with a posting list (a simple array of heap
-TIDs with the standard item pointer format).  Deduplication is always
-applied lazily, at the point where it would otherwise be necessary to
-perform a page split.  It occurs only when LP_DEAD items have been
-removed, as our last line of defense against splitting a leaf page
-(bottom-up index deletion may be attempted first, as our second last line
-of defense).  We can set the LP_DEAD bit with posting list tuples, though
-only when all TIDs are known dead.
-
-Our lazy approach to deduplication allows the page space accounting used
-during page splits to have absolutely minimal special case logic for
-posting lists.  Posting lists can be thought of as extra payload that
-suffix truncation will reliably truncate away as needed during page
-splits, just like non-key columns from an INCLUDE index tuple.
-Incoming/new tuples can generally be treated as non-overlapping plain
-items (though see section on posting list splits for information about how
-overlapping new/incoming items are really handled).
-
-The representation of posting lists is almost identical to the posting
-lists used by GIN, so it would be straightforward to apply GIN&#x27;s varbyte
-encoding compression scheme to individual posting lists.  Posting list
-compression would break the assumptions made by posting list splits about
-page space accounting (see later section), so it&#x27;s not clear how
-compression could be integrated with nbtree.  Besides, posting list
-compression does not offer a compelling trade-off for nbtree, since in
-general nbtree is optimized for consistent performance with many
-concurrent readers and writers.  Compression would also make the deletion
-of a subset of TIDs from a posting list slow and complicated, which would
-be a big problem for workloads that depend heavily on bottom-up index
-deletion.
-
-A major goal of our lazy approach to deduplication is to limit the
-performance impact of deduplication with random updates.  Even concurrent
-append-only inserts of the same key value will tend to have inserts of
-individual index tuples in an order that doesn&#x27;t quite match heap TID
-order.  Delaying deduplication minimizes page level fragmentation.
-
-Deduplication in unique indexes
--------------------------------
-
-Very often, the number of distinct values that can ever be placed on
-almost any given leaf page in a unique index is fixed and permanent.  For
-example, a primary key on an identity column will usually only have leaf
-page splits caused by the insertion of new logical rows within the
-rightmost leaf page.  If there is a split of a non-rightmost leaf page,
-then the split must have been triggered by inserts associated with UPDATEs
-of existing logical rows.  Splitting a leaf page purely to store multiple
-versions is a false economy.  In effect, we&#x27;re permanently degrading the
-index structure just to absorb a temporary burst of duplicates.
-
-Deduplication in unique indexes helps to prevent these pathological page
-splits.  Storing duplicates in a space efficient manner is not the goal,
-since in the long run there won&#x27;t be any duplicates anyway.  Rather, we&#x27;re
-buying time for standard garbage collection mechanisms to run before a
-page split is needed.
-
-Unique index leaf pages only get a deduplication pass when an insertion
-(that might have to split the page) observed an existing duplicate on the
-page in passing.  This is based on the assumption that deduplication will
-only work out when _all_ new insertions are duplicates from UPDATEs.  This
-may mean that we miss an opportunity to delay a page split, but that&#x27;s
-okay because our ultimate goal is to delay leaf page splits _indefinitely_
-(i.e. to prevent them altogether).  There is little point in trying to
-delay a split that is probably inevitable anyway.  This allows us to avoid
-the overhead of attempting to deduplicate with unique indexes that always
-have few or no duplicates.
-
-</pre></section><section class="document-translation-chunk pending" data-chunk-order="5"><h2>Chunk 6: translation pending</h2><p>This chunk has not been translated yet. Original text:</p><pre class="document-translation-text">Note: Avoiding &quot;unnecessary&quot; page splits driven by version churn is also
-the goal of bottom-up index deletion, which was added to PostgreSQL 14.
-Bottom-up index deletion is now the preferred way to deal with this
-problem (with all kinds of indexes, though especially with unique
-indexes).  Still, deduplication can sometimes augment bottom-up index
-deletion.  When deletion cannot free tuples (due to an old snapshot
-holding up cleanup), falling back on deduplication provides additional
-capacity.  Delaying the page split by deduplicating can allow a future
-bottom-up deletion pass of the same page to succeed.
-
-Posting list splits
--------------------
-
-When the incoming tuple happens to overlap with an existing posting list,
-a posting list split is performed.  Like a page split, a posting list
-split resolves a situation where a new/incoming item &quot;won&#x27;t fit&quot;, while
-inserting the incoming item in passing (i.e. as part of the same atomic
-action).  It&#x27;s possible (though not particularly likely) that an insert of
-a new item on to an almost-full page will overlap with a posting list,
-resulting in both a posting list split and a page split.  Even then, the
-atomic action that splits the posting list also inserts the new item
-(since page splits always insert the new item in passing).  Including the
-posting list split in the same atomic action as the insert avoids problems
-caused by concurrent inserts into the same posting list --  the exact
-details of how we change the posting list depend upon the new item, and
-vice-versa.  A single atomic action also minimizes the volume of extra
-WAL required for a posting list split, since we don&#x27;t have to explicitly
-WAL-log the original posting list tuple.
-
-Despite piggy-backing on the same atomic action that inserts a new tuple,
-posting list splits can be thought of as a separate, extra action to the
-insert itself (or to the page split itself).  Posting list splits
-conceptually &quot;rewrite&quot; an insert that overlaps with an existing posting
-list into an insert that adds its final new item just to the right of the
-posting list instead.  The size of the posting list won&#x27;t change, and so
-page space accounting code does not need to care about posting list splits
-at all.  This is an important upside of our design; the page split point
-choice logic is very subtle even without it needing to deal with posting
-list splits.
-
-Only a few isolated extra steps are required to preserve the illusion that
-the new item never overlapped with an existing posting list in the first
-place: the heap TID of the incoming tuple has its TID replaced with the
-rightmost/max heap TID from the existing/originally overlapping posting
-list.  Similarly, the original incoming item&#x27;s TID is relocated to the
-appropriate offset in the posting list (we usually shift TIDs out of the
-way to make a hole for it).  Finally, the posting-split-with-page-split
-case must generate a new high key based on an imaginary version of the
-original page that has both the final new item and the after-list-split
-posting tuple (page splits usually just operate against an imaginary
-version that contains the new item/item that won&#x27;t fit).
-
-This approach avoids inventing an &quot;eager&quot; atomic posting split operation
-that splits the posting list without simultaneously finishing the insert
-of the incoming item.  This alternative design might seem cleaner, but it
-creates subtle problems for page space accounting.  In general, there
-might not be enough free space on the page to split a posting list such
-that the incoming/new item no longer overlaps with either posting list
-half --- the operation could fail before the actual retail insert of the
-new item even begins.  We&#x27;d end up having to handle posting list splits
-that need a page split anyway.  Besides, supporting variable &quot;split points&quot;
-while splitting posting lists won&#x27;t actually improve overall space
-utilization.
-
-Notes About Data Representation
--------------------------------
-
-The right-sibling link required by L&amp;Y is kept in the page &quot;opaque
-data&quot; area, as is the left-sibling link, the page level, and some flags.
-The page level counts upwards from zero at the leaf level, to the tree
-depth minus 1 at the root.  (Counting up from the leaves ensures that we
-don&#x27;t need to renumber any existing pages when splitting the root.)
-
-The Postgres disk block data format (an array of items) doesn&#x27;t fit
-Lehman and Yao&#x27;s alternating-keys-and-pointers notion of a disk page,
-so we have to play some games.  (The alternating-keys-and-pointers
-notion is important for internal page splits, which conceptually split
-at the middle of an existing pivot tuple -- the tuple&#x27;s &quot;separator&quot; key
-goes on the left side of the split as the left side&#x27;s new high key,
-while the tuple&#x27;s pointer/downlink goes on the right side as the
-first/minus infinity downlink.)
-
-On a page that is not rightmost in its tree level, the &quot;high key&quot; is
-kept in the page&#x27;s first item, and real data items start at item 2.
-The link portion of the &quot;high key&quot; item goes unused.  A page that is
-rightmost has no &quot;high key&quot; (it&#x27;s implicitly positive infinity), so
-data items start with the first item.  Putting the high key at the
-left, rather than the right, may seem odd, but it avoids moving the
-high key as we add data items.
-
-On a leaf page, the data items are simply links to (TIDs of) tuples
-in the relation being indexed, with the associated key values.
-
-On a non-leaf page, the data items are down-links to child pages with
-bounding keys.  The key in each data item is a strict lower bound for
-keys on that child page, so logically the key is to the left of that
-downlink.  The high key (if present) is the upper bound for the last
-downlink.  The first data item on each such page has no lower bound
---- or lower bound of minus infinity, if you prefer.  The comparison
-routines must treat it accordingly.  The actual key stored in the
-item is irrelevant, and need not be stored at all.  This arrangement
-corresponds to the fact that an L&amp;Y non-leaf page has one more pointer
-than key.  Suffix truncation&#x27;s negative infinity attributes behave in
-the same way.
-</pre></section></div><script>
+<p class="markdown-preserve-lines">ボトムアップのインデックス削除は完全にヒューリスティクスによって駆動されます（これに対して、単純削除は少なくとも既にLP_DEADマークが付けられたインデックスツプルを削除することが保証されています。少なくとも1つは存在するはずです）。削除対象のインデックスツプルが1つでも見つかるという確証はありません。そのため、tableamが負担するコストと得られる利益とのバランスを保つよう、tableamと緊密に連携します。これに使用するインターフェースはaccess/tableam.hで詳細に説明されています。</p></section><section class="document-translation-chunk translated" data-chunk-order="3"><p class="markdown-preserve-lines">ボトムアップインデックス削除は、バージョン駆動型の不要なページ分割に対する防波堤メカニズムと考えることができます。これは部分的に世代別ガベージコレクションのアイデアである「世代別仮説」に基づいています。これは、「ほとんどのオブジェクトは若くして死ぬ」という経験則です。nbtree内では、新しいインデックスタプルが同じ場所にすぐに出現し、その後すぐにガベージになることがよくあります。特定のワークロードでは、比較的少数のリーフページにガベージが集中することがあります（あるいは、少なくともボトムアップインデックス削除のない以前のバージョンのPostgreSQLではそうであった可能性があります）。nbtreeにおけるボトムアップインデックス削除の背後にある設計原則の高水準な説明（VACUUMをどのように補完するかの詳細を含む）については、doc/src/sgml/btree.sgmlを参照してください。</p>
+<p class="markdown-preserve-lines">ボトムアップの各パス内で、安全に削除できる妥当な数のタプルが見つかることが期待されます。見つからない場合、同じリーフページに対するボトムアップ削除の問題をしばらく考慮する必要はありません（通常、ページが分割されるため、当面の状況が解決されるためです）。バージョンチャーンのみによって引き起こされる不要なページ分割のリスクが常にあるページに対して、定期的なボトムアップ削除操作を実行することが期待されます。このメカニズムがうまく機能している場合、私たちは常にバージョンチャーンに起因するページ分割の「寸前」にいますが、実際には1回も発生しません。</p>
+<p class="markdown-preserve-lines">重複に関するヒューリスティックは、かなり単純であるにもかかわらずうまく機能します。不要なページ分割は、バージョンチャーンが真に病的なレベルにある場合にのみ発生します（理論的には、わずかなバージョンチャーンによってページ分割が厳密に必要な時期よりも早く発生する可能性がありますが、それはほとんど無害です）。基底にあるワークロードを理解する必要はなく、私たちがターゲットとする病態の一般的な性質を理解するだけで十分です。バージョンチャーンが真に病的なものである場合、それは容易に発見できます。影響を受けるリーフページはかなり均質です。</p>
+<h2>WALに関する考慮事項</h2>
+<p class="markdown-preserve-lines">挿入および削除のアルゴリズム自体は、クラッシュ後のbtreeの整合性を保証するものではありません。堅牢性を提供するために、私たちはWALリプレイに依存しています。単一のWALエントリは事実上アトミックなアクションであり、完了に失敗した場合でもログからやり直すことができます。</p>
+<p class="markdown-preserve-lines">通常のアイテム挿入（ページ分割を強制しないもの）は、1つのページにしか影響しないため、もちろん単一のWALエントリです。リーフアイテムの削除についても同様です（削除によってリーフページのアイテム数がゼロになった場合、そのページは削除の候補となりますが、それは別のアクションです）。</p>
+<p class="markdown-preserve-lines">ページ分割を引き起こす挿入は、挿入のレベルで発生する変更（右シブリングの左リンクの更新を含む）のための単一のWALエントリとしてログに記録され、その後に親レベルでの挿入のための2番目のWALエントリが続きます（親レベル自体もページ分割であり、その上での追加の挿入などを必要とする場合があります）。</p>
+<p class="markdown-preserve-lines">ルート分割の場合、後続のWALエントリは「挿入」エントリではなく「新しいルート」エントリになりますが、詳細はおおむね同様です。</p>
+<p class="markdown-preserve-lines">分割には複数のアトミックなアクションが伴うため、ページを分割してから、新しい半分の下りリンクを親に挿入するまでの間にシステムがクラッシュする可能性があります。リカバリ後、新しいページの下りリンクが欠落します。検索アルゴリズムは正常に動作します。なぜなら、そのページは左シブリングからの右リンクをたどることで見つかるためです（ただし、ツリー内の下りリンクが多く欠落している場合はパフォーマンスが低下します）。より深刻な結果として、下りリンクのないページが再度分割された場合、挿入アルゴリズムは下りリンクを挿入する親レベル内の場所を見つけることに失敗します。</p>
+<p class="markdown-preserve-lines">私たちのアプローチは、新しい挿入のためにツリーを検索する際、オンザフライで欠落している下りリンクを作成することです。これは検索中にも行うことができますが、本来は読み取り専用である操作に追加の更新を行わないのが最善のようです（そもそもホットスタンバイモードでは更新は不可能です）。VACUUMで欠落している下りリンクを追加するのは自然なこと思えるかもしれませんが、下りリンクの挿入にはページの分割が必要になる場合があるため、ディスク容量が枯渇した場合には失敗する可能性があります。それはVACUUM中には望ましくありません。そもそもVACUUMを実行する理由がディスク容量の枯渇である可能性があり、ディスク容量が枯渇しているために今度はVACUUMが完了しないということになりかねないからです。対照的に、挿入は物理ファイルの拡張を必要とする場合があります。1つの軽微な例外として、VACUUMは、子を削除する際に内部ページの中断された分割を完了させます。これにより、親アイテムを再検索するためのコードを、ページ分割とページ削除の両方で使用できるようになります。</p>
+<p class="markdown-preserve-lines">欠落している下りリンクを特定するために、ページが分割される際、分割がまだ完了していないこと（INCOMPLETE_SPLIT）を示すフラグが左ページに立てられます。下りリンクが親に挿入されると、このフラグは挿入とアトミックにクリアされます。子ページは、親での挿入が完了し、子ページのフラグがクリアされるまでロックされたままになりますが、親も分割する必要がある場合にツリーを再帰的に上る前に、その直後に解放することができます。これにより、通常の状態では不完全に分割されたページが見られることはなく、何らかの理由で親への挿入が失敗した場合にのみ見られるようになります（リカバリ中に不完全分割フラグが設定されたページを読み取り側が観測することも可能です。詳細については後の「リカバリ中のスキャン」のセクションを参照してください）。</p>
+<p class="markdown-preserve-lines">下りリンクが欠落しているのは右ページであるにもかかわらず左ページにフラグを立てるのは、左ページから右ページへの右リンクをたどる際に、親に下りリンクを挿入する必要があることがすでにわかっている方が都合が良いためです。</p>
+<p class="markdown-preserve-lines">レベル上で唯一の非ルートページを分割する場合、必要なメタページ更新（「ファストルート」リンクの）が実行され、親レベルへの挿入の一部としてログに記録されます。ルートページを分割する場合、メタページ更新は「新しいルート」アクションの一部として処理されます。</p>
+<p class="markdown-preserve-lines">ページ削除の各ステップは、個別のWALエントリとしてログに記録されます。リーフを半死（half-dead）としてマークして下りリンクを削除するのが1つ目のレコードであり、ページのリンクを解除するのが2つ目のレコードです。何らかの理由でバキュームが中断されたり、システムがクラッシュしたりした場合でも、検索および挿入に対してツリーの整合性は保たれます。次のVACUUMが半死のリーフページを見つけ、削除を継続します。</p>
+<p class="markdown-preserve-lines">9.4以前は、リカバリ中に不完全な分割やページ削除を追跡し、次回の挿入やバキューム時に遅延して実行するのではなく、リカバリの終了時に即座に完了させていました。しかし、それによりリカバリが非常に複雑になり、クラッシュリカバリが実行された場合しか問題を解決できませんでした。また、親への下りリンクの挿入中に、メモリ不足やディスク容量不足などの回復可能なエラーが発生した場合にも、不完全な分割が発生する可能性があります。</p>
+<h2>リカバリ中のスキャン</h2>
+<p class="markdown-preserve-lines">nbtreeインデックスは、ホットスタンバイモードでの読み取りクエリをサポートします。すべてのアトミックアクション/WALレコードは、読み取り手にとってツリーが一貫した状態に保たれるような隔離された変更を行います。読み取り手は、プライマリ上で読み取り手が従うのと同じルールに従ってページをロックします。（プライマリ上の場合と同様に、読み取り手は「競合する」ページ分割やページ削除から回復するために右に移動する必要がある場合があります。）</p>
+<p class="markdown-preserve-lines">ただし、プライマリ上の元の書き込み操作と比較して、リプレイ/起動プロセスによってページがロックされる方法にはいくつか違いがあります。例外には、ページ分割とページ削除が関わります。ページ分割の第1フェーズと第2フェーズは、独立したアトミックアクションであるため、リプレイ中に独立して処理されます。プライマリ上で発生した親ページと子ページの書き込みロックの結合を再作成しようとはしません。これは、読み取り手が不完全分割フラグをそもそも気にする必要がないため安全です。プライマリ上で追加の書き込みロックを保持する必要があるのは、最初の書き込み側が分割を完了する前に2番目の書き込み側が不完全分割フラグを観測するのを防ぐためだけです。プライマリ上の競合する書き込み側に同じページの不完全分割フラグを観測させると、各書き込み側が未完了の分割を完了しようとして、親ページが破損することになります。（同様に、ページ削除レコードのリプレイでは、ターゲットリーフページの書き込みロックをずっと保持するわけではありません。削除されるページに挿入を行う競合する書き込み側をブロックする必要があるのはプライマリのみです。）</p>
+<p class="markdown-preserve-lines">ただし、WALリプレイは、元の実行時に採用されたアプローチと一致する方法で同一レベルのロックを保持します。これにより、読み取り手が同一レベルの不整合を観測するのを防ぎます。リカバリ中に同一レベルのロックが取得される方法についてもう少し緩やかにすることも可能であると思われます（同一レベルのロックを結合しなくても、ほとんど種類の読み取り手は回復のために右に移動できますが）、ここでは保守的な方法をとることを好んでいます。</p>
+<p class="markdown-preserve-lines">リカバリ中、すべてのインデックススキャンは ignore_killed_tuples = false で開始され、kill_prior_tuple が設定されることはありません。これを行う理由は、スタンバイサーバー上の最も古いxminがプライマリサーバー上の最も古いxminよりも古くなる可能性があり、つまり、スタンバイ上ではまだ可視であるタプルであっても LP_DEAD としてマークされる可能性があるためです。タプルの LP_DEAD ビットはWALログに記録されませんが、フルページ書き込みのためにスタンバイ上に現れることがあります。そのため、スタンバイでは常にそれらを無視する必要があり、それはつまり設定する価値もないということです。（ LP_DEAD マークされたタプルが最終的にプライマリ上で削除されると、その削除はWALログに記録されます。したがって、スタンバイで実行されるクエリは、プライマリで行われる LP_DEAD 設定の恩恵の多くを受けることができます。）</p>
+<p class="markdown-preserve-lines">ここで述べているのは、リカバリ中に開始されるスキャンについてです。リカバリ中にスキャンを開始し、リカバリ完了後の通常稼働中に終了できるようにするために、私たちは多少の労力を払っています。これは重要な機能です。なぜなら、スタンバイが通常稼働するサーバーへと状態を移行する間も、実行中のアプリケーションを継続させることができるためです。</p>
+<p class="markdown-preserve-lines">非MVCCスキャンからの不正確な結果の返却を回避するために必要なインターロックは、スタンバイノードでは必要ありません。リカバリ中にVACUUMレコードをリプレイする際には依然として完全なクリーンアップロックを取得しますが、リカバリはすべてのリーフページをロックする必要がありません（削除するアイテムを持つリーフページのみをロックします）。これは、リカバリ中のインデックスオンリースキャンの破損を回避するのに十分です（TIDリサイクルの安全化に関する上記のセクションを参照してください）。そのため、プレーンインデックススキャンのみが懸念事項として残ります。（XXX: リカバリ中にこれが完全に不要である理由は実際には明確ではありません。）</p>
+<p class="markdown-preserve-lines">MVCCスナップショットを使用するプレーンインデックススキャンは、元の実行時に安全であるのと同じ理由で常に安全です。ただし、HeapTupleSatisfiesToast() はMVCCセマンティクスを使用しません。それはその必要がないためです。メインのヒープ行が可視であれば、トースト行も可視になります。したがって、可視の（生存している）タプルからのトーストポインタをたどる限り、対応するトースト行も可視になるため、それらに対してMVCCを再チェックする必要はありません。</p>
+<h2>知っておくと便利なその他のこと</h2>
+<p class="markdown-preserve-lines">すべてのbtreeのページゼロは、メタデータページです。このページには、ルートページの位置（真のルートと、現在の有効なルートである「ファスト」ルートの両方）が格納されます。すべてのインデックス検索でメタデータを取得することを避けるために、メタデータ情報のコピーをインデックスのrelcacheエントリ（rd_amcache）にキャッシュします。キャッシュを使用することは、古くなっている可能性のあるルートページポインタをたどることを意味するため、これはややデリケートな問題です。しかし、キャッシュされたポインタをたどるバックエンドは、意図したページに到達したかどうかを十分に検証できます。真のルートに向かう場合はis-rootフラグをチェックするか、ファストルートに向かう場合はページにシブリングがないことをチェックすることで検証します。最悪の場合、実際のファストルートよりも上にあるファストルートへのキャッシュされたポインタが存在する場合、余分なツリーレベルを下ることになる可能性があります。そのようなケースは、最適化する価値があるほど頻繁には発生しないはずです。いずれにせよ、ファストルートポインタを移動させたVACUUMがインデックスの統計情報の更新を発行すると予想されるため、relcacheのフラッシュによってキャッシュされたメタデータページは間もなく破棄されると考えられます。</p></section><section class="document-translation-chunk translated" data-chunk-order="4"><p class="markdown-preserve-lines">このアルゴリズムは、1ページあたり少なくとも3つのアイテム（&quot;high key&quot;と2つの実際のデータアイテム）を格納できることを前提としています。したがって、ページサイズの3分の1より大きいアイテムを受け入れるのは安全ではありません。より大きなアイテムでも時には動作するかもしれませんが、そのページに他に何が配置されるかによって、後で障害を引き起こす可能性があります。</p>
+<p class="markdown-preserve-lines">&quot;ScanKey&quot;データ構造は、このコード内で根本的に異なる2つの方法で使用され、これらを&quot;search&quot; scankeyおよび&quot;insertion&quot; scankeyと呼びます。search scankeyは、btreeコードの外部からbtbeginscan()またはbtrescan()に渡される種類です。search scankey内のsk_funcポインタは、int4ltなどのbooleanを返す比較関数を指します。特定のインデックス列に対して複数のscankeyエントリが存在する場合もあれば、全く存在しない場合もあります。（キーはインデックス列の順序で現れる必要がありますが、特定の列に対する複数のキーの順序は不定です。）insertion scankey（&quot;BTScanInsert&quot;データ構造）は、同様のarray-of-ScanKeyデータ構造を使用しますが、sk_funcポインタはbtree比較サポート関数（すなわち、&lt;0、=0、&gt;0と解釈されるint4値を返す3方比較関数）を指します。insertion scankeyでは、インデックス列ごとに最大1つのエントリが存在します。また、スキャンが&quot;nextkey&quot;スキャンであるかどうかなど、スキャンの開始場所を特定するために使用される規則に関する他のデータもあります。insertion scankeyはbtreeコード内で（例えば_bt_mkscankey()によって）構築され、スキャンの開始位置を特定するためや、新しいインデックスタプルを挿入する場所を特定するために使用されます。（注: search scankeyから構築された、または切り詰められたピボットタプルから構築されたinsertion scankeyの場合、キーの数がインデックス列よりも少ない可能性があり、これは残りのインデックス列に対して制約がないことを示します。）スキャンの開始位置を特定した後、各インデックスエントリが順次スキャンされる際に元のsearch scankeyが参照され、エントリを返すかどうか、およびスキャンを停止できるかどうかが判断されます（_bt_checkkeys()を参照）。</p>
+<h2>サフィックス切り詰めの注意点</h2>
+<p class="markdown-preserve-lines">リーフページの分割時に、ページのhigh keyに不要なサフィックスキー属性を切り詰めます。残りの属性は、分割後の左側ページの最後のインデックスタプルが左側ページに属し、分割後の右側ページの最初のインデックスタプルが右側ページに属することを識別できなければなりません。タプルは切り詰められたキー属性を論理的には保持しますが、それらの値は暗黙的に&quot;negative infinity&quot;であり、ストレージのオーバーヘッドはありません。high keyはその後、新しい右側ページに対する親ページ内のdownlinkとして再利用されるため、サフィックスの切り詰めによってピボットタプルが短くなります。INCLUDEインデックスは、リーフページの分割時に非キー属性が切り詰められることが保証されていますが、キー属性の通常の基準に基づいて、一部のキー属性も切り詰められる場合があります。非キー属性はB-Tree検索にとって単なるペイロードに過ぎないため、これらは特別なケースではありません。</p>
+<p class="markdown-preserve-lines">キー属性のサフィックス切り詰めの目的は、インデックスのファンアウトを向上させることです。この手法はBayerとUnterauer（R.Bayer and K.Unterauer, Prefix B-Trees, ACM Transactions on Database Systems, Vol 2, No. 1, March 1977, pp 11-26）によって最初に説明されました。Postgresの実装は彼らの論文に大まかに基づいています。Postgresは論文が単純なプレフィックスB-Treeと呼んでいるもののみを実装していることに注意してください。また、論文ではツリーがサフィックスツリーに格納される文字列と同様に&quot;prefix property&quot;を維持する単一の文字列で構成されるキーを持つことを前提としている点にも注意してください（前方のバイトの比較は常に後方のバイトの比較よりも重要でなければならず、一般に、文字列は断片に分割されても推移的な一貫性を損なわない方法で比較されなければなりません）。Postgresのサフィックス切り詰めは現在、属性全体単位の粒度でのみ機能しますが、textなどの可変長型の場合に、より小さな属性値を生成するopclassのインフラを考案することは容易でしょう。opclassサポート関数は、リーフページの分割の両側を正しく分離しつつ、可能な限り短いキー値を生成することができます。</p>
+<p class="markdown-preserve-lines">リーフページの分割点を選択するための洗練された基準があります。一般的な考え方は、ページ分割の両側の領域のバランスに過度な影響を与えることなく、サフィックスの切り詰めを効果的に機能させることです。リーフの分割点の選択は、少なくとも挿入されるタプルがすでにページ上に配置されたと仮定した場合、分割対象ページのアイテムの*間*にある点の中から選択することと考えることができます（実際にはページ上に十分な領域がないため、仮定する必要があります）。最初の等しくない属性ができるだけ早く現れる2つのインデックスタプルの間に分割点を選択することで、可能な限り多くのサフィックス属性を切り詰めることができます。通常は分割の両側で領域を均等にバランスさせることが最優先事項ですが、正確な分割点を少し調整するだけでも、切り詰めをはるかに効果的にすることができます。</p>
+<p class="markdown-preserve-lines">サフィックスの切り詰めが価値を持つ主な理由は、ピボットタプルが小さくなり、内部ページの分割が遅延することですが、効果的である理由はそれだけではありません。アライメントのためにピボットタプルが小さくならない切り詰めであっても、どの値がどのページに属するかを記述する際に、ピボットタプルが真に必要である以上に制限的になるのを防ぎます。</p>
+<p class="markdown-preserve-lines">内部ページの分割中にサフィックスの切り詰めを正しく実行することはできませんが、内部ページを分割する際に識別力を持たせることは依然として有用です。fillfactorの観点から最適な分割点の許容範囲内で、親に挿入されるdownlinkが利用可能な最小のものとなる分割点が選択されます。この考え方もPrefix B-Treeの論文に由来しています。このプロセスには、サフィックスの切り詰めを効果的にするためにリーフレベルで行われることと多くの共通点があります。全体的な効果として、特にインデックスのライフサイクルの初期において、サフィックスの切り詰めはより小さく、より識別力のあるピボットタプルを生成する傾向があり、内部ページの分割にバイアスをかけることで、より初期のより小さなピボットタプルがルートページに配置され、ルートページの分割が遅延します。</p>
+<p class="markdown-preserve-lines">論理的な重複には特別な考慮が払われます。分割点を選択するロジックは、重複が複数のページにまたがらないように多大な努力を払い、必要であれば完全に不均衡な分割を受け入れてでも、ほとんど常にユーザーキーとして異なる2つのタプルの間の分割点を選択します。すでに重複でいっぱいのページを分割する必要がある場合、フォールバック戦略では重複が主に昇順のheap TID順で挿入されると想定します。ページは、ページの左半分をほぼいっぱいにし、ページの右半分をほぼ空にする方法で分割されます。全体的な効果として、リーフページの分割が重複の大規模なグループの挿入にスムーズに適応し、領域の利用効率が最大化されます。また、このように大規模な重複グループを同じリーフページ内に「閉じ込める」ことで、重複排除がより効率的になることにも注意してください。既存のポスティングリストタプルを頻繁にマージすることなく、重複排除を低頻度で実行できます。</p>
+<h2>重複排除の注意点</h2>
+<p class="markdown-preserve-lines">一意でないインデックスでは、ストレージのオーバーヘッドを削減し、ページ分割を回避（または少なくとも遅延）するために、非ピボットタプルの重複排除を行います。一意インデックスにおける重複排除の目的はかなり異なることに注意してください。詳細については後のセクションを参照してください。重複排除は、インデックスの論理的な内容を変更することなく、また読み取りクエリにオーバーヘッドを加えることなく、タプルの物理表現を変更します。非ピボットタプルは、ポスティングリスト（標準的なアイテムポインタ形式を持つheap TIDの単純な配列）を持つ単一の物理タプルにマージされます。重複排除は常に遅延適用され、そうしなければページ分割を実行する必要がある時点で行われます。これは、リーフページの分割に対する最後の防衛線として、LP_DEADアイテムが削除されたときにのみ発生します（最後から2番目の防衛線として、ボトムアップインデックス削除が最初に試行される場合があります）。すべてのTIDがデッドであると判明している場合に限り、ポスティングリストタプルにLP_DEADビットを設定できます。</p>
+<p class="markdown-preserve-lines">重複排除への遅延アプローチにより、ページ分割中に使用されるページ領域のアカウンティングにおいて、ポスティングリスト用の特別なケースのロジックを極力最小限に抑えることができます。ポスティングリストは、INCLUDEインデックスタプルの非キー列と同様に、ページ分割中に必要に応じてサフィックスの切り詰めによって確実に切り詰めることができる追加のペイロードと考えることができます。新規/入力タプルは、一般に重複しないプレーンなアイテムとして扱うことができます（ただし、重複する新規/入力アイテムが実際にどのように処理されるかについての情報は、ポスティングリスト分割に関するセクションを参照してください）。</p>
+<p class="markdown-preserve-lines">ポスティングリストの表現はGINで使用されるポスティングリストとほぼ同一であるため、個々のポスティングリストにGINのvarbyte encoding圧縮スキームを適用することは容易でしょう。ポスティングリストの圧縮は、ページ領域のアカウンティングに関してポスティングリスト分割が行う前提条件を崩すため（後のセクションを参照）、圧縮をどのようにnbtreeに統合できるかは明確ではありません。さらに、一般にnbtreeは多数の同時実行リーダーとライターによる一貫したパフォーマンスのために最適化されているため、ポスティングリストの圧縮はnbtreeにとって魅力的なトレードオフを提供しません。また、圧縮を行うとポスティングリストからのTIDのサブセットの削除が低速かつ複雑になり、ボトムアップインデックス削除に大きく依存するワークロードにとって大きな問題となります。</p>
+<p class="markdown-preserve-lines">重複排除に対する遅延アプローチの主な目標は、ランダムな更新における重複排除のパフォーマンスへの影響を制限することです。同じキー値の同時追加専用の挿入であっても、個々のインデックスタプルの挿入順序はheap TID順と完全には一致しない傾向があります。重複排除を遅延させることで、ページレベルの断片化が最小限に抑えられます。</p>
+<h2>一意インデックスにおける重複排除</h2>
+<p class="markdown-preserve-lines">非常に多くの場合、一意インデックスのほとんどすべての指定されたリーフページに配置できる個別の値の数は、固定されており永続的です。例えば、identity列の主キーでは、通常、最も右側のリーフページ内での新しい論理行の挿入によってのみリーフページの分割が発生します。最も右側以外のリーフページの分割がある場合、その分割は既存の論理行のUPDATEに関連する挿入によって引き起こされたはずです。単に複数のバージョンを保存するためだけにリーフページを分割することは、誤った経済観念です。実質的に、一時的な重複の急増を吸収するためだけに、インデックス構造を恒久的に劣化させていることになります。</p>
+<p class="markdown-preserve-lines">一意インデックスにおける重複排除は、これらの異常なページ分割を防ぐのに役立ちます。長期的に見れば重複はいずれにせよ存在しなくなるため、重複を領域効率の高い方法で保存することは目標ではありません。むしろ、ページ分割が必要になる前に標準的なガベージコレクション機構が実行されるまでの時間を稼いでいるのです。</p>
+<p class="markdown-preserve-lines">一意インデックスのリーフページでは、（ページを分割しなければならない可能性がある）挿入処理の過程でページ上に既存の重複が確認された場合にのみ、重複排除パスが実行されます。これは、_すべて_の新しい挿入がUPDATEによる重複である場合にのみ重複排除がうまくいくという仮定に基づいています。これはページ分割を遅延させる機会を逃すことを意味するかもしれませんが、私たちの最終目標はリーフページの分割を_無期限に_遅延させる（つまり、完全に防止する）ことであるため、問題ありません。いずれにせよおそらく避けられない分割を遅延させようとすることにはほとんど意味がありません。これにより、重複が常にほとんどない、または全くない一意インデックスにおいて、重複排除を試みるオーバーヘッドを回避できます。</p></section><section class="document-translation-chunk translated" data-chunk-order="5"><p class="markdown-preserve-lines">Note: バージョンチャーンに起因する「不要な」ページ分割を回避することも、PostgreSQL 14に追加されたボトムアップインデックス削除の目的です。ボトムアップインデックス削除は、現在この問題に対処するための推奨される方法です（あらゆる種類のインデックスに対応しますが、特にユニークインデックスにおいて顕著です）。それでも、デデュプリケーション（重複排除）はボトムアップインデックス削除を補完できる場合があります。（古いスナップショットがクリーンアップを妨げているなどの理由で）削除がタプルを解放できない場合、デデュプリケーションにフォールバックすることで追加の容量を確保できます。デデュプリケーションによってページ分割を遅延させることで、同じページの将来のボトムアップ削除パスを成功させることができます。</p>
+<h2>ポスティングリストの分割</h2>
+<p class="markdown-preserve-lines">到着したタプルが既存のポスティングリストと偶然重複する場合、ポスティングリストの分割が実行されます。ページ分割と同様に、ポスティングリストの分割は、新規または到着したアイテムが「収まらない」状況を解決すると同時に、到着したアイテムを挿入します（つまり、同じアトミックなアクションの一部として行われます）。ほぼ満杯のページへの新しいアイテムの挿入がポスティングリストと重複し、その結果としてポスティングリストの分割とページ分割の両方が発生する可能性は（特に高いわけではありませんが）あります。その場合でも、ポスティングリストを分割するアトミックなアクションによって新しいアイテムも挿入されます（ページ分割では常に新しいアイテムをその場で挿入するため）。ポスティングリストの分割を挿入と同じアトミックなアクションに含めることで、同じポスティングリストへの同時挿入によって発生する問題を回避できます。ポスティングリストを変更する方法の詳細正確な内容は新しいアイテムに依存し、その逆も同様です。単一のアトミックなアクションにより、元のポスティングリストのタプルを明示的にWALログに記録する必要がないため、ポスティングリストの分割に必要な追加のWALの量も最小限に抑えられます。</p>
+<p class="markdown-preserve-lines">新しいタプルを挿入するのと同じアトミックなアクションに便乗しているものの、ポスティングリストの分割は、挿入自体（またはページ分割自体）とは別の追加のアクションと考えることができます。ポスティングリストの分割は、既存のポスティングリストと重複する挿入を、概念的には「書き換え」、最終的な新しいアイテムをポスティングリストのすぐ右側にのみ追加する挿入に変更します。ポスティングリストのサイズは変わらないため、ページスペース管理コードはポスティングリストの分割を気にする必要が全くありません。これは私たちの設計の重要な利点です。ページ分割ポイントの選択ロジックは、ポスティングリストの分割に対処する必要がない場合でも非常に複雑です。</p>
+<p class="markdown-preserve-lines">新しいアイテムが既存のポスティングリストと最初に重複していなかったという錯覚を維持するために必要なのは、いくつかの独立した追加ステップだけです。到着したタプルのヒープTIDは、既存の（元々重複していた）ポスティングリストの中で最も右側/最大のヒープTIDに置き換えられます。同様に、元の到着アイテムのTIDはポスティングリスト内の適切なオフセットに再配置されます（通常、そこに穴を作るためにTIDをずらします）。最後に、ページ分割を伴うポスティングリスト分割のケースでは、最終的な新しいアイテムとリスト分割後のポスティングタプルの両方を含む元のページの仮想バージョンに基づいて、新しいハイキーを生成する必要があります（ページ分割は通常、新しいアイテム/収まらなかったアイテムを含む仮想バージョンに対してのみ処理を行います）。</p>
+<p class="markdown-preserve-lines">このアプローチにより、到着したアイテムの挿入を同時に完了させることなくポスティングリストを分割する、「急な」アトミックなポスティング分割操作を発明することを回避できます。この代替設計はよりクリーンに見えるかもしれませんが、ページスペース管理に関して微妙な問題を引き起こします。一般に、到着した/新しいアイテムがいずれのポスティングリストの半分とも重複しなくなるようにポスティングリストを分割するのに十分な空き領域がページ上にない場合があります。つまり、新しいアイテムの実際の個別挿入が始まる前でさえ、操作が失敗する可能性があります。結局のところ、どうあってもページ分割が必要になるポスティングリストの分割に対処せざるを得なくなります。その上、ポスティングリストの分割中に可変の「分割ポイント」をサポートしても、実際のところ全体的なスペース利用率は向上しません。</p>
+<h2>データ表現に関する注意事項</h2>
+<p class="markdown-preserve-lines">L&amp;Yで必要とされる右シブリングリンクは、左シブリングリンク、ページレベル、および一部のフラグと同様に、ページの「不透明データ（opaque data）」領域に保持されます。ページレベルは、リーフレベルの0から始まり、ルートにおけるツリーの深さマイナス1まで上に向かってカウントされます。（リーフから上に向かってカウントすることで、ルートを分割する際に関係する既存のページの番号付けをやり直す必要がなくなります。）</p>
+<p class="markdown-preserve-lines">Postgresのディスクブロックデータ形式（アイテムの配列）は、ディスクページに対するLehmanと Yaoの交互キーとポインターの概念に適合しないため、いくつかの工夫をする必要があります。（交互キーとポインターの概念は、内部ページの分割において重要です。これは概念的に既存のピボットタプルの中央で分割を行います。タプルの「セパレータ」キーは分割の左側に新しいハイキーとして入り、タプルのポインター/ダウンリンクは右側に最初/負の無限大のダウンリンクとして入ります。）</p>
+<p class="markdown-preserve-lines">ツリーレベルで最も右側にないページでは、「ハイキー」はページの最初のアイテムに保持され、実際のデータアイテムはアイテム2から始まります。「ハイキー」アイテムのリンク部分は使用されません。最も右側にあるページには「ハイキー」がありません（暗黙的に正の無限大です）。そのため、データアイテムは最初のアイテムから始まります。ハイキーを右側ではなく左側に配置するのは奇妙に見えるかもしれませんが、データアイテムを追加する際にハイキーを移動させずに済みます。</p>
+<p class="markdown-preserve-lines">リーフページでは、データアイテムはインデックス付けられている関係内のタプルへのリンク（TID）であり、関連するキー値が伴います。</p>
+<p class="markdown-preserve-lines">非リーフページでは、データアイテムは境界キーを持つ子ページへのダウンリンクです。各データアイテムのキーは、その子ページ上のキーの下限（strict lower bound）となります。したがって、論理的にはキーはそのダウンリンクの左側にあります。ハイキー（存在する場合）は、最後のダウンリンクの上限です。そのような各ページの最初のデータアイテムには下限がありません（あるいは、お好みであれば、負の無限大の下限となります）。比較ルーチンはそれに応じて処理する必要があります。アイテムに格納されている実際のキーは無関係であり、格納する必要すらありません。この配置は、L&amp;Yの非リーフページがキーよりも1つ多くのポインターを持つという事実に対応しています。サフィックス切り捨て（suffix truncation）の負の無限大属性も同様に振る舞います。</p></section></div><script>
 (function() {
   function notifyParent() {
     if (parent === window) return;

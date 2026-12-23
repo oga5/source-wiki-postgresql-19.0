@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/access/rmgrdesc/README</title><script src="../../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/backend/access/rmgrdesc/README</code></p><p><a href="../../../../../../source/src/backend/access/rmgrdesc/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-complete">Translation complete.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><p class="markdown-preserve-lines">src/backend/access/rmgrdesc/README</p>
+<h1>WALリソースマネージャ説明関数</h1>
+<p class="markdown-preserve-lines">デバッグを目的として、各WALリソースマネージャには「説明関数（description function）」、すなわちrmgrdesc関数が存在します。rmgrdesc関数はWALレコードを解析し、WALレコードの内容をある程度人間が読める形式で出力します。</p>
+<p class="markdown-preserve-lines">すべてのリソースマネージャのrmgrdesc関数は、スタンドアロンのpg_waldumpプログラムでも使用されるため、このディレクトリに集められています。これらはツリー外のデバッグツールでも使用できる可能性がありますが、説明関数も出力形式も安定したAPIの一部と見なすべきではありません。</p>
+<h2>rmgrdesc出力形式のガイドライン</h2>
+<p class="markdown-preserve-lines">これらのガイドラインの目標は、各rmgr間での不必要な不整合を回避し、ユーザーがあまり苦労せずにdesc出力文字列を解析できるようにすることです。これはAPI仕様やデータ交換フォーマットではありません。（いずれにせよ、現時点でこれらのガイドラインに従っているのはheapamとnbtreeのdescルーチンのみです。）</p>
+<p class="markdown-preserve-lines">レコードの説明はJSONスタイルのキー/値オブジェクトに似ています。ただし、明示的な「文字列」型や文字列のエスケープはありません。トップレベルの { } 括弧は省略する必要があります。例えば:</p>
+<p class="markdown-preserve-lines">snapshotConflictHorizon: 0, flags: 0x03</p>
+<p class="markdown-preserve-lines">レコードの説明には可変長配列を含めることができます。例えば:</p>
+<p class="markdown-preserve-lines">nunused: 5, unused: [1, 2, 3, 4, 5]</p>
+<p class="markdown-preserve-lines">ネストされたオブジェクトは { } 括弧でサポートされます。これらは通常、可変長配列の内部に出現します。例えば:</p>
+<p class="markdown-preserve-lines">ndeleted: 0, nupdated: 1, deleted: [], updated: [{ off: 45, nptids: 1, ptids: [0] }]</p>
+<p class="markdown-preserve-lines">基盤となる物理WALレコード構造体のフィールドの順序を忠実に表す順序で出力するようにしてください。解析を容易にするため、キー名は（同じネストレベルで）一意である必要があります。配列内の項目数は、配列の前に現れるようにすると良いでしょう。</p>
+<p class="markdown-preserve-lines">個々のWALレコード型が独自の規則を編み出しても構いません。例えば、Heap2のPRUNEレコードの説明では、レコードの&quot;redirected&quot;フィールドにカスタム配列形式を使用しています。</p>
+<p class="markdown-preserve-lines">... redirected: [1-&gt;4, 5-&gt;9], dead: [10, 11], unused: [3, 7, 8]</p>
+<p class="markdown-preserve-lines">descルーチンはこれに対して代わりにオブジェクト表記を使用すべきだという意見もあるでしょう。しかし、基盤となる物理データ構造に関する有用な情報を伝える場合、カスタム形式を使用することには価値があります。</p>
+<p class="markdown-preserve-lines">このアドホックな形式には、&quot;dead&quot;および&quot;unused&quot;配列（ページオフセット番号配列の標準desc規則に従っています）で使用される形式に近いという利点があります。これは、表示されている&quot;redirected&quot;要素が単にページオフセット番号のペアであることを示唆しています（実際の動作もその通りです）。</p>
+<p class="markdown-preserve-lines">rmgrdesc_utils.cには、この形式でデータを出力するためのいくつかのヘルパー関数が含まれています。</p></section></div><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>
