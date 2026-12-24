@@ -1,0 +1,691 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/access/transam/README</title><script src="../../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/backend/access/transam/README</code></p><p><a href="../../../../../../source/src/backend/access/transam/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-incomplete">Translation in progress: 2/5 chunks complete. Pending chunks show their original text below.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><p class="markdown-preserve-lines">src/backend/access/transam/README</p>
+<h1>トランザクションシステム</h1>
+<p class="markdown-preserve-lines">PostgreSQLのトランザクションシステムは3層構造になっています。一番下の層は
+低レベルのトランザクションとサブトランザクションを実装し、その上にメインループの
+制御コードが置かれ、さらにその上がユーザーから見えるトランザクションとセーブポイント
+を実装します。</p>
+<p class="markdown-preserve-lines">中間層のコードは、各クエリの処理前後に postgres.c から、あるいはエラー検出後に呼び出されます。</p>
+<p class="markdown-preserve-lines">		StartTransactionCommand
+		CommitTransactionCommand
+		AbortCurrentTransaction</p>
+<p class="markdown-preserve-lines">一方、ユーザーは SQL コマンド BEGIN、COMMIT、ROLLBACK、SAVEPOINT、ROLLBACK TO、
+または RELEASE を発行することで、システムの状態を変更できます。
+トラフィックコップはこれらの呼び出しをそれぞれ最上位のルーチンにリダイレクトします。</p>
+<p class="markdown-preserve-lines">		BeginTransactionBlock
+		EndTransactionBlock
+		UserAbortTransactionBlock
+		DefineSavepoint
+		RollbackToSavepoint
+		ReleaseSavepoint</p>
+<p class="markdown-preserve-lines">システムの現在の状態に応じて、これらの関数は低レベル関数を呼び出して実際のトランザクション
+システムを有効化します。</p>
+<p class="markdown-preserve-lines">		StartTransaction
+		CommitTransaction
+		AbortTransaction
+		CleanupTransaction
+		StartSubTransaction
+        CommitSubTransaction
+        AbortSubTransaction
+        CleanupSubTransaction</p>
+<p class="markdown-preserve-lines">さらに、トランザクション内では CommandCounterIncrement が呼び出されてコマンドカウンター
+がインクリメントされます。これにより、将来のコマンドが同じトランザクション内の以前のコマンド
+の効果を「確認」できるようになります。なお、これはトランザクションブロック内の各クエリの後に
+CommitTransactionCommand によって自動的に行われますが、一部のユーティリティ関数でも
+内部で行われ、同じユーティリティコマンド内の将来の操作から一部の操作（通常はシステムカタログ内）
+が見えるようにします。（たとえば、DefineRelation では、行をロックできるように pg_class の行が
+見えるようにヒープの作成後に行われます。）</p>
+<p class="markdown-preserve-lines">例えば、次のユーザーコマンドのシーケンスを考えてみます。</p>
+<p class="markdown-preserve-lines">1)		BEGIN
+2)		SELECT * FROM foo
+3)		INSERT INTO foo VALUES (...)
+4)		COMMIT</p>
+<p class="markdown-preserve-lines">メインの処理ループでは、これにより次の関数呼び出しシーケンスになります。</p>
+<p class="markdown-preserve-lines">     /  StartTransactionCommand;
+    /       StartTransaction;
+1) &lt;    ProcessUtility;                 &lt;&lt; BEGIN
+    \       BeginTransactionBlock;
+     \  CommitTransactionCommand;</p>
+<p class="markdown-preserve-lines">    /   StartTransactionCommand;
+2) /    PortalRunSelect;                &lt;&lt; SELECT ...
+   \    CommitTransactionCommand;
+    \       CommandCounterIncrement;</p>
+<p class="markdown-preserve-lines">    /   StartTransactionCommand;
+3) /    ProcessQuery;                   &lt;&lt; INSERT ...
+   \    CommitTransactionCommand;
+    \       CommandCounterIncrement;</p>
+<p class="markdown-preserve-lines">     /  StartTransactionCommand;
+    /   ProcessUtility;                 &lt;&lt; COMMIT
+4) &lt;        EndTransactionBlock;
+    \   CommitTransactionCommand;
+     \      CommitTransaction;</p>
+<p class="markdown-preserve-lines">この例のポイントは、StartTransactionCommand と CommitTransactionCommand が状態を認識
+する必要があることを示すことです。これらは BeginTransactionBlock と EndTransactionBlock
+の呼び出しの間で CommandCounterIncrement を呼び出すべきであり、これらの呼び出しの外では
+通常の開始、コミット、またはアボート処理を行う必要があります。</p>
+<p class="markdown-preserve-lines">さらに、「SELECT * FROM foo」がアボート状態を引き起こしたと仮定します。この場合、
+AbortCurrentTransaction が呼び出され、トランザクションはアボート状態になります。
+この状態では、トランザクション終了文または ROLLBACK TO &lt;savepoint&gt; コマンドを除く
+ユーザー入力は無視されます。</p>
+<p class="markdown-preserve-lines">トランザクションのアボートは2つの方法で発生します。</p>
+<p class="markdown-preserve-lines">1) 内部的な原因でシステムが停止する（構文エラーなど）
+2) ユーザーが ROLLBACK を入力する</p>
+<p class="markdown-preserve-lines">これらを区別しなければならない理由は、次の2つのシチュエーションで示されます。</p>
+<p class="markdown-preserve-lines">        ケース 1                                ケース 2
+        ------                                  ------
+1) ユーザーが BEGIN を入力する           1) ユーザーが BEGIN を入力する
+2) ユーザーが何かを行う                  2) ユーザーが何かを行う
+3) ユーザーが結果を気に入らず            3) 何らかの理由でシステムがアボートする
+   ABORT を入力する                         （構文エラーなど）</p>
+<p class="markdown-preserve-lines">ケース1では、トランザクションをアボートしてデフォルトの状態に戻したいと考えます。
+ケース2では、同じトランザクションブロックの一部である後続のコマンドが届く可能性があるため、
+COMMIT または ROLLBACK が検出されるまで、これらのコマンドを無視する必要があります。</p>
+<p class="markdown-preserve-lines">内部アボートは AbortCurrentTransaction によって処理され、ユーザーアボートは
+UserAbortTransactionBlock によって処理されます。どちらもすべての実際の作業を
+AbortTransaction に依存しています。唯一の違いは、AbortTransaction が作業を完了した後に
+移行する状態です。</p>
+<ul>
+<li>AbortCurrentTransaction は TBLOCK_ABORT 状態にします。</li>
+<li>UserAbortTransactionBlock は TBLOCK_ABORT_END 状態にします。</li>
+</ul>
+<p class="markdown-preserve-lines">低レベルのトランザクションアボート処理は2つのフェーズに分かれています。</p>
+<ul>
+<li>AbortTransaction は、トランザクションが失敗したことを認識するとすぐに実行されます。</li>
+<p class="markdown-preserve-lines">  他のバックエンドを不必要に遅延させないよう、すべての共有リソース（ロックなど）を
+  解放する必要があります。</p>
+<li>CleanupTransaction は、ユーザーの COMMIT または ROLLBACK コマンドを最終的に確認</li>
+<p class="markdown-preserve-lines">  したときに実行されます。物事をクリーンアップし、トランザクションから完全に抜け出します。
+  特に、この時点まで TopTransactionContext を破棄してはなりません。</p>
+</ul>
+<p class="markdown-preserve-lines">また、トランザクションがコミットされたとき、すぐにクローズされるわけではないことに注意
+してください。むしろ TBLOCK_END 状態に置かれます。これは、クエリの処理が完了した後に
+CommitTransactionCommand が呼び出されたときに、トランザクションがクローズされなければ
+ならないことを意味します。この区別は微妙ですが重要です。なぜなら、制御がトランザクションを開いたまま
+xact.c コードから離れ、メインループが同じトランザクション内で処理を継続できるようになるからです。
+したがってある意味では、トランザクションのコミットも2つのフェーズで処理されます。1つ目は
+EndTransactionBlock で、2つ目は CommitTransactionCommand（ここで実際に
+CommitTransaction が呼び出される）です。</p>
+<p class="markdown-preserve-lines">xact.c 内の残りのコードは、トランザクションおよびサブトランザクションの作成と終了をサポート
+するためのルーチンです。たとえば、AtStart_Memory は、メイントランザクションの開始時に
+メモリサブシステムの初期化を担当します。</p>
+<h2>サブトランザクションの処理</h2>
+<p class="markdown-preserve-lines">サブトランザクションは TransactionState 構造体のスタックを使用して実装されており、
+各構造体には親トランザクションの構造体へのポインタがあります。新しいサブトランザクション
+を開始する場合、PushTransaction が呼び出され、親リンクが現在のトランザクションを指す
+新しい TransactionState が作成されます。StartSubTransaction は、新しい TransactionState
+を健全な値に初期化し、他のサブシステムを適切に初期化する（AtSubStart ルーチン）役割を担います。</p>
+<p class="markdown-preserve-lines">サブトランザクションをクローズするときは、（サブトランザクションがコミットする場合は）
+CommitSubTransaction を呼び出すか、（アボートする場合は）AbortSubTransaction および
+CleanupSubTransaction を呼び出す必要があります。どちらの場合も PopTransaction が
+呼び出され、システムは親トランザクションに戻ります。</p>
+<p class="markdown-preserve-lines">サブトランザクションの処理に関して重要な点の1つは、1つのユーザーコマンドに応答して複数の
+サブトランザクションをクローズする必要がある場合があるということです。これは、セーブポイント
+に名前があり、最後に開かれたものとは限らないセーブポイントを名前でコミットまたはロールバック
+できるためです。また、COMMIT または ROLLBACK コマンドはスタック全体をクローズできなければ
+なりません。これに対処するため、ユーティリティコマンドサブルーチンにすべての状態スタック
+エントリにコミット保留中またはアボート保留中のマークを付けさせ、メインループが
+CommitTransactionCommand に到達したときに実際の作業が行われるようにします。このように
+行う主な理由は、状態スタックエントリのポップ中にエラーが発生した場合でも、残りのスタック
+エントリが完了のために行うべきことを示し続けるためです。</p>
+<p class="markdown-preserve-lines">ROLLBACK TO &lt;savepoint&gt; の場合、セーブポイント名で特定されたサブトランザクションまで
+のすべてのサブトランザクションをアボートし、同じ名前でそのサブトランザクションレベルを
+再作成します。したがって、内部の観点からは完全に新しいサブトランザクションになります。</p>
+<p class="markdown-preserve-lines">他のサブシステムは、BeginInternalSubTransaction によって処理される「内部」サブトランザクション
+を開始することが許可されています。これは、PL/pgSQLなどで例外処理を実装できるようにするためです。
+ReleaseCurrentSubTransaction および RollbackAndReleaseCurrentSubTransaction を使用
+すると、サブシステムは前述のサブトランザクションをクローズできます。これとセーブポイント/
+リリースパスとの主な違いは、CommitTransactionCommand まで一部の作業を遅延させるのではなく、
+各サブルーチンで完全な状態遷移を即座に実行することです。もう1つの違いは、明示的なトランザクション
+ブロックが確立されていない場合でも BeginInternalSubTransaction が許可されるのに対し、
+DefineSavepoint は許可されないことです。</p>
+<h2>トランザクションとサブトランザクションの番号付け</h2>
+<p class="markdown-preserve-lines">トランザクションとサブトランザクションには、それを必要とする処理（通常はタプルの挿入/更新/削除。
+ただし XID を必要とする他の場所もいくつかあります）を最初に実行した時/実行した場合にのみ、
+永続的な XID が割り当てられます。
+サブトランザクションが XID を必要とする場合、私たちは常に最初にその親に XID を割り当てます。
+これにより、子トランザクションの XID が親よりも大きくなるという不変条件が維持され、
+これは多くの場所で前提とされています。</p>
+<p class="markdown-preserve-lines">XID のロックを取得し、それを pg_subtrans および PGPROC に登録する付随的なアクションは、
+それが割り当てられた時点で行われます。</p>
+<p class="markdown-preserve-lines">XID を持たないトランザクションでも、主にロックの保持など、さまざまな目的のために識別される
+必要があります。この目的のために、各トップレベルトランザクションに「仮想トランザクションID」
+または VXID を割り当てます。VXID は procNumber とバックエンドローカルのカウンターの2つの
+フィールドから構成されます。この配置により、共有メモリの競合なしにトランザクション開始時に
+新しい VXID を割り当てることができます。バックエンド終了後すぐに VXID が再利用されないように、
+バックエンド終了時に最後のローカルカウンターの値を共有メモリに保存し、バックエンド開始時に
+同じ PGPROC スロットの前の値から初期化します。これらのカウンターはすべて共有メモリの再初期化時
+にゼロに戻りますが、VXIDs がディスク上に現れることは決してないため、これで問題ありません。</p>
+<p class="markdown-preserve-lines">内部的には、バックエンドは XID の有無に関係なくサブトランザクションを識別する方法を必要としますが、
+この必要性は親のトップトランザクションが存続している間だけ続きます。したがって、各トップトランザクション
+の開始時にリセットするカウンターから生成されるという点で CommandId に似た SubTransactionId
+があります。トップレベルトランザクション自体には SubTransactionId 1 が割り当てられ、
+サブトランザクションには ID 2 以降が割り当てられます。（ゼロは InvalidSubTransactionId
+用に予約されています。）サブトランザクションは独自の VXID を持たず、親のトップトランザクションの
+VXID を使用することに注意してください。</p>
+<h2>トランザクション開始、トランザクション終了、およびスナップショットのインタロック</h2>
+<p class="markdown-preserve-lines">トランザクションの開始/終了やスナップショットの取得という頻繁なアクティビティに関わるオーバーヘッド
+とロック競合の量を最小限に抑えるよう、私たちは尽力しています。残念ながら、トランザクションの
+コミット順序の一貫性を確保する必要があるため、これには何らかのインタロックが必要です。
+たとえば、トランザクション A の UPDATE が、同じ行のトランザクション B による事前の更新によって
+ブロックされ、トランザクション B がコミットを行っている間にトランザクション C がスナップショット
+を取得するとします。トランザクション A は、B がロックを解放するとすぐに完了してコミットできます。
+トランザクション C の GetSnapshotData がトランザクション B をまだ実行中であると見なす場合、
+トランザクション A もまだ実行中であると見なすべきです。そうしないと、B によって削除されたタプルと
+A によって挿入されたタプルの2つのタプルバージョンが見えてしまいます。これが良くないもう1つの理由は、
+C が（A によって挿入された行の中で）B による以前の変更を見てしまい、データベース内の他の場所で
+B の変更のいずれも C が見えないのは不整合になるためです。</p>
+<p class="markdown-preserve-lines">形式的には、正確性の要件は「スナップショット A がトランザクション X をコミット済みと見なし、
+トランザクション X のいずれかのスナップショットがトランザクション Y をコミット済みと見なしている場合、
+スナップショット A はトランザクション Y をコミット済みと見なさなければならない」ということです。</p></section><section class="document-translation-chunk translated" data-chunk-order="1"><p class="markdown-preserve-lines">実際に強制しているのは、コミットおよびロールバックとスナップショット取得との厳密な直列化です。スナップショットの取得中は、いかなるトランザクションも実行中トランザクションの集合から抜けることを許可しません。（この規則は一貫性のために必要とされるものよりも強力ですが、強制するのが比較的単純であり、後述するように他のいくつかの問題にも役立ちます。）この実装としては、GetSnapshotDataがProcArrayLockを共有モードで取得し（複数のバックエンドが並行してスナップショットを取得できるようにするため）、一方でProcArrayEndTransactionはトランザクション終了時（コミットまたはアボート）にProcGlobal-&gt;xids[]エントリをクリアする間、排他モードでProcArrayLockを取得しなければなりません。（コンテキストスイッチを減らすため、複数のトランザクションがほぼ同時にコミットする場合、1つのバックエンドがProcArrayLockを取得して複数のプロセスのXIDを一度にクリアします。）</p>
+<p class="markdown-preserve-lines">ProcArrayEndTransactionはまた、共有のlatestCompletedXid変数を進める間もロックを保持します。これにより、GetSnapshotDataはそのスナップショットのxmaxとしてlatestCompletedXid + 1を使用できるようになります。このxid値以上のトランザクションで、スナップショットが完了済みと見なす必要があるものは存在し得ません。</p>
+<p class="markdown-preserve-lines">要するに、latestCompletedXidを取得した時点からスナップショットの構築が完了する時点までの間に、現在実行中のトランザクションの集合から抜けることができるトランザクションはない、というのが規則です。ただし、この制限はXIDを持つトランザクションにのみ適用されます。読み取り専用トランザクションは、他の誰のスナップショットにもlatestCompletedXidにも影響を与えないため、ProcArrayLockを取得することなく終了できます。</p>
+<p class="markdown-preserve-lines">トランザクション開始自体は、開始時に直ちにXIDを割り当てることがなくなったため、これらの考慮事項とのインターロックはありません。しかし、XIDを割り当てることを決定した場合、GetNewTransactionIdはXidGenLockを解放する前に新しいXIDを共有ProcArrayに格納しなければなりません。これにより、latestCompletedXid以下のすべてのトップレベルXIDが、ProcArrayに存在するか、もはや実行中でないかのいずれかであることが保証されます。（この保証はサブトランザクションXIDには適用されません。subxid配列にそれらのための空きがない可能性があるためです。代わりに、それらが存在するかオーバーフローフラグが設定されていることを保証します。）もしバックエンドが自身のXIDをProcGlobal-&gt;xids[]に格納する前にXidGenLockを解放した場合、別のバックエンドがより後のXIDを割り当ててコミットし、その値がProcArrayで可視になる前に、latestCompletedXidが最初のバックエンドのXIDを追い越してしまう可能性があります。これは後述するようにComputeXidHorizonsを破壊することになります。</p>
+<p class="markdown-preserve-lines">ProcArrayLockを取得することなく、GetNewTransactionIdがXIDをProcGlobal-&gt;xids[]（またはsubxid配列）に格納することを許可しています。これはかつてデッドロックを回避するために必要でした。現在ではもはやその理由は当てはまりませんが、依然としてパフォーマンス上のメリットがあります。これにより、XIDのフェッチ/ストアがアトミックであることに依存しており、そうでなければ他のバックエンドが中途半端に設定されたXIDを見る可能性があります。これはまた、ProcArrayのxidフィールドの読み取り側が、複数回読み取って毎回同じ結果が得られると仮定するのではなく、値を一度だけフェッチするように注意しなければならないことも意味します。（これを行う際は、Cコンパイラが指定どおりに正確に動作するように、volatile修飾されたポインタを使用してください。）</p>
+<p class="markdown-preserve-lines">共有ProcArrayを使用するもう1つの重要な活動はComputeXidHorizonsであり、システム全体でアクティブな任意のMVCCスナップショットの最も古いxminの下限を決定しなければなりません。個々の各バックエンドは、自身のスナップショットの最小のxminをMyProc-&gt;xminで公開するか、現在有効なスナップショットがない場合（例えば、トランザクション間にある場合や、新しいトランザクションのスナップショットをまだ設定していない場合）はゼロを公開します。ComputeXidHorizonsは有効なxminフィールドのMIN()を取ります。これはProcArrayLockの共有ロックのみで行われるため、並行してGetSnapshotDataを実行している他のバックエンドとの間に潜在的な競合状態が存在します。自身のxminを設定しようとしている並行バックエンドが、ComputeXidHorizonsが決定する値よりも小さいxminを計算しないことを確実にする必要があります。これは、有効なxminとともにすべてのアクティブなXIDをMIN()の計算に含めることによって保証されます。排他的ProcArrayLockを取得しなければトランザクションが終了できないという規則により、共有ProcArrayLockの並行保持者が現在アクティブなXIDの同一の最小値を計算することが保証されます。共有ProcArrayLockを保持している間は、いかなるトランザクションも、特に最も古いトランザクションも抜けることができません。したがって、ComputeXidHorizonsが見る最小のアクティブXIDは並行する任意のGetSnapshotDataと同じになり、過大評価をもたらすことはあり得ません。アクティブなトランザクションがまったく存在しない場合、ComputeXidHorizonsはlatestCompletedXid + 1を使用します。これは、並行またはその後のGetSnapshotData呼び出しによって計算される可能性のあるxminの下限です。（上述のXidGenLockのインターロックにより、これより小さいXIDがProcArrayに現れようとしている可能性がないことがわかっています。）</p>
+<p class="markdown-preserve-lines">GetSnapshotDataはパフォーマンスが極めて重要であるため、正確なoldest-xminの計算は行いません（v14までは行っていました）。スナップショットの内容は他のバックエンドのxidにのみ依存し、そのxminには依存しません。バックエンドのxminはそのxidよりもはるかに頻繁に変更されるため、GetSnapshotDataがxminを参照するようにすると、不要なキャッシュラインのピンポンが大量に発生する可能性があります。代わりにGetSnapshotDataは近似の閾値（それより古い削除された行をすべて削除できることを保証するものと、それより新しい削除された行を削除できないことを決定するもの）を更新します。GlobalVisTest*はこれらの閾値を使用して不可視性の決定を行い、必要に応じてComputeXidHorizonsにフォールバックします。</p>
+<p class="markdown-preserve-lines">なお、GetSnapshotDataの2つの並行実行がそれぞれのスナップショットに対して同一のxminを計算することは確実ですが、ComputeXidHorizonsによって計算されるホライズンに対してはそのような保証はありません。これは、XIDを持たないトランザクションが非同期に（ProcArrayLockを取得せずに）自身のMyProc-&gt;xminをクリアすることを許可しているため、ある実行では最も古かったxminが見え、別の実行では見えない可能性があるからです。閾値は有効な下限でありさえすればよいため、これで問題ありません。前述のとおり、xidフィールドのフェッチ/ストアがアトミックであることはすでに前提としているため、xminに対しても同様に仮定することに追加のリスクはありません。</p>
+<h2>pg_xactとpg_subtrans</h2>
+<p class="markdown-preserve-lines">pg_xactおよびpg_subtransは、トランザクション関連情報の永続的（ディスク上）なストレージです。それぞれメモリ内に保持されるページ数には限りがあるため、多くの場合、実際にディスクから読み取る必要はありません。しかし、長時間実行されているトランザクションが存在する場合や、開いたトランザクションを持ったままアイドル状態になっているバックエンドが存在する場合は、ディスクからこの情報を読み書きできることが必要になることがあります。また、これらによってサーバーの再起動をまたいで情報を永続化することも可能になります。</p>
+<p class="markdown-preserve-lines">pg_xactは、XIDが割り当てられた各トランザクションのコミットステータスを記録します。トランザクションは実行中、コミット済み、アボート済み、または「サブコミット済み」になり得ます。この最後の状態は、もはや実行されていないサブトランザクションであるが、その親がまだ自身の状態を更新していないことを意味します。サブトランザクションのトランザクションステータスをサブコミットへ更新することは必須ではないため、メイントランザクションのコミットまで単に先送りすることができます。トランザクションにサブコミット済みの印を付ける主な役割は、トランザクションステータスが複数のclogページにまたがっている場合にアトミックなコミットプロトコルを提供することです。結果として、トランザクションステータスが複数ページにまたがる場合は常に、2フェーズコミットプロトコルを使用しなければなりません。第1フェーズはサブトランザクションにサブコミット済みの印を付けることであり、次にトップレベルトランザクションおよびそのすべてのサブトランザクションにコミット済みの印を付けます（この順序で）。したがって、アボートしていないサブトランザクションは、すでに終了している場合でも実行中として見え、サブコミット状態はメイントランザクションのコミット中の非常に短い一時的な状態として現れます。サブトランザクションのアボートは、発生するとすぐに常にclogに記録されます。トランザクションステータスがすべて単一のCLOGページに収まる場合は、中間のサブコミット状態を介さずに、それらすべてにアトミックにコミット済みの印を付けます。</p>
+<p class="markdown-preserve-lines">セーブポイントはサブトランザクションを使用して実装されています。サブトランザクションはトランザクション内部のトランザクションです。そのコミットまたはアボートの状態は、自身がコミットしたかどうかだけでなく、親トランザクションがコミットしたかどうかにも依存します。1つのトランザクション内で複数のセーブポイントを実装するため、無制限のトランザクションのネスト深度を許可しており、そのため特定のサブトランザクションのコミット状態は、すべての祖先トランザクションのコミットステータスに依存します。</p>
+<p class="markdown-preserve-lines">「サブトランザクションの親」（pg_subtrans）メカニズムは、XIDを持つトランザクションごとに、その親トランザクションのTransactionIdを記録します。この情報は、サブトランザクションにXIDが割り当てられるとすぐに格納されます。トップレベルトランザクションには親がないため、そのpg_subtransエントリはデフォルト値のゼロ（InvalidTransactionId）のままになります。</p>
+<p class="markdown-preserve-lines">pg_subtransは、問題のトランザクションがまだ実行中であるかどうかを確認するために使用されます。トランザクションのメインのXidはProcGlobal-&gt;xids[]に記録され、PGPROC-&gt;xidにコピーがありますが、サブトランザクションの任意のネストを許可しているため、すべてのXidを共有メモリに収めることはできず、ディスクに格納する必要があります。ただし、トランザクションごとに、トランザクションツリーの一部であることがわかっているXidの「キャッシュ」を保持しているため、キャッシュがオーバーフローしたことがわかっていない限り、pg_subtransの確認をスキップできることに注意してください。詳細についてはstorage/ipc/procarray.cを参照してください。</p>
+<p class="markdown-preserve-lines">slru.cはpg_xactとpg_subtransの両方のサポートメカニズムです。これはメモリ内のバッファページに対するLRUポリシーを実装しています。pg_xactの高レベルルーチンはtransam.cに実装されており、低レベル関数はclog.cにあります。pg_subtransは完全にsubtrans.cに含まれています。</p>
+<h2>先行書き込みログのコーディング</h2>
+<p class="markdown-preserve-lines">WALサブシステム（コード内ではXLOGとも呼ばれます）は、クラッシュリカバリを保証するために存在します。また、ポイントインチームリカバリや、ログシッピングによるホットスタンバイレプリケーションを提供するためにも使用できます。ここでは、その設計における一見しただけではわかりにくい側面についての注意事項をいくつか示します。</p>
+<p class="markdown-preserve-lines">先行書き込み（write AHEAD）ログの基本的な前提は、ログエントリが記述するデータページの変更よりも前に、ログエントリが安定したストレージに到達しなければならないということです。これにより、ログを最後まで再生することで、部分的に実行されたトランザクションが存在しない一貫した状態になることが保証されます。これを保証するため、各データページ（ヒープまたはインデックス）には、そのページに影響を与えた最新のXLOGレコードのLSN（ログシーケンス番号 ― 実際にはWALファイル内の位置）がマークされます。bufmgrがダーティページを書き出す前に、少なくともそのページのLSNまでxlogがディスクにフラッシュされていることを確認しなければなりません。この低レベルの連携により、必要になるまでXLOG I/Oを待たないことでパフォーマンスが向上します。LSNチェックは共有バッファマネージャにのみ存在し、一時テーブルに使用されるローカルバッファマネージャには存在しません。したがって、一時テーブルに対する操作はWALに記録してはなりません。</p>
+<p class="markdown-preserve-lines">WAL再生中、ページのLSNをチェックして、現在のログエントリによって記録された変更がすでに適用されているかどうかを検出できます（ページのLSNがログエントリのWAL位置以上であれば適用済みです）。</p>
+<p class="markdown-preserve-lines">通常、ログエントリには、1つのページ（または少数のページ群）に対する単一の増分更新をやり直すのに十分なだけの情報が含まれています。これが機能するのは、ファイルシステムとハードウェアがデータページの書き込みをアトミックなアクションとして実装しており、ページが部分的に書き込まれた破損状態のまま放置されることが決してない場合に限られます。これは実際には成り立たない仮定であることが多いため、変更されたページの完全な再構築を可能にする追加情報をログに記録します。チェックポイント後に特定のページに影響を与える最初のWALレコードにはページ全体のコピーが含まれるようにし、更新をやり直す代わりにそのページコピーを復元することによって再生を実装します。（WALレコードのCRCの有効性をチェックできるため、これはデータストレージ自体よりも信頼性が高くなります。）ページの古いLSNが前回のチェックポイント時点でのWALの終了位置（RedoRecPtr）より前であるかどうかに注目することで、「チェックポイント後の最初の変更」を検出できます。</p>
+<p class="markdown-preserve-lines">WALに記録されるアクションを実行するための一般的なスキーマは次のとおりです。</p>
+<p class="markdown-preserve-lines">1. 変更対象のデータページを含む共有バッファをピン留めし、排他ロックします。</p></section><section class="document-translation-chunk pending" data-chunk-order="2"><h2>Chunk 3: translation pending</h2><p>This chunk has not been translated yet. Original text:</p><pre class="document-translation-text">2. START_CRIT_SECTION()  (Any error during the next three steps must cause a
+PANIC because the shared buffers will contain unlogged changes, which we
+have to ensure don&#x27;t get to disk.  Obviously, you should check conditions
+such as whether there&#x27;s enough free space on the page before you start the
+critical section.)
+
+3. Apply the required changes to the shared buffer(s).
+
+4. Mark the shared buffer(s) as dirty with MarkBufferDirty().  (This must
+happen before the WAL record is inserted; see notes in SyncOneBuffer().)
+Note that marking a buffer dirty with MarkBufferDirty() should only
+happen iff you write a WAL record; see Writing Hints below.
+
+5. If the relation requires WAL-logging, build a WAL record using
+XLogBeginInsert and XLogRegister* functions, and insert it.  (See
+&quot;Constructing a WAL record&quot; below).  Then update the page&#x27;s LSN using the
+returned XLOG location.  For instance,
+
+		XLogBeginInsert();
+		XLogRegisterBuffer(...)
+		XLogRegisterData(...)
+		recptr = XLogInsert(rmgr_id, info);
+
+		PageSetLSN(dp, recptr);
+
+6. END_CRIT_SECTION()
+
+7. Unlock and unpin the buffer(s).
+
+Complex changes (such as a multilevel index insertion) normally need to be
+described by a series of atomic-action WAL records.  The intermediate states
+must be self-consistent, so that if the replay is interrupted between any
+two actions, the system is fully functional.  In btree indexes, for example,
+a page split requires a new page to be allocated, and an insertion of a new
+key in the parent btree level, but for locking reasons this has to be
+reflected by two separate WAL records.  Replaying the first record, to
+allocate the new page and move tuples to it, sets a flag on the page to
+indicate that the key has not been inserted to the parent yet.  Replaying the
+second record clears the flag.  This intermediate state is never seen by
+other backends during normal operation, because the lock on the child page
+is held across the two actions, but will be seen if the operation is
+interrupted before writing the second WAL record.  The search algorithm works
+with the intermediate state as normal, but if an insertion encounters a page
+with the incomplete-split flag set, it will finish the interrupted split by
+inserting the key to the parent, before proceeding.
+
+
+Constructing a WAL record
+-------------------------
+
+A WAL record consists of a header common to all WAL record types,
+record-specific data, and information about the data blocks modified.  Each
+modified data block is identified by an ID number, and can optionally have
+more record-specific data associated with the block.  If XLogInsert decides
+that a full-page image of a block needs to be taken, the data associated
+with that block is not included.
+
+The API for constructing a WAL record consists of five functions:
+XLogBeginInsert, XLogRegisterBuffer, XLogRegisterData, XLogRegisterBufData,
+and XLogInsert.  First, call XLogBeginInsert().  Then register all the buffers
+modified, and data needed to replay the changes, using XLogRegister*
+functions.  Finally, insert the constructed record to the WAL by calling
+XLogInsert().
+
+	XLogBeginInsert();
+
+	/* register buffers modified as part of this WAL-logged action */
+	XLogRegisterBuffer(0, lbuffer, REGBUF_STANDARD);
+	XLogRegisterBuffer(1, rbuffer, REGBUF_STANDARD);
+
+	/* register data that is always included in the WAL record */
+	XLogRegisterData(&amp;xlrec, SizeOfFictionalAction);
+
+	/*
+	 * register data associated with a buffer. This will not be included
+	 * in the record if a full-page image is taken.
+	 */
+	XLogRegisterBufData(0, tuple-&gt;data, tuple-&gt;len);
+
+	/* more data associated with the buffer */
+	XLogRegisterBufData(0, data2, len2);
+
+	/*
+	 * Ok, all the data and buffers to include in the WAL record have
+	 * been registered. Insert the record.
+	 */
+	recptr = XLogInsert(RM_FOO_ID, XLOG_FOOBAR_DO_STUFF);
+
+Details of the API functions:
+
+void XLogBeginInsert(void)
+
+    Must be called before XLogRegisterBuffer and XLogRegisterData.
+
+void XLogResetInsertion(void)
+
+    Clear any currently registered data and buffers from the WAL record
+    construction workspace.  This is only needed if you have already called
+    XLogBeginInsert(), but decide to not insert the record after all.
+
+void XLogEnsureRecordSpace(int max_block_id, int ndatas)
+
+    Normally, the WAL record construction buffers have the following limits:
+
+    * highest block ID that can be used is 4 (allowing five block references)
+    * Max 20 chunks of registered data
+
+    These default limits are enough for most record types that change some
+    on-disk structures.  For the odd case that requires more data, or needs to
+    modify more buffers, these limits can be raised by calling
+    XLogEnsureRecordSpace().  XLogEnsureRecordSpace() must be called before
+    XLogBeginInsert(), and outside a critical section.
+
+void XLogRegisterBuffer(uint8 block_id, Buffer buf, uint8 flags);
+
+    XLogRegisterBuffer adds information about a data block to the WAL record.
+    block_id is an arbitrary number used to identify this page reference in
+    the redo routine.  The information needed to re-find the page at redo -
+    relfilelocator, fork, and block number - are included in the WAL record.
+
+    XLogInsert will automatically include a full copy of the page contents, if
+    this is the first modification of the buffer since the last checkpoint.
+    It is important to register every buffer modified by the action with
+    XLogRegisterBuffer, to avoid torn-page hazards.
+
+    The flags control when and how the buffer contents are included in the
+    WAL record.  Normally, a full-page image is taken only if the page has not
+    been modified since the last checkpoint, and only if full_page_writes=on
+    or an online backup is in progress.  The REGBUF_FORCE_IMAGE flag can be
+    used to force a full-page image to always be included; that is useful
+    e.g. for an operation that rewrites most of the page, so that tracking the
+    details is not worth it.  For the rare case where it is not necessary to
+    protect from torn pages, REGBUF_NO_IMAGE flag can be used to suppress
+    full page image from being taken.  REGBUF_WILL_INIT also suppresses a full
+    page image, but the redo routine must re-generate the page from scratch,
+    without looking at the old page contents.  Re-initializing the page
+    protects from torn page hazards like a full page image does.
+
+    The REGBUF_STANDARD flag can be specified together with the other flags to
+    indicate that the page follows the standard page layout.  It causes the
+    area between pd_lower and pd_upper to be left out from the image, reducing
+    WAL volume.
+
+    If the REGBUF_KEEP_DATA flag is given, any per-buffer data registered with
+    XLogRegisterBufData() is included in the WAL record even if a full-page
+    image is taken.
+
+    The REGBUF_NO_CHANGE flag indicates that the buffer is registered without
+    being modified by this record, and possibly without an exclusive content
+    lock.  wal_consistency_checking does not force a full-page image for such
+    a buffer.
+
+void XLogRegisterData(const void *data, int len);
+
+    XLogRegisterData is used to include arbitrary data in the WAL record.  If
+    XLogRegisterData() is called multiple times, the data are appended, and
+    will be made available to the redo routine as one contiguous chunk.
+
+void XLogRegisterBufData(uint8 block_id, const void *data, int len);
+
+    XLogRegisterBufData is used to include data associated with a particular
+    buffer that was registered earlier with XLogRegisterBuffer().  If
+    XLogRegisterBufData() is called multiple times with the same block ID, the
+    data are appended, and will be made available to the redo routine as one
+    contiguous chunk.
+
+    If a full-page image of the buffer is taken at insertion, the data is not
+    included in the WAL record, unless the REGBUF_KEEP_DATA flag is used.
+
+
+Writing a REDO routine
+----------------------
+
+A REDO routine uses the data and page references included in the WAL record
+to reconstruct the new state of the page.  The record decoding functions
+and macros in xlogreader.c/h can be used to extract the data from the record.
+
+When replaying a WAL record that describes changes on multiple pages, you
+must be careful to lock the pages properly to prevent concurrent Hot Standby
+queries from seeing an inconsistent state.  If this requires that two
+or more buffer locks be held concurrently, you must lock the pages in
+appropriate order, and not release the locks until all the changes are done.
+
+Note that we must only use PageSetLSN/PageGetLSN() when we know the action
+is serialised. Only Startup process may modify data blocks during recovery,
+so Startup process may execute PageGetLSN() without fear of serialisation
+problems. All other processes must only call PageSet/GetLSN when holding
+either an exclusive buffer lock or a shared lock plus buffer header lock,
+or be writing the data block directly rather than through shared buffers
+while holding AccessExclusiveLock on the relation.
+
+
+Writing Hints
+-------------
+
+In some cases, we write additional information to data blocks without
+writing a preceding WAL record. This should only happen iff the data can
+be reconstructed later following a crash and the action is simply a way
+of optimising for performance. When a hint is written we use
+MarkBufferDirtyHint() to mark the block dirty.
+
+If the buffer is clean and checksums are in use then MarkBufferDirtyHint()
+inserts an XLOG_FPI_FOR_HINT record to ensure that we take a full page image
+that includes the hint. We do this to avoid a partial page write, when we
+write the dirtied page. WAL is not written during recovery, so we simply skip
+dirtying blocks because of hints when in recovery.
+
+If you do decide to optimise away a WAL record, then any calls to
+MarkBufferDirty() must be replaced by MarkBufferDirtyHint(),
+otherwise you will expose the risk of partial page writes.
+
+The all-visible hint in a heap page (PD_ALL_VISIBLE) is a special
+case, because it is treated like a durable change in some respects and
+a hint in other respects. It must satisfy the invariant that, if a
+heap page&#x27;s associated visibilitymap (VM) bit is set, then
+PD_ALL_VISIBLE is set on the heap page itself. Clearing of
+PD_ALL_VISIBLE is always treated like a fully-durable change to
+maintain this invariant. Additionally, if checksums or wal_log_hints
+are enabled, setting PD_ALL_VISIBLE is also treated like a
+fully-durable change to protect against torn pages.
+
+But, if neither checksums nor wal_log_hints are enabled, torn pages
+are of no consequence if the only change is to PD_ALL_VISIBLE; so no
+full heap page image is taken, and the heap page&#x27;s LSN is not
+updated. NB: it would be incorrect to update the heap page&#x27;s LSN when
+applying this optimization, even though there is an associated WAL
+record, because subsequent modifiers (e.g. an unrelated UPDATE) of the
+page may falsely believe that a full page image is not required.
+
+Write-Ahead Logging for Filesystem Actions
+------------------------------------------
+
+The previous section described how to WAL-log actions that only change page
+contents within shared buffers.  For that type of action it is generally
+possible to check all likely error cases (such as insufficient space on the
+page) before beginning to make the actual change.  Therefore we can make
+the change and the creation of the associated WAL log record &quot;atomic&quot; by
+wrapping them into a critical section --- the odds of failure partway
+through are low enough that PANIC is acceptable if it does happen.
+
+</pre></section><section class="document-translation-chunk pending" data-chunk-order="3"><h2>Chunk 4: translation pending</h2><p>This chunk has not been translated yet. Original text:</p><pre class="document-translation-text">Clearly, that approach doesn&#x27;t work for cases where there&#x27;s a significant
+probability of failure within the action to be logged, such as creation
+of a new file or database.  We don&#x27;t want to PANIC, and we especially don&#x27;t
+want to PANIC after having already written a WAL record that says we did
+the action --- if we did, replay of the record would probably fail again
+and PANIC again, making the failure unrecoverable.  This means that the
+ordinary WAL rule of &quot;write WAL before the changes it describes&quot; doesn&#x27;t
+work, and we need a different design for such cases.
+
+There are several basic types of filesystem actions that have this
+issue.  Here is how we deal with each:
+
+1. Adding a disk page to an existing table.
+
+This action isn&#x27;t WAL-logged at all.  We extend a table by writing a page
+of zeroes at its end.  We must actually do this write so that we are sure
+the filesystem has allocated the space.  If the write fails we can just
+error out normally.  Once the space is known allocated, we can initialize
+and fill the page via one or more normal WAL-logged actions.  Because it&#x27;s
+possible that we crash between extending the file and writing out the WAL
+entries, we have to treat discovery of an all-zeroes page in a table or
+index as being a non-error condition.  In such cases we can just reclaim
+the space for re-use.
+
+2. Creating a new table, which requires a new file in the filesystem.
+
+We try to create the file, and if successful we make a WAL record saying
+we did it.  If not successful, we can just throw an error.  Notice that
+there is a window where we have created the file but not yet written any
+WAL about it to disk.  If we crash during this window, the file remains
+on disk as an &quot;orphan&quot;.  It would be possible to clean up such orphans
+by having database restart search for files that don&#x27;t have any committed
+entry in pg_class, but that currently isn&#x27;t done because of the possibility
+of deleting data that is useful for forensic analysis of the crash.
+Orphan files are harmless --- at worst they waste a bit of disk space ---
+because we check for on-disk collisions when allocating new relfilenumber
+OIDs.  So cleaning up isn&#x27;t really necessary.
+
+3. Deleting a table, which requires an unlink() that could fail.
+
+Our approach here is to WAL-log the operation first, but to treat failure
+of the actual unlink() call as a warning rather than error condition.
+Again, this can leave an orphan file behind, but that&#x27;s cheap compared to
+the alternatives.  Since we can&#x27;t actually do the unlink() until after
+we&#x27;ve committed the DROP TABLE transaction, throwing an error would be out
+of the question anyway.  (It may be worth noting that the WAL entry about
+the file deletion is actually part of the commit record for the dropping
+transaction.)
+
+4. Creating and deleting databases and tablespaces, which requires creating
+and deleting directories and entire directory trees.
+
+These cases are handled similarly to creating individual files, ie, we
+try to do the action first and then write a WAL entry if it succeeded.
+The potential amount of wasted disk space is rather larger, of course.
+In the creation case we try to delete the directory tree again if creation
+fails, so as to reduce the risk of wasted space.  Failure partway through
+a deletion operation results in a corrupt database: the DROP failed, but
+some of the data is gone anyway.  There is little we can do about that,
+though, and in any case it was presumably data the user no longer wants.
+
+In all of these cases, if WAL replay fails to redo the original action
+we must panic and abort recovery.  The DBA will have to manually clean up
+(for instance, free up some disk space or fix directory permissions) and
+then restart recovery.  This is part of the reason for not writing a WAL
+entry until we&#x27;ve successfully done the original action.
+
+
+Skipping WAL for New RelFileLocator
+--------------------------------
+
+Under wal_level=minimal, if a change modifies a relfilenumber that ROLLBACK
+would unlink, in-tree access methods write no WAL for that change.  Code that
+writes WAL without calling RelationNeedsWAL() must check for this case.  This
+skipping is mandatory.  If a WAL-writing change preceded a WAL-skipping change
+for the same block, REDO could overwrite the WAL-skipping change.  If a
+WAL-writing change followed a WAL-skipping change for the same block, a
+related problem would arise.  When a WAL record contains no full-page image,
+REDO expects the page to match its contents from just before record insertion.
+A WAL-skipping change may not reach disk at all, violating REDO&#x27;s expectation
+under full_page_writes=off.  For any access method, CommitTransaction() writes
+and fsyncs affected blocks before recording the commit.
+
+Prefer to do the same in future access methods.  However, two other approaches
+can work.  First, an access method can irreversibly transition a given fork
+from WAL-skipping to WAL-writing by calling FlushRelationBuffers() and
+smgrimmedsync().  Second, an access method can opt to write WAL
+unconditionally for permanent relations.  Under these approaches, the access
+method callbacks must not call functions that react to RelationNeedsWAL().
+
+This applies only to WAL records whose replay would modify bytes stored in the
+new relfilenumber.  It does not apply to other records about the relfilenumber,
+such as XLOG_SMGR_CREATE.  Because it operates at the level of individual
+relfilenumbers, RelationNeedsWAL() can differ for tightly-coupled relations.
+Consider &quot;CREATE TABLE t (); BEGIN; ALTER TABLE t ADD c text; ...&quot; in which
+ALTER TABLE adds a TOAST relation.  The TOAST relation will skip WAL, while
+the table owning it will not.  ALTER TABLE SET TABLESPACE will cause a table
+to skip WAL, but that won&#x27;t affect its indexes.
+
+
+Asynchronous Commit
+-------------------
+
+As of PostgreSQL 8.3 it is possible to perform asynchronous commits - i.e.,
+we don&#x27;t wait while the WAL record for the commit is fsync&#x27;ed.
+We perform an asynchronous commit when synchronous_commit = off.  Instead
+of performing an XLogFlush() up to the LSN of the commit, we merely note
+the LSN in shared memory.  The backend then continues with other work.
+We record the LSN only for an asynchronous commit, not an abort; there&#x27;s
+never any need to flush an abort record, since the presumption after a
+crash would be that the transaction aborted anyway.
+
+We always force synchronous commit when the transaction is deleting
+relations, to ensure the commit record is down to disk before the relations
+are removed from the filesystem.  Also, certain utility commands that have
+non-roll-backable side effects (such as filesystem changes) force sync
+commit to minimize the window in which the filesystem change has been made
+but the transaction isn&#x27;t guaranteed committed.
+
+The walwriter regularly wakes up (via wal_writer_delay) or is woken up
+(via its latch, which is set by backends committing asynchronously) and
+performs an XLogBackgroundFlush().  This checks the location of the last
+completely filled WAL page.  If that has moved forwards, then we write all
+the changed buffers up to that point, so that under full load we write
+only whole buffers.  If there has been a break in activity and the current
+WAL page is the same as before, then we find out the LSN of the most
+recent asynchronous commit, and write up to that point, if required (i.e.
+if it&#x27;s in the current WAL page).  If more than wal_writer_delay has
+passed, or more than wal_writer_flush_after blocks have been written, since
+the last flush, WAL is also flushed up to the current location.  This
+arrangement in itself would guarantee that an async commit record reaches
+disk after at most two times wal_writer_delay after the transaction
+completes. However, we also allow XLogFlush to write/flush full buffers
+&quot;flexibly&quot; (ie, not wrapping around at the end of the circular WAL buffer
+area), so as to minimize the number of writes issued under high load when
+multiple WAL pages are filled per walwriter cycle. This makes the worst-case
+delay three wal_writer_delay cycles.
+
+There are some other subtle points to consider with asynchronous commits.
+First, for each page of CLOG we must remember the LSN of the latest commit
+affecting the page, so that we can enforce the same flush-WAL-before-write
+rule that we do for ordinary relation pages.  Otherwise the record of the
+commit might reach disk before the WAL record does.  Again, abort records
+need not factor into this consideration.
+
+In fact, we store more than one LSN for each clog page.  This relates to
+the way we set transaction status hint bits during visibility tests.
+We must not set a transaction-committed hint bit on a relation page and
+have that record make it to disk prior to the WAL record of the commit.
+Since visibility tests are normally made while holding buffer share locks,
+we do not have the option of changing the page&#x27;s LSN to guarantee WAL
+synchronization.  Instead, we defer the setting of the hint bit if we have
+not yet flushed WAL as far as the LSN associated with the transaction.
+This requires tracking the LSN of each unflushed async commit.  It is
+convenient to associate this data with clog buffers: because we will flush
+WAL before writing a clog page, we know that we do not need to remember a
+transaction&#x27;s LSN longer than the clog page holding its commit status
+remains in memory.  However, the naive approach of storing an LSN for each
+clog position is unattractive: the LSNs are 32x bigger than the two-bit
+commit status fields, and so we&#x27;d need 256K of additional shared memory for
+each 8K clog buffer page.  We choose instead to store a smaller number of
+LSNs per page, where each LSN is the highest LSN associated with any
+transaction commit in a contiguous range of transaction IDs on that page.
+This saves storage at the price of some possibly-unnecessary delay in
+setting transaction hint bits.
+
+How many transactions should share the same cached LSN (N)?  If the
+system&#x27;s workload consists only of small async-commit transactions, then
+it&#x27;s reasonable to have N similar to the number of transactions per
+walwriter cycle, since that is the granularity with which transactions will
+become truly committed (and thus hintable) anyway.  The worst case is where
+a sync-commit xact shares a cached LSN with an async-commit xact that
+commits a bit later; even though we paid to sync the first xact to disk,
+we won&#x27;t be able to hint its outputs until the second xact is sync&#x27;d, up to
+three walwriter cycles later.  This argues for keeping N (the group size)
+as small as possible.  For the moment we are setting the group size to 32,
+which makes the LSN cache space the same size as the actual clog buffer
+space (independently of BLCKSZ).
+
+It is useful that we can run both synchronous and asynchronous commit
+transactions concurrently, but the safety of this is perhaps not
+immediately obvious.  Assume we have two transactions, T1 and T2.  The Log
+Sequence Number (LSN) is the point in the WAL sequence where a transaction
+commit is recorded, so LSN1 and LSN2 are the commit records of those
+transactions.  If T2 can see changes made by T1 then when T2 commits it
+must be true that LSN2 follows LSN1.  Thus when T2 commits it is certain
+that all of the changes made by T1 are also now recorded in the WAL.  This
+is true whether T1 was asynchronous or synchronous.  As a result, it is
+safe for asynchronous commits and synchronous commits to work concurrently
+without endangering data written by synchronous commits.  Sub-transactions
+are not important here since the final write to disk only occurs at the
+commit of the top level transaction.
+
+Changes to data blocks cannot reach disk unless WAL is flushed up to the
+point of the LSN of the data blocks.  Any attempt to write unsafe data to
+disk will trigger a write which ensures the safety of all data written by
+that and prior transactions.  Data blocks and clog pages are both protected
+by LSNs.
+
+</pre></section><section class="document-translation-chunk pending" data-chunk-order="4"><h2>Chunk 5: translation pending</h2><p>This chunk has not been translated yet. Original text:</p><pre class="document-translation-text">Changes to a temp table are not WAL-logged, hence could reach disk in
+advance of T1&#x27;s commit, but we don&#x27;t care since temp table contents don&#x27;t
+survive crashes anyway.
+
+Database writes that skip WAL for new relfilenumbers are also safe.  In these
+cases it&#x27;s entirely possible for the data to reach disk before T1&#x27;s commit,
+because T1 will fsync it down to disk without any sort of interlock.  However,
+all these paths are designed to write data that no other transaction can see
+until after T1 commits.  The situation is thus not different from ordinary
+WAL-logged updates.
+
+Transaction Emulation during Recovery
+-------------------------------------
+
+During Recovery we replay transaction changes in the order they occurred.
+As part of this replay we emulate some transactional behaviour, so that
+read only backends can take MVCC snapshots. We do this by maintaining a
+list of XIDs belonging to transactions that are being replayed, so that
+each transaction that has recorded WAL records for database writes exist
+in the array until it commits. Further details are given in comments in
+procarray.c.
+
+Many actions write no WAL records at all, for example read only transactions.
+These have no effect on MVCC in recovery and we can pretend they never
+occurred at all. Subtransaction commit does not write a WAL record either
+and has very little effect, since lock waiters need to wait for the
+parent transaction to complete.
+
+Not all transactional behaviour is emulated, for example we do not insert
+a transaction entry into the lock table, nor do we maintain the transaction
+stack in memory. Clog, multixact and commit_ts entries are made normally.
+Subtrans is maintained during recovery but the details of the transaction
+tree are ignored and all subtransactions reference the top-level TransactionId
+directly. Since commit is atomic this provides correct lock wait behaviour
+yet simplifies emulation of subtransactions considerably.
+
+Further details on locking mechanics in recovery are given in comments
+with the Lock rmgr code.
+</pre></section></div><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

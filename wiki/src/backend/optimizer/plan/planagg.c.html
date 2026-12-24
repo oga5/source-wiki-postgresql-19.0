@@ -1,0 +1,92 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/optimizer/plan/planagg.c.md</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/planagg.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/plan/planagg.c.html&quot;}, '*');">src/backend/optimizer/plan/planagg.c</a></h1>
+<h2>概要</h2>
+<p><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/planagg.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/plan/planagg.c.html&quot;}, '*');"><code>planagg.c</code></a> は、集約クエリにおける <code>MIN</code> および <code>MAX</code> 集約関数をインデックススキャンを利用したサブクエリ（<code>ORDER BY ... LIMIT 1</code>）へ置換する最適化処理を担当します。標準的な全行スキャンによる集約プランの代わりに、適切なインデックスを用いることで大幅な高速化を図ります。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/backend/optimizer/plan</code> サブシステムの一部として、<code>grouping_planner()</code> からクエリプラン作成の初期段階で呼び出されます。通常のグループ化プランと競合させるための <a class="wiki-source-link" href="../../../../../source/src/include/nodes/pathnodes.h.html#L2666" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__MinMaxAggPath.html&quot;}, '*');"><code>MinMaxAggPath</code></a> を生成し、<code>UPPERREL_GROUP_AGG</code> 上位リレーションに追加します。</p>
+<h2>責務</h2>
+<ul>
+<li><strong>集約の適格性判定</strong>: クエリ内の集約関数がすべて最適化可能な <code>MIN</code>/<code>MAX</code> であるかを検証する。</li>
+<li><strong>サブプラン（副問い合わせ）の構築</strong>: 対象の <code>MIN</code>/<code>MAX</code> ごとに、単一列の抽出、<code>IS NOT NULL</code> 条件の付与、<code>ORDER BY</code> および <code>LIMIT 1</code> を持つクエリツリー（<code>PlannerInfo</code>）を複製・構築する。</li>
+<li><strong>インデックスパスの探索とコスト評価</strong>: <a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/planmain.c.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planmain_c__query_planner.html&quot;}, '*');"><code>query_planner</code></a> を用いてサブクエリの最適なパスを探索し、最初の1行を取得するためのコストを計算する。</li>
+<li><strong>初期プランパラメータの割り当て</strong>: 成功した最適化対象に対して <code>PARAM_EXEC</code> スロットを割り当て、<a class="wiki-source-link" href="../../../../../source/src/include/nodes/pathnodes.h.html#L2666" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__MinMaxAggPath.html&quot;}, '*');"><code>MinMaxAggPath</code></a> を上 位リレーションへ登録する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<h3>集約前処理とディスパッチ</h3>
+<ul>
+<li><strong>関数 <a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/planagg.c.html#L73" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planagg_c__preprocess_minmax_aggregates.html&quot;}, '*');"><code>preprocess_minmax_aggregates</code></a></strong>: クエリ全体が <code>MIN</code>/<code>MAX</code> 最適化の前提条件（単一テーブル、<code>GROUP BY</code> やウィンドウ関数なし等）を満たすか検証し、適合する場合は各集約に対する <a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/planagg.c.html#L317" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planagg_c__build_minmax_path.html&quot;}, '*');"><code>build_minmax_path</code></a> の実行と <a class="wiki-source-link" href="../../../../../source/src/include/nodes/pathnodes.h.html#L2666" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__MinMaxAggPath.html&quot;}, '*');"><code>MinMaxAggPath</code></a> の作成を行うエントリーポイント。</li>
+<li><strong>関数 <a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/planagg.c.html#L237" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planagg_c__can_minmax_aggs.html&quot;}, '*');"><code>can_minmax_aggs</code></a></strong>: クエリ内のすべての集約参照（<code>root-&gt;agginfos</code>）を走査し、引数が1つで、順序付け演算子を持ち、かつ可変関数や行型を含まない純粋な <code>MIN</code>/<code>MAX</code> 集約であるかを検査して <a class="wiki-source-link" href="../../../../../source/src/include/nodes/pathnodes.h.html#L3474" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__MinMaxAggInfo.html&quot;}, '*');"><code>MinMaxAggInfo</code></a> リストを構築する。</li>
+</ul>
+<h3>サブプラン構築とパス探索</h3>
+<ul>
+<li><strong>関数 <a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/planagg.c.html#L317" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planagg_c__build_minmax_path.html&quot;}, '*');"><code>build_minmax_path</code></a></strong>: 現在のクエリレベルのステートをクローンして変数のサブレベルを調整し、<code>SELECT col FROM tab WHERE col IS NOT NULL ... ORDER BY col ... LIMIT 1</code> のサブクエリ構造を構築。<a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/planmain.c.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planmain_c__query_planner.html&quot;}, '*');"><code>query_planner</code></a> を呼び出して最適なプレソート済みパスを取得・保存する。</li>
+<li><strong>関数 <a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/planagg.c.html#L484" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planagg_c__minmax_qp_callback.html&quot;}, '*');"><code>minmax_qp_callback</code></a></strong>: <a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/planmain.c.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planmain_c__query_planner.html&quot;}, '*');"><code>query_planner</code></a> 内でソート句（<code>sortClause</code>）に基づいたパスキー（<code>query_pathkeys</code> および <code>sort_pathkeys</code>）を設定するコールバック関数。</li>
+</ul>
+<h3>カタログメタデータ取得</h3>
+<ul>
+<li><strong>関数 <a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/planagg.c.html#L503" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planagg_c__fetch_agg_sort_op.html&quot;}, '*');"><code>fetch_agg_sort_op</code></a></strong>: 指定された集約関数の OID (<code>aggfnoid</code>) に対し、システムカタログ <code>pg_aggregate</code> からソート演算子（<code>aggsortop</code>）を取得し、戻り値と引数の型が一致するか検証する。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>1. <strong>入口</strong>: <code>grouping_planner()</code> から <code>preprocess_minmax_aggregates(root)</code> が呼び出される。 2. <strong>事前条件チェック</strong>: クエリに集約が含まれ、<code>GROUP BY</code>、ウィンドウ関数、CTE、結合、<code>FOR UPDATE</code> が含まれていないこと、および参照テーブルが単一であることを確認する。 3. <strong>集約検証</strong>: <code>can_minmax_aggs()</code> がすべての集約を検査し、有効な <a class="wiki-source-link" href="../../../../../source/src/include/nodes/pathnodes.h.html#L3474" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__MinMaxAggInfo.html&quot;}, '*');"><code>MinMaxAggInfo</code></a> リストを生成する。 4. <strong>サブプラン作成ループ</strong>: 各 <a class="wiki-source-link" href="../../../../../source/src/include/nodes/pathnodes.h.html#L3474" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__MinMaxAggInfo.html&quot;}, '*');"><code>MinMaxAggInfo</code></a> に対し、<code>build_minmax_path()</code> が以下の処理を行う：</p>
+<ul>
+<li><code>PlannerInfo</code> をコピーし、<code>query_level</code> をインクリメント。</li>
+<li><code>parse-&gt;targetList</code> を単一のターゲット式に置き換え、<code>IS NOT NULL</code> 条件を <code>jointree-&gt;quals</code> の先頭に挿入。</li>
+<li><code>sortClause</code> と <code>limitCount</code>（<code>LIMIT 1</code>）を設定。</li>
+<li><code>query_planner()</code> を実行し、<a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/planagg.c.html#L484" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planagg_c__minmax_qp_callback.html&quot;}, '*');"><code>minmax_qp_callback</code></a> でパスキーを設定。</li>
+<li><code>get_cheapest_fractional_path_for_pathkeys()</code> を用いて、最初の1行をフェッチするのに最適なパスを選択。</li>
+<p>5. <strong>上位リレーション登録</strong>: すべての集約でインデックスパスが取得できたら、各集約に出力用 <code>Param</code>（<a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/subselect.c.html#L3379" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__subselect_c__SS_make_initplan_output_param.html&quot;}, '*');"><code>SS_make_initplan_output_param</code></a>）を割り当て、<a class="wiki-source-link" href="../../../../../source/src/include/nodes/pathnodes.h.html#L2666" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__MinMaxAggPath.html&quot;}, '*');"><code>MinMaxAggPath</code></a> を作成して <code>UPPERREL_GROUP_AGG</code> 上位リレーションへ登録する。</p>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>access/htup_details.h</code></li>
+<li><code>catalog/pg_aggregate.h</code></li>
+<li><code>catalog/pg_type.h</code></li>
+<li><code>nodes/makefuncs.h</code></li>
+<li><code>nodes/nodeFuncs.h</code></li>
+<li><code>optimizer/cost.h</code></li>
+<li><code>optimizer/optimizer.h</code></li>
+<li><code>optimizer/pathnode.h</code></li>
+<li><code>optimizer/paths.h</code></li>
+<li><code>optimizer/planmain.h</code></li>
+<li><code>optimizer/planner.h</code></li>
+<li><code>optimizer/subselect.h</code></li>
+<li><code>optimizer/tlist.h</code></li>
+<li><code>parser/parse_clause.h</code></li>
+<li><code>parser/parsetree.h</code></li>
+<li><code>rewrite/rewriteManip.h</code></li>
+<li><code>utils/lsyscache.h</code></li>
+<li><code>utils/syscache.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/planner.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/optimizer/plan/planner.c.html&quot;}, '*');"><code>src/backend/optimizer/plan/planner.c</code></a>: <code>grouping_planner()</code> を通じて本モジュールを呼び出す親プランナ。</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/costsize.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/path/costsize.c.html&quot;}, '*');"><code>src/backend/optimizer/path/costsize.c</code></a>: <a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/pathnode.c.html#L3304" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__pathnode_c__create_minmaxagg_path.html&quot;}, '*');"><code>create_minmaxagg_path</code></a> などのパスノード生成やコスト見積もり関数を提供する。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><strong>メモリ管理</strong>: <a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/plan/planagg.c.html#L317" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planagg_c__build_minmax_path.html&quot;}, '*');"><code>build_minmax_path</code></a> 内では、親の <code>PlannerInfo</code> や <code>Query</code> を <code>copyObject()</code> で複製し、サブクエリ用に <code>palloc_object</code> で新規領域を確保して構築します。</li>
+<li><strong>インバリアント</strong>: 最適化対象となるクエリは単一のリレーションを参照し、結合やグループ化を含まない単純な構造でなければなりません。また、途中でインデックスパスが見つからなかった集約が1つでもある場合、最適化全体が破棄されます。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__optimizer__plan__planagg_c__preprocess_minmax_aggregates.html" target="wiki-view"><code>preprocess_minmax_aggregates</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__plan__planagg_c__can_minmax_aggs.html" target="wiki-view"><code>can_minmax_aggs</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__plan__planagg_c__build_minmax_path.html" target="wiki-view"><code>build_minmax_path</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__plan__planagg_c__minmax_qp_callback.html" target="wiki-view"><code>minmax_qp_callback</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__plan__planagg_c__fetch_agg_sort_op.html" target="wiki-view"><code>fetch_agg_sort_op</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

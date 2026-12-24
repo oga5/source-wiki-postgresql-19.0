@@ -1,39 +1,18 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>symbols/src__backend__optimizer__plan__planagg_c__minmax_qp_callback.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/planagg.c.html#L484" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planagg_c__minmax_qp_callback.html&quot;}, '*');">minmax_qp_callback</a></h1>
-<h2>定義</h2>
+<h2>ソースコード情報</h2>
 <ul>
 <li>種別: <code>function</code></li>
 <li>定義箇所: <code>src/backend/optimizer/plan/planagg.c:484</code></li>
-<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__optimizer__plan.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__optimizer__plan.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/plan/analyzejoins.c.html&quot;}, '*');"><code>module:src/backend/optimizer/plan</code></a></li>
-</ul>
-<h2>目的</h2>
-<p>静的シンボル索引から生成された初期シンボルページです。</p>
-<h2>シグネチャまたは形状</h2>
-<ul>
 <li>シグネチャ: <code>static void minmax_qp_callback(PlannerInfo *root, void *extra)</code></li>
-</ul>
-<h2>入力と出力</h2>
-<ul>
-<li>引数: <code>PlannerInfo *root</code>, <code>void *extra</code></li>
-<li>戻り値: <code>void</code></li>
-</ul>
-<h2>前提条件と不変条件</h2>
-<p>まだ解析していません。</p>
-<h2>アルゴリズムまたは振る舞い</h2>
-<ul>
-<li>複雑度: <code>medium</code> (score 5)</li>
-</ul>
-<p>まだ解析していません。</p>
-<h2>呼び出し元と呼び出し先</h2>
-<ul>
 <li>呼び出し元: なし</li>
 <li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/optimizer/path/pathkeys.c.html#L1343" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__pathkeys_c__make_pathkeys_for_sortclauses.html&quot;}, '*');"><code>make_pathkeys_for_sortclauses</code></a></li>
 <li>呼び出し元サイト: なし</li>
 <li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/backend/optimizer/path/pathkeys.c.html#L1343" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__pathkeys_c__make_pathkeys_for_sortclauses.html&quot;}, '*');"><code>make_pathkeys_for_sortclauses</code></a> at <code>src/backend/optimizer/plan/planagg.c:492:3</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__path__pathkeys_c__make_pathkeys_for_sortclauses.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__pathkeys_c__make_pathkeys_for_sortclauses.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/path/pathkeys.c.html#L1343&quot;}, '*');"><code>symbol:src/backend/optimizer/path/pathkeys.c#make_pathkeys_for_sortclauses</code></a>)</li>
+<li>関連型: <code>PlannerInfo</code></li>
+<li>複雑度: <code>medium</code> (score 5)</li>
 </ul>
-<h2>関連データ構造</h2>
-<p><code>PlannerInfo</code></p>
-<h2>ソース抜粋</h2>
+<h3>ソース抜粋</h3>
 <pre><code>static void
 minmax_qp_callback(PlannerInfo *root, void *extra)
 {
@@ -48,11 +27,29 @@ minmax_qp_callback(PlannerInfo *root, void *extra)
 
 	root-&gt;query_pathkeys = root-&gt;sort_pathkeys;
 }</code></pre>
-<h2>失敗モードと境界条件</h2>
-<p>まだ解析していません。</p>
-<h2>保守担当者向けメモ</h2>
+<h2>目的</h2>
+<p><a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/planmain.c.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planmain_c__query_planner.html&quot;}, '*');"><code>query_planner</code></a> の呼び出し時にグループ化、ウィンドウ、重複排除のパスキーをクリアしつつ、ソート句に基づいてソートおよびクエリのパスキーを設定するコールバック関数です。</p>
+<h2>入力と出力</h2>
 <ul>
-<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+<li>引数:</li>
+<li><code>PlannerInfo *root</code>: プランナ情報構造体へのポインタ。</li>
+<li><code>void *extra</code>: 拡張データ用の汎用ポインタ（未使用）。</li>
+<li>戻り値: なし（<code>void</code>）。</li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<ul>
+<li>グループ化、ウィンドウ、重複排除のパスキー（<code>group_pathkeys</code>, <code>window_pathkeys</code>, <code>distinct_pathkeys</code>）をすべて <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L68" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/pg_list.h.html&quot;}, '*');"><code>NIL</code></a> に初期化します。</li>
+</ul>
+<h2>アルゴリズムまたは振る舞い</h2>
+<p>1. <code>root-&gt;group_pathkeys</code>、<code>root-&gt;window_pathkeys</code>、<code>root-&gt;distinct_pathkeys</code> に <a class="wiki-source-link" href="../../source/src/include/nodes/pg_list.h.html#L68" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/pg_list.h.html&quot;}, '*');"><code>NIL</code></a> を設定します。 2. <code>root-&gt;parse-&gt;sortClause</code> と <code>root-&gt;parse-&gt;targetList</code> を使用して <a class="wiki-source-link" href="../../source/src/backend/optimizer/path/pathkeys.c.html#L1343" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__pathkeys_c__make_pathkeys_for_sortclauses.html&quot;}, '*');"><code>make_pathkeys_for_sortclauses</code></a> を呼び出し、ソート用のパスキーを生成して <code>root-&gt;sort_pathkeys</code> に割り当てます。 3. 生成したソートパスキーを <code>root-&gt;query_pathkeys</code> にも設定します。</p>
+<h2>呼び出し元と呼び出し先</h2>
+<ul>
+<li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/planmain.c.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planmain_c__query_planner.html&quot;}, '*');"><code>query_planner</code></a>（<a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/planagg.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/plan/planagg.c.html&quot;}, '*');"><code>src/backend/optimizer/plan/planagg.c</code></a> 内の <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/planagg.c.html#L317" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planagg_c__build_minmax_path.html&quot;}, '*');"><code>build_minmax_path</code></a> から渡されるコールバック）</li>
+<li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/optimizer/path/pathkeys.c.html#L1343" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__pathkeys_c__make_pathkeys_for_sortclauses.html&quot;}, '*');"><code>make_pathkeys_for_sortclauses</code></a></li>
+</ul>
+<h2>失敗モードと境界条件</h2>
+<ul>
+<li>特になし（エラーパスや条件分岐を持たない直通の処理です）。</li>
 </ul><script>
 (function() {
   function notifyParent() {
