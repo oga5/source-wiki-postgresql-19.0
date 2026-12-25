@@ -1,0 +1,64 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/optimizer/util/joininfo.c.md</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/joininfo.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/util/joininfo.c.html&quot;}, '*');">src/backend/optimizer/util/joininfo.c</a></h1>
+<h2>概要</h2>
+<p><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/joininfo.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/util/joininfo.c.html&quot;}, '*');"><code>src/backend/optimizer/util/joininfo.c</code></a> は、PostgreSQLオプティマイザにおいて結合条件（join clause）をリレーションの構造（<code>RelOptInfo</code>）に関連付け、管理するためのリスト操作ルーチンを提供します。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/backend/optimizer/util/</code> ディレクトリ配下に位置し、プランナがクエリ内の結合条件を各関係（テーブルやサブクエリ）の <code>joininfo</code> リストに登録・照会するためのユーティリティとして機能します。ペアとなるヘッダーファイルは <a class="wiki-source-link" href="../../../../../source/src/include/optimizer/joininfo.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/optimizer/joininfo.h.html&quot;}, '*');"><code>src/include/optimizer/joininfo.h</code></a> です。</p>
+<h2>責務</h2>
+<ul>
+<li>2つのリレーションに関連する結合条件が存在するかどうかを判定する。</li>
+<li>結合条件（<a class="wiki-source-link" href="../../../../../source/src/include/nodes/pathnodes.h.html#L2915" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__RestrictInfo.html&quot;}, '*');"><code>RestrictInfo</code></a>）を、それを必要とする各ベースリレーションの <code>joininfo</code> リストに追加する。</li>
+<li>常に真となる条件の除外や、常に偽となる条件の定数畳み込みなど、条件追加時の最適化処理を行う。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/joininfo.c.html#L38" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__joininfo_c__have_relevant_joinclause.html&quot;}, '*');"><code>have_relevant_joinclause</code></a>: 2つのリレーション間に関連する結合条件や等価クラス（<a class="wiki-source-link" href="../../../../../source/src/include/nodes/pathnodes.h.html#L1656" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__EquivalenceClass.html&quot;}, '*');">EquivalenceClass</a>）が存在するかを検出する。</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/joininfo.c.html#L97" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__joininfo_c__add_join_clause_to_rels.html&quot;}, '*');"><code>add_join_clause_to_rels</code></a>: 指定された結合条件を、それを必要とするすべての関係の <code>joininfo</code> リストに登録する。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<ul>
+<li><strong><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/joininfo.c.html#L38" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__joininfo_c__have_relevant_joinclause.html&quot;}, '*');"><code>have_relevant_joinclause</code></a> のフロー</strong>:</li>
+<p>1. 効率化のため、指定された2つのリレーション（<code>rel1</code>, <code>rel2</code>）のうち、<code>joininfo</code> リストの要素数が少ない方を選択する。 2. リスト内の各 <a class="wiki-source-link" href="../../../../../source/src/include/nodes/pathnodes.h.html#L2915" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__RestrictInfo.html&quot;}, '*');"><code>RestrictInfo</code></a> が他方のリレーションとビットマップ（<a class="wiki-source-link" href="../../../../../source/src/backend/nodes/bitmapset.c.html#L574" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__nodes__bitmapset_c__bms_overlap.html&quot;}, '*');"><code>bms_overlap</code></a>）で重複するか走査する。 3. リストで見つからない場合、必要に応じて <a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/path/equivclass.c.html#L3466" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__path__equivclass_c__have_relevant_eclass_joinclause.html&quot;}, '*');"><code>have_relevant_eclass_joinclause</code></a> を呼び出し、等価クラス構造体を横断して確認する。</p>
+<li><strong><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/joininfo.c.html#L97" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__joininfo_c__add_join_clause_to_rels.html&quot;}, '*');"><code>add_join_clause_to_rels</code></a> のフロー</strong>:</li>
+<p>1. 条件が常に真である場合は破棄する。 2. 条件が常に偽である場合は、定数 <code>FALSE</code> の <a class="wiki-source-link" href="../../../../../source/src/include/nodes/pathnodes.h.html#L2915" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__RestrictInfo.html&quot;}, '*');"><code>RestrictInfo</code></a> に置換しつつシリアル番号を維持する。 3. <code>join_relids</code> に含まれる各リレーションIDを順に辿り、ベースリレーションを特定して <code>joininfo</code> リストに <code>restrictinfo</code> を追加する。</p>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a></li>
+<li><code>nodes/makefuncs.h</code></li>
+<li><code>optimizer/joininfo.h</code></li>
+<li><code>optimizer/pathnode.h</code></li>
+<li><code>optimizer/paths.h</code></li>
+<li><code>optimizer/planmain.h</code></li>
+<li><code>optimizer/restrictinfo.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/optimizer/joininfo.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/optimizer/joininfo.h.html&quot;}, '*');"><code>src/include/optimizer/joininfo.h</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/restrictinfo.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/util/restrictinfo.c.html&quot;}, '*');"><code>src/backend/optimizer/util/restrictinfo.c</code></a></li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/relnode.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/backend/optimizer/util/relnode.c.html&quot;}, '*');"><code>src/backend/optimizer/util/relnode.c</code></a></li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li>結合条件が評価可能かどうかにかかわらず、最適化の検討対象とするために <code>joininfo</code> に保持される点が設計上の重要なポイントです（例: <code>a.x = (b.y + c.z)</code> のような非直下の結合条件も <code>b</code> と <code>c</code> の結合理由として考慮されます）。</li>
+<li>同じ <a class="wiki-source-link" href="../../../../../source/src/include/nodes/pathnodes.h.html#L2915" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__RestrictInfo.html&quot;}, '*');"><code>RestrictInfo</code></a> ノードのポインタが複数のリレーションのリストで共有されるため、文脈に依存しない静的な情報のキャッシュとして機能します。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__optimizer__util__joininfo_c__have_relevant_joinclause.html" target="wiki-view"><code>have_relevant_joinclause</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__joininfo_c__add_join_clause_to_rels.html" target="wiki-view"><code>add_join_clause_to_rels</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

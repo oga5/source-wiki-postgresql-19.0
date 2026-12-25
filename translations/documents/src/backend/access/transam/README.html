@@ -1,5 +1,5 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/access/transam/README</title><script src="../../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/backend/access/transam/README</code></p><p><a href="../../../../../../source/src/backend/access/transam/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-incomplete">Translation in progress: 2/5 chunks complete. Pending chunks show their original text below.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><p class="markdown-preserve-lines">src/backend/access/transam/README</p>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/access/transam/README</title><script src="../../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/backend/access/transam/README</code></p><p><a href="../../../../../../source/src/backend/access/transam/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-complete">Translation complete.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><p class="markdown-preserve-lines">src/backend/access/transam/README</p>
 <h1>トランザクションシステム</h1>
 <p class="markdown-preserve-lines">PostgreSQLのトランザクションシステムは3層構造になっています。一番下の層は
 低レベルのトランザクションとサブトランザクションを実装し、その上にメインループの
@@ -197,484 +197,108 @@ B の変更のいずれも C が見えないのは不整合になるためです
 <p class="markdown-preserve-lines">WAL再生中、ページのLSNをチェックして、現在のログエントリによって記録された変更がすでに適用されているかどうかを検出できます（ページのLSNがログエントリのWAL位置以上であれば適用済みです）。</p>
 <p class="markdown-preserve-lines">通常、ログエントリには、1つのページ（または少数のページ群）に対する単一の増分更新をやり直すのに十分なだけの情報が含まれています。これが機能するのは、ファイルシステムとハードウェアがデータページの書き込みをアトミックなアクションとして実装しており、ページが部分的に書き込まれた破損状態のまま放置されることが決してない場合に限られます。これは実際には成り立たない仮定であることが多いため、変更されたページの完全な再構築を可能にする追加情報をログに記録します。チェックポイント後に特定のページに影響を与える最初のWALレコードにはページ全体のコピーが含まれるようにし、更新をやり直す代わりにそのページコピーを復元することによって再生を実装します。（WALレコードのCRCの有効性をチェックできるため、これはデータストレージ自体よりも信頼性が高くなります。）ページの古いLSNが前回のチェックポイント時点でのWALの終了位置（RedoRecPtr）より前であるかどうかに注目することで、「チェックポイント後の最初の変更」を検出できます。</p>
 <p class="markdown-preserve-lines">WALに記録されるアクションを実行するための一般的なスキーマは次のとおりです。</p>
-<p class="markdown-preserve-lines">1. 変更対象のデータページを含む共有バッファをピン留めし、排他ロックします。</p></section><section class="document-translation-chunk pending" data-chunk-order="2"><h2>Chunk 3: translation pending</h2><p>This chunk has not been translated yet. Original text:</p><pre class="document-translation-text">2. START_CRIT_SECTION()  (Any error during the next three steps must cause a
-PANIC because the shared buffers will contain unlogged changes, which we
-have to ensure don&#x27;t get to disk.  Obviously, you should check conditions
-such as whether there&#x27;s enough free space on the page before you start the
-critical section.)
-
-3. Apply the required changes to the shared buffer(s).
-
-4. Mark the shared buffer(s) as dirty with MarkBufferDirty().  (This must
-happen before the WAL record is inserted; see notes in SyncOneBuffer().)
-Note that marking a buffer dirty with MarkBufferDirty() should only
-happen iff you write a WAL record; see Writing Hints below.
-
-5. If the relation requires WAL-logging, build a WAL record using
-XLogBeginInsert and XLogRegister* functions, and insert it.  (See
-&quot;Constructing a WAL record&quot; below).  Then update the page&#x27;s LSN using the
-returned XLOG location.  For instance,
-
-		XLogBeginInsert();
+<p class="markdown-preserve-lines">1. 変更対象のデータページを含む共有バッファをピン留めし、排他ロックします。</p></section><section class="document-translation-chunk translated" data-chunk-order="2"><p class="markdown-preserve-lines">2. START_CRIT_SECTION()  （共有バッファにはログに記録されていない変更が含まれており、それらがディスクに書き込まれないようにする必要があるため、次の3ステップの実行中にエラーが発生した場合は、必ず PANIC を発生させる必要があります。当然ながら、クリティカルセクションを開始する前に、ページ上に十分な空き領域があるかどうかなどの条件を確認する必要があります。）</p>
+<p class="markdown-preserve-lines">3. 必要な変更を共有バッファに適用します。</p>
+<p class="markdown-preserve-lines">4. MarkBufferDirty() を使用して、共有バッファをダーティとしてマークします。（これは WAL レコードが挿入される前に行う必要があります。SyncOneBuffer() の注記を参照してください。）MarkBufferDirty() によるバッファのダーティ化は、WAL レコードを書き込む場合にのみ行う必要があることに注意してください。後述の「ヒントの書き込み」を参照してください。</p>
+<p class="markdown-preserve-lines">5. リレーションに WAL ログ記録が必要な場合は、XLogBeginInsert および XLogRegister* 関数を使用して WAL レコードを構築し、それを挿入します。（後述の「WAL レコードの構築」を参照してください。）次に、返された XLOG ロケーションを使用してページの LSN を更新します。例:</p>
+<p class="markdown-preserve-lines">		XLogBeginInsert();
 		XLogRegisterBuffer(...)
 		XLogRegisterData(...)
-		recptr = XLogInsert(rmgr_id, info);
-
-		PageSetLSN(dp, recptr);
-
-6. END_CRIT_SECTION()
-
-7. Unlock and unpin the buffer(s).
-
-Complex changes (such as a multilevel index insertion) normally need to be
-described by a series of atomic-action WAL records.  The intermediate states
-must be self-consistent, so that if the replay is interrupted between any
-two actions, the system is fully functional.  In btree indexes, for example,
-a page split requires a new page to be allocated, and an insertion of a new
-key in the parent btree level, but for locking reasons this has to be
-reflected by two separate WAL records.  Replaying the first record, to
-allocate the new page and move tuples to it, sets a flag on the page to
-indicate that the key has not been inserted to the parent yet.  Replaying the
-second record clears the flag.  This intermediate state is never seen by
-other backends during normal operation, because the lock on the child page
-is held across the two actions, but will be seen if the operation is
-interrupted before writing the second WAL record.  The search algorithm works
-with the intermediate state as normal, but if an insertion encounters a page
-with the incomplete-split flag set, it will finish the interrupted split by
-inserting the key to the parent, before proceeding.
-
-
-Constructing a WAL record
--------------------------
-
-A WAL record consists of a header common to all WAL record types,
-record-specific data, and information about the data blocks modified.  Each
-modified data block is identified by an ID number, and can optionally have
-more record-specific data associated with the block.  If XLogInsert decides
-that a full-page image of a block needs to be taken, the data associated
-with that block is not included.
-
-The API for constructing a WAL record consists of five functions:
-XLogBeginInsert, XLogRegisterBuffer, XLogRegisterData, XLogRegisterBufData,
-and XLogInsert.  First, call XLogBeginInsert().  Then register all the buffers
-modified, and data needed to replay the changes, using XLogRegister*
-functions.  Finally, insert the constructed record to the WAL by calling
-XLogInsert().
-
-	XLogBeginInsert();
-
-	/* register buffers modified as part of this WAL-logged action */
+		recptr = XLogInsert(rmgr_id, info);</p>
+<p class="markdown-preserve-lines">		PageSetLSN(dp, recptr);</p>
+<p class="markdown-preserve-lines">6. END_CRIT_SECTION()</p>
+<p class="markdown-preserve-lines">7. バッファのロックとピンを解除します。</p>
+<p class="markdown-preserve-lines">マルチレベルインデックスの挿入などの複雑な変更は、通常、一連のアトミックアクション WAL レコードによって記述する必要があります。中間状態は自己一貫性を持つ必要があり、2つのアクション間でリプレイが中断された場合でも、システムが完全に機能するようにします。たとえば、Bツリーインデックスでは、ページの分割に新しいページの割り当てと親 Bツリーレベルへの新しいキーの挿入が必要になりますが、ロックの理由から、これらは2つの別個の WAL レコードとして反映される必要があります。最初のレコードをリプレイして新しいページを割り当て、タプルをそこに移動すると、キーがまだ親に挿入されていないことを示すフラグがページに設定されます。2番目のレコードをリプレイすると、そのフラグがクリアされます。この中間状態は、2つのアクションにわたって子ページのロックが保持されるため、通常運用時に他のバックエンドに見られることはありませんが、2番目の WAL レコードが書き込まれる前に操作が中断された場合は見ることになります。検索アルゴリズムは通常どおり中間状態を処理しますが、不完全な分割フラグが設定されたページに挿入が遭遇した場合は、処理を進める前に、親にキーを挿入することで中断された分割を完了させます。</p>
+<h2>WAL レコードの構築</h2>
+<p class="markdown-preserve-lines">WAL レコードは、すべての WAL レコードタイプに共通するヘッダー、レコード固有のデータ、および変更されたデータブロックに関する情報で構成されます。変更された各データブロックは ID 番号で識別され、オプションでブロックに関連付けられた追加のレコード固有データを持つことができます。XLogInsert がブロックのフルページイメージを取得する必要があると判断した場合、そのブロックに関連付けられたデータは含まれません。</p>
+<p class="markdown-preserve-lines">WAL レコードを構築するための API は、XLogBeginInsert、XLogRegisterBuffer、XLogRegisterData、XLogRegisterBufData、および XLogInsert の5つの関数で構成されます。まず、XLogBeginInsert() を呼び出します。次に、変更されたすべてのバッファと、変更をリプレイするために必要なデータを XLogRegister* 関数を使用して登録します。最後に、XLogInsert() を呼び出して、構築されたレコードを WAL に挿入します。</p>
+<p class="markdown-preserve-lines">	XLogBeginInsert();</p>
+<p class="markdown-preserve-lines">	/* この WAL ログに記録されるアクションの一部として変更されたバッファを登録する */
 	XLogRegisterBuffer(0, lbuffer, REGBUF_STANDARD);
-	XLogRegisterBuffer(1, rbuffer, REGBUF_STANDARD);
-
-	/* register data that is always included in the WAL record */
-	XLogRegisterData(&amp;xlrec, SizeOfFictionalAction);
-
-	/*
-	 * register data associated with a buffer. This will not be included
-	 * in the record if a full-page image is taken.
-	 */
-	XLogRegisterBufData(0, tuple-&gt;data, tuple-&gt;len);
-
-	/* more data associated with the buffer */
-	XLogRegisterBufData(0, data2, len2);
-
-	/*
-	 * Ok, all the data and buffers to include in the WAL record have
-	 * been registered. Insert the record.
-	 */
-	recptr = XLogInsert(RM_FOO_ID, XLOG_FOOBAR_DO_STUFF);
-
-Details of the API functions:
-
-void XLogBeginInsert(void)
-
-    Must be called before XLogRegisterBuffer and XLogRegisterData.
-
-void XLogResetInsertion(void)
-
-    Clear any currently registered data and buffers from the WAL record
-    construction workspace.  This is only needed if you have already called
-    XLogBeginInsert(), but decide to not insert the record after all.
-
-void XLogEnsureRecordSpace(int max_block_id, int ndatas)
-
-    Normally, the WAL record construction buffers have the following limits:
-
-    * highest block ID that can be used is 4 (allowing five block references)
-    * Max 20 chunks of registered data
-
-    These default limits are enough for most record types that change some
-    on-disk structures.  For the odd case that requires more data, or needs to
-    modify more buffers, these limits can be raised by calling
-    XLogEnsureRecordSpace().  XLogEnsureRecordSpace() must be called before
-    XLogBeginInsert(), and outside a critical section.
-
-void XLogRegisterBuffer(uint8 block_id, Buffer buf, uint8 flags);
-
-    XLogRegisterBuffer adds information about a data block to the WAL record.
-    block_id is an arbitrary number used to identify this page reference in
-    the redo routine.  The information needed to re-find the page at redo -
-    relfilelocator, fork, and block number - are included in the WAL record.
-
-    XLogInsert will automatically include a full copy of the page contents, if
-    this is the first modification of the buffer since the last checkpoint.
-    It is important to register every buffer modified by the action with
-    XLogRegisterBuffer, to avoid torn-page hazards.
-
-    The flags control when and how the buffer contents are included in the
-    WAL record.  Normally, a full-page image is taken only if the page has not
-    been modified since the last checkpoint, and only if full_page_writes=on
-    or an online backup is in progress.  The REGBUF_FORCE_IMAGE flag can be
-    used to force a full-page image to always be included; that is useful
-    e.g. for an operation that rewrites most of the page, so that tracking the
-    details is not worth it.  For the rare case where it is not necessary to
-    protect from torn pages, REGBUF_NO_IMAGE flag can be used to suppress
-    full page image from being taken.  REGBUF_WILL_INIT also suppresses a full
-    page image, but the redo routine must re-generate the page from scratch,
-    without looking at the old page contents.  Re-initializing the page
-    protects from torn page hazards like a full page image does.
-
-    The REGBUF_STANDARD flag can be specified together with the other flags to
-    indicate that the page follows the standard page layout.  It causes the
-    area between pd_lower and pd_upper to be left out from the image, reducing
-    WAL volume.
-
-    If the REGBUF_KEEP_DATA flag is given, any per-buffer data registered with
-    XLogRegisterBufData() is included in the WAL record even if a full-page
-    image is taken.
-
-    The REGBUF_NO_CHANGE flag indicates that the buffer is registered without
-    being modified by this record, and possibly without an exclusive content
-    lock.  wal_consistency_checking does not force a full-page image for such
-    a buffer.
-
-void XLogRegisterData(const void *data, int len);
-
-    XLogRegisterData is used to include arbitrary data in the WAL record.  If
-    XLogRegisterData() is called multiple times, the data are appended, and
-    will be made available to the redo routine as one contiguous chunk.
-
-void XLogRegisterBufData(uint8 block_id, const void *data, int len);
-
-    XLogRegisterBufData is used to include data associated with a particular
-    buffer that was registered earlier with XLogRegisterBuffer().  If
-    XLogRegisterBufData() is called multiple times with the same block ID, the
-    data are appended, and will be made available to the redo routine as one
-    contiguous chunk.
-
-    If a full-page image of the buffer is taken at insertion, the data is not
-    included in the WAL record, unless the REGBUF_KEEP_DATA flag is used.
-
-
-Writing a REDO routine
-----------------------
-
-A REDO routine uses the data and page references included in the WAL record
-to reconstruct the new state of the page.  The record decoding functions
-and macros in xlogreader.c/h can be used to extract the data from the record.
-
-When replaying a WAL record that describes changes on multiple pages, you
-must be careful to lock the pages properly to prevent concurrent Hot Standby
-queries from seeing an inconsistent state.  If this requires that two
-or more buffer locks be held concurrently, you must lock the pages in
-appropriate order, and not release the locks until all the changes are done.
-
-Note that we must only use PageSetLSN/PageGetLSN() when we know the action
-is serialised. Only Startup process may modify data blocks during recovery,
-so Startup process may execute PageGetLSN() without fear of serialisation
-problems. All other processes must only call PageSet/GetLSN when holding
-either an exclusive buffer lock or a shared lock plus buffer header lock,
-or be writing the data block directly rather than through shared buffers
-while holding AccessExclusiveLock on the relation.
-
-
-Writing Hints
--------------
-
-In some cases, we write additional information to data blocks without
-writing a preceding WAL record. This should only happen iff the data can
-be reconstructed later following a crash and the action is simply a way
-of optimising for performance. When a hint is written we use
-MarkBufferDirtyHint() to mark the block dirty.
-
-If the buffer is clean and checksums are in use then MarkBufferDirtyHint()
-inserts an XLOG_FPI_FOR_HINT record to ensure that we take a full page image
-that includes the hint. We do this to avoid a partial page write, when we
-write the dirtied page. WAL is not written during recovery, so we simply skip
-dirtying blocks because of hints when in recovery.
-
-If you do decide to optimise away a WAL record, then any calls to
-MarkBufferDirty() must be replaced by MarkBufferDirtyHint(),
-otherwise you will expose the risk of partial page writes.
-
-The all-visible hint in a heap page (PD_ALL_VISIBLE) is a special
-case, because it is treated like a durable change in some respects and
-a hint in other respects. It must satisfy the invariant that, if a
-heap page&#x27;s associated visibilitymap (VM) bit is set, then
-PD_ALL_VISIBLE is set on the heap page itself. Clearing of
-PD_ALL_VISIBLE is always treated like a fully-durable change to
-maintain this invariant. Additionally, if checksums or wal_log_hints
-are enabled, setting PD_ALL_VISIBLE is also treated like a
-fully-durable change to protect against torn pages.
-
-But, if neither checksums nor wal_log_hints are enabled, torn pages
-are of no consequence if the only change is to PD_ALL_VISIBLE; so no
-full heap page image is taken, and the heap page&#x27;s LSN is not
-updated. NB: it would be incorrect to update the heap page&#x27;s LSN when
-applying this optimization, even though there is an associated WAL
-record, because subsequent modifiers (e.g. an unrelated UPDATE) of the
-page may falsely believe that a full page image is not required.
-
-Write-Ahead Logging for Filesystem Actions
-------------------------------------------
-
-The previous section described how to WAL-log actions that only change page
-contents within shared buffers.  For that type of action it is generally
-possible to check all likely error cases (such as insufficient space on the
-page) before beginning to make the actual change.  Therefore we can make
-the change and the creation of the associated WAL log record &quot;atomic&quot; by
-wrapping them into a critical section --- the odds of failure partway
-through are low enough that PANIC is acceptable if it does happen.
-
-</pre></section><section class="document-translation-chunk pending" data-chunk-order="3"><h2>Chunk 4: translation pending</h2><p>This chunk has not been translated yet. Original text:</p><pre class="document-translation-text">Clearly, that approach doesn&#x27;t work for cases where there&#x27;s a significant
-probability of failure within the action to be logged, such as creation
-of a new file or database.  We don&#x27;t want to PANIC, and we especially don&#x27;t
-want to PANIC after having already written a WAL record that says we did
-the action --- if we did, replay of the record would probably fail again
-and PANIC again, making the failure unrecoverable.  This means that the
-ordinary WAL rule of &quot;write WAL before the changes it describes&quot; doesn&#x27;t
-work, and we need a different design for such cases.
-
-There are several basic types of filesystem actions that have this
-issue.  Here is how we deal with each:
-
-1. Adding a disk page to an existing table.
-
-This action isn&#x27;t WAL-logged at all.  We extend a table by writing a page
-of zeroes at its end.  We must actually do this write so that we are sure
-the filesystem has allocated the space.  If the write fails we can just
-error out normally.  Once the space is known allocated, we can initialize
-and fill the page via one or more normal WAL-logged actions.  Because it&#x27;s
-possible that we crash between extending the file and writing out the WAL
-entries, we have to treat discovery of an all-zeroes page in a table or
-index as being a non-error condition.  In such cases we can just reclaim
-the space for re-use.
-
-2. Creating a new table, which requires a new file in the filesystem.
-
-We try to create the file, and if successful we make a WAL record saying
-we did it.  If not successful, we can just throw an error.  Notice that
-there is a window where we have created the file but not yet written any
-WAL about it to disk.  If we crash during this window, the file remains
-on disk as an &quot;orphan&quot;.  It would be possible to clean up such orphans
-by having database restart search for files that don&#x27;t have any committed
-entry in pg_class, but that currently isn&#x27;t done because of the possibility
-of deleting data that is useful for forensic analysis of the crash.
-Orphan files are harmless --- at worst they waste a bit of disk space ---
-because we check for on-disk collisions when allocating new relfilenumber
-OIDs.  So cleaning up isn&#x27;t really necessary.
-
-3. Deleting a table, which requires an unlink() that could fail.
-
-Our approach here is to WAL-log the operation first, but to treat failure
-of the actual unlink() call as a warning rather than error condition.
-Again, this can leave an orphan file behind, but that&#x27;s cheap compared to
-the alternatives.  Since we can&#x27;t actually do the unlink() until after
-we&#x27;ve committed the DROP TABLE transaction, throwing an error would be out
-of the question anyway.  (It may be worth noting that the WAL entry about
-the file deletion is actually part of the commit record for the dropping
-transaction.)
-
-4. Creating and deleting databases and tablespaces, which requires creating
-and deleting directories and entire directory trees.
-
-These cases are handled similarly to creating individual files, ie, we
-try to do the action first and then write a WAL entry if it succeeded.
-The potential amount of wasted disk space is rather larger, of course.
-In the creation case we try to delete the directory tree again if creation
-fails, so as to reduce the risk of wasted space.  Failure partway through
-a deletion operation results in a corrupt database: the DROP failed, but
-some of the data is gone anyway.  There is little we can do about that,
-though, and in any case it was presumably data the user no longer wants.
-
-In all of these cases, if WAL replay fails to redo the original action
-we must panic and abort recovery.  The DBA will have to manually clean up
-(for instance, free up some disk space or fix directory permissions) and
-then restart recovery.  This is part of the reason for not writing a WAL
-entry until we&#x27;ve successfully done the original action.
-
-
-Skipping WAL for New RelFileLocator
---------------------------------
-
-Under wal_level=minimal, if a change modifies a relfilenumber that ROLLBACK
-would unlink, in-tree access methods write no WAL for that change.  Code that
-writes WAL without calling RelationNeedsWAL() must check for this case.  This
-skipping is mandatory.  If a WAL-writing change preceded a WAL-skipping change
-for the same block, REDO could overwrite the WAL-skipping change.  If a
-WAL-writing change followed a WAL-skipping change for the same block, a
-related problem would arise.  When a WAL record contains no full-page image,
-REDO expects the page to match its contents from just before record insertion.
-A WAL-skipping change may not reach disk at all, violating REDO&#x27;s expectation
-under full_page_writes=off.  For any access method, CommitTransaction() writes
-and fsyncs affected blocks before recording the commit.
-
-Prefer to do the same in future access methods.  However, two other approaches
-can work.  First, an access method can irreversibly transition a given fork
-from WAL-skipping to WAL-writing by calling FlushRelationBuffers() and
-smgrimmedsync().  Second, an access method can opt to write WAL
-unconditionally for permanent relations.  Under these approaches, the access
-method callbacks must not call functions that react to RelationNeedsWAL().
-
-This applies only to WAL records whose replay would modify bytes stored in the
-new relfilenumber.  It does not apply to other records about the relfilenumber,
-such as XLOG_SMGR_CREATE.  Because it operates at the level of individual
-relfilenumbers, RelationNeedsWAL() can differ for tightly-coupled relations.
-Consider &quot;CREATE TABLE t (); BEGIN; ALTER TABLE t ADD c text; ...&quot; in which
-ALTER TABLE adds a TOAST relation.  The TOAST relation will skip WAL, while
-the table owning it will not.  ALTER TABLE SET TABLESPACE will cause a table
-to skip WAL, but that won&#x27;t affect its indexes.
-
-
-Asynchronous Commit
--------------------
-
-As of PostgreSQL 8.3 it is possible to perform asynchronous commits - i.e.,
-we don&#x27;t wait while the WAL record for the commit is fsync&#x27;ed.
-We perform an asynchronous commit when synchronous_commit = off.  Instead
-of performing an XLogFlush() up to the LSN of the commit, we merely note
-the LSN in shared memory.  The backend then continues with other work.
-We record the LSN only for an asynchronous commit, not an abort; there&#x27;s
-never any need to flush an abort record, since the presumption after a
-crash would be that the transaction aborted anyway.
-
-We always force synchronous commit when the transaction is deleting
-relations, to ensure the commit record is down to disk before the relations
-are removed from the filesystem.  Also, certain utility commands that have
-non-roll-backable side effects (such as filesystem changes) force sync
-commit to minimize the window in which the filesystem change has been made
-but the transaction isn&#x27;t guaranteed committed.
-
-The walwriter regularly wakes up (via wal_writer_delay) or is woken up
-(via its latch, which is set by backends committing asynchronously) and
-performs an XLogBackgroundFlush().  This checks the location of the last
-completely filled WAL page.  If that has moved forwards, then we write all
-the changed buffers up to that point, so that under full load we write
-only whole buffers.  If there has been a break in activity and the current
-WAL page is the same as before, then we find out the LSN of the most
-recent asynchronous commit, and write up to that point, if required (i.e.
-if it&#x27;s in the current WAL page).  If more than wal_writer_delay has
-passed, or more than wal_writer_flush_after blocks have been written, since
-the last flush, WAL is also flushed up to the current location.  This
-arrangement in itself would guarantee that an async commit record reaches
-disk after at most two times wal_writer_delay after the transaction
-completes. However, we also allow XLogFlush to write/flush full buffers
-&quot;flexibly&quot; (ie, not wrapping around at the end of the circular WAL buffer
-area), so as to minimize the number of writes issued under high load when
-multiple WAL pages are filled per walwriter cycle. This makes the worst-case
-delay three wal_writer_delay cycles.
-
-There are some other subtle points to consider with asynchronous commits.
-First, for each page of CLOG we must remember the LSN of the latest commit
-affecting the page, so that we can enforce the same flush-WAL-before-write
-rule that we do for ordinary relation pages.  Otherwise the record of the
-commit might reach disk before the WAL record does.  Again, abort records
-need not factor into this consideration.
-
-In fact, we store more than one LSN for each clog page.  This relates to
-the way we set transaction status hint bits during visibility tests.
-We must not set a transaction-committed hint bit on a relation page and
-have that record make it to disk prior to the WAL record of the commit.
-Since visibility tests are normally made while holding buffer share locks,
-we do not have the option of changing the page&#x27;s LSN to guarantee WAL
-synchronization.  Instead, we defer the setting of the hint bit if we have
-not yet flushed WAL as far as the LSN associated with the transaction.
-This requires tracking the LSN of each unflushed async commit.  It is
-convenient to associate this data with clog buffers: because we will flush
-WAL before writing a clog page, we know that we do not need to remember a
-transaction&#x27;s LSN longer than the clog page holding its commit status
-remains in memory.  However, the naive approach of storing an LSN for each
-clog position is unattractive: the LSNs are 32x bigger than the two-bit
-commit status fields, and so we&#x27;d need 256K of additional shared memory for
-each 8K clog buffer page.  We choose instead to store a smaller number of
-LSNs per page, where each LSN is the highest LSN associated with any
-transaction commit in a contiguous range of transaction IDs on that page.
-This saves storage at the price of some possibly-unnecessary delay in
-setting transaction hint bits.
-
-How many transactions should share the same cached LSN (N)?  If the
-system&#x27;s workload consists only of small async-commit transactions, then
-it&#x27;s reasonable to have N similar to the number of transactions per
-walwriter cycle, since that is the granularity with which transactions will
-become truly committed (and thus hintable) anyway.  The worst case is where
-a sync-commit xact shares a cached LSN with an async-commit xact that
-commits a bit later; even though we paid to sync the first xact to disk,
-we won&#x27;t be able to hint its outputs until the second xact is sync&#x27;d, up to
-three walwriter cycles later.  This argues for keeping N (the group size)
-as small as possible.  For the moment we are setting the group size to 32,
-which makes the LSN cache space the same size as the actual clog buffer
-space (independently of BLCKSZ).
-
-It is useful that we can run both synchronous and asynchronous commit
-transactions concurrently, but the safety of this is perhaps not
-immediately obvious.  Assume we have two transactions, T1 and T2.  The Log
-Sequence Number (LSN) is the point in the WAL sequence where a transaction
-commit is recorded, so LSN1 and LSN2 are the commit records of those
-transactions.  If T2 can see changes made by T1 then when T2 commits it
-must be true that LSN2 follows LSN1.  Thus when T2 commits it is certain
-that all of the changes made by T1 are also now recorded in the WAL.  This
-is true whether T1 was asynchronous or synchronous.  As a result, it is
-safe for asynchronous commits and synchronous commits to work concurrently
-without endangering data written by synchronous commits.  Sub-transactions
-are not important here since the final write to disk only occurs at the
-commit of the top level transaction.
-
-Changes to data blocks cannot reach disk unless WAL is flushed up to the
-point of the LSN of the data blocks.  Any attempt to write unsafe data to
-disk will trigger a write which ensures the safety of all data written by
-that and prior transactions.  Data blocks and clog pages are both protected
-by LSNs.
-
-</pre></section><section class="document-translation-chunk pending" data-chunk-order="4"><h2>Chunk 5: translation pending</h2><p>This chunk has not been translated yet. Original text:</p><pre class="document-translation-text">Changes to a temp table are not WAL-logged, hence could reach disk in
-advance of T1&#x27;s commit, but we don&#x27;t care since temp table contents don&#x27;t
-survive crashes anyway.
-
-Database writes that skip WAL for new relfilenumbers are also safe.  In these
-cases it&#x27;s entirely possible for the data to reach disk before T1&#x27;s commit,
-because T1 will fsync it down to disk without any sort of interlock.  However,
-all these paths are designed to write data that no other transaction can see
-until after T1 commits.  The situation is thus not different from ordinary
-WAL-logged updates.
-
-Transaction Emulation during Recovery
--------------------------------------
-
-During Recovery we replay transaction changes in the order they occurred.
-As part of this replay we emulate some transactional behaviour, so that
-read only backends can take MVCC snapshots. We do this by maintaining a
-list of XIDs belonging to transactions that are being replayed, so that
-each transaction that has recorded WAL records for database writes exist
-in the array until it commits. Further details are given in comments in
-procarray.c.
-
-Many actions write no WAL records at all, for example read only transactions.
-These have no effect on MVCC in recovery and we can pretend they never
-occurred at all. Subtransaction commit does not write a WAL record either
-and has very little effect, since lock waiters need to wait for the
-parent transaction to complete.
-
-Not all transactional behaviour is emulated, for example we do not insert
-a transaction entry into the lock table, nor do we maintain the transaction
-stack in memory. Clog, multixact and commit_ts entries are made normally.
-Subtrans is maintained during recovery but the details of the transaction
-tree are ignored and all subtransactions reference the top-level TransactionId
-directly. Since commit is atomic this provides correct lock wait behaviour
-yet simplifies emulation of subtransactions considerably.
-
-Further details on locking mechanics in recovery are given in comments
-with the Lock rmgr code.
-</pre></section></div><script>
+	XLogRegisterBuffer(1, rbuffer, REGBUF_STANDARD);</p>
+<p class="markdown-preserve-lines">	/* 常に WAL レコードに含まれるデータを登録する */
+	XLogRegisterData(&amp;xlrec, SizeOfFictionalAction);</p>
+<p class="markdown-preserve-lines">	/*</p>
+<ul>
+<li>バッファに関連付けられたデータを登録する。</li>
+<li>フルページイメージが取得された場合、これはレコードに含まれません。</li>
+<p class="markdown-preserve-lines">	 */
+	XLogRegisterBufData(0, tuple-&gt;data, tuple-&gt;len);</p>
+</ul>
+<p class="markdown-preserve-lines">	/* バッファに関連付けられた追加のデータ */
+	XLogRegisterBufData(0, data2, len2);</p>
+<p class="markdown-preserve-lines">	/*</p>
+<ul>
+<li>よし、WAL レコードに含めるすべてのデータとバッファが登録されました。</li>
+<li>レコードを挿入します。</li>
+<p class="markdown-preserve-lines">	 */
+	recptr = XLogInsert(RM_FOO_ID, XLOG_FOOBAR_DO_STUFF);</p>
+</ul>
+<p class="markdown-preserve-lines">API 関数の詳細:</p>
+<p class="markdown-preserve-lines">void XLogBeginInsert(void)</p>
+<p class="markdown-preserve-lines">    XLogRegisterBuffer および XLogRegisterData の前に呼び出す必要があります。</p>
+<p class="markdown-preserve-lines">void XLogResetInsertion(void)</p>
+<p class="markdown-preserve-lines">    WAL レコード構築ワークスペースから、現在登録されているデータとバッファをクリアします。これは、すでに XLogBeginInsert() を呼び出したものの、最終的にレコードを挿入しないことに決めた場合にのみ必要です。</p>
+<p class="markdown-preserve-lines">void XLogEnsureRecordSpace(int max_block_id, int ndatas)</p>
+<p class="markdown-preserve-lines">    通常、WAL レコード構築バッファには以下の制限があります:</p>
+<ul>
+<li>使用できる最大のブロック ID は 4 です（5つのブロック参照を許可）</li>
+<li>登録されたデータチャンクは最大 20 個</li>
+</ul>
+<p class="markdown-preserve-lines">    これらのデフォルトの制限は、ディスク上の構造を変更するほとんどのレコードタイプに対して十分です。より多くのデータを必要とする、またはより多くのバッファを変更する必要がある特殊なケースでは、XLogEnsureRecordSpace() を呼び出すことでこれらの制限を引き上げることができます。XLogEnsureRecordSpace() は、XLogBeginInsert() の前、かつクリティカルセクションの外側で呼び出す必要があります。</p>
+<p class="markdown-preserve-lines">void XLogRegisterBuffer(uint8 block_id, Buffer buf, uint8 flags);</p>
+<p class="markdown-preserve-lines">    XLogRegisterBuffer は、データブロックに関する情報を WAL レコードに追加します。block_id は、リドゥールーチンでこのページ参照を識別するために使用される任意の番号です。リドゥ時にページを再特定するために必要な情報（relfilelocator、フォーク、ブロック番号）が WAL レコードに含まれます。</p>
+<p class="markdown-preserve-lines">    最後のチェックポイント以降にバッファが初めて変更された場合、XLogInsert は自動的にページ内容の完全なコピーを含めます。ティアードページ（torn-page）の危険性を回避するために、アクションによって変更されたすべてのバッファを XLogRegisterBuffer で登録することが重要です。</p>
+<p class="markdown-preserve-lines">    フラグは、バッファの内容がいつ、どのように WAL レコードに含まれるかを制御します。通常、フルページイメージは、最後のチェックポイント以降にページが変更されておらず、かつ full_page_writes=on であるかオンラインバックアップが進行中である場合にのみ取得されます。REGBUF_FORCE_IMAGE フラグを使用すると、フルページイメージを常に強制的に含めることができます。これは、例えばページの大部分を書き換える操作など、詳細を追跡する価値がない場合に便利です。ティアードページから保護する必要がない稀なケースでは、REGBUF_NO_IMAGE フラグを使用して、フルページイメージの取得を抑制できます。REGBUF_WILL_INIT もフルページイメージを抑制しますが、リドゥールーチンは古いページの内容を参照せずに、最初からページを再生成する必要があります。ページを再初期化すると、フルページイメージと同様にティアードページの危険性から保護されます。</p>
+<p class="markdown-preserve-lines">    REGBUF_STANDARD フラグを他のフラグと一緒に指定して、ページが標準のページレイアウトに従っていることを示すことができます。これにより、pd_lower と pd_upper の間の領域がイメージから除外され、WAL のボリュームが削減されます。</p>
+<p class="markdown-preserve-lines">    REGBUF_KEEP_DATA フラグが指定されている場合、フルページイメージが取得された場合でも、XLogRegisterBufData() で登録されたバッファ固有のデータは WAL レコードに含まれます。</p>
+<p class="markdown-preserve-lines">    REGBUF_NO_CHANGE フラグは、このレコードによって変更されることなく、場合によっては排他的コンテンツロックなしでバッファが登録されていることを示します。wal_consistency_checking は、このようなバッファに対してフルページイメージを強制しません。</p>
+<p class="markdown-preserve-lines">void XLogRegisterData(const void *data, int len);</p>
+<p class="markdown-preserve-lines">    XLogRegisterData は、任意のデータを WAL レコードに含めるために使用されます。XLogRegisterData() が複数回呼び出された場合、データは追加され、1つの連続したチャンクとしてリドゥールーチンで使用できるようになります。</p>
+<p class="markdown-preserve-lines">void XLogRegisterBufData(uint8 block_id, const void *data, int len);</p>
+<p class="markdown-preserve-lines">    XLogRegisterBufData は、あらかじめ XLogRegisterBuffer() で登録された特定のバッファに関連付けられたデータを含めるために使用されます。同じブロック ID で XLogRegisterBufData() が複数回呼び出された場合、データは追加され、1つの連続したチャンクとしてリドゥールーチンで使用できるようになります。</p>
+<p class="markdown-preserve-lines">    挿入時にバッファのフルページイメージが取得された場合、REGBUF_KEEP_DATA フラグが使用されない限り、データは WAL レコードに含まれません。</p>
+<h2>REDO ルーチンの記述</h2>
+<p class="markdown-preserve-lines">REDO ルーチンは、WAL レコードに含まれるデータとページ参照を使用して、ページの新しい状態を再構築します。xlogreader.c/h のレコードデコード関数とマクロを使用して、レコードからデータを抽出できます。</p>
+<p class="markdown-preserve-lines">複数のページに対する変更を記述する WAL レコードをリプレイする場合は、並行するホットスタンバイクエリが一貫性のない状態を見ないように、ページを適切にロックするよう注意する必要があります。これに2つ以上のバッファロックを同時に保持する必要がある場合は、適切な順序でページをロックし、すべての変更が完了するまでロックを解放してはなりません。</p>
+<p class="markdown-preserve-lines">アクションがシリアライズされていることが確実な場合にのみ PageSetLSN/PageGetLSN() を使用しなければならないことに注意してください。リカバリ中にデータブロックを変更できるのはスタートアッププロセスのみであるため、スタートアッププロセスはシリアライズの問題を恐れずに PageGetLSN() を実行できます。他のすべてのプロセスは、排他バッファロック、または共有ロックとバッファヘッダーロックの両方を保持している場合、あるいはリレーションに対する AccessExclusiveLock を保持しながら共有バッファを介さずにデータブロックを直接書き込んでいる場合にのみ、PageSet/GetLSN を呼び出す必要があります。</p>
+<h2>ヒントの書き込み</h2>
+<p class="markdown-preserve-lines">場合によっては、先行する WAL レコードを書き込まずに、データブロックに追加情報を書き込みます。これが発生するのは、クラッシュ後にデータを後から再構築できる場合であり、そのアクションが単なるパフォーマンス最適化の手段である場合に限られます。ヒントが書き込まれるときは、MarkBufferDirtyHint() を使用してブロックをダーティとしてマークします。</p>
+<p class="markdown-preserve-lines">バッファがクリーンであり、チェックサムが使用されている場合、MarkBufferDirtyHint() はヒントを含むフルページイメージが確実に対象となるように XLOG_FPI_FOR_HINT レコードを挿入します。これは、ダーティ化されたページを書き込む際に部分ページ書き込み（torn page write）を回避するために行われます。リカバリ中は WAL が書き込まれないため、リカバリ中の場合はヒントによるブロックのダーティ化は単にスキップされます。</p>
+<p class="markdown-preserve-lines">WAL レコードの書き込みを最適化して省略することにした場合は、MarkBufferDirty() の呼び出しをすべて MarkBufferDirtyHint() に置き換える必要があります。そうしないと、部分ページ書き込みのリスクにさらされることになります。</p>
+<p class="markdown-preserve-lines">ヒープページ内の全可視ヒント（PD_ALL_VISIBLE）は特殊なケースです。ある側面では耐久性のある変更のように扱われ、別の側面ではヒントのように扱われるためです。これは、ヒープページに関連付けられた可視性マップ（VM）ビットが設定されている場合、ヒープページ自体でも PD_ALL_VISIBLE が設定されているという不変条件を満たさなければなりません。この不変条件を維持するため、PD_ALL_VISIBLE のクリアは常に完全に耐久性のある変更として扱われます。さらに、チェックサムまたは wal_log_hints が有効な場合、ティアードページから保護するために、PD_ALL_VISIBLE の設定も完全に耐久性のある変更として扱われます。</p>
+<p class="markdown-preserve-lines">ただし、チェックサムも wal_log_hints も有効になっていない場合、変更が PD_ALL_VISIBLE のみであればティアードページは問題になりません。そのため、フルヒープページイメージは取得されず、ヒープページの LSN は更新されません。注意: この最適化を適用する際に、関連する WAL レコードが存在する場合でもヒープページの LSN を更新することは不正確です。ページのその後の変更者（無関係な UPDATE など）が、フルページイメージが不要であると誤って判断する可能性があるためです。</p>
+<h2>ファイルシステムアクションの先行書き込みログ（WAL）</h2>
+<p class="markdown-preserve-lines">前のセクションでは、共有バッファ内のページ内容のみを変更するアクションに対して WAL ログを記録する方法について説明しました。その種のアクションでは、実際の変更を開始する前に、起こりうるすべてのエラーケース（ページ上の空き容量不足など）を事前にチェックすることが一般的に可能です。したがって、変更とそれに関連する WAL ログレコードの作成をクリティカルセクションで囲むことで、「アトミック」にすることができます。途中で失敗する確率のほうが十分に低いため、万が一失敗した場合は PANIC が発生しても許容されます。</p></section><section class="document-translation-chunk translated" data-chunk-order="3"><p class="markdown-preserve-lines">Clearly、新しいファイルやデータベースの作成など、ログに記録されるアクション自体の中で失敗する可能性がかなりあるケースでは、そのアプローチは機能しません。PANICは避けたいですし、そのアクションを実行したことを示すWALレコードをすでに書き込んだ後にPANICになることは特に避けたいところです。もしそうなってしまうと、レコードの再生もおそらく再び失敗して再度PANICになり、障害から回復できなくなってしまいます。これは、「それが記述する変更の前にWALを書き込む」という通常のWALルールが機能しないことを意味しており、そのようなケースには異なる設計が必要になります。</p>
+<p class="markdown-preserve-lines">この問題を抱えるファイルシステムアクションには、いくつかの基本的な種類があります。それぞれにどのように対処するかを以下に示します。</p>
+<p class="markdown-preserve-lines">1. 既存のテーブルへのディスクページの追加。</p>
+<p class="markdown-preserve-lines">このアクションはまったくWALに記録されません。テーブルの末尾にゼロ埋めされたページを書き込むことでテーブルを拡張します。ファイルシステムが確実に領域を割り当てたことを確認するために、実際にこの書き込みを行う必要があります。書き込みが失敗した場合は、単に通常通りエラーで終了できます。領域が割り当てられたことが確認できたら、1つ以上の通常のWALログ記録アクションを介してページを初期化し、データを投入できます。ファイルの拡張とWALエントリの書き出しの間にクラッシュする可能性があるため、テーブルまたはインデックス内で全ゼロのページが発見されても、エラー状態ではないものとして扱う必要があります。そのような場合、単にその領域を再利用のために回収することができます。</p>
+<p class="markdown-preserve-lines">2. 新しいテーブルの作成。これにはファイルシステム内の新しいファイルが必要です。</p>
+<p class="markdown-preserve-lines">ファイルの作成を試行し、成功した場合はそれを実行したことを示すWALレコードを作成します。成功しなかった場合は、単にエラーをスローできます。ファイルを作成したものの、それに関するWALをまだディスクに書き込んでいない時間帯（ウィンドウ）が存在することに注意してください。このウィンドウの間にクラッシュした場合、ファイルは「orphan」としてディスク上に残ります。データベースの再起動時にpg_class内にコミットされたエントリを持たないファイルを検索することで、そのような孤児ファイルをクリーンアップすることは可能ですが、クラッシュのフォレンジック分析に役立つデータを削除してしまう可能性があるため、現在は行われていません。新しいrelfilenumberのOIDを割り当てる際にディスク上の衝突をチェックするため、孤児ファイルは無害です（最悪でもディスク容量を少し浪費する程度です）。したがって、クリーンアップは実際には必要ありません。</p>
+<p class="markdown-preserve-lines">3. テーブルの削除。これには失敗する可能性があるunlink()が必要です。</p>
+<p class="markdown-preserve-lines">ここでのアプローチは、まず操作をWALに記録しますが、実際のunlink()呼び出しの失敗はエラー状態ではなく警告として扱います。これもまた孤児ファイルを残す可能性がありますが、他の選択肢に比べれば影響は軽微です。DROP TABLEトランザクションをコミットした後でなければ実際にunlink()を実行できないため、いずれにせよエラーをスローすることは論外です。（ファイル削除に関するWALエントリは、実際には削除を行うトランザクションのコミットレコードの一部であることに言及しておく価値があるかもしれません。）</p>
+<p class="markdown-preserve-lines">4. データベースとテーブルスペースの作成と削除。これにはディレクトリおよびディレクトリツリー全体の作成と削除が必要です。</p>
+<p class="markdown-preserve-lines">これらのケースは、個々のファイルを作成する場合と同様に処理されます。つまり、まずアクションの実行を試み、成功した場合にWALエントリを書き込みます。もちろん、浪費される潜在的なディスク容量はかなり大きくなります。作成のケースでは、領域の浪費リスクを減らすために、作成に失敗した場合はディレクトリツリーの削除を再度試みます。削除操作の途中で失敗すると、データベースの破損につながります。DROPは失敗したものの、データの一部はいずれにせよ失われます。ただし、これに対してできることはほとんどありませんし、いずれにしてもそれはおそらくユーザーがもはや必要としていないデータです。</p>
+<p class="markdown-preserve-lines">これらすべてのケースにおいて、WALの再生で元のアクションのREDOに失敗した場合、panicを起こしてリカバリを中止しなければなりません。DBAは手動でクリーンアップを行い（たとえば、ディスク領域を解放する、ディレクトリのパーミッションを修正するなど）、その後にリカバリを再起動する必要があります。これが、元のアクションが正常に完了するまでWALエントリを書き込まない理由の一端です。</p>
+<h2>新しいRelFileLocatorに対するWALのスキップ</h2>
+<p class="markdown-preserve-lines">wal_level=minimalの下では、ROLLBACKによってアンリンクされるrelfilenumberを変更が修正する場合、インツリーのアクセスメソッドはその変更に対してWALを書き込みません。RelationNeedsWAL()を呼び出さずにWALを書き込むコードは、このケースをチェックしなければなりません。このスキップは必須です。同じブロックに対してWAL書き込みを行う変更がWALスキップを行う変更に先行した場合、REDOがWALスキップを行う変更を上書きしてしまう可能性があります。同じブロックに対してWAL書き込みを行う変更がWALスキップを行う変更に続いた場合、関連する問題が発生します。WALレコードにフルページイメージが含まれていない場合、REDOはページがレコード挿入直前の内容と一致することを期待します。WALスキップを行う変更はディスクにまったく到達しない可能性があり、full_page_writes=offの下でREDOの期待に違反することになります。どのアクセスメソッドであっても、CommitTransaction()はコミットを記録する前に影響を受けるブロックを書き込み、fsyncします。</p>
+<p class="markdown-preserve-lines">将来のアクセスメソッドでも同様に行うことが推奨されます。ただし、他の2つのアプローチも機能します。第1に、アクセスメソッドはFlushRelationBuffers()とsmgrimmedsync()を呼び出すことで、指定されたフォークをWALスキップからWAL書き込みへと不可逆的に遷移させることができます。第2に、アクセスメソッドは恒久的なリレーションに対して無条件にWALを書き込むことを選択できます。これらのアプローチでは、アクセスメソッドのコールバックはRelationNeedsWAL()に反応する関数を呼び出してはなりません。</p>
+<p class="markdown-preserve-lines">これは、再生によって新しいrelfilenumberに保存されているバイトが変更されるWALレコードにのみ適用されます。XLOG_SMGR_CREATEなど、relfilenumberに関する他のレコードには適用されません。個々のrelfilenumberのレベルで動作するため、密結合されたリレーション間でRelationNeedsWAL()の結果が異なることがあります。ALTER TABLEがTOASTリレーションを追加する「CREATE TABLE t (); BEGIN; ALTER TABLE t ADD c text; ...」を考えてみましょう。TOASTリレーションはWALをスキップしますが、それを所有するテーブルはスキップしません。ALTER TABLE SET TABLESPACEはテーブルにWALをスキップさせますが、そのインデックスには影響しません。</p>
+<h2>非同期コミット</h2>
+<p class="markdown-preserve-lines">PostgreSQL 8.3以降、非同期コミットを実行できるようになりました。つまり、コミットのWALレコードがfsyncされるのを待機しません。synchronous_commit = offの場合に非同期コミットを実行します。コミットのLSNまでXLogFlush()を実行する代わりに、共有メモリにLSNを記録するだけです。その後、バックエンドは他の作業を続行します。LSNを記録するのは非同期コミットの場合のみであり、アボートの場合は記録しません。クラッシュ後の前提として、いずれにせよトランザクションはアボートしたものとみなされるため、アボートレコードをフラッシュする必要はまったくありません。</p>
+<p class="markdown-preserve-lines">リレーションがファイルシステムから削除される前にコミットレコードが確実にディスクに書き込まれているようにするため、トランザクションがリレーションを削除しているときは常に同期コミットを強制します。また、ロールバックできない副作用（ファイルシステムの変更など）を持つ特定のユーティリティコマンドは、ファイルシステムの変更が行われたもののトランザクションのコミットが保証されていないウィンドウを最小限に抑えるために、同期コミットを強制します。</p>
+<p class="markdown-preserve-lines">walwriterは定期的に起床するか（wal_writer_delayによる）、あるいは（非同期にコミットするバックエンドによって設定されるラッチによって）起こされ、XLogBackgroundFlush()を実行します。これは、完全に満たされた最後のWALページの場所をチェックします。それが前方に進んでいる場合、その時点までの変更されたすべてのバッファを書き込むため、高負荷時には完全なバッファのみが書き込まれます。アクティビティが途切れ、現在のWALページが以前と同じである場合は、最新の非同期コミットのLSNを調べ、必要に応じて（つまり、それが現在のWALページ内にある場合）その時点まで書き込みます。前回のフラッシュからwal_writer_delay以上の時間が経過した場合、またはwal_writer_flush_after個を超えるブロックが書き込まれた場合、WALは現在の位置までもフラッシュされます。この仕組み自体により、トランザクションの完了後、遅くともwal_writer_delayの2倍の時間後には非同期コミットレコードがディスクに到達することが保証されます。しかし、walwriterサイクルごとに複数のWALページが満たされる高負荷時に発行される書き込みの回数を最小限に抑えるため、XLogFlushがフルバッファを「柔軟に」（つまり、循環WALバッファ領域の終端で折り返さずに）書き込み／フラッシュすることも許可しています。これにより、最悪の場合の遅延はwal_writer_delayの3サイクル分になります。</p>
+<p class="markdown-preserve-lines">非同期コミットに関して考慮すべき微妙な点が他にいくつかあります。第1に、通常のテーブルページに対して行うのと同様に書き込み前にWALをフラッシュするルールを強制できるように、CLOGの各ページについて、そのページに影響を与える最新のコミットのLSNを覚えておく必要があります。そうでなければ、コミットの記録がWALレコードよりも先にディスクに到達してしまう可能性があります。ここでもやはり、アボートレコードを考慮に入れる必要はありません。</p>
+<p class="markdown-preserve-lines">実際には、clogページごとに複数のLSNを保存します。これは、可視性テスト中にトランザクションステータスのヒントビットを設定する方法に関係しています。リレーションページにトランザクションコミット済みのヒントビットを設定し、そのレコードがコミットのWALレコードよりも先にディスクに書き込まれてしまうことは防がなければなりません。可視性テストは通常、バッファの共有ロックを保持している間に行われるため、WALの同期を保証するためにページのLSNを変更するという選択肢はありません。代わりに、トランザクションに関連付けられたLSNまでWALをまだフラッシュしていない場合、ヒントビットの設定を延期します。これには、フラッシュされていない各非同期コミットのLSNを追跡することが必要です。このデータをclogバッファに関連付けると便利です。clogページを書き込む前にWALをフラッシュするため、コミットステータスを保持するclogページがメモリ内に残っている期間を超えてトランザクションのLSNを記憶しておく必要はないと分かっているからです。しかし、各clog位置に対してLSNを保存するという素朴なアプローチには難点があります。LSNは2ビットのコミットステータスフィールドの32倍の大きさがあるため、8Kのclogバッファページごとに256Kの追加の共有メモリが必要になります。その代わりに、ページごとにより少ない数のLSNを保存することを選択し、各LSNはそのページ上のトランザクションIDの連続した範囲内のトランザクションコミットに関連付けられた最も高いLSNとなります。これにより、トランザクションヒントビットの設定に不要かもしれない遅延がいくらか生じる代償として、ストレージを節約できます。</p>
+<p class="markdown-preserve-lines">いくつのトランザクションが同じキャッシュされたLSNを共有すべきでしょうか（N）？システムのワークロードが小さな非同期コミットトランザクションのみで構成されている場合、いずれにせよトランザクションが真にコミットされ（したがってヒント設定可能になり）得る粒度であるため、Nをwalwriterサイクルあたりのトランザクション数と同程度にすることは妥当です。最悪のケースは、同期コミットトランザクションが、少し遅れてコミットする非同期コミットトランザクションとキャッシュされたLSNを共有する場合です。最初のトランザクションをディスクに同期するためのコストを支払ったにもかかわらず、2番目のトランザクションが同期されるまで（最大3 walwriterサイクル後）、その出力にヒントを設定できなくなります。このことは、N（グループサイズ）をできる限り小さく保つべきという根拠になります。現時点ではグループサイズを32に設定しており、これによりLSNキャッシュ空間は（BLCKSZとは無関係に）実際のclogバッファ空間と同じサイズになります。</p>
+<p class="markdown-preserve-lines">同期コミットトランザクションと非同期コミットトランザクションの両方を同時に実行できるのは便利ですが、その安全性が直ちに自明であるとは言えないかもしれません。2つのトランザクションT1とT2があると仮定します。ログシーケンス番号（LSN）はトランザクションのコミットが記録されるWALシーケンス内のポイントであるため、LSN1とLSN2はそれらのトランザクションのコミットレコードです。T2がT1によって行われた変更を確認できる場合、T2がコミットするときにはLSN2がLSN1の後続でなければなりません。したがって、T2がコミットするときには、T1によって行われたすべての変更もWALに記録されていることが確実です。これはT1が非同期であったか同期であったかに関係なく成り立ちます。結果として、同期コミットによって書き込まれたデータを危険にさらすことなく、非同期コミットと同期コミットを同時に動作させても安全です。最終的なディスクへの書き込みは最上位トランザクションのコミット時にのみ発生するため、ここではサブラントランザクションは重要ではありません。</p>
+<p class="markdown-preserve-lines">データブロックへの変更は、WALがそのデータブロックのLSNのポイントまでフラッシュされない限りディスクに到達できません。安全でないデータをディスクに書き込もうとする試みは、そのトランザクションおよびそれ以前のトランザクションによって書き込まれたすべてのデータの安全性を保証する書き込みをトリガーします。データブロックとclogページは、どちらもLSNによって保護されています。</p></section><section class="document-translation-chunk translated" data-chunk-order="4"><p class="markdown-preserve-lines">一時テーブルに対する変更はWALに記録されないため、T1のコミットよりも前にディスクに到達する可能性がありますが、一時テーブルの内容はクラッシュ時に保持されないため、問題にはなりません。</p>
+<p class="markdown-preserve-lines">新しいリファイル番号（relfilenumber）のためにWALをスキップするデータベース書き込みも安全です。これらのケースでは、T1がどのようなインターロックなしでディスクへfsyncを行うため、T1のコミットよりも前にデータがディスクに到達することは十分にあり得ます。しかし、これらのパスはすべて、T1がコミットするまで他のトランザクションが見ることのできないデータを書き込むように設計されています。したがって、この状況は通常のWAL記録を伴う更新と変わりません。</p>
+<h2>リカバリ中のトランザクションエミュレーション</h2>
+<p class="markdown-preserve-lines">リカバリ中、トランザクションの変更は発生した順序でリプレイされます。このリプレイの一部として、読み取り専用のバックエンドがMVCCスナップショットを取得できるように、いくつかのトランザクション動作をエミュレートします。これを行うには、データベース書き込みのWALレコードを記録した各トランザクションがコミットするまで配列内に存在するように、リプレイされているトランザクションに属するXIDのリストを維持します。詳細については、procarray.c内のコメントを参照してください。</p>
+<p class="markdown-preserve-lines">読み取り専用トランザクションなど、多くの操作はWALレコードをまったく書き込みません。これらはリカバリ中のMVCCには影響を与えないため、そもそも発生しなかったかのように扱うことができます。サブトランザクションのコミットもWALレコードを書き込まず、ロック待ちのクライアントが親トランザクションの完了を待つ必要があるため、影響はごくわずかです。</p>
+<p class="markdown-preserve-lines">すべてのトランザクション動作がエミュレートされるわけではありません。たとえば、ロックテーブルにトランザクションエントリーを挿入することはなく、メモリ内のトランザクションスタックも維持されません。Clog、multixact、およびcommit_tsのエントリーは通常通り作成されます。Subtransはリカバリ中に維持されますが、トランザクションツリーの詳細については無視され、すべてのサブトランザクションがトップレベルのTransactionIdを直接参照します。コミットはアトミックであるため、これにより正しいロック待ち動作が提供されると同時に、サブトランザクションのエミュレーションが大幅に簡素化されます。</p>
+<p class="markdown-preserve-lines">リカバリにおけるロックメカニズムの詳細については、Lock rmgrコード内のコメントを参照してください。</p></section></div><script>
 (function() {
   function notifyParent() {
     if (parent === window) return;
