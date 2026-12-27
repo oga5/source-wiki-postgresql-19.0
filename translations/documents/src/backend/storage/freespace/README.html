@@ -1,0 +1,94 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/storage/freespace/README</title><script src="../../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/backend/storage/freespace/README</code></p><p><a href="../../../../../../source/src/backend/storage/freespace/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-complete">Translation complete.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><p class="markdown-preserve-lines">src/backend/storage/freespace/README</p>
+<h2>Free Space Map</h2>
+<p class="markdown-preserve-lines">フリースぺースマップの目的は、格納対象のタプルを保持するのに十分な空き領域を持つページを迅速に見つけること、あるいはそのようなページが存在せずリレーションを1ページ拡張しなければならないかを判断することです。PostgreSQL 8.4の時点で、各リレーションは独自のリレーションの別個の「フォーク」に格納された拡張可能なフリースぺースマップを持ちます。これにより、以前の固定サイズFSMの欠点が解消されます。</p>
+<p class="markdown-preserve-lines">迅速に検索できるようにマップを小さく保つことが重要です。そのため、ページ上の正確な空き領域を記録しようとはしません。各ページに1バイトのマップを割り当て、ページの1/256の粒度で空き領域を記録できるようにしています。別の言い方をすれば、格納される値は空き領域をBLCKSZ/256で割った値（切り捨て）です。すべてのページにはいくらかのオーバーヘッドがあるため、空き領域は常にBLCKSZ未満であると想定しており、したがってマップの最大値は255です。</p>
+<p class="markdown-preserve-lines">高速な検索を支援するために、マップは単なるページごとのエントリの配列ではなく、それらのエントリの上にツリー構造を持っています。以下で説明するように、ページのツリー構造と、各ページ内のツリー構造が存在します。</p>
+<h2>FSM page structure</h2>
+<p class="markdown-preserve-lines">各FSMページ内ではバイナリツリー構造を使用しており、リーフノードにはヒープページ（または下位レベルのFSMページ、後述の「Higher-level structure」を参照）の空き領域の量が格納され、ヒープページごとに1つのリーフノードが対応します。非リーフノードには、その子ノードのいずれかの最大空き領域量が格納されます。</p>
+<p class="markdown-preserve-lines">例:</p>
+<p class="markdown-preserve-lines">    4
+ 4     2
+3 4   0 2    &lt;- このレベルはヒープページを表す</p>
+<p class="markdown-preserve-lines">検索と更新という2つの基本的な操作が必要です。</p>
+<p class="markdown-preserve-lines">Xの量の空き領域を持つページを検索するには、最下部に到達するまで、n &gt;= Xとなるパスに沿ってツリーを下方にトラバースします。あるノードの両方の子が条件を満たす場合は、任意にどちらか一方を選択できます。</p>
+<p class="markdown-preserve-lines">ページ上の空き領域の量をXに更新するには、まずヒープページに対応するリーフノードを更新し、次に各親ノードへと上に辿り、その2つの子の最大値として値を再計算することで、変更を上位ノードへと「バブルアップ（湧き上がり）」させます。これをルート、または値が変わらない親に到達するまで繰り返します。</p>
+<p class="markdown-preserve-lines">このデータ構造にはいくつかの優れた特性があります。</p>
+<ul>
+<li>Xバイトの空き領域を持つページが存在しないことを発見するには、ルートノードを見るだけで済みます</li>
+<li>検索アルゴリズムにおいて、選択肢がある場合にどちらの子へトラバースするかを変えることで、特定のページに近いページを優先したり、テーブル全体に負荷を分散させたりするなど、さまざまな戦略を実装できます。</li>
+</ul>
+<p class="markdown-preserve-lines">FSMページを使用する上位レベルのルーチンは、fsm_set_avail()およびfsm_search_avail()関数を介してアクセスします。これらの関数へのインターフェイスはページの内部ツリー構造を隠蔽し、FSMページを空き領域情報を格納するための一定数の「スロット」を持つブラックボックスとして扱います。（ただし、上位ルーチンはマップ全体のツリー構造を認識している必要があります。）</p>
+<p class="markdown-preserve-lines">バイナリツリーは各FSMページ上に配列として格納されます。ページヘッダがページ上でいくらかのスペースを消費するため、バイナリツリーは完全ではありません。つまり、右端のリーフノードがいくつか欠損しており、右側には役に立たない非リーフノードがいくつか存在します。したがって、ツリーは以下のようになります。</p>
+<p class="markdown-preserve-lines">       0
+   1       2
+ 3   4   5   6
+7 8 9 A B</p>
+<p class="markdown-preserve-lines">ここで数字は配列内の各ノードの位置を示します。ツリーはリーフレベルより上では完全であることが保証されており、一部のリーフノードのみが欠損していることに注意してください。これは、ページあたりの使用可能な「スロット」数が正確な2のべき乗ではないことに反映されています。</p>
+<p class="markdown-preserve-lines">FSMページには、そのページ内で次回の空き領域検索をどこから開始するかを決定する次のスロットポインタ、fp_next_slotも存在します。その理由は、FSM検索によって返されるページを分散させるためです。複数のバックエンドがリレーションへ並行して挿入している場合、異なるページに挿入させることで競合を回避できます。しかし、OSのプリフェッチやバッチ書き込みの利点を得るためには、シーケンシャルな順序でページを埋めていくことも望まれます。FSMはその実現を担当しており、次のスロットポインタが望ましい動作の提供に役立ちます。</p>
+<h2>Higher-level structure</h2>
+<p class="markdown-preserve-lines">上述のデータ構造を単一ページを超えてスケールアップするために、ページ間にわたって同様のツリー構造を維持します。上位レベルページのリーフノードは、下位レベルのFSMページに対応します。各ページ内のルートノードは、その親ページ上の対応するリーフノードと同じ値を持ちます。</p>
+<p class="markdown-preserve-lines">ルートページは常に物理ブロック0に格納されます。</p>
+<p class="markdown-preserve-lines">例えば、各FSMページが4ページ分の情報を保持できると仮定すると（実際には(BLCKSZ - ヘッダ) / 2、つまりデフォルトのBLCKSZでは約4000ページを保持します）、次のようなディスクレイアウトになります。</p>
+<p class="markdown-preserve-lines"> 0     &lt;-- レベル2のページ0（ルートページ）
+  0     &lt;-- レベル1のページ0
+   0     &lt;-- レベル0のページ0
+   1     &lt;-- レベル0のページ1
+   2     &lt;-- ...
+   3
+  1     &lt;-- レベル1のページ1
+   4
+   5
+   6
+   7
+  2
+   8
+   9
+   10
+   11
+  3
+   12
+   13
+   14
+   15</p>
+<p class="markdown-preserve-lines">ここで数字は0から始まる*そのレベルでの*ページ番号です。</p>
+<p class="markdown-preserve-lines">リーフページnに対応する物理ブロック番号を見つけるには、ページnより前にあるリーフページと上位レベルページの数を数える必要があります。これは以下のようになります。</p>
+<p class="markdown-preserve-lines">y = n + (n / F + 1) + (n / F^2 + 1) + ... + 1</p>
+<p class="markdown-preserve-lines">ここでFはファンアウトです（上記の例では4）。最初の項nは先行するリーフページの数、2番目の項はレベル1のページ数、などとなります。</p>
+<p class="markdown-preserve-lines">シンプルに保つため、ツリーは常に一定の高さです。2^32-1ブロックという最大リレーションサイズをカバーするには、デフォルトのBLCKSZで3つのレベルで十分です（4000^3 &gt; 2^32）。</p>
+<h2>Addressing</h2>
+<p class="markdown-preserve-lines">上位レベルのルーチンは、以下で構成される「論理」アドレスを操作します。</p>
+<ul>
+<li>レベル、</li>
+<li>論理ページ番号、および</li>
+<li>スロット（該当する場合）</li>
+</ul>
+<p class="markdown-preserve-lines">最下位レベルのFSMページのレベルは0、その上のレベルは1、そしてルートは2です。上図のように、論理ページ番号は0から始まるそのレベルでのページ番号です。</p>
+<h2>Locking</h2>
+<p class="markdown-preserve-lines">空き領域を検索するために下方にトラバースする際、一度にロックされるページは1つだけです。子をロックする前に親ページが解放されます。子ページが並行して変更され、到達した時点で子ページに空き領域がなくなっていた場合、（無限ループに陥らないように親ページを修正した後に）最初からやり直す必要があります。</p>
+<p class="markdown-preserve-lines">検索時には共有バッファロックを使用しますが、ページを更新する際には排他バッファロックを使用します。ただし、次のスロット検索ポインタは共有ロックしか保持していない場合でも検索中に更新されます。fp_next_slotは単なるヒントに過ぎず、破損しても簡単にリセットできます。そのため、排他ロックのオーバーヘッドを支払うよりも、その種のリスクをいくらか受け入れる方が良いと考えられます。</p>
+<h2>Recovery</h2>
+<p class="markdown-preserve-lines">FSMは明示的にWALログに記録されません。代わりに、発生し得る破損を修復するために多くの自己修正手段に依存しています。</p>
+<p class="markdown-preserve-lines">まず第一に、FSMページに値が設定されるたび、変更のバブルアップが完了した後にページのルートノードが新しい値と比較されます。ルートノードの値は設定されたばかりの値以上である必要があり、そうでなければページの破損であり、どこかの親ノードの値が小さすぎることになります。第二に、ツリーを下方にトラバースして検索している最中に破損ページを検出した場合です。そのチェックにより、親ノードに高すぎる値が設定されているかどうかが判明します。どちらの場合も、ページ上の上位ノードは即座に再構築され、そのページに関する限り破損は修正されます。</p>
+<p class="markdown-preserve-lines">VACUUMはヒープを処理しながら、対応するヒープページの正確な空き領域量で最下位レベルのすべてのFSMページを更新します。これはfsm_set_avail()を経由するため、それらのページ上の上位ノードも即座に更新されます。定期的にVACUUMはFreeSpaceMapVacuum[Range]を呼び出し、新しい空き領域情報をFSMツリーの上位ページへと伝播させます。</p>
+<p class="markdown-preserve-lines">結果として、FSMへの書き込み時はそれをヒントとして扱い、MarkBufferDirty()ではなくMarkBufferDirtyHint()を使用します。ここでのすべての読み取りは、チェックサムの不一致やその他の検証エラーを回避するためにRBM_ZERO_ON_ERRORを使用します。MarkBufferDirtyHint()が提供するフルページイメージがなくても正常に動作しますが、フルページイメージはRBM_ZERO_ON_ERRORによってスロット情報が失われる可能性を低減します。</p>
+<p class="markdown-preserve-lines">リレーションの拡張はWALログに記録されません。したがって、WALリプレイ後、ディスク上のFSMスロットは、ディスクに到達しなかったPageIsNew()ブロックの空き領域を示す可能性があります。このケースは実際のリレーションサイズと比較することで検出され、その場合ブロックを満杯としてマークします。</p>
+<h2>TODO</h2>
+<ul>
+<li>1つしか子を持たない上位ノードのトラバースを回避するためのfastroot</li>
+<li>1つのFSMページに収まるテーブルに対して異なるシステムを使用し、成長するにつれて本物に切り替えるメカニズムの導入。</li>
+</ul></section></div><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>
