@@ -1,5 +1,5 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/storage/lmgr/README</title><script src="../../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/backend/storage/lmgr/README</code></p><p><a href="../../../../../../source/src/backend/storage/lmgr/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-incomplete">Translation in progress: 2/4 chunks complete. Pending chunks show their original text below.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><p class="markdown-preserve-lines">src/backend/storage/lmgr/README</p>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/storage/lmgr/README</title><script src="../../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/backend/storage/lmgr/README</code></p><p><a href="../../../../../../source/src/backend/storage/lmgr/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-complete">Translation complete.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><p class="markdown-preserve-lines">src/backend/storage/lmgr/README</p>
 <h1>ロックの概要</h1>
 <p class="markdown-preserve-lines">Postgresは4種類のプロセス間ロックを使用します。</p>
 <ul>
@@ -100,293 +100,43 @@
 <p class="markdown-preserve-lines">Postgres の状況は、デッドロック検出に関する通常の議論よりも少し複雑です。理由は2つあります。</p>
 <p class="markdown-preserve-lines">1. 待機者の要求と競合する（競合しない）ロックタイプの PROCLOCK が複数存在する可能性があるため、プロセスが他の複数のプロセスを待機している可能性があります。しかし、これは本当の困難を引き起こすことはありません。単に複数の発信エッジを追跡できるように準備しておくだけで十分です。</p>
 <p class="markdown-preserve-lines">2. あるロックの待機キューにおいてプロセス A がプロセス B の後ろにあり、かつそれらの要求するロックが競合している場合、 ProcLockWakeup は決して B より先に A をウェイクアップしないため、 A は B を待機していると言わなければなりません。これにより、 WFG 内に追加のエッジが作成されます。これらを、すでに保持されているロックによって誘発される「ハード」エッジに対して、「ソフト」エッジと呼びます。 B が A の要求と競合するロックをすでに保持している場合、それらの関係はソフトエッジではなくハードエッジであることに注意してください。</p>
-<p class="markdown-preserve-lines">「ソフト」ブロック（または待機優先度ブロック）は、ハードブロックと同様にデッドロックを誘発する可能性があります。しかし、関与するトランザクションをアボートすることなくソフトブロックを解消できる場合があります。代わりに待機キューの順序を再編成することができます。この再編成により、キューの順序が逆転された競合する要求を持つ2つのプロセス間のソフトエッジの方向が反転されます。新しいサイクルを作成せずにサイクルを排除する再編成を見つけることができれば、アボートを回避できます。このような可能な再編成のチェックは、アルゴリズムの中で最も巧妙な部分です。</p></section><section class="document-translation-chunk pending" data-chunk-order="2"><h2>Chunk 3: translation pending</h2><p>This chunk has not been translated yet. Original text:</p><pre class="document-translation-text">The workhorse of the deadlock detector is a routine FindLockCycle() which
-is given a starting point process (which must be a waiting process).
-It recursively scans outward across waits-for edges as discussed above.
-If it finds no cycle involving the start point, it returns &quot;false&quot;.
-(As discussed above, we can ignore cycles not involving the start point.)
-When such a cycle is found, FindLockCycle() returns &quot;true&quot;, and as it
-unwinds it also builds a list of any &quot;soft&quot; edges involved in the cycle.
-If the resulting list is empty then there is a hard deadlock and the
-configuration cannot succeed.  However, if the list is not empty, then
-reversing any one of the listed edges through wait-queue rearrangement
-will eliminate that cycle.  Since such a reversal might create cycles
-elsewhere, we may need to try every possibility.  Therefore, we need to
-be able to invoke FindLockCycle() on hypothetical configurations (wait
-orders) as well as the current real order.
-
-The easiest way to handle this seems to be to have a lookaside table that
-shows the proposed new queue order for each wait queue that we are
-considering rearranging.  This table is checked by FindLockCycle, and it
-believes the proposed queue order rather than the real order for each lock
-that has an entry in the lookaside table.
-
-We build a proposed new queue order by doing a &quot;topological sort&quot; of the
-existing entries.  Each soft edge that we are currently considering
-reversing creates a property of the partial order that the topological sort
-has to enforce.  We must use a sort method that preserves the input
-ordering as much as possible, so as not to gratuitously break arrival
-order for processes not involved in a deadlock.  (This is not true of the
-tsort method shown in Knuth, for example, but it&#x27;s easily done by a simple
-doubly-nested-loop method that emits the first legal candidate at each
-step.  Fortunately, we don&#x27;t need a highly efficient sort algorithm, since
-the number of partial order constraints is not likely to be large.)  Note
-that failure of the topological sort tells us we have conflicting ordering
-constraints, and therefore that the last-added soft edge reversal
-conflicts with a prior edge reversal.  We need to detect this case to
-avoid an infinite loop in the case where no possible rearrangement will
-work: otherwise, we might try a reversal, find that it still leads to
-a cycle, then try to un-reverse the reversal while trying to get rid of
-that cycle, etc etc.  Topological sort failure tells us the un-reversal
-is not a legitimate move in this context.
-
-So, the basic step in our rearrangement method is to take a list of
-soft edges in a cycle (as returned by FindLockCycle()) and successively
-try the reversal of each one as a topological-sort constraint added to
-whatever constraints we are already considering.  We recursively search
-through all such sets of constraints to see if any one eliminates all
-the deadlock cycles at once.  Although this might seem impossibly
-inefficient, it shouldn&#x27;t be a big problem in practice, because there
-will normally be very few, and not very large, deadlock cycles --- if
-any at all.  So the combinatorial inefficiency isn&#x27;t going to hurt us.
-Besides, it&#x27;s better to spend some time to guarantee that we&#x27;ve checked
-all possible escape routes than to abort a transaction when we didn&#x27;t
-really have to.
-
-Each edge reversal constraint can be viewed as requesting that the waiting
-process A be moved to before the blocking process B in the wait queue they
-are both in.  This action will reverse the desired soft edge, as well as
-any other soft edges between A and other processes it is advanced over.
-No other edges will be affected (note this is actually a constraint on our
-topological sort method to not re-order the queue more than necessary.)
-Therefore, we can be sure we have not created any new deadlock cycles if
-neither FindLockCycle(A) nor FindLockCycle(B) discovers any cycle.  Given
-the above-defined behavior of FindLockCycle, each of these searches is
-necessary as well as sufficient, since FindLockCycle starting at the
-original start point will not complain about cycles that include A or B
-but not the original start point.
-
-In short then, a proposed rearrangement of the wait queue(s) is determined
-by one or more broken soft edges A-&gt;B, fully specified by the output of
-topological sorts of each wait queue involved, and then tested by invoking
-FindLockCycle() starting at the original start point as well as each of
-the mentioned processes (A&#x27;s and B&#x27;s).  If none of the tests detect a
-cycle, then we have a valid configuration and can implement it by
-reordering the wait queues per the sort outputs (and then applying
-ProcLockWakeup on each reordered queue, in case a waiter has become wakable).
-If any test detects a soft cycle, we can try to resolve it by adding each
-soft link in that cycle, in turn, to the proposed rearrangement list.
-This is repeated recursively until we either find a workable rearrangement
-or determine that none exists.  In the latter case, the outer level
-resolves the deadlock by aborting the original start-point transaction.
-
-The particular order in which rearrangements are tried depends on the
-order FindLockCycle() happens to scan in, so if there are multiple
-workable rearrangements of the wait queues, then it is unspecified which
-one will be chosen.  What&#x27;s more important is that we guarantee to try
-every queue rearrangement that could lead to success.  (For example,
-if we have A before B before C and the needed order constraints are
-C before A and B before C, we would first discover that A before C
-doesn&#x27;t work and try the rearrangement C before A before B.  This would
-eventually lead to the discovery of the additional constraint B before C.)
-
-Got that?
-
-Miscellaneous Notes
--------------------
-
-1. It is easily proven that no deadlock will be missed due to our
-asynchronous invocation of deadlock checking.  A deadlock cycle in the WFG
-is formed when the last edge in the cycle is added; therefore the last
-process in the cycle to wait (the one from which that edge is outgoing) is
-certain to detect and resolve the cycle when it later runs CheckDeadLock.
-This holds even if that edge addition created multiple cycles; the process
-may indeed abort without ever noticing those additional cycles, but we
-don&#x27;t particularly care.  The only other possible creation of deadlocks is
-during deadlock resolution&#x27;s rearrangement of wait queues, and we already
-saw that that algorithm will prove that it creates no new deadlocks before
-it attempts to actually execute any rearrangement.
-
-2. It is not certain that a deadlock will be resolved by aborting the
-last-to-wait process.  If earlier waiters in the cycle have not yet run
-CheckDeadLock, then the first one to do so will be the victim.
-
-3. No live (wakable) process can be missed by ProcLockWakeup, since it
-examines every member of the wait queue (this was not true in the 7.0
-implementation, BTW).  Therefore, if ProcLockWakeup is always invoked
-after a lock is released or a wait queue is rearranged, there can be no
-failure to wake a wakable process.  One should also note that
-LockErrorCleanup (abort a waiter due to outside factors) must run
-ProcLockWakeup, in case the canceled waiter was soft-blocking other
-waiters.
-
-4. We can minimize excess rearrangement-trial work by being careful to
-scan the wait queue from the front when looking for soft edges.  For
-example, if we have queue order A,B,C and C has deadlock conflicts with
-both A and B, we want to generate the &quot;C before A&quot; constraint first,
-rather than wasting time with &quot;C before B&quot;, which won&#x27;t move C far
-enough up.  So we look for soft edges outgoing from C starting at the
-front of the wait queue.
-
-5. The working data structures needed by the deadlock detection code can
-be limited to numbers of entries computed from MaxBackends.  Therefore,
-we can allocate the worst-case space needed during backend startup. This
-seems a safer approach than trying to allocate workspace on the fly; we
-don&#x27;t want to risk having the deadlock detector run out of memory, else
-we really have no guarantees at all that deadlock will be detected.
-
-6. We abuse the deadlock detector to implement autovacuum cancellation.
-When we run the detector and we find that there&#x27;s an autovacuum worker
-involved in the waits-for graph, we store a pointer to its PGPROC, and
-return a special return code (unless a hard deadlock has been detected).
-The caller can then send a cancellation signal.  This implements the
-principle that autovacuum has a low locking priority (eg it must not block
-DDL on the table).
-
-Group Locking
--------------
-
-As if all of that weren&#x27;t already complicated enough, PostgreSQL now supports
-parallelism (see src/backend/access/transam/README.parallel), which means that
-we might need to resolve deadlocks that occur between gangs of related
-processes rather than individual processes.  This doesn&#x27;t change the basic
-deadlock detection algorithm very much, but it makes the bookkeeping more
-complicated.
-
-We choose to regard locks held by processes in the same parallel group as
-non-conflicting with the exception of relation extension lock.  This means that
-two processes in a parallel group can hold a self-exclusive lock on the same
-relation at the same time, or one process can acquire an AccessShareLock while
-the other already holds AccessExclusiveLock.  This might seem dangerous and
-could be in some cases (more on that below), but if we didn&#x27;t do this then
-parallel query would be extremely prone to self-deadlock.  For example, a
-parallel query against a relation on which the leader already had
-AccessExclusiveLock would hang, because the workers would try to lock the same
-relation and be blocked by the leader; yet the leader can&#x27;t finish until it
-receives completion indications from all workers.  An undetected deadlock
-results.  This is far from the only scenario where such a problem happens.  The
-same thing will occur if the leader holds only AccessShareLock, the worker
-seeks AccessShareLock, but between the time the leader attempts to acquire the
-lock and the time the worker attempts to acquire it, some other process queues
-up waiting for an AccessExclusiveLock.  In this case, too, an indefinite hang
-results.
-
-It might seem that we could predict which locks the workers will attempt to
-acquire and ensure before going parallel that those locks would be acquired
-successfully.  But this is very difficult to make work in a general way.  For
-example, a parallel worker&#x27;s portion of the query plan could involve an
-SQL-callable function which generates a query dynamically, and that query
-might happen to hit a table on which the leader happens to hold
-AccessExclusiveLock.  By imposing enough restrictions on what workers can do,
-we could eventually create a situation where their behavior can be adequately
-restricted, but these restrictions would be fairly onerous, and even then, the
-system required to decide whether the workers will succeed at acquiring the
-necessary locks would be complex and possibly buggy.
-
-</pre></section><section class="document-translation-chunk pending" data-chunk-order="3"><h2>Chunk 4: translation pending</h2><p>This chunk has not been translated yet. Original text:</p><pre class="document-translation-text">So, instead, we take the approach of deciding that locks within a lock group
-do not conflict.  This eliminates the possibility of an undetected deadlock,
-but also opens up some problem cases: if the leader and worker try to do some
-operation at the same time which would ordinarily be prevented by the
-heavyweight lock mechanism, undefined behavior might result.  In practice, the
-dangers are modest.  The leader and worker share the same transaction,
-snapshot, and combo CID hash, and neither can perform any DDL or, indeed,
-write any data at all.  Thus, for either to read a table locked exclusively by
-the other is safe enough.  Problems would occur if the leader initiated
-parallelism from a point in the code at which it had some backend-private
-state that made table access from another process unsafe, for example after
-calling SetReindexProcessing and before calling ResetReindexProcessing,
-catastrophe could ensue, because the worker won&#x27;t have that state.  Similarly,
-problems could occur with certain kinds of non-relation locks, such as
-GIN page locks.  It&#x27;s no safer for two related processes to perform GIN clean
-up at the same time than for unrelated processes to do the same.
-However, since parallel mode is strictly read-only at present, neither this
-nor most of the similar cases can arise at present.  To allow parallel writes,
-we&#x27;ll either need to (1) further enhance the deadlock detector to handle those
-types of locks in a different way than other types; or (2) have parallel
-workers use some other mutual exclusion method for such cases.
-
-Group locking adds three new members to each PGPROC: lockGroupLeader,
-lockGroupMembers, and lockGroupLink. A PGPROC&#x27;s lockGroupLeader is NULL for
-processes not involved in parallel query. When a process wants to cooperate
-with parallel workers, it becomes a lock group leader, which means setting
-this field to point to its own PGPROC. When a parallel worker starts up, it
-points this field at the leader. The lockGroupMembers field is only used in
-the leader; it is a list of the member PGPROCs of the lock group (the leader
-and all workers). The lockGroupLink field is the list link for this list.
-
-All three of these fields are considered to be protected by a lock manager
-partition lock.  The partition lock that protects these fields within a given
-lock group is chosen by taking the leader&#x27;s pgprocno modulo the number of lock
-manager partitions.  This unusual arrangement has a major advantage: the
-deadlock detector can count on the fact that no lockGroupLeader field can
-change while the deadlock detector is running, because it knows that it holds
-all the lock manager locks.  Also, holding this single lock allows safe
-manipulation of the lockGroupMembers list for the lock group.
-
-We need an additional interlock when setting these fields, because a newly
-started parallel worker has to try to join the leader&#x27;s lock group, but it
-has no guarantee that the group leader is still alive by the time it gets
-started.  We try to ensure that the parallel leader dies after all workers
-in normal cases, but also that the system could survive relatively intact
-if that somehow fails to happen.  This is one of the precautions against
-such a scenario: the leader relays its PGPROC and also its PID to the
-worker, and the worker fails to join the lock group unless the given PGPROC
-still has the same PID and is still a lock group leader.  We assume that
-PIDs are not recycled quickly enough for this interlock to fail.
-
-
-User Locks (Advisory Locks)
----------------------------
-
-User locks are handled totally on the application side as long term
-cooperative locks which may extend beyond the normal transaction boundaries.
-Their purpose is to indicate to an application that someone is `working&#x27;
-on an item.  So it is possible to put a user lock on a tuple&#x27;s oid,
-retrieve the tuple, work on it for an hour and then update it and remove
-the lock.  While the lock is active other clients can still read and write
-the tuple but they can be aware that it has been locked at the application
-level by someone.
-
-User locks and normal locks are completely orthogonal and they don&#x27;t
-interfere with each other.
-
-User locks can be acquired either at session level or transaction level.
-A session-level lock request is not automatically released at transaction
-end, but must be explicitly released by the application.  (However, any
-remaining locks are always released at session end.)  Transaction-level
-user lock requests behave the same as normal lock requests, in that they
-are released at transaction end and do not need explicit unlocking.
-
-Locking during Hot Standby
---------------------------
-
-The Startup process is the only backend that can make changes during
-recovery, all other backends are read only.  As a result the Startup
-process does not acquire locks on relations or objects except when the lock
-level is AccessExclusiveLock.
-
-Regular backends are only allowed to take locks on relations or objects
-at RowExclusiveLock or lower. This ensures that they do not conflict with
-each other or with the Startup process, unless AccessExclusiveLocks are
-requested by the Startup process.
-
-Deadlocks involving AccessExclusiveLocks are not possible, so we need
-not be concerned that a user initiated deadlock can prevent recovery from
-progressing.
-
-AccessExclusiveLocks on the primary node generate WAL records
-that are then applied by the Startup process. Locks are released at end
-of transaction just as they are in normal processing. These locks are
-held by the Startup process, acting as a proxy for the backends that
-originally acquired these locks. Again, these locks cannot conflict with
-one another, so the Startup process cannot deadlock itself either.
-
-Although deadlock is not possible, a regular backend&#x27;s weak lock can
-prevent the Startup process from making progress in applying WAL, which is
-usually not something that should be tolerated for very long.  Mechanisms
-exist to forcibly cancel a regular backend&#x27;s query if it blocks the
-Startup process for too long.
-</pre></section></div><script>
+<p class="markdown-preserve-lines">「ソフト」ブロック（または待機優先度ブロック）は、ハードブロックと同様にデッドロックを誘発する可能性があります。しかし、関与するトランザクションをアボートすることなくソフトブロックを解消できる場合があります。代わりに待機キューの順序を再編成することができます。この再編成により、キューの順序が逆転された競合する要求を持つ2つのプロセス間のソフトエッジの方向が反転されます。新しいサイクルを作成せずにサイクルを排除する再編成を見つけることができれば、アボートを回避できます。このような可能な再編成のチェックは、アルゴリズムの中で最も巧妙な部分です。</p></section><section class="document-translation-chunk translated" data-chunk-order="2"><p class="markdown-preserve-lines">デッドロック検出器の主力を担うのは、起点となるプロセス（待機中のプロセスでなければなりません）を与えられるルーチンFindLockCycle()です。
+これは前述のようにwaits-forエッジを外側に向かって再帰的に走査します。
+起点を含む閉路が見つからない場合、これは「false」を返します。
+（前述のように、起点を含まない閉路は無視できます。）
+そのような閉路が見つかった場合、FindLockCycle()は「true」を返し、巻き戻りながら閉路に含まれるすべての「ソフト」エッジのリストも構築します。
+結果のリストが空の場合、ハードデッドロックが存在し、その構成は成功し得ません。しかし、リストが空でない場合、待機キューの並べ替えを通じてリストされたエッジのいずれか1つを反転させれば、その閉路は解消されます。そのような反転は他の場所に閉路を作り出す可能性があるため、あらゆる可能性を試す必要があるかもしれません。したがって、現在の実際の順序だけでなく、仮想的な構成（待機順序）に対してもFindLockCycle()を呼び出せるようにする必要があります。</p>
+<p class="markdown-preserve-lines">これを処理する最も簡単な方法は、並べ替えを検討している各待機キューについて、提案された新しいキュー順序を示すルックアサイドテーブルを持つことのようです。このテーブルはFindLockCycleによってチェックされ、ルックアサイドテーブルにエントリがある各ロックについては、実際の順序ではなく提案されたキュー順序を採用します。</p>
+<p class="markdown-preserve-lines">既存のエントリの「トポロジカルソート」を行うことで、提案される新しいキュー順序を構築します。現在反転を検討している各ソフトエッジは、トポロジカルソートが強制しなければならない半順序の性質を作り出します。デッドロックに関与していないプロセスの到着順を不必要に崩さないように、可能な限り入力順序を維持するソート方法を使用しなければなりません。（例えば、Knuthで示されているtsortメソッドはこれに当てはまりませんが、各ステップで最初の正当な候補を出力する単純な二重ループ方式により簡単に実現できます。幸いなことに、半順序の制約の数は大きくならない可能性が高いため、高効率なソートアルゴリズムは必要ありません。）トポロジカルソートの失敗は、競合する順序制約があること、したがって最後に追加されたソフトエッジの反転が以前のエッジ反転と競合していることを示している点に注意してください。可能な並べ替えがどれも機能しない場合に無限ループを回避するために、このケースを検出する必要があります。そうでなければ、ある反転を試み、それが依然として閉路につながることを見出し、その閉路を取り除こうとしながらその反転を元に戻そうとし、などといったことを繰り返す可能性があります。トポロジカルソートの失敗は、反転を元に戻すことがこの文脈では正当な手ではないことを示しています。</p>
+<p class="markdown-preserve-lines">したがって、並べ替え方式の基本的なステップは、（FindLockCycle()によって返された）閉路内のソフトエッジのリストを取得し、すでに検討している制約にトポロジカルソートの制約として追加しながら、各エッジの反転を順次試みることです。そのような制約のセットをすべて再帰的に探索し、すべてのデッドロック閉路を一度に解消するものがあるかどうかを確認します。これは途方もなく非効率に思えるかもしれませんが、実際にはデッドロック閉路は（あったとしても）通常はごくわずかで、それほど大きくもないため、大きな問題にはならないはずです。そのため、組合せ爆発による非効率性が害を及ぼすことはありません。それに、本当に中止する必要がなかったトランザクションをアボートしてしまうよりは、時間をかけて可能な回避ルートをすべて確認したことを保証する方が得策です。</p>
+<p class="markdown-preserve-lines">各エッジ反転制約は、待機プロセスAを、両方が属している待機キュー内でブロックしているプロセスBの前へ移動させる要求と見なすことができます。この操作は、目的のソフトエッジだけでなく、Aが追い越す他のプロセスとAの間の他のソフトエッジもすべて反転させます。他のエッジは影響を受けません（これは実際には、キューを必要以上に並べ替えないというトポロジカルソート方式に対する制約であることに注意してください）。したがって、FindLockCycle(A)もFindLockCycle(B)も閉路を検出しない場合、新しいデッドロック閉路を作成していないことを確信できます。上で定義したFindLockCycleの動作を前提とすると、元の起点から始まるFindLockCycleはAまたはBを含むが元の起点を含まない閉路については警告しないため、これらの各探索は必要かつ十分です。</p>
+<p class="markdown-preserve-lines">要するに、提案された待機キューの並べ替えは、1つ以上の破壊されたソフトエッジA-&gt;Bによって決定され、関与する各待機キューのトポロジカルソートの出力によって完全に指定され、元の起点および言及された各プロセス（AおよびB）から開始してFindLockCycle()を呼び出すことによってテストされます。どのテストでも閉路が検出されなければ、有効な構成が得られたことになり、ソート出力に従って待機キューを並べ替えることでそれを実装できます（そして、待機者が起床可能になった場合に備えて、並べ替えられた各キューでProcLockWakeupを適用します）。いずれかのテストでソフト閉路が検出された場合、その閉路内の各ソフトリンクを順番に提案された並べ替えリストに追加することで、その解消を試みることができます。これは、機能する並べ替えが見つかるか、存在しないと判断されるまで再帰的に繰り返されます。後者の場合、外側のレベルが元の起点のトランザクションをアボートすることでデッドロックを解決します。</p>
+<p class="markdown-preserve-lines">並べ替えが試行される特定の順序は、FindLockCycle()がたまたま走査する順序に依存するため、待機キューの機能する並べ替えが複数ある場合、どれが選択されるかは未規定です。より重要なのは、成功につながる可能性のあるすべてのキューの並べ替えを試行することを保証することです。（例えば、A、B、Cの順に並んでおり、必要な順序制約がC before AおよびB before Cである場合、最初にA before Cが機能しないことを発見し、並べ替えC before A before Bを試します。これにより、最終的に追加の制約B before Cの発見につながります。）</p>
+<p class="markdown-preserve-lines">理解できましたか？</p>
+<h2>その他のメモ</h2>
+<p class="markdown-preserve-lines">1. デッドロックチェックの非同期呼び出しによってデッドロックが見逃されることはない、ということは容易に証明できます。WFG内のデッドロック閉路は閉路内の最後のエッジが追加されたときに形成されます。したがって、閉路内で最後に待機状態になったプロセス（そのエッジが出ているプロセス）は、後でCheckDeadLockを実行したときに確実にその閉路を検出して解消します。これは、そのエッジの追加によって複数の閉路が作成された場合でも成り立ちます。プロセスはそれらの追加の閉路に気づくことなくアボートするかもしれませんが、特に問題にはなりません。デッドロックが生成される他の唯一の可能性は、デッドロック解消時の待機キューの並べ替え中ですが、そのアルゴリズムは実際に並べ替えを実行しようとする前に、新しいデッドロックを作成しないことを証明することをすでに確認しました。</p>
+<p class="markdown-preserve-lines">2. 最後に待機したプロセスをアボートすることによってデッドロックが解消されるとは限りません。閉路内の以前の待機者がまだCheckDeadLockを実行していない場合、最初に実行した待機者が犠牲者になります。</p>
+<p class="markdown-preserve-lines">3. ProcLockWakeupは待機キューのすべてのメンバーを検査するため、生存している（起床可能な）プロセスが見逃されることはありません（ちなみに、これは7.0の実装では成り立ちませんでした）。したがって、ロックが解放された後や待機キューが並べ替えられた後に常にProcLockWakeupが呼び出されれば、起床可能なプロセスの起床に失敗することはありません。また、取り消された待機者が他の待機者をソフトブロックしていた場合に備えて、LockErrorCleanup（外部要因による待機者のアボート）はProcLockWakeupを実行しなければならないことにも注意してください。</p>
+<p class="markdown-preserve-lines">4. ソフトエッジを探す際に待機キューを先頭から注意深く走査することで、余分な並べ替え試行の作業を最小限に抑えることができます。例えば、キューの順序がA,B,Cであり、CがAとBの両方とデッドロックの競合を持っている場合、Cを十分に前方に移動させない「C before B」で時間を無駄にするのではなく、まず「C before A」という制約を生成したいと考えます。そのため、待機キューの先頭から開始してCから出るソフトエッジを探します。</p>
+<p class="markdown-preserve-lines">5. デッドロック検出コードで必要とされる作業用データ構造は、MaxBackendsから計算されるエントリ数に制限できます。したがって、バックエンドの起動時に必要な最悪ケースの領域を割り当てることができます。これは、実行時にその場でワークスペースを割り当てようとするよりも安全なアプローチと思われます。デッドロック検出器がメモリ不足になるリスクを冒したくありませんし、そうでなければデッドロックが検出されるという保証がまったくなくなってしまいます。</p>
+<p class="markdown-preserve-lines">6. autovacuumのキャンセルを実装するためにデッドロック検出器を流用しています。検出器を実行し、waits-forグラフに関与しているautovacuumワーカーが存在することが判明した場合、（ハードデッドロックが検出されていない限り）そのPGPROCへのポインタを保存し、特別なリターンコードを返します。これにより、呼び出し元はキャンセルシグナルを送信できます。これは、autovacuumのロック優先度が低い（例えばテーブルに対するDDLをブロックしてはならない）という原則を実装しています。</p>
+<h2>グループロック</h2>
+<p class="markdown-preserve-lines">これらすべてがすでに十分に複雑ではないとでも言うかのように、PostgreSQLは現在並列処理をサポートしており（src/backend/access/transam/README.parallelを参照）、これは個々のプロセス間ではなく、関連するプロセス群間で発生するデッドロックを解決する必要があるかもしれないことを意味します。これにより基本的なデッドロック検出アルゴリズムが大きく変わることはありませんが、簿記処理がより複雑になります。</p>
+<p class="markdown-preserve-lines">リレーション拡張ロックを除き、同じ並列グループ内のプロセスによって保持されているロックは競合しないと見なすことにします。これは、並列グループ内の2つのプロセスが同じリレーションに対して同時に自己排他ロックを保持できること、または一方のプロセスがAccessExclusiveLockをすでに保持している間にもう一方のプロセスがAccessShareLockを取得できることを意味します。これは危険に思えるかもしれませんし、実際に危険な場合もありますが（詳細は後述）、これを行わなければパラレルクエリは極めて自己デッドロックを起こしやすくなります。例えば、リーダーがすでにAccessExclusiveLockを保持しているリレーションに対するパラレルクエリはハングアップしてしまいます。なぜならワーカーが同じリレーションをロックしようとしてリーダーによってブロックされる一方で、リーダーはすべてのワーカーから完了通知を受け取るまで終了できないからです。結果として検出されないデッドロックが発生します。このような問題が発生するシナリオはこれだけにとどまりません。リーダーがAccessShareLockのみを保持しており、ワーカーがAccessShareLockを要求しているものの、リーダーがロックの取得を試みた時点とワーカーが取得を試みた時点の間に、別のプロセスがAccessExclusiveLockを待ってキューに並んだ場合にも同じことが起こります。この場合も、無期限のハングが発生します。</p>
+<p class="markdown-preserve-lines">ワーカーが取得しようとするロックを予測し、並列処理に入る前にそれらのロックが正常に取得されることを保証できるように思えるかもしれません。しかし、これを一般的な方法で機能させることは非常に困難です。例えば、パラレルワーカーのクエリプランの一部にクエリを動的に生成するSQL呼び出し可能関数が含まれる可能性があり、そのクエリがリーダーがたまたまAccessExclusiveLockを保持しているテーブルにアクセスしてしまうかもしれません。ワーカーが実行できることに十分な制約を課すことで、ワーカーの動作を適切に制限できる状況を最終的に作り出すことはできるかもしれませんが、これらの制約はかなり過酷なものになり、たとえそうしたとしても、ワーカーが必要なロックの取得に成功するかどうかを判断するために必要なシステムは複雑になり、バグを含みやすいものになるでしょう。</p></section><section class="document-translation-chunk translated" data-chunk-order="3"><p class="markdown-preserve-lines">そのため、代わりにロックグループ内のロックは競合しないとみなすアプローチを取っています。これにより、検出されないデッドロックの可能性は排除されますが、いくつかの問題のあるケースも生じます。もしリーダーとワーカーが、通常の重量級ロック機構によって阻止されるような何らかの操作を同時に実行しようとした場合、未定義の動作が発生する可能性があります。実際には、その危険性はわずかなものです。リーダーとワーカーは同じトランザクション、スナップショット、およびコンボCIDハッシュを共有しており、どちらもDDLを実行できず、実のところデータを書き込むことすらまったくできません。したがって、どちらかがもう一方によって排他的にロックされたテーブルを読み取ったとしても十分安全です。問題が発生するのは、リーダーがコード内の特定の時点から並列処理を開始し、その時点で他のプロセスからのテーブルアクセスを安全でなくするバックエンド固有のプライベート状態を保持していた場合です。例えば、SetReindexProcessingを呼び出した後、ResetReindexProcessingを呼び出す前などに開始すると、ワーカーはその状態を持たないため壊滅的な事態になりかねません。同様に、GINページロックのような特定の種類の非リレーションロックでも問題が発生する可能性があります。関連する2つのプロセスが同時にGINクリーンアップを実行することは、無関係なプロセスが同じことを行うのと同様に決して安全ではありません。しかし、現在の並列モードは厳格に読み取り専用であるため、現時点ではこのケースも類似のケースのほとんども発生し得ません。並列書き込みを可能にするには、(1) デッドロック検出器をさらに拡張して、それらの種類のロックを他の種類とは異なる方法で処理するようにするか、あるいは (2) そのようなケースにおいて並列ワーカーが他の排他制御方式を使用するようにする必要があります。</p>
+<p class="markdown-preserve-lines">グループロッキングでは、各PGPROCにlockGroupLeader、lockGroupMembers、lockGroupLinkという3つの新しいメンバーが追加されます。PGPROCのlockGroupLeaderは、並列クエリに関与していないプロセスではNULLです。プロセスが並列ワーカーと連携したい場合、ロックグループリーダーになります。これは、このフィールドが自身のPGPROCを指すように設定することを意味します。並列ワーカーが起動すると、このフィールドがリーダーを指すように設定します。lockGroupMembersフィールドはリーダーでのみ使用され、ロックグループのメンバーPGPROC（リーダーとすべてのワーカー）のリストです。lockGroupLinkフィールドは、このリストのためのリストリンクです。</p>
+<p class="markdown-preserve-lines">これら3つのフィールドはすべて、ロックマネージャのパーティションロックによって保護されているとみなされます。特定のロックグループ内でこれらのフィールドを保護するパーティションロックは、リーダーのpgprocnoをロックマネージャのパーティション数で割った余りを取ることで選択されます。この変則的な配置には大きな利点があります。デッドロック検出器はすべてのロックマネージャロックを保持していることがわかっているため、デッドロック検出器の実行中にlockGroupLeaderフィールドが変更されることはないという事実に依拠できます。また、この単一のロックを保持することで、ロックグループのlockGroupMembersリストを安全に操作できます。</p>
+<p class="markdown-preserve-lines">新しく開始された並列ワーカーはリーダーのロックグループに参加しようとする必要がありますが、ワーカーが起動するまでにグループリーダーがまだ生存しているという保証はないため、これらのフィールドを設定する際には追加のインターロックが必要です。通常の場合、並列リーダーはすべてのワーカーの後に終了するようにしますが、何らかの理由でそれがうまくいかなかった場合でも、システムが比較的無傷で生き残れるようにもしています。これはそのようなシナリオに対する予防策の1つです。リーダーは自身のPGPROCとPIDをワーカーに伝達し、指定されたPGPROCが依然として同じPIDを持ち、かつ依然としてロックグループリーダーである場合を除き、ワーカーはロックグループへの参加に失敗します。このインターロックが失敗するほどPIDが急速に再利用されることはないものと想定しています。</p>
+<h2>User Locks (Advisory Locks)</h2>
+<p class="markdown-preserve-lines">ユーザロックは、通常のトランザクション境界を越えて拡張される可能性のある長期的な協調ロックとして、完全にアプリケーション側で処理されます。その目的は、誰かがアイテムに対して「作業中」であることをアプリケーションに示すことです。したがって、タプルのoidに対してユーザロックを設定し、タプルを取得して1時間作業した後に、それを更新してロックを解除することが可能です。ロックがアクティブである間も、他のクライアントはそのタプルを読み書きできますが、アプリケーションレベルで誰かによってロックされていることを認識できます。</p>
+<p class="markdown-preserve-lines">ユーザロックと通常のロックは完全に直交しており、互いに干渉することはありません。</p>
+<p class="markdown-preserve-lines">ユーザロックは、セッションレベルまたはトランザクションレベルのいずれかで取得できます。セッションレベルのロック要求はトランザクション終了時に自動的には解放されず、アプリケーションによって明示的に解放される必要があります（ただし、残っているロックはセッション終了時に常に解放されます）。トランザクションレベルのユーザロック要求は通常のロック要求と同様に動作し、トランザクション終了時に解放され、明示的なロック解除は不要です。</p>
+<h2>Locking during Hot Standby</h2>
+<p class="markdown-preserve-lines">リカバリ中に変更を行えるバックエンドはStartupプロセスのみであり、他のすべてのバックエンドは読み取り専用です。その結果、ロックレベルがAccessExclusiveLockである場合を除き、Startupプロセスはリレーションやオブジェクトに対するロックを取得しません。</p>
+<p class="markdown-preserve-lines">通常のバックエンドは、リレーションやオブジェクトに対してRowExclusiveLock以下のロックのみを取得することが許可されています。これにより、StartupプロセスによってAccessExclusiveLockが要求されない限り、それらが互いに競合したりStartupプロセスと競合したりしないことが保証されます。</p>
+<p class="markdown-preserve-lines">AccessExclusiveLockを伴うデッドロックは発生しないため、ユーザが開始したデッドロックによってリカバリの進行が妨げられることを懸念する必要はありません。</p>
+<p class="markdown-preserve-lines">プライマリノード上のAccessExclusiveLockはWALレコードを生成し、その後Startupプロセスによって適用されます。ロックは、通常の処理と同様にトランザクション終了時に解放されます。これらのロックは、元々これらのロックを取得したバックエンドの代理として動作するStartupプロセスによって保持されます。ここでも、これらのロックが互いに競合することはないため、Startupプロセスが自身でデッドロックに陥ることもありません。</p>
+<p class="markdown-preserve-lines">デッドロックは発生しませんが、通常のバックエンドの弱いロックによってStartupプロセスのWAL適用の進行が妨げられることがあり、これは通常あまり長く許容されるべきではありません。通常のバックエンドのクエリがStartupプロセスを長くブロックしすぎた場合に、そのクエリを強制的にキャンセルするメカニズムが存在します。</p></section></div><script>
 (function() {
   function notifyParent() {
     if (parent === window) return;
