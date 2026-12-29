@@ -1,0 +1,141 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/utils/fmgr/README</title><script src="../../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/backend/utils/fmgr/README</code></p><p><a href="../../../../../../source/src/backend/utils/fmgr/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-complete">Translation complete.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><p class="markdown-preserve-lines">src/backend/utils/fmgr/README</p>
+<h1>関数マネージャ</h1>
+<p class="markdown-preserve-lines">[このファイルはもともとV0からV1インターフェイスへの移行を説明していました。現在ではV0インターフェイスは削除され、V1インターフェイスのいくつかの内部構造と理論的根拠のみを説明しています。]</p>
+<h2>V1関数マネージャインターフェイス</h2>
+<p class="markdown-preserve-lines">設計の中核は、関数検索の結果を表すデータ構造と、特定の関数呼び出しに渡されるパラメータを表すデータ構造です。（システムの多くの部分が同じ関数を繰り返し適用するため、関数検索は関数呼び出しから分離しておきたいと考えています。検索のオーバーヘッドはタプルごとではなく、クエリごとに1回だけ支払われるべきです。）</p>
+<p class="markdown-preserve-lines">関数がpg_proc内で検索されると、その結果は次のように表されます。</p>
+<p class="markdown-preserve-lines">typedef struct
+{
+    PGFunction  fn_addr;    /* pointer to function or handler to be called */
+    Oid         fn_oid;     /* OID of function (NOT of handler, if any) */
+    short       fn_nargs;   /* number of input args (0..FUNC_MAX_ARGS) */
+    bool        fn_strict;  /* function is &quot;strict&quot; (NULL in =&gt; NULL out) */
+    bool        fn_retset;  /* function returns a set (over multiple calls) */
+    unsigned char fn_stats; /* collect stats if track_functions &gt; this */
+    void       *fn_extra;   /* extra space for use by handler */
+    MemoryContext fn_mcxt;  /* memory context to store fn_extra in */
+    Node       *fn_expr;    /* expression parse tree for call, or NULL */
+} FmgrInfo;</p>
+<p class="markdown-preserve-lines">通常の組み込み関数の場合、fn_addrは単に関数を実装するCルーチンのアドレスです。それ以外の場合は、対象の関数を含む関数のクラスのハンドラのアドレスです。ハンドラは関数OIDを使用でき、またおそらくfn_extraスロットを使用して実行する特定のコードを見つけることもできます。（fn_oid = InvalidOidを使用して、まだ初期化されていないFmgrInfo構造体を表すことができます。fn_extraは、FmgrInfoが関数検索コードによって最初に設定されるときは常にNULLですが、クエリの実行中に同じFmgrInfoが繰り返し使用される場合に、関数ハンドラが独自の検索を繰り返すのを避けるためにそれを設定できます。）fn_nargsは関数が想定する引数の数、fn_strictはその厳密性フラグ、fn_retsetは集合を返すかどうかを示します。これらの値はすべて関数のpg_procエントリから取得されます。fn_statsも、この関数を呼び出すための実行時統計を収集するかどうかを制御するように設定されます。</p>
+<p class="markdown-preserve-lines">関数がSQL式の一部として呼び出されている場合、fn_exprは関数呼び出しの式パースツリーを指します。これを使用して、実引数に関するパース時の知識を抽出できます。このフィールドは実際には関数に関する情報というよりは引数に関する情報ですが、より論理的に配置されるべきFunctionCallInfoBaseDataよりもFmgrInfoに保持する方が便利であることが証明されています。</p>
+<p class="markdown-preserve-lines">関数の呼び出し中には、次のデータ構造が作成されて関数に渡されます。</p>
+<p class="markdown-preserve-lines">typedef struct
+{
+    FmgrInfo   *flinfo;         /* ptr to lookup info used for this call */
+    Node       *context;        /* pass info about context of call */
+    Node       *resultinfo;     /* pass or return extra info about result */
+    Oid         fncollation;    /* collation for function to use */
+    bool        isnull;         /* function must set true if result is NULL */
+    short       nargs;          /* # arguments actually passed */
+    NullableDatum args[];       /* Arguments passed to function */
+} FunctionCallInfoBaseData;
+typedef FunctionCallInfoBaseData* FunctionCallInfo;</p>
+<p class="markdown-preserve-lines">flinfoは呼び出しを行うために使用された検索情報を指します。通常の関数はおそらくこのフィールドを無視しますが、関数クラスハンドラは呼び出されている特定の関数のOIDを見つけるためにそれを必要とします。</p>
+<p class="markdown-preserve-lines">contextは「通常の」関数呼び出しではNULLですが、関数が特定のコンテキストで呼び出される場合には追加情報を指すことがあります。（たとえば、トリガマネージャは現在のトリガイベントに関する情報をここに渡します。）詳細は後述の「関数呼び出しコンテキスト」に記載されています。</p>
+<p class="markdown-preserve-lines">resultinfoは、単純なDatumの結果が期待される任意の関数を呼び出すときはNULLです。関数がDatum以上のものを返す場合は、Nodeの何らかのサブタイプを指すことがあります。（たとえば、resultinfoは後述するように集合を返す関数を呼び出すときに使用されます。）contextフィールドと同様に、resultinfoは拡張のためのフックです。fmgr自体はこのフィールドの使用を制限しません。</p>
+<p class="markdown-preserve-lines">fncollationはパーサによって導出された入力の照合順序であり、照合順序を持つ型の入力がない場合や、それらが共通の照合順序を共有していない場合はInvalidOidです。これは事実上、隠された追加の引数であり、照合順序に敏感な関数が自身の動作を決定するために使用できます。</p>
+<p class="markdown-preserve-lines">nargsとargs[]は関数に渡される引数を保持します。関数に渡されるすべての引数（およびその戻り値）は、一律にDatum型になることに注意してください。後述するように、呼び出し側と呼び出される側は、特定の関数の実際の引数型に変換するために、標準のDatum相互変換マクロを適用する必要があります。args[i].isnullがtrueの場合、args[i].valueの値は不定です。</p>
+<p class="markdown-preserve-lines">渡される引数の数が呼び出される側の期待するものと一致することを確認するのは、一般的に呼び出し側の責任です。可変個の引数を取る呼び出し先を除き、呼び出される側は通常nargsフィールドを無視してargs[]から単に値を取得します。</p>
+<p class="markdown-preserve-lines">isnullフィールドは呼び出し前に&quot;false&quot;に初期化されます。関数からの復帰時、isnullは関数結果のNULLフラグです。これがtrueの場合、実際の関数の戻り値に関係なく、関数の結果はNULLになります。単純な&quot;strict&quot;関数は、args[].isnullにTRUE値が1つでもある場合は呼び出されさえしないため、isnullとargs[i].isnullの両方を無視できることに注意してください。</p>
+<p class="markdown-preserve-lines">FunctionCallInfoは、FmgrValuesに加えて、多数のアドホックなパラメータ規約、グローバル変数（少なくともfmgr_pl_finfoとCurrentTriggerData）、およびその他の見苦しい要素を置き換えます。</p>
+<p class="markdown-preserve-lines">呼び出される側は、個々の関数であれ関数ハンドラであれ、常に次のシグネチャを持つものとします。</p>
+<p class="markdown-preserve-lines">Datum function (FunctionCallInfo fcinfo);</p>
+<p class="markdown-preserve-lines">これは以下のtypedefによって表されます。</p>
+<p class="markdown-preserve-lines">typedef Datum (*PGFunction) (FunctionCallInfo fcinfo);</p>
+<p class="markdown-preserve-lines">関数は、Datumとして表される結果を返すだけでなく、fcinfo-&gt;isnullを適切に設定する責任があります。呼び出される側はすべて完全に同じシグネチャを持ち、まさにそのシグネチャで宣言された関数ポインタを介して呼び出されるため、移植性や最適化の問題は発生しないはずです。</p>
+<h2>関数コーディング規約</h2>
+<p class="markdown-preserve-lines">提案されているマクロとコーディング規約は以下のとおりです。</p>
+<p class="markdown-preserve-lines">fmgrから呼び出し可能な関数の定義は常に次のようになります。</p>
+<p class="markdown-preserve-lines">Datum
+function_name(PG_FUNCTION_ARGS)
+{
+	...
+}</p>
+<p class="markdown-preserve-lines">&quot;PG_FUNCTION_ARGS&quot;は単に&quot;FunctionCallInfo fcinfo&quot;に展開されます。このマクロを使用する主な理由は、スクリプトが関数の定義を見つけやすくすることです。しかし、将来呼び出し規約を再度変更することになった場合でも、このマクロを用意しておくことが役立つかもしれません。</p>
+<p class="markdown-preserve-lines">nonstrict関数は、個々の引数がNULLであるかどうかをチェックする責任があり、これはPG_ARGISNULL(n)（単に&quot;fcinfo-&gt;args[n].isnull&quot;）で行うことができます。NULLである引数の値を取得しようとすることは避ける必要があります。</p>
+<p class="markdown-preserve-lines">strict関数もnonstrict関数も、必要に応じて次のようにしてNULLを返すことができます。
+	PG_RETURN_NULL();
+これは以下に展開されます。
+	{ fcinfo-&gt;isnull = true; return (Datum) 0; }</p>
+<p class="markdown-preserve-lines">引数の値は通常、次のようなコードを使用して取得されます。
+	int32	name = PG_GETARG_INT32(number);</p>
+<p class="markdown-preserve-lines">float4、float8、およびint8の場合、PG_GETARGマクロは型が値渡しか参照渡しかを隠蔽します。たとえば、float8が参照渡しの場合、PG_GETARG_FLOAT8は次のように展開され、
+	(* (float8 *) DatumGetPointer(fcinfo-&gt;args[number].value))
+通常は次のように呼び出されます。
+	float8  arg = PG_GETARG_FLOAT8(0);
+現在では歴史的な理由により、浮動小数点数関連のtypedefおよびマクロは型の幅をバイト単位（4または8）で表しますが、整数型の幅はビット単位で表記することが好まれます。</p>
+<p class="markdown-preserve-lines">非NULL値は、適切な型のPG_RETURN_XXXマクロを使用して返されます。たとえば、PG_RETURN_INT32は以下に展開されます。
+	return Int32GetDatum(x)
+PG_RETURN_FLOAT4、PG_RETURN_FLOAT8、およびPG_RETURN_INT64は、必要に応じてpallocを行うことで、それらのデータ型が値渡しか参照渡しかを隠蔽します。</p>
+<p class="markdown-preserve-lines">fmgr.hは、すべての基本的なデータ型に対してPG_GETARGおよびPG_RETURNマクロを提供します。特殊なSQLデータ型（例: timestamp）を定義するモジュールまたはヘッダファイルは、それらの型を操作する関数を標準的なスタイルで記述できるように、適切なマクロを定義する必要があります。</p>
+<p class="markdown-preserve-lines">非基本データ型（特に可変長型）の場合、データ型の参照渡しの性質を隠蔽することはあまり現実的ではないため、それらの型用のPG_GETARGおよびPG_RETURNマクロはDatumGetPointer/PointerGetDatumと適切な型キャスト以上の処理をほとんど行いません（ただし、後述のTOASTに関する議論を参照してください）。そのような型を返す関数は、結果の領域を明示的にpalloc()する必要があります。そのような型のGETARGおよびRETURNマクロには、ポインタを生成または受け取ることを想起させるために、末尾に&quot;_P&quot;を付けることを推奨します。たとえば、PG_GETARG_TEXT_Pは&quot;text *&quot;を生成します。</p>
+<p class="markdown-preserve-lines">関数がfcinfo-&gt;flinfoやFunctionCallInfoのその他の補助フィールドのいずれかにアクセスする必要がある場合は、単に直接アクセスするべきです。これらのケースに対して糖衣構文マクロを提供することが有用であるとは思いません。</p>
+<h2>TOAST可能なデータ型のサポート</h2>
+<p class="markdown-preserve-lines">TOAST可能なデータ型の場合、PG_GETARGマクロはTOAST解除されたデータ値を返します。まだTOASTされたままの値を必要とするケースもいくつかあるかもしれませんが、大多数のケースではTOAST解除された結果が必要とされるため、それがデフォルトになります。TOAST解除を発生させずに引数の値を取得するには、PG_GETARG_RAW_VARLENA_P(n)を使用します。</p>
+<p class="markdown-preserve-lines">一部の関数は、入力値の変更可能なコピーを必要とします。このような場合、TOAST解除のためにいずれにせよデータをコピーしたのであれば、余分なコピーステップを実行するのは無駄です。そのため、TOAST可能な各データ型には追加の取得マクロ（たとえばPG_GETARG_TEXT_P_COPY(n)）があり、可能であればTOAST解除のステップと統合して、確実に新規のコピーを返します。</p>
+<p class="markdown-preserve-lines">また、PG_FREE_IF_COPY(ptr,n)マクロもあり、指定されたポインタがn番目の引数の元の値と異なる場合に限り、そのポインタをpfreeします。これは、n番目の引数が実際にTOAST解除された場合に、そのTOAST解除された値を解放するために使用できます。現在のところ、バックエンドの中核コードが一時領域を定期的に解放するため、関数の実行でリークしたメモリが大きな問題になることはなく、大半の関数ではこれを行う必要はありません。ただし、7.1の時点では、インデックス検索によって呼び出される関数のメモリリークはトランザクション終了時までクリーンアップされません。したがって、pg_amopまたはpg_amprocにリストされている関数はTOAST解除されたコピーをリークしないように注意する必要があり、そのためこれらの関数ではTOAST可能な入力に対してPG_FREE_IF_COPY()を使用する必要があります。</p>
+<p class="markdown-preserve-lines">関数はその結果の値を決して再TOASTしようとしてはなりません。現在のメモリコンテキストでpallocされた、TOASTされていない結果を単に返す必要があります。その値が実際にタプルに格納される場合、その時点でタプルのトースターがTOASTが必要かどうかを判断します。</p>
+<h2>関数呼び出しコンテキスト</h2>
+<p class="markdown-preserve-lines">呼び出し側がfcinfo-&gt;contextに非NULLポインタを渡す場合、それはNodeの何らかのサブタイプを指している必要があります。特定のコンテキストの種類はノード型フィールドによって示されます。（呼び出される側は、どのようなコンテキストが渡されているかを想定する前に、常にIsA()を通じてノード型を確認する必要があります。）fmgr自体はこのフィールドの使用に他に制限を課しません。</p>
+<p class="markdown-preserve-lines">この規約の現在の用途には以下のものがあります。</p></section><section class="document-translation-chunk translated" data-chunk-order="1"><ul>
+<li>トリガ関数には、トリガコンテキストに関する情報を含むstruct TriggerDataのインスタンスが渡されます。（トリガ関数は通常の引数を一切受け取りません。）詳細およびトリガ関数でよく使用されるマクロについては、commands/trigger.hを参照してください。</li>
+</ul>
+<ul>
+<li>集約関数（正確には、その遷移関数および最終関数）には、呼び出し元のAgg計画ノードのエグゼキュータ状態ノードであるstruct AggStateのインスタンスが渡されます。あるいは、ウィンドウ関数として呼び出された場合は、struct WindowAggStateのインスタンスを受け取ります。これらのポインタは、AggCheckCallContext()およびその関連関数を介してのみ使用することが推奨されます。これらの関数はfmgr.hで宣言されていますが、そのドキュメントはsrc/backend/executor/nodeAgg.cのソースコード内にのみ存在します。通常、これらのコンテキストノードが必要となるのは、スタンドアロンのSQL関数としてではなく集約内で使用されていることを把握した上で実行を最適化することを遷移関数や最終関数が意図する場合に限られます。</li>
+</ul>
+<ul>
+<li>真のウィンドウ関数はstruct WindowObjectのインスタンスを受け取ります。（トリガ関数と同様に、通常の引数は一切受け取りません。）詳細はwindowapi.hを参照してください。</li>
+</ul>
+<ul>
+<li>プロシージャには、CALL文のコンテキストに関する情報、特にそれが「アトミック」な実行コンテキスト内にあるかどうかを含むstruct CallContextのインスタンスが渡されます。</li>
+</ul>
+<ul>
+<li>データ型入力関数の一部の呼び出し元（将来的にはおそらく他の種類の関数も）は、ErrorSaveContextのインスタンスを渡します。これは、呼び出し元がトランザクションを終了させる例外をスローすることなく「ソフト」エラーを処理したいと考えていることを示します。代わりに、呼び出された側はエラー原因に関する情報をErrorSaveContext構造体に格納し、ダミーの結果値を返すべきです。詳細は以下の「Handling Soft Errors」に記載されています。</li>
+</ul>
+<h2>Handling Soft Errors</h2>
+<p class="markdown-preserve-lines">Postgresのエラー報告用標準メカニズム（ereport()またはelog()）は、あらゆる種類のエラー状況で使用されます。これは、ereport(ERROR)を介して例外をスローすると、高コストなトランザクションまたはサブトランザクションの中断とクリーンアップが必要になることを意味します。例外を捕捉する側は何が問題だったのかについて多くの仮定を置くことができないためです。完全なトランザクションクリーンアップを行わなくても安全に復旧できるとわかっているエラーに対処するための、より軽量なメカニズムが望まれる状況があります。SQL呼び出し可能な関数は、ErrorSaveContextコンテキストメカニズムを使用してこのニーズをサポートできます。</p>
+<p class="markdown-preserve-lines">「ソフト」エラーを報告するために、SQL呼び出し可能な関数は、以前なら
+	ereport(ERROR, ...)
+を行っていた箇所で、
+	errsave(fcinfo-&gt;context, ...)
+を呼び出すべきです。渡された&quot;context&quot;がNULLであるか、またはErrorSaveContextノードでない場合、errsaveはereport(ERROR)とまったく同じように動作します。例外はlongjmpを介してスローされるため、制御は戻りません。&quot;context&quot;がErrorSaveContextノードである場合、errsaveの補助的な報告呼び出しに含まれるエラー情報がコンテキストノードに格納され、制御はerrsaveから正常に戻ります。その後、関数はその呼び出し元にダミーの値を返すべきです。（ダミー値としてはSQL NULLが推奨されますが、呼び出し元はErrorSaveContextノードにエラーが報告されているのを確認すると関数の戻り値を無視することが期待されているため、何でもかまいません。）</p>
+<p class="markdown-preserve-lines">errsave()を呼び出した後に戻る以外に何もすることがない場合は、
+	ereturn(fcinfo-&gt;context, dummy_value, ...)
+と書くことでerrsave()を実行してから&quot;return dummy_value&quot;を行うようにし、1行か2行節約できます。</p>
+<p class="markdown-preserve-lines">「ソフトに」報告されるエラーは、トランザクションの通常の処理を継続する能力に何ら疑問がないという意味で安全でなければなりません。この方法で処理すべきではないエラー状況には、メモリ不足、予期しない内部エラー、あるいは事後処理を容易に行えないあらゆるものが含まれます。そのようなケースは、従来どおりereportでスローされるべきです。</p>
+<p class="markdown-preserve-lines">データ型入力関数を例にとると、典型的な「ソフト」エラー状況には入力構文エラーや範囲外の値が含まれます。入力関数は通常、単純なifテストでそのようなケースを検出し、その後のereport呼び出しをerrsaveまたはereturnに簡単に変更できます。この制約があるため、通常はErrorSaveContextポインタをそれほど深く渡す必要はありません。低レベルの関数によって報告されるエラーは内部的なものと見なすのが通常は妥当だからです。（この区別を言い換えると、入力関数はすべての無効な入力状況をソフトに報告すべきですが、内部的な問題はハードエラーである、ということになります。）</p>
+<p class="markdown-preserve-lines">トランザクションのクリーンアップは行われないため、errsave()が復帰した後に終了する関数はリソースのクリーンアップに責任を負います。呼び出し元は短命なメモリコンテキストで関数を実行しているはずなので、pallocされたメモリのわずかなリークを気にする必要はありません。ただし、ロック、開いているファイル、バッファピンなどのリソースは、エラーのないコードパスと同様にクリーンに終了・解放しなければなりません。</p>
+<p class="markdown-preserve-lines">エラーをトラップするためにErrorSaveContextメカニズムを使用する呼び出し元の規約については、nodes/miscnodes.hにあるその構造体の宣言とともに説明されています。</p>
+<h2>Functions Accepting or Returning Sets</h2>
+<p class="markdown-preserve-lines">関数が集合を返すとpg_procでマークされている場合、その関数はfcinfo-&gt;resultinfoがReturnSetInfo型のノードを指した状態で呼び出されます。集合を返すことを意図した関数は、resultinfoがNULLであるか、ReturnSetInfoノードを指していない場合に、「called in context that does not accept a set result」というエラーを発生させるべきです。</p>
+<p class="markdown-preserve-lines">現在、関数が集合結果を返すことができるモードには、value-per-callとmaterializeの2つがあります。value-per-callモードでは、関数は呼び出されるたびに1つの値を返し、返す値がなくなると最終的に「done」を報告します。materializeモードでは、関数の出力集合はTuplestoreオブジェクトとして実体化され、すべての値が1回の呼び出しで返されます。将来的に追加のモードが追加される可能性があります。</p>
+<p class="markdown-preserve-lines">ReturnSetInfoには&quot;allowedModes&quot;というフィールドが含まれており、（呼び出し元によって）呼び出し元がサポートできるモードの論理和（OR）であるビットマスクに設定されます。関数によって使用される実際のモードは、別のフィールド&quot;returnMode&quot;で返されます。後方互換性の理由から、returnModeはvalue-per-callに初期化されており、関数が別のモードを使用したい場合にのみ変更する必要があります。関数は、呼び出し元がサポートを許容しているどのモードも使用できない場合はereport()を実行すべきです。</p>
+<p class="markdown-preserve-lines">Value-per-callモードは次のように動作します。ReturnSetInfoには&quot;isDone&quot;フィールドが含まれており、次のいずれかの値に設定する必要があります。</p>
+<p class="markdown-preserve-lines">    ExprSingleResult             /* expression does not return a set */
+    ExprMultipleResult           /* this result is an element of a set */
+    ExprEndResult                /* there are no more elements in the set */</p>
+<p class="markdown-preserve-lines">（呼び出し元はこれをExprSingleResultに初期化します）。関数がReturnSetInfoに触れることなく単にDatumを返した場合、呼び出しは終了し、単一要素の集合が返されたことになります。集合を返すには、関数は集合の各要素に対してisDoneをExprMultipleResultに設定しなければなりません。すべての要素が返された後、次の呼び出しではisDoneをExprEndResultに設定し、null結果を返すべきです。（最初の呼び出しでこれを行うことで、空の集合を返すことも可能であることに注意してください。）</p>
+<p class="markdown-preserve-lines">Value-per-call関数は、最後まで実行されると仮定してはなりません（MUST NOT）。エグゼキュータは、例えばLIMITなどの理由で、関数の呼び出しを単に停止する可能性があるためです。したがって、最後の呼び出しで何らかのリソースクリーンアップを実行しようとすることは安全ではありません。いずれにせよ、通常メモリのクリーンアップは不要です。ファイル記述子など他の種類のリソースをクリーンアップする必要がある場合は、ReturnSetInfoノードが指すExprContextにシャットダウンコールバック関数を登録できます。（ただし、ファイル記述子は限られたリソースであるため、呼び出しをまたいでそれらを開いたままにしておくことは一般に賢明ではないことに注意してください。ファイルアクセスを必要とするSRFは、Materializeモードを使用して1回の呼び出しでそれを行うように記述する方が適しています。）</p>
+<p class="markdown-preserve-lines">Materializeモードは次のように動作します。関数は（場合によっては空の）結果集合を保持するTuplestoreを作成し、それを返します。複数回の呼び出しはありません。関数はまた、タプルの構造を示すTupleDescを返さなければなりません。TuplestoreおよびTupleDescは、econtext-&gt;ecxt_per_query_memoryコンテキストで作成されるべきです（これは関数が呼び出されたコンテキストでは*ない*ことに注意してください）。関数はTuplestoreとTupleDescへのポインタをReturnSetInfoに格納し、returnModeをmaterializeモードを示すように設定して、nullを返します。isDoneは使用されず、ExprSingleResultのままにしておくべきです。</p>
+<p class="markdown-preserve-lines">allowedModesにSFRM_Materialize_Randomが設定されている場合、TuplestoreはrandomAccess = trueで作成しなければなりませんが、設定されていない場合はrandomAccess = falseで作成できます（またそうすることが望ましいです）。ValuePerCallとMaterializeの両方のモードをサポートできる呼び出し元は、どちらのモードを優先するかに応じて、SFRM_Materialize_Preferredを設定するか、設定しないでおきます。</p>
+<p class="markdown-preserve-lines">利用可能であれば、期待されるタプル記述子がReturnSetInfoで渡されます。それ以外のコンテキストでは、expectedDescフィールドはNULLになります。関数はexpectedDescに注意を払う必要はありませんが、特別なケースで役立つことがあります。</p>
+<p class="markdown-preserve-lines">InitMaterializedSRF()は、関数のReturnSetInfoを1回の呼び出し用にセットアップし、TuplestoreおよびTupleDescにMaterializeモード用の適切な構成を設定できるヘルパー関数です。</p>
+<p class="markdown-preserve-lines">集合を受け付ける関数はサポートされていません。代わりに、入力集合の各要素に対して1回ずつ、関数が複数回呼び出されます。</p>
+<h2>Notes About Function Handlers</h2>
+<p class="markdown-preserve-lines">関数の分類ごとのハンドラは、この設計において作業がはるかに簡単かつクリーンになったと感じるはずです。呼び出された関数のOIDには渡されたパラメータから直接アクセスできます。もはやグローバル変数fmgr_pl_finfoは必要ありません。また、fcinfo-&gt;flinfo-&gt;fn_extraを変更することで、ハンドラは検索情報をキャッシュし、同じ関数が何度も呼び出されたときの重複検索を回避できます。（呼び出し元はFmgrInfo構造体を再利用する義務はないため、fn_extraはヒントとしてのみ使用できます。ただし、パフォーマンスが重要なパスでは通常そうします。）</p>
+<p class="markdown-preserve-lines">ハンドラがfn_extraデータを保持するためにメモリを割り当てたい場合、CurrentMemoryContextで行ってはなりません（NOT）。現在のコンテキストは、FmgrInfoが存在するコンテキストよりもはるかに短命である可能性が十分にあるためです。代わりに、コンテキストflinfo-&gt;fn_mcxt内、または長寿命のキャッシュコンテキスト内でメモリを割り当ててください。fn_mcxtは通常、FmgrInfo構造体が作成された時点でCurrentMemoryContextであったコンテキストを指しています。いずれの場合も、少なくともFmgrInfo自体と同じくらい長寿命のコンテキストである必要があります。</p></section></div><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

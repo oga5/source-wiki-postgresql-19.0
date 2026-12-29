@@ -1,0 +1,30 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/storage/smgr/README</title><script src="../../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/backend/storage/smgr/README</code></p><p><a href="../../../../../../source/src/backend/storage/smgr/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-complete">Translation complete.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><p class="markdown-preserve-lines">src/backend/storage/smgr/README</p>
+<h1>ストレージマネージャ</h1>
+<p class="markdown-preserve-lines">オリジナルのBerkeley Postgresシステムには複数のストレージマネージャが存在していましたが、そのうち残っているのは「磁気ディスク」マネージャのみです。（BerkeleyにはSonyのWORM光ディスクジュークボックス用や永続メインメモリ用のマネージャもありましたが、これらは外部にリリースされたPostgresでも、PostgreSQLのどのバージョンでもサポートされたことはありません。）「磁気ディスク」マネージャという名称自体、ひどく不適切です。なぜなら実際には、オペレーティングシステムが標準的なファイルシステム操作を提供するあらゆる種類のデバイスをサポートしており、今日では関心のあるほぼすべてのものがこれに該当するからです。しかし、他の種類のストレージマネージャを再導入したくなった場合に備えて、ストレージマネージャ切り替えの概念を残しています。どのみちストレージアクセス操作はC言語の関数呼び出しを1層追加するよりも確実に遥かに高コストであるため、切り替えレイヤを削除したところで目に見える節約にはなりません。</p>
+<p class="markdown-preserve-lines">Berkeley Postgresでは、各リレーションにそのリレーション用に使用するストレージマネージャのIDがタグ付けされていました。これは廃止されました。今後システムカタログに複数のストレージマネージャを再導入することがあるならば、ストレージマネージャをテーブル空間に関連付けるほうがより合理的でしょう。</p>
+<p class="markdown-preserve-lines">このディレクトリにあるファイルとその内容は以下の通りです。</p>
+<p class="markdown-preserve-lines">    smgr.c	ストレージマネージャ切り替えのディスパッチコード。このファイル内の
+		ルーチンは、上位レベルのコードによって要求されたストレージアクセスを
+		実行するために適切なストレージマネージャを呼び出します。smgr.cは
+		ファイルハンドルキャッシュ（SMgrRelationテーブル）の管理も行います。</p>
+<p class="markdown-preserve-lines">    md.c	「磁気ディスク」ストレージマネージャ。実態はカーネルの
+		ファイルシステム操作への単なるインターフェースです。</p>
+<p class="markdown-preserve-lines">md.cはさらにsrc/backend/storage/file/fd.cに依存している点に注意してください。</p>
+<h1>リレーションフォーク</h1>
+<p class="markdown-preserve-lines">8.4以降、単一のsmgrリレーションは、リレーションフォークと呼ばれる複数の物理ファイルで構成できるようになりました。これにより、システムカタログ内ではすべてを単一の物理リレーションとして扱い続けながら、メインデータファイルとは独立して拡張および切り詰めができる追加のフォークに、Free Space情報のような追加のメタデータを格納できるようになります。</p>
+<p class="markdown-preserve-lines">メインフォーク（フォーク番号0またはMAIN_FORKNUM）は常に存在することが想定されています。フォーク番号はsrc/include/common/relpath.hで割り当てられています。smgr.cおよびmd.cの関数は、アクセスしたいリレーションフォークを識別するために、relfilelocatorおよびブロック番号に加えて、追加のフォーク番号の引数を取ります。ほとんどのコードはメインフォークへのアクセスを必要とするため、利便性のためにMAIN_FORKNUMにアクセスするReadBufferのショートカットバージョンがバッファマネージャで提供されています。</p></section></div><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>
