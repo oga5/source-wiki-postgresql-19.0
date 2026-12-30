@@ -1,0 +1,87 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/optimizer/util/inherit.c.md</title><script src="../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/inherit.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/util/inherit.c.html&quot;}, '*');">src/backend/optimizer/util/inherit.c</a></h1>
+<h2>概要</h2>
+<p>PostgreSQLオプティマイザにおいて、継承ツリーやパーティションテーブル、UNION ALLサブクエリ（アペンドリレーション）の子関係を処理するためのルーチン群を提供します。範囲テーブルエントリ（RTE）の展開、対応する <code>RelOptInfo</code> や <a class="wiki-source-link" href="../../../../../source/src/include/nodes/pathnodes.h.html#L3312" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__AppendRelInfo.html&quot;}, '*');"><code>AppendRelInfo</code></a>、行マーク (<a class="wiki-source-link" href="../../../../../source/src/include/nodes/plannodes.h.html#L1603" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__PlanRowMark.html&quot;}, '*');"><code>PlanRowMark</code></a>) の構築、および列権限やベース制限条件（<code>baserestrictinfo</code>）の伝播・変換を行います。</p>
+<h2>モジュール内での役割</h2>
+<p><code>src/backend/optimizer/util</code> ディレクトリ配下に位置し、クエリプランナの前処理段階（プレナーの初期フェーズなど）で、親リレーション（継承元、パーティション親、UNION ALL親）から子リレーション群への展開を一元的に担います。<a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/appendinfo.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/util/appendinfo.c.html&quot;}, '*');"><code>appendinfo.c</code></a> や他のオプティマイザユーティリティと協調して、継承構造を持つクエリのプランツリー構築を支えます。</p>
+<h2>責務</h2>
+<ul>
+<li><strong>継承・パーティションRTEの展開</strong>: <code>inh</code> フラグが立った <code>RELATION</code> または <code>SUBQUERY</code> のRTEを検出し、子テーブル群の範囲テーブルエントリおよびオプティマイザ用メタデータを生成する。</li>
+<li><strong>パーティション管理とプルーニング</strong>: パーティションテーブルのディスクリプタを走査し、パーティションプルーニングを適用した上で有効なパーティションのみを拡張対象とする。</li>
+<li><strong>メタデータの同期と構築</strong>: 親子の対応関係を示す <a class="wiki-source-link" href="../../../../../source/src/include/nodes/pathnodes.h.html#L3312" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__AppendRelInfo.html&quot;}, '*');"><code>AppendRelInfo</code></a> や、行ロック制御のための <a class="wiki-source-link" href="../../../../../source/src/include/nodes/plannodes.h.html#L1603" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__PlanRowMark.html&quot;}, '*');"><code>PlanRowMark</code></a> を子ごとに構築・登録する。</li>
+<li><strong>権限・属性の変換</strong>: 親の列更新情報や列権限（<code>updatedCols</code>、特権ビットマップ）を子の列番号体系にマルチレベルでマッピング・翻訳する。</li>
+<li><strong>制限条件の適用</strong>: 親リレーションのベース制限条件（<code>baserestrictinfo</code>）を子リレーションの属性に調整・定数畳み込みし、不要な子をダミー化（<a class="wiki-source-link" href="../../../../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');"><code>false</code></a> 判定）または条件として付与する。</li>
+</ul>
+<h2>重要なシンボル</h2>
+<h3>継承・パーティショニング展開の管理</h3>
+<ul>
+<li><code>function expand_inherited_rtentry</code>: <code>inh</code> が設定されたRTEのエントリポイント。サブクエリ（UNION ALL）の場合は <a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/inherit.c.html#L796" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__inherit_c__expand_appendrel_subquery.html&quot;}, '*');"><code>expand_appendrel_subquery</code></a> を呼び出し、リレーションの場合はパーティションテーブルか伝統的継承テーブルかを判定してそれぞれの展開処理にディスパッチする。</li>
+<li><code>function expand_partitioned_rtentry</code>: パーティションテーブル専用の再帰的展開関数。パーティション記述子を取得し、パーティションプルーニングを経て生存するパーティションをロック・登録する。</li>
+<li><code>function expand_single_inheritance_child</code>: 個々の継承子またはパーティションに対して、子RTE、<a class="wiki-source-link" href="../../../../../source/src/include/nodes/pathnodes.h.html#L3312" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__AppendRelInfo.html&quot;}, '*');"><code>AppendRelInfo</code></a>、必要に応じた <a class="wiki-source-link" href="../../../../../source/src/include/nodes/plannodes.h.html#L1603" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__PlanRowMark.html&quot;}, '*');"><code>PlanRowMark</code></a> および結果リレーション情報を構築してクエリ構造に組み込む。</li>
+<li><code>function expand_appendrel_subquery</code>: UNION ALLサブクエリのグループに対する子 <code>RelOptInfo</code> を構築し、ネストした継承があれば再帰的に展開する。</li>
+</ul>
+<h3>属性・特権の翻訳</h3>
+<ul>
+<li><code>function get_rel_all_updated_cols</code>: 指定されたシンプルリレーションで更新される全列（依存する生成列を含む）のビットマップセットを返す。</li>
+<li><code>function translate_col_privs</code>: 親リレーションの列権限ビットマップを、子の属性番号（<code>translated_vars</code>）に変換する。全行参照がある場合は全継承列のビットを立てる。</li>
+<li><code>function translate_col_privs_multilevel</code>: 多階層の継承・パーティション構造において、親リレーションから任意の子リレーションへと再帰的に列権限を翻訳する。</li>
+</ul>
+<h3>条件式の調整</h3>
+<ul>
+<li><code>function apply_child_basequals</code>: 親リレーションのベース制限条件を子リレーション用に属性調整（<a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/appendinfo.c.html#L200" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__appendinfo_c__adjust_appendrel_attrs.html&quot;}, '*');"><code>adjust_appendrel_attrs</code></a>）し、定数畳み込みやセキュリティ条件の統合を行って子の <code>baserestrictinfo</code> を構築する。結果が定数 <code>FALSE</code>/<code>NULL</code> になれば <a class="wiki-source-link" href="../../../../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');"><code>false</code></a> を返し、スキャンが不要であることを示す。</li>
+</ul>
+<h2>制御フローとデータフロー</h2>
+<p>1. <strong>初期エントリ</strong>: クエリプランナが <code>inh</code> フラグ付きのRTEに直面すると <a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/inherit.c.html#L87" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__inherit_c__expand_inherited_rtentry.html&quot;}, '*');"><code>expand_inherited_rtentry</code></a> が呼ばれる。 2. <strong>分岐処理</strong>:</p>
+<ul>
+<li><code>RTE_SUBQUERY</code>: <a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/inherit.c.html#L796" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__inherit_c__expand_appendrel_subquery.html&quot;}, '*');"><code>expand_appendrel_subquery</code></a> を介して子サブクエリの <code>RelOptInfo</code> を生成。</li>
+<li>パーティションテーブル (<code>RELKIND_PARTITIONED_TABLE</code>): <a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/inherit.c.html#L319" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__inherit_c__expand_partitioned_rtentry.html&quot;}, '*');"><code>expand_partitioned_rtentry</code></a> が呼び出され、<a class="wiki-source-link" href="../../../../../source/src/backend/partitioning/partprune.c.html#L780" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__partitioning__partprune_c__prune_append_rel_partitions.html&quot;}, '*');"><code>prune_append_rel_partitions</code></a> で不要なパーティションが除外された後、残存パーティションに対して <a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/inherit.c.html#L452" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__inherit_c__expand_single_inheritance_child.html&quot;}, '*');"><code>expand_single_inheritance_child</code></a> を実行。再帰的に孫パーティションも処理。</li>
+<li>伝統的継承テーブル: <a class="wiki-source-link" href="../../../../../source/src/backend/catalog/pg_inherits.c.html#L255" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__catalog__pg_inherits_c__find_all_inheritors.html&quot;}, '*');"><code>find_all_inheritors</code></a> で全OIDを取得し、順に <a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/inherit.c.html#L452" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__inherit_c__expand_single_inheritance_child.html&quot;}, '*');"><code>expand_single_inheritance_child</code></a> を適用。</li>
+<p>3. <strong>子ノードの構築（<a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/inherit.c.html#L452" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__inherit_c__expand_single_inheritance_child.html&quot;}, '*');"><code>expand_single_inheritance_child</code></a>）</strong>: 親RTEをベースに子RTEを作成し、<code>append_rel_list</code> に <a class="wiki-source-link" href="../../../../../source/src/include/nodes/pathnodes.h.html#L3312" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__AppendRelInfo.html&quot;}, '*');"><code>AppendRelInfo</code></a> を追加、<code>simple_rte_array</code> や <code>simple_rel_array</code> を拡張して登録。 4. <strong>条件と行マークの伝播</strong>: 更新対象（UPDATE/DELETE）やロック要件がある場合、<a class="wiki-source-link" href="../../../../../source/src/include/nodes/plannodes.h.html#L1603" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__PlanRowMark.html&quot;}, '*');"><code>PlanRowMark</code></a> が子ごとに生成され、親のマーク集合が更新される。また、制限条件は <a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/inherit.c.html#L838" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__inherit_c__apply_child_basequals.html&quot;}, '*');"><code>apply_child_basequals</code></a> で子属性へと翻訳・簡略化される。</p>
+</ul>
+<h2>直接依存</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/postgres.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/postgres.h.html&quot;}, '*');"><code>postgres.h</code></a>, <code>limits.h</code>, <a class="wiki-source-link" href="../../../../../source/src/include/miscadmin.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/miscadmin.h.html&quot;}, '*');"><code>miscadmin.h</code></a></li>
+<li><code>access/sysattr.h</code>, <code>access/table.h</code></li>
+<li><code>catalog/partition.h</code>, <code>catalog/pg_inherits.h</code>, <code>catalog/pg_type.h</code></li>
+<li><code>nodes/makefuncs.h</code></li>
+<li><code>optimizer/appendinfo.h</code>, <code>optimizer/inherit.h</code>, <code>optimizer/optimizer.h</code>, <code>optimizer/pathnode.h</code>, <code>optimizer/plancat.h</code>, <code>optimizer/planmain.h</code>, <code>optimizer/planner.h</code>, <code>optimizer/prep.h</code>, <code>optimizer/restrictinfo.h</code></li>
+<li><code>parser/parsetree.h</code>, <code>parser/parse_relation.h</code></li>
+<li><code>partitioning/partdesc.h</code>, <code>partitioning/partprune.h</code></li>
+<li><code>utils/rel.h</code></li>
+</ul>
+<h2>関連コード</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../../../../source/src/include/optimizer/inherit.h.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/optimizer/inherit.h.html&quot;}, '*');"><code>src/include/optimizer/inherit.h</code></a>: 公開関数のプロトタイプ定義。</li>
+<li><a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/appendinfo.c.html" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/backend/optimizer/util/appendinfo.c.html&quot;}, '*');"><code>src/backend/optimizer/util/appendinfo.c</code></a>: アペンドリレーション情報の構築補助。</li>
+</ul>
+<h2>読者向けメモ</h2>
+<ul>
+<li><strong>メモリ管理</strong>: 本ファイル内の関数群はPostgreSQLのメモリコンテキスト（主にパーサ/プランナ用コンテキスト）上で <code>palloc</code> / <code>palloc0</code> を使用してメモリを割り当てます。明示的な解放はせず、プランナ終了時に一括破棄されます。</li>
+<li><strong>他セッションの一時テーブルの扱い</strong>: 親テーブルに他バックエンドの一時テーブルが含まれている場合、バッファリング上の安全性の観点から暗黙的に無視（スキップ）されます。</li>
+<li><strong>スタック深度のチェック</strong>: 再帰的なパーティション展開（<a class="wiki-source-link" href="../../../../../source/src/backend/optimizer/util/inherit.c.html#L319" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__inherit_c__expand_partitioned_rtentry.html&quot;}, '*');"><code>expand_partitioned_rtentry</code></a>）では、オーバーフローを防ぐために <code>check_stack_depth()</code> が呼び出されます。</li>
+</ul>
+<h2>シンボルページ</h2>
+<ul>
+<li><a href="../../../../symbols/src__backend__optimizer__util__inherit_c__expand_inherited_rtentry.html" target="wiki-view"><code>expand_inherited_rtentry</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__inherit_c__expand_partitioned_rtentry.html" target="wiki-view"><code>expand_partitioned_rtentry</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__inherit_c__expand_single_inheritance_child.html" target="wiki-view"><code>expand_single_inheritance_child</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__inherit_c__get_rel_all_updated_cols.html" target="wiki-view"><code>get_rel_all_updated_cols</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__inherit_c__translate_col_privs.html" target="wiki-view"><code>translate_col_privs</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__inherit_c__translate_col_privs_multilevel.html" target="wiki-view"><code>translate_col_privs_multilevel</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__inherit_c__expand_appendrel_subquery.html" target="wiki-view"><code>expand_appendrel_subquery</code></a></li>
+<li><a href="../../../../symbols/src__backend__optimizer__util__inherit_c__apply_child_basequals.html" target="wiki-view"><code>apply_child_basequals</code></a></li>
+</ul><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

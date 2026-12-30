@@ -1,0 +1,190 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/utils/mmgr/README</title><script src="../../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/backend/utils/mmgr/README</code></p><p><a href="../../../../../../source/src/backend/utils/mmgr/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-incomplete">Translation in progress: 2/3 chunks complete. Pending chunks show their original text below.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><p class="markdown-preserve-lines">src/backend/utils/mmgr/README</p>
+<h1>メモリコンテキストシステムの設計概要</h1>
+<h2>背景</h2>
+<p class="markdown-preserve-lines">メモリ割り当ての大部分は「メモリコンテキスト」内で行われ、これは通常、src/backend/utils/mmgr/aset.cで実装されているAllocSetsです。過剰なオーバーヘッドなしにメモリ管理を成功させるための鍵は、適切な生存期間を持つ有用なコンテキストの集合を定義することです。</p>
+<p class="markdown-preserve-lines">メモリコンテキストに対する基本的な操作は以下のとおりです。</p>
+<ul>
+<li>コンテキストの作成</li>
+</ul>
+<ul>
+<li>コンテキスト内でのメモリチャンクの割り当て（標準Cライブラリのmalloc()に相当）</li>
+</ul>
+<ul>
+<li>コンテキストの削除（その中で割り当てられたすべてのメモリの解放を含む）</li>
+</ul>
+<ul>
+<li>コンテキストのリセット（コンテキスト内で割り当てられたすべてのメモリを解放するが、コンテキストオブジェクト自体は解放しない）</li>
+</ul>
+<ul>
+<li>コンテキストに割り当てられているメモリの総量の問い合わせ（チャンクそのものではなく、コンテキストがチャンクを割り当てる元の生メモリ）</li>
+</ul>
+<p class="markdown-preserve-lines">コンテキストから以前に割り当てられたメモリチャンクが与えられた場合、それを解放したり、より大きくまたは小さく再割り当てしたりすることができます（標準Cライブラリのfree()ルーチンおよびrealloc()ルーチンに対応）。これらの操作は、チャンクが元々割り当てられていたのと同じコンテキストへメモリを返却するか、あるいはそこからさらにメモリを取得します。</p>
+<p class="markdown-preserve-lines">常にCurrentMemoryContextグローバル変数によって示される「現在の」コンテキストが存在します。palloc()は暗黙的にそのコンテキスト内に領域を割り当てます。MemoryContextSwitchTo()操作は新しい現在のコンテキストを選択します（そして呼び出し元が終了前に以前のコンテキストを復元できるように、以前のコンテキストを返します）。</p>
+<p class="markdown-preserve-lines">単にmalloc/freeを使用することに対するメモリコンテキストの主な利点は、メモリコンテキストの内容全体を、その中の個々のチャンクの解放を要求することなく容易に解放できることです。これは、チャンクごとの簿記管理よりも高速であり、かつ信頼性も高くなります。この性質を利用してトランザクション終了時にクリーンアップを行います。トランザクションまたはそれ以下の生存期間を持つすべてのアクティブなコンテキストをリセットすることで、すべての一時的なメモリを回収できます。同様に、各問い合わせの終了時や、問い合わせ中に各タプルが処理された後にもクリーンアップを行うことができます。</p>
+<h2>palloc APIと標準Cライブラリに関するいくつかの注意点</h2>
+<p class="markdown-preserve-lines">pallocおよびその関連関数の動作は標準Cライブラリのmallocおよびその関連関数と似ていますが、意図的な相違点もいくつかあります。動作を明確にするための注意点を以下に示します。</p>
+<ul>
+<li>メモリ不足の場合、pallocおよびrepallocはelog(ERROR)経由で終了します。これらがNULLを返すことは決してなく、そのような結果を検査することは不要であり、有用でもありません。palloc_extended()を使用すると、MCXT_ALLOC_NO_OOMフラグを使用してその動作をオーバーライドできます。</li>
+</ul>
+<ul>
+<li>palloc(0)は明示的に有効な操作です。NULLポインタを返すのではなく、0バイトしか使用できない有効なチャンクを返します。ただし、そのチャンクは後でrepallocによってより大きく再割り当てされる可能性があり、エラーなしでpfreeすることもできます。同様に、repallocでもゼロサイズへの再割り当てが可能です。</li>
+</ul>
+<ul>
+<li>pfreeおよびrepallocはNULLポインタを受け付けません。これは意図的なものです。（repallocの場合、これは必要です。前述のとおり、repallocは現在のメモリコンテキストに依存しません。しかし、その場合、どのメモリコンテキストで割り当てを行うかを知る必要があります。そのため、最初の割り当てはrepallocの外部で行われなければなりません。pfreeの場合、この動作は主に歴史的な理由によるものであり、余分なチェックが性能に影響を与えるという理由も一部あります。）</li>
+</ul>
+<h2>現在のメモリコンテキスト</h2>
+<p class="markdown-preserve-lines">呼び出されるルーチンに常に適切なメモリコンテキストを渡すのは表記上のオーバーヘッドが大きすぎるため、現在のメモリコンテキストCurrentMemoryContextという概念が常に存在します。これがなければ、例えばcopyObjectルーチンにコンテキストを渡す必要があり、参照渡しのデータ型を返す関数実行ルーチンも同様になります。内部で一時的に領域を割り当てるものの、呼び出し元には返さないルーチンについても同様です。「行いたい一時的なメモリ割り当てに使用するコンテキストはこちらです」といった指定でシステム内のすべての呼び出しを煩雑にしたくはありません。</p>
+<p class="markdown-preserve-lines">しかし、その論理の結論として、CurrentMemoryContextは可能であれば一般に短い生存期間のコンテキストを指すべきであるということになります。問い合わせ実行中、これは通常、各タプルの後にリセットされるコンテキストを指しています。トランザクションよりも長い生存期間を持つコンテキストを指すことは、恒久的なメモリリークのリスクを伴うため、*極めて*限定されたコードにおいてのみ行うべきです。</p>
+<h2>pfree/repallocはCurrentMemoryContextに依存しない</h2>
+<p class="markdown-preserve-lines">pfree()およびrepalloc()は、それがCurrentMemoryContextに属しているかどうかに関係なく、任意のチャンクに適用できます。いずれにしても、そのチャンクを所有するコンテキストが操作を処理するために呼び出されます。</p>
+<h2>「親」および「子」コンテキスト</h2>
+<p class="markdown-preserve-lines">すべてのコンテキストが独立していた場合、特にエラー発生時にそれらを追跡し続けることが困難になります。これは、「親」と「子」のコンテキストのツリーを作成することで解決されます。メモリコンテキストを作成する際、新しいコンテキストを既存のコンテキストの子として指定できます。コンテキストは多くの子を持つことができますが、親は1つだけです。このようにしてコンテキストはフォレスト（最上位のコンテキストが複数存在する可能性があるため、必ずしも単一のツリーとは限りません。ただし現在の運用では最上位のコンテキストはTopMemoryContextの1つだけです）を形成します。</p>
+<p class="markdown-preserve-lines">コンテキストを削除すると、その直接および間接の子もすべて削除されます。コンテキストをリセットする場合、子コンテキストを削除する方がほぼ常に有用であるため、MemoryContextReset()はその動作を意味します。もし空のコンテキストツリーをどうしても保持したい場合は、MemoryContextResetOnly()に加えてMemoryContextResetChildren()を呼び出す必要があります。</p>
+<p class="markdown-preserve-lines">これらの機能により、一部がリークする懸念なしに多数のコンテキストを管理できます。トランザクション終了時に削除する予定の1つの最上位コンテキストを追跡し、作成するより短命なコンテキストがすべてそのコンテキストの子孫であることを確認するだけで済みます。ツリーは複数のレベルを持つことができるため、トランザクション単位、文単位、スキャン単位、タプル単位などの入れ子になったストレージの生存期間を容易に扱うことができます。部分的にしか重複しないストレージの生存期間は、コンテキストフォレストの異なるツリーから割り当てることによって処理できます（次の節にいくつか例があります）。</p>
+<p class="markdown-preserve-lines">利便性のために、「指定されたコンテキストのすべての子をリセット／削除するが、そのコンテキスト自体はリセットまたは削除しない」といった操作も提供されています。</p>
+<h2>メモリコンテキストのリセット／削除コールバック</h2>
+<p class="markdown-preserve-lines">Postgres 9.5で導入された機能により、単なるpallocされたメモリだけでなく、より多くのリソースを管理するためにメモリコンテキストを使用できるようになりました。これは、メモリコンテキストに「リセットコールバック関数」を登録することによって行われます。このような関数は、コンテキストが次回リセットまたは削除される直前に一度だけ呼び出されます。これは、コンテキスト内で割り当てられたオブジェクトとある意味で関連付けられているリソースを放棄するために使用できます。考えられるユースケースには以下のものがあります。</p>
+<ul>
+<li>tuplesortオブジェクトに関連付けられた開いているファイルのクローズ</li>
+<li>リセットされるコンテキスト内のオブジェクトによって保持されている、長寿命のキャッシュオブジェクトに対する参照カウントの解放</li>
+<li>pallocされたオブジェクトに関連付けられたmalloc管理メモリの解放</li>
+<p class="markdown-preserve-lines">この最後のケースは、純粋なPostgresコードにとっては単に不適切なプログラミング慣行を意味することになります。すべての割り当てを対象のコンテキストまたはその子コンテキストでpallocを使用して行う方が適切です。しかし、Postgres以外のライブラリと連携するコードでは非常に重宝する可能性があります。</p>
+</ul>
+<p class="markdown-preserve-lines">メモリコンテキストには任意の数のリセットコールバックを設定できます。これらは登録の逆順で呼び出されます。また、コンテキストのツリーがリセットまたは削除される場合、子コンテキストに接続されたコールバックは、親コンテキストに接続されたコールバックよりも前に呼び出されます。</p>
+<p class="markdown-preserve-lines">このためのAPIでは、呼び出し元がコールバックの状態を保持するためのMemoryContextCallbackメモリチャンクを提供する必要があります。通常、これは使用後に自動的に解放されるように、論理的に接続されているのと同じコンテキストで割り当てられる必要があります。呼び出し元にこのメモリの提供を求める理由は、ほとんどの使用シナリオにおいて、呼び出し元が対象のコンテキスト内に何らかのより大きな構造体を作成しており、このより大きな構造体に含めることで、個別のpalloc()呼び出しなしでMemoryContextCallback構造体を「追加コストなしで」作成できるためです。</p>
+<h1>実践におけるメモリコンテキスト</h1>
+<h2>グローバルに既知のコンテキスト</h2>
+<p class="markdown-preserve-lines">一般にグローバル変数を介して参照される、広く知られたコンテキストがいくつか存在します。いかなる瞬間にもシステムには多数の追加コンテキストが含まれている可能性がありますが、エラー発生時にリークしないことを保証するために、他のすべてのコンテキストはこれらのコンテキストのいずれかの直接または間接の子である必要があります。</p>
+<p class="markdown-preserve-lines">TopMemoryContext --- これはコンテキストツリーの実際の最上位レベルです。他のすべてのコンテキストはこれの直接または間接の子です。このコンテキストがリセットまたは削除されることは決してないため、ここで割り当てることは本質的に「malloc」と同じです。これは永久に存続すべきもの、または制御モジュールが適切なタイミングで削除を処理するもののためのものです。一例としてfd.cのオープンファイルテーブルがあります。本当に必要でない限りここで割り当てを行うことは避け、特にCurrentMemoryContextがここを指した状態で実行することは避けてください。</p>
+<p class="markdown-preserve-lines">PostmasterContext --- これはpostmasterの通常の作業コンテキストです。バックエンドが生成された後、バックエンドはPostmasterContextを削除して、postmasterが使用していた不要なメモリのコピーを解放できます。非EXEC_BACKENDビルドでは、バックエンドプロセスでの認証中にpostmasterが保持するpg_hba.confおよびpg_ident.confデータのコピーが直接使用されるため、バックエンドはそれが完了するまでPostmasterContextを削除できないことに注意してください。（postmasterはTopMemoryContext、PostmasterContext、およびErrorContextのみを持ちます。残りの最上位コンテキストは起動時に各バックエンドでセットアップされます。）</p>
+<p class="markdown-preserve-lines">CacheMemoryContext --- relcache、catcache、および関連モジュールのための永続ストレージです。これもリセットまたは削除されることは決してないため、TopMemoryContextと区別することは厳密には必要ありません。しかし、デバッグ目的のために区別を維持する価値はあります。（注意: CacheMemoryContextにはより短い生存期間を持つ子コンテキストがあります。例えば、子コンテキストはrelcacheエントリに関連付けられた補助ストレージを保持するのに最適な場所です。そうすることで、信頼性の高いバージョンのfreeObject()を構築することに依存することなく、ルールの構文解析ツリーなどを簡単に解放できます。）</p>
+<p class="markdown-preserve-lines">MessageContext --- このコンテキストは、フロントエンドからの現在のコマンドメッセージと、現在のメッセージと同じ期間だけ存続すればよい派生ストレージを保持します（例えば、簡易問い合わせモードでは構文解析ツリーと計画ツリーがここに存在できます）。このコンテキストはリセットされ、PostgresMainの外部ループの各サイクルの先頭で子コンテキストがすべて削除されます。問い合わせ文字列は単一のトランザクションやポータルよりも長く存続することも短く存続することもあるため、これはトランザクション単位およびポータル単位のコンテキストから分離されています。</p>
+<p class="markdown-preserve-lines">TopTransactionContext --- これは最上位トランザクションの終了まで存続するすべてを保持します。このコンテキストはリセットされ、各最上位トランザクションサイクルの完了時にすべての子が削除されます。ほとんどの場合、ここで直接割り当てるのではなくCurTransactionContextで割り当てたいと考えます。ここに属するべきものは、複数のサブトランザクションにまたがる状態を管理するために明示的に存在する制御情報です。注意: このコンテキストはエラー発生時に直ちにクリアされるわけではありません。その内容はCOMMIT/ROLLBACKによってトランザクションブロックを終了するまで存続します。</p></section><section class="document-translation-chunk translated" data-chunk-order="1"><p class="markdown-preserve-lines">CurTransactionContext --- これは現在のトランザクションの終了まで存続する必要があるデータを保持し、特にトップレベルトランザクションのコミット時に必要となります。トップレベルトランザクション内にいる場合、これはTopTransactionContextと同じですが、サブトランザクション内では子コンテキストを指します。サブトランザクションがアボートした場合、そのCurTransactionContextはアボート処理の完了後に破棄されますが、コミットされたサブトランザクションのCurTransactionContextは（もちろん中間レベルのサブトランザクションのいずれかがアボートしない限り）トップレベルコミットまで保持されることを理解しておくことが重要です。これにより、失敗したサブトランザクションのデータを必要以上に長く保持しないことが保証されます。この動作のため、サブトランザクションのアボート時には適切にクリーンアップするよう注意する必要があります。つまり、サブトランザクションの状態は上位トランザクションに保持されているポインタやリストからリンクを解除しなければならず、そうでなければダングリングポインタが発生してトップレベルコミット時にクラッシュを引き起こします。ここに保持されるデータの例としては保留中のNOTIFYメッセージがあり、これは生成したサブトランザクションがアボートしなかった場合にのみ、トップレベルコミット時に送信されます。</p>
+<p class="markdown-preserve-lines">PortalContext --- これは実際には独立したコンテキストではなく、現在アクティブな実行ポータルのポータル単位コンテキストを指すグローバル変数です。これは、現在のポータルの実行が必要とする期間だけ存続するストレージを割り当てる必要がある場合に使用できます。</p>
+<p class="markdown-preserve-lines">ErrorContext --- この永続的なコンテキストはエラーリカバリ処理のために切り替えられ、リカバリの完了時にリセットされます。このコンテキスト内には常に数KBのメモリが利用可能となるように配置されています。このようにすることで、バックエンドがそれ以外のメモリを使い果たしてしまった場合でも、エラーリカバリ用にいくらかのメモリを確実に利用できるようにしています。これにより、メモリ不足をFATALエラーではなく通常のERROR条件として扱うことが可能になります。</p>
+<h2>Contexts For Prepared Statements And Portals</h2>
+<p class="markdown-preserve-lines">準備された文のオブジェクトには関連付けられた専用コンテキストがあり、そこにそのクエリのパースツリーと計画ツリーが格納されます。これらのツリーはエグゼキュータに対して読み取り専用であるため、これらのツリーをさらにコピーすることなく、準備された文を何度も再利用できます。</p>
+<p class="markdown-preserve-lines">実行ポータルのオブジェクトには専用コンテキストがあり、ポータルがアクティブなときにPortalContextによって参照されます。DECLARE CURSORによって作成されたポータルの場合、この専用コンテキストにはクエリのパースツリーと計画ツリーが含まれます（それらを保持できる他のオブジェクトが存在しないためです）。準備された文から作成されたポータルは単に準備された文のツリーを参照するだけであり、その専用コンテキスト内にストレージを割り当てる必要は実際にはありません。</p>
+<h2>Logical Replication Worker Contexts</h2>
+<p class="markdown-preserve-lines">ApplyContext --- applyワーカーの生存期間全体にわたって永続します。ここでもTopMemoryContextを使用することは可能ですが、メモリ使用量分析を単純化するために別のコンテキストを立ち上げています。</p>
+<p class="markdown-preserve-lines">ApplyMessageContext --- 各論理レプリケーションプロトコルメッセージが処理された後にリセットされる存続期間の短いコンテキストです。</p>
+<h2>Transient Contexts During Execution</h2>
+<p class="markdown-preserve-lines">準備された文を作成する際、パースツリーと計画ツリーはMessageContextの子である一時コンテキストに構築されます（エラー時に自動的に消滅するようにするためです）。成功すると、完成した計画は準備された文の専用コンテキストにコピーされ、一時コンテキストは解放されます。これにより、実行が開始される前にプランナの一時領域を回収できます。（単純クエリモードでは余分なコピーステップを省略するため、プランナの一時領域はクエリ終了まで存続します。）</p>
+<p class="markdown-preserve-lines">トップレベルのエグゼキュータルーチン、およびほとんどの「計画ノード」実行コードは、通常、ExecutorStartによって作成されExecutorEndによって破棄されるコンテキストで実行されます。このコンテキストは、ExecutorStart中に構築された「計画状態」ツリーも保持します。これらのルーチンで割り当てられるメモリのほとんどはクエリ終了まで存続することを意図しているため、それらの目的に適しています。エグゼキュータのトップコンテキストはPortalContextの子、すなわちそのクエリの実行を表すポータルのポータル単位コンテキストです。</p>
+<p class="markdown-preserve-lines">エグゼキュータにおける主なメモリ管理上の考慮事項は、式評価（qualのテストとtargetlistエントリの計算の両方）においてメモリをリークさせないようにすることです。これを行うために、エグゼキュータで作成される各ExprContext（式評価コンテキスト）には専用のメモリコンテキストが関連付けられており、そのExprContextで式を評価する際にはそのコンテキストに切り替えます。ExprContextを所有する計画ノードは、式評価の結果が不要になったときに専用コンテキストを空にリセットする責任を負います。通常、リセットは計画ノードの各タプルフェッチサイクルの開始時に行われます。</p>
+<p class="markdown-preserve-lines">この設計により各計画ノードに独自の式評価メモリコンテキストが与えられることに注意してください。これはネストされた結合を適切に処理するために必要と思われます。なぜなら、外側の計画ノードは内側のノードから次のタプルを取得する間、自身が計算した式結果を保持する必要があるかもしれませんが、内側のノードはタプルを返す前に多くのタプルサイクルと多くの式を実行する可能性があるからです。内側のノードは、外側のタプルサイクルごとに1回よりも頻繁に自身の式コンテキストをリセットできなければなりません。幸いなことに、メモリコンテキストは十分に軽量であるため、各計画ノードに1つずつ割り当てることは問題にはならないようです。</p>
+<p class="markdown-preserve-lines">インデックスアクセスやソートをクエリ生存期間のコンテキストで実行することの問題点は、これらの操作がデータ型固有の比較関数を呼び出し、比較関数がメモリをリークさせた場合、そのメモリがクエリ終了まで回収されないことです。比較関数はすべてboolまたはint32を返すため、その結果データに問題はありませんが、内部の一時データのリークに問題が生じる可能性があります。特に、TOAST可能なデータ型を処理する比較関数は、入力のデトーストされたバージョンをリークさせないように注意する必要があります。これは厄介ですが、インデックスやソートのルーチンを修正するよりも比較関数を適合させる方がはるかに容易に見えたため、7.1ではそのように行われました。これはbtreeおよびhashインデックスにおいて依然として現状のままであるため、btreeおよびhashのサポート関数は依然としてメモリをリークさせない必要があります。他のインデックスAMのほとんどは、opclassサポート関数を存続期間の短いコンテキストで実行するように変更されており、リークが問題にならないようになっています。これは、それらのサポート関数がはるかに複雑になる傾向があるという事実を考慮すると必要なことです。</p>
+<p class="markdown-preserve-lines">集約関数などのいくつかの特殊なケースがあります。nodeAgg.cは、あるタプルサイクルから次のタプルサイクルへと集約遷移関数の評価結果を記憶しておく必要があるため、各サイクルですべてのタプル単位の状態を破棄するわけにはいきません。これを処理する最も簡単な方法は、集約ノードに2つのタプル単位コンテキストを用意し、それらの間を行き来させることのようです。これにより、各タプルにおいて、一方がアクティブな割り当てコンテキストとなり、もう一方が前のサイクルの遷移関数によって割り当てられた結果を保持します。</p>
+<p class="markdown-preserve-lines">アクティブなCurrentMemoryContextを切り替えるエグゼキュータルーチンは、リターンする前に呼び出し元の現在のメモリコンテキストにデータをコピーする必要がある場合があります。しかし、タプル単位コンテキストを実行サイクルの終了時ではなく*開始時*にリセットするという規約のおかげで、その必要性を最小限に抑えています。そのルールにより、実行ノードはそのタプル単位コンテキストでpallocされたタプルを返すことができ、そのタプルはノードが別のタプルのために呼び出されるか、または実行を終了するように指示されるまで有効なまま残ります。これは、スキャンノードがディスクバッファ内のタプルへの直接ポインタを返すことができ、そのタプルが有効であることが保証されるのはその期間だけであるため、テーブルスキャンレベルでの参照渡し値の状況と類似しています。</p>
+<p class="markdown-preserve-lines">データをコピーするより一般的な理由は、タプル単位コンテキストからクエリ単位コンテキストへ結果を転送することです。例えば、Uniqueノードは最後に現れた異なるタプルの値をクエリ単位コンテキストに保存するため、コピーステップが必要となります。</p>
+<h2>Mechanisms to Allow Multiple Types of Contexts</h2>
+<p class="markdown-preserve-lines">異なる割り当てパターンに効率的に対応し、また実験を行えるようにするために、割り当てポリシーは異なるものの外部的な動作は類似している複数タイプのメモリコンテキストを許可しています。これを処理するために、メモリアロケーション関数には関数ポインタ経由でアクセスし、すべてのコンテキストタイプがここで示す規約に従うことを求めています。</p>
+<p class="markdown-preserve-lines">メモリコンテキストはstruct MemoryContextData（memnodes.hを参照）によって表されます。この構造体はコンテキストの正確なタイプを特定し、親コンテキストや子コンテキスト、コンテキスト名など、異なるタイプのMemoryContext間で共通の情報を含んでいます。</p>
+<p class="markdown-preserve-lines">これは実質的に抽象スーパークラスであり、その動作はどのMemoryContextMethodsのセットを使用するかを参照する「methods」ポインタによって決定されます。特定のメモリコンテキストタイプは、これらのフィールドを先頭フィールドとして持つ派生構造体を使用します。特定のタイプのすべてのコンテキストは、mcxt.cで定義されているmcxt_methods[]配列内の対応する要素を指すmethodsポインタを持ちます。</p>
+<p class="markdown-preserve-lines">コンテキストからの割り当てやリセットなどの操作は関連するMemoryContextをパラメータとして取りますが、freeやreallocなどの操作はより扱いが難しくなります。それらを機能させるために、すべてのメモリコンテキストタイプに対して、最下位4ビットが所有するコンテキストのMemoryContextMethodIDに設定されたuint64値が、パディングなしで直前に配置された割り当てチャンクを生成することを要求しています。これにより、コードはその4ビットをmcxt_methods[]配列へのインデックスとして使用して検索することで、使用すべき適切なMemoryContextMethodsを決定できるようになります。</p>
+<p class="markdown-preserve-lines">ある種のアロケータが、例えば割り当てのサイズなど、そのチャンクに関する追加情報を必要とする場合、その情報は先行するuint64値の残りの60ビットにエンコードされるか、あるいはより多くのスペースが必要な場合は、追加の値をuint64値の直前に格納することができます。これを管理するのはコンテキストの実装に任されています。</p>
+<p class="markdown-preserve-lines">これに基づき、pfreeなどのルーチンは、GetMemoryChunkMethodID()を呼び出してmcxt_methods[]配列内の対応するMemoryContextMethodsを見つけることで、どのMemoryContextMethodsセットのfree_p関数を呼び出すかを決定できます。利便性のためにMCXT_METHOD()マクロが提供されており、コードは以下のようにシンプルになります。</p>
+<p class="markdown-preserve-lines">void
+pfree(void *pointer)
+{
+	MCXT_METHOD(pointer, free_p)(pointer);
+}</p>
+<p class="markdown-preserve-lines">現在のすべてのメモリコンテキストは、memutils_memorychunk.hで定義されているMemoryChunkヘッダタイプを利用しています。これはuint64ヘッダの残りの60ビットを利用して、メモリチャンクのサイズ（aset.cの場合はフリーリストのインデックス）と、チャンクが属するブロックへの参照を取得するためにチャンクから減算しなければならないバイト数を効率的にエンコードするため、既存のすべてのコンテキストタイプによく適合します。これらそれぞれに30ビットが使用されますが、チャンクからブロックへのオフセットの最下位ビットがチャンクサイズの最上位ビットと同じビットであるため、合計では59ビットのみが使用されます。ブロックとチャンク間の相対オフセットはMAXALIGNされた値であることが期待され、最下位ビットが常に0であることが保証されるため、この重複が可能です。これらの各フィールドに30ビットを超えるビットが必要な場合は、メモリコンテキストが自身でそれを管理する必要があります。これは、指定されたチャンクに対してMemoryChunkSetHdrMaskExternal()関数を呼び出すことで実行できます。チャンクが外部チャンクであるかどうかは、64ビットのMemoryChunkの残り1ビットによって判定できます。</p>
+<p class="markdown-preserve-lines">現在、各メモリコンテキストタイプは大きな割り当てを専用ブロック（常に単一のチャンクのみを含みます）に格納します。これらについては、チャンクが特定のブロックの先頭になければならないことがわかっているため、ブロックの検索は単純であり、ブロックは常にチャンクに対して固定のオフセットにあります。これらについては、ブロックが常にendptrを格納しており、それを使用してチャンクのサイズを計算できるため、チャンクのサイズを見つけることも単純です。</p>
+<h2>More Control Over aset.c Behavior</h2></section><section class="document-translation-chunk pending" data-chunk-order="2"><h2>Chunk 3: translation pending</h2><p>This chunk has not been translated yet. Original text:</p><pre class="document-translation-text">By default aset.c always allocates an 8K block upon the first
+allocation in a context, and doubles that size for each successive
+block request.  That&#x27;s good behavior for a context that might hold
+*lots* of data.  But if there are dozens if not hundreds of smaller
+contexts in the system, we need to be able to fine-tune things a
+little better.
+
+The creator of a context is able to specify an initial block size and
+a maximum block size.  Selecting smaller values can prevent wastage of
+space in contexts that aren&#x27;t expected to hold very much (an example
+is the relcache&#x27;s per-relation contexts).
+
+Also, it is possible to specify a minimum context size, in case for some
+reason that should be different from the initial size for additional
+blocks.  An aset.c context will always contain at least one block,
+of size minContextSize if that is specified, otherwise initBlockSize.
+
+We expect that per-tuple contexts will be reset frequently and typically
+will not allocate very much space per tuple cycle.  To make this usage
+pattern cheap, the first block allocated in a context is not given
+back to malloc() during reset, but just cleared.  This avoids malloc
+thrashing.
+
+
+Alternative Memory Context Implementations
+------------------------------------------
+
+aset.c (AllocSetContext) is our default general-purpose allocator.  Three other
+allocator types also exist which are special-purpose:
+
+* slab.c (SlabContext) is designed for allocations of fixed-sized
+  chunks.  The fixed chunk size must be specified when creating the context.
+  New chunks are allocated to the fullest block, keeping used chunks densely
+  packed together to avoid memory fragmentation.  This also increases the
+  chances that pfree&#x27;ing a chunk will result in a block becoming empty of all
+  chunks and allow it to be free&#x27;d back to the operating system.
+
+* generation.c (GenerationContext) is best suited for cases when chunks are
+  allocated in groups with similar lifespan (generations), or roughly in FIFO
+  order.  No attempt is made to reuse space left by pfree&#x27;d chunks.  Blocks
+  are returned to the operating system when all chunks on them have been
+  pfree&#x27;d.
+
+* bump.c (BumpContext) is best suited for use cases that require densely
+  allocated chunks of memory that never need to be individually pfree&#x27;d or
+  repalloc&#x27;d.  These operations are unsupported due to BumpContext chunks
+  having no chunk header.  No chunk header means more densely packed chunks,
+  which is especially useful for workloads that perform lots of small
+  allocations.  Blocks are only free&#x27;d back to the operating system when the
+  context is reset or deleted.
+
+For further details, please read the header comment in the corresponding .c
+file.
+
+Memory Accounting
+-----------------
+
+One of the basic memory context operations is determining the amount of
+memory used in the context (and its children). We have multiple places
+that implement their own ad hoc memory accounting, and this is meant to
+provide a unified approach. Ad hoc accounting solutions work for places
+with tight control over the allocations or when it&#x27;s easy to determine
+sizes of allocated chunks (e.g. places that only work with tuples).
+
+The accounting built into the memory contexts is transparent and works
+transparently for all allocations as long as they end up in the right
+memory context subtree.
+
+Consider for example aggregate functions - the aggregate state is often
+represented by an arbitrary structure, allocated from the transition
+function, so the ad hoc accounting is unlikely to work. The built-in
+accounting will however handle such cases just fine.
+
+To minimize overhead, the accounting is done at the block level, not for
+individual allocation chunks.
+
+The accounting is lazy - after a block is allocated (or freed), only the
+context owning that block is updated. This means that when inquiring
+about the memory usage in a given context, we have to walk all children
+contexts recursively. This means the memory accounting is not intended
+for cases with too many memory contexts (in the relevant subtree).
+</pre></section></div><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/utils/misc/README</title><script src="../../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/backend/utils/misc/README</code></p><p><a href="../../../../../../source/src/backend/utils/misc/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-complete">Translation complete.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><p class="markdown-preserve-lines">src/backend/utils/misc/README</p>
+<h1>GUC 実装メモ</h1>
+<p class="markdown-preserve-lines">GUC（Grand Unified Configuration）モジュールは、複数の型（現在は boolean、enum、int、real、および string）の構成変数を実装します。
+変数の設定はさまざまな場所から取得され、優先順位によってどの設定が使用されるかが決定されます。</p>
+<h2>変数ごとのフック</h2>
+<p class="markdown-preserve-lines">GUC に知られている各変数は、カスタマイズされた動作を提供するために、任意で check_hook、assign_hook、および/または show_hook を持つことができます。
+check_hook は、変数詞の値の妥当性チェック（GUC が行える範囲を超えたもの）を実行するため、それを実行するのに自明でない作業が必要な場合に派生設定を計算するため、およびオプションでユーザー指定の値を「正規化」するために使用されます。assign_hook は、GUC 変数が設定されたときに変更する必要がある派生状態を更新するために使用されます。show_hook は、変数のデフォルトの SHOW 表示を変更するために使用されます。</p>
+<p class="markdown-preserve-lines">check_hook が提供されている場合、それは次のシグネチャを持つ関数を指します。
+	bool check_hook(datatype *newvalue, void **extra, GucSource source)
+&quot;newvalue&quot; 引数の型は、それぞれ bool、int/enum、real、または string 変数に対して bool *、int *、double *、または char ** です。
+チェック関数は、提案された新しい値を検証し、問題ない場合は true、そうでない場合は false を返す必要があります。関数はオプションで他のいくつかのことも実行できます。</p>
+<ul>
+<li>不正な提案値を拒否する場合、guc.c が出力する一般的な「invalid value for parameter FOO」という不満に何らかの追加情報を付加すると便利です。それを行うには、以下を呼び出します。</li>
+<p class="markdown-preserve-lines">	void GUC_check_errdetail(const char *format, ...)
+ここで、フォーマット文字列および追加の引数は errdetail() 引数のルールに従います。結果の文字列は guc.c のエラーレポートの DETAIL 行として出力されるため、DETAIL メッセージのメッセージスタイルガイドラインに従う必要があります。また、以下もあります。
+	void GUC_check_errhint(const char *format, ...)
+これは同様の方法で HINT メッセージを追加するために使用できます。
+場合によっては、guc.c の一般的なプライマリメッセージやエラーコードを上書きすることも適切であり、それは以下で行うことができます。
+	void GUC_check_errcode(int sqlerrcode)
+	void GUC_check_errmsg(const char *format, ...)
+一般に、check_hook は可能であれば直接エラーをスローすることを避けるべきですが、メモリ不足などの一部のエッジケースではこれを避けることが実用的ではない場合があります。</p>
+</ul>
+<ul>
+<li>newvalue は参照渡しであるため、関数はそれを変更できます。</li>
+<p class="markdown-preserve-lines">これは、たとえば文字列値のスペルを正規化したり、バッファサイズを最も近いサポートされている値に丸めたり、&quot;-1&quot; などの特殊な値を計算されたデフォルト値に置き換えたりするために使用される可能性があります。関数が文字列値を置き換えることを望む場合、guc_malloc（palloc ではない）を使用して置換値を割り当て、前の値を確実に guc_free() する必要があります。</p>
+</ul>
+<ul>
+<li>ユーザー名が表すロール OID などの派生情報は、assign_hook で使用するために保存できます。</li>
+<p class="markdown-preserve-lines">これを行うには、情報の記憶域スペースを guc_malloc（palloc ではない）し、*extra にそのアドレスを返します。
+guc.c は、関連する GUC 設定に関心がなくなったときに、このスペースを自動的に guc_free() します。*extra は呼び出し前に NULL に初期化されるため、不要な場合は無視できます。</p>
+</ul>
+<p class="markdown-preserve-lines">&quot;source&quot; 引数は、提案された新しい値のソースを示します。
+それが &gt;= PGC_S_INTERACTIVE である場合、対話型割り当て（例：SET コマンド）を実行しています。しかし、source &lt; PGC_S_INTERACTIVE の場合、postgresql.conf などの非対話型オプションソースを読み込んでいます。
+設定を許可すべきかどうかを判断するために、これが必要になることがあります。check_hook は、何が許可されるかを決定するために変数の現在の実際の値を見ることもあります。</p>
+<p class="markdown-preserve-lines">check_hook は、実際に設定を変更する意図なしに、値を検証するためだけに呼び出されることがあることに注意してください。したがって、check_hook は、割り当てが発生するという前提に基づいていかなるアクションも*取ってはなりません*。</p>
+<p class="markdown-preserve-lines">assign_hook が提供されている場合、それは次のシグネチャを持つ関数を指します。
+	void assign_hook(datatype newvalue, void *extra)
+ここで、&quot;newvalue&quot; の型は変数の種類と一致し、&quot;extra&quot; は check_hook によって返された派生情報ポインタ（check_hook がない場合は常に NULL）です。この関数は、変数の値を実際に設定する直前に呼び出されます（したがって、値が実際には変更されていないときに作業を行うことを避けるためなどに、実際の変数を見て古い値を判断できます）。</p>
+<p class="markdown-preserve-lines">失敗結果コードの規定はないことに注意してください。
+失敗によって、例えばトランザクションの中絶時に GUC 設定が適切にロールバックされないなどの結果を招く可能性があるため、assign_hook は最も深刻な状況を除いて決して失敗してはなりません。一般に、失敗する可能性のあるものはすべて代わりに check_hook 内で行い、結果を &quot;extra&quot; 構造体で渡すようにして、assign hook がデータをどこかにコピーする以外の作業をほとんど持たないようにします。これは特にカタログ検索に当てはまります。assign_hook は検索が安全ではないトランザクションのロールバック中に実行される可能性があるため、必要な検索はすべて check_hook 内で行う必要があります。</p>
+<p class="markdown-preserve-lines">check_hook がトランザクションの外でも呼び出されることがあることに注意してください。
+これは、組み込みの「ブートストラップ」値、postmaster コマンドラインや環境から来る値、または postgresql.conf から来る値を処理するときに発生します。したがって、check_hook 内で行われるカタログ検索は IsTransactionState() テストで保護される必要があり、トランザクション内での GUC 設定のその後の最初の使用時に派生値を計算できるようにするためのフォールバックパスが存在しなければなりません。典型的な配置は、check_hook によって計算され assign_hook によってインストールされたカタログ値が、新しい設定が行われたトランザクションの残りの部分でのみ使用されるようにすることです。その後の各トランザクションは、最初に使用するときに新しく値を検索します。この配置は、トランザクション外で GUC 値をチェックする必要があるという問題とは無関係に、古いカタログ値の使用を防ぐのに役立ちます。</p>
+<p class="markdown-preserve-lines">show_hook が提供されている場合、それは次のシグネチャを持つ関数を指します。
+	const char *show_hook(void)
+このフックにより、SHOW（および GUC 変数の値を示すその他の SQL 機能）によって表示される値の変数固有の計算が可能になります。
+show 関数はリアント（再入可能）ではないため、戻り値は静的バッファを指すことができます。</p>
+<h2>GUC 変数値の保存/復元</h2>
+<p class="markdown-preserve-lines">いくつかの特殊なケースに対処するため、構成変数の以前の値を覚えておく必要があります。RESET（別名 SET TO DEFAULT）、トランザクション中絶時の SET のロールバック、トランザクション終了時（コミットまたは中絶）の SET LOCAL のロールバック、および SET オプションを持つ関数の周囲での保存/復元です。
+RESET は、現在のセッションで SET コマンドが一度もなかった場合に有効であったであろう値を選択するものとして定義されます。</p>
+<p class="markdown-preserve-lines">これらのケースに対処するため、各変数について多くの異なる値を追跡する必要があります。主要な値は次のとおりです。</p>
+<ul>
+<li>実際の変数コンテンツ	常に現在の有効な値</li>
+</ul>
+<ul>
+<li>reset_val			RESET に使用する値</li>
+</ul>
+<p class="markdown-preserve-lines">（各 GUC エントリーは、組み込みのデフォルト値である boot_val も持っています。
+これは InitializeGUCOptions() 時に reset_val と実際の変数に割り当てられます。
+boot_val は、SIGHUP 処理により、以前に postgresql.conf で指定された変数がそこで設定されなくなったことが判明した場合に、正しい reset_val を復元するためにも参照されます。）</p>
+<p class="markdown-preserve-lines">主要な値に加えて、将来復元する必要があるかもしれない、以前の有効な値のスタックがあります。スタックへのプッシュおよびポップは、GUC の「ネスティングレベル」によって制御されます。これは、トランザクション外ではゼロ、トップトランザクションレベルでは 1 であり、オープンされたサブトランザクションまたは SET オプションを持つ関数呼び出しごとにインクリメントされます。
+スタックのエントリーは、GUC 変数が特定のネスティングレベルで最初に変更されたときに作成されます。
+（注：reset_val は、トランザクション外の操作によってのみ変更されるため、スタックされる必要はありません。）</p>
+<p class="markdown-preserve-lines">スタックエントリーには、状態、GUC 変数の以前の値、その以前の値の記憶されたソースがあり、状態によっては「マスクされた」値を持つこともあります。
+マスクされた値は、SET の後に SET LOCAL が同じネスティングレベルで発生したときに必要になります。SET の値はマスクされますが、トランザクションコミット後に復元するために覚えておく必要があります。</p>
+<p class="markdown-preserve-lines">初期化中、非対話型ソースの中で最も優先順位が高いものに基づいて、実際の値と reset_val を設定します。それらは同じ値を持ちます。</p>
+<p class="markdown-preserve-lines">GUC 値に対する可能なトランザクション操作は次のとおりです。</p>
+<p class="markdown-preserve-lines">SET オプションを持つ関数へのエントリー：</p>
+<p class="markdown-preserve-lines">	以前の変数状態と状態 SAVE を持つスタックエントリーをプッシュし、
+	その後変数を設定します。</p>
+<p class="markdown-preserve-lines">通常の SET コマンド：</p>
+<p class="markdown-preserve-lines">	現在のレベルのスタックエントリーがない場合：
+		以前の値と状態 SET を持つ新しいスタックエントリーをプッシュします
+	それ以外の場合で、スタックエントリーの状態が SAVE、SET、または LOCAL の場合：
+		スタック状態を SET に変更し、保存された値は変更しません
+		（ここでは、以前の set アクションの効果を忘れています）
+	それ以外の場合（エントリーの状態は SET+LOCAL でなければなりません）：
+		そのマスクされた値を破棄し、状態を SET に変更します
+		（ここでは、以前の SET および SET LOCAL の効果を忘れています）
+	ここで新しい値を設定します。</p>
+<p class="markdown-preserve-lines">SET LOCAL コマンド：</p>
+<p class="markdown-preserve-lines">	現在のレベルのスタックエントリーがない場合：
+		以前の値と状態 LOCAL を持つ新しいスタックエントリーをプッシュします
+	それ以外の場合で、スタックエントリーの状態が SAVE、LOCAL、または SET+LOCAL の場合：
+		スタックエントリーに変更はありません
+		（SAVE の場合、SET LOCAL は関数終了時に忘れられます）
+	それ以外の場合（エントリーの状態は SET でなければなりません）：
+		現在の有効な値をそのマスクされたスロットに入れ、状態を SET+LOCAL に設定します
+		ここで新しい値を設定します。</p>
+<p class="markdown-preserve-lines">トランザクションまたはサブトランザクションの中絶：</p>
+<p class="markdown-preserve-lines">	トップ &lt; subxact 深さになるまで、スタックエントリーをポップし、以前の値を復元します</p>
+<p class="markdown-preserve-lines">トランザクションまたはサブトランザクションのコミット（関数の正常終了を含む）：</p>
+<p class="markdown-preserve-lines">	スタックエントリーのレベル &gt;= subxact の深さの間</p>
+<p class="markdown-preserve-lines">		エントリーの状態が SAVE の場合：
+			ポップし、以前の値を復元します
+		レベルが 1 でエントリーの状態が SET+LOCAL の場合：
+			ポップし、*マスクされた*値を復元します
+		レベルが 1 でエントリーの状態が SET の場合：
+			ポップし、古い値を破棄します
+		レベルが 1 でエントリーの状態が LOCAL の場合：
+			ポップし、以前の値を復元します
+		正確にレベル N-1 のエントリーがない場合：
+			エントリーのレベルをデクリメントし、その他の状態変更は行いません
+		それ以外の場合
+			以下で指定するように、レベル N-1 と N のエントリーをマージします</p>
+<p class="markdown-preserve-lines">マージされたエントリーはレベル N-1 を持ち、prior = 古い prior となるため、古いエントリーを保持し、新しいものを解放するのが最も簡単です。レベル N の状態 = SAVE はすでに処理したため、12 通りの可能性があります。</p>
+<p class="markdown-preserve-lines">N-1		N</p>
+<p class="markdown-preserve-lines">SAVE		SET		上の prior を破棄し、状態を SET に設定します
+SAVE		LOCAL		上の prior を破棄し、スタックエントリーを変更しません
+SAVE		SET+LOCAL	上の prior を破棄し、マスクをコピーし、状態を S+L にします</p>
+<p class="markdown-preserve-lines">SET		SET		上の prior を破棄し、スタックエントリーを変更しません
+SET		LOCAL		上の prior をマスクにコピーし、状態を S+L にします
+SET		SET+LOCAL	上の prior を破棄し、マスクをコピーし、状態を S+L にします</p>
+<p class="markdown-preserve-lines">LOCAL		SET		上の prior を破棄し、状態を SET に設定します
+LOCAL		LOCAL		上の prior を破棄し、スタックエントリーを変更しません
+LOCAL		SET+LOCAL	上の prior を破棄し、マスクをコピーし、状態を S+L にします</p>
+<p class="markdown-preserve-lines">SET+LOCAL	SET		上の prior と 2 番目のマスクを破棄し、状態を SET に設定します
+SET+LOCAL	LOCAL		上の prior を破棄し、スタックエントリーを変更しません
+SET+LOCAL	SET+LOCAL	上の prior を破棄し、マスクをコピーし、状態を S+L にします</p>
+<p class="markdown-preserve-lines">RESET は SET と同様に実行されますが、目的の新しい値として reset_val を使用します。
+（RESET LOCAL コマンドは提供していませんが、SET LOCAL TO DEFAULT は RESET LOCAL と同じ動作を持ちます。）
+reset_val に関連付けられたソースも、実際の値に関連付けられます。</p>
+<p class="markdown-preserve-lines">SIGHUP を受信すると、GUC コードは postgresql.conf 構成ファイルを再読み込みします（これはシグナルハンドラ内ではなく、メインループへの次の復帰時に発生します。トランザクション内で実行できることに注意してください）。
+postgresql.conf からの新い値は、実際の変数、reset_val、およびスタックされた実際の変数に割り当てられますが、それらのそれぞれが現在のソース優先度 &lt;= PGC_S_FILE を持っている場合に限られます。
+（したがって、実際の変数の異なる対話型値が現在存在している場合でも、reset_val が設定ファイルの設定を追跡することが可能です。）</p>
+<p class="markdown-preserve-lines">check_hook、assign_hook、および show_hook ルーチンは、実際の変数のみを対象として動作し、GUC によって維持される追加の値を直接認識しません。</p>
+<h2>GUC のメモリ管理</h2></section><section class="document-translation-chunk translated" data-chunk-order="1"><p class="markdown-preserve-lines">文字列変数の値はguc_mallocまたはguc_strdupで割り当てられます。これらは値が長寿命のコンテキストに保持されることを保証し、単純なpallocよりもメモリ不足エラーの処理を細かく制御できるようにします。</p>
+<p class="markdown-preserve-lines">文字列変数の実際の値、reset_val、boot_val、およびスタックされた値が同じ記憶領域を指すことを許可しています。これにより、領域の解放は少し難しくなります（解放対象の値が、GUCエントリや関連するスタック項目の他のどのポインタとも等しくないかをテストする必要があります）。主な利点は、トランザクションのコミット/アボート中にmallocを行う必要がまったくないため、そこでメモリ不足エラーを引き起こすことがない点です。</p>
+<p class="markdown-preserve-lines">check_hookルーチンによって返される「extra」構造体は、文字列値と同じ方法で管理されます。なお、「extra」構造体はすべての型のGUC変数でサポートされていますが、主に文字列で役立ちます。</p>
+<h2>GUCとNULL文字列変数</h2>
+<p class="markdown-preserve-lines">GUC文字列変数はNULLのboot_valを持つことができます。guc.cはこれを当然のこととして処理し、基盤となるC変数にNULLを代入します。したがって、そのような変数を使用するコードや、その変数のフック関数は、NULL値を処理できるように準備しておく必要があります。</p>
+<p class="markdown-preserve-lines">ただし、他の方法でGUC文字列変数にNULL値を代入することはできません。SETやpostgresql.confなどから渡される値は空文字列である可能性はありますが、決してNULLにはなりません。また、SHOWはNULLを空文字列と同じように表示します。したがって、NULL値をユーザーから見える個別の設定として扱うのは適切ではありません。NULLのboot_valの典型的な用途は、起動処理の後半で実際の値を受け取る変数に対して、値がまだ設定されていないことを示すことです。</p>
+<p class="markdown-preserve-lines">基盤となるC変数を使用するコードがNULL値を考慮しなければならない事態を完全に避けたい場合、その変数に非NULLの静的初期化子と非NULLのboot_valの両方を与えることができます。guc.cはInitializeGUCOptionsの実行中に静的初期化子のポインタをboot_valのコピーで上書きしますが、変数がNULLを含むことは決してありません。</p></section></div><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>
