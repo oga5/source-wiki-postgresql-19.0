@@ -1,5 +1,5 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/utils/mmgr/README</title><script src="../../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/backend/utils/mmgr/README</code></p><p><a href="../../../../../../source/src/backend/utils/mmgr/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-incomplete">Translation in progress: 2/3 chunks complete. Pending chunks show their original text below.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><p class="markdown-preserve-lines">src/backend/utils/mmgr/README</p>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/utils/mmgr/README</title><script src="../../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/backend/utils/mmgr/README</code></p><p><a href="../../../../../../source/src/backend/utils/mmgr/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-complete">Translation complete.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><p class="markdown-preserve-lines">src/backend/utils/mmgr/README</p>
 <h1>メモリコンテキストシステムの設計概要</h1>
 <h2>背景</h2>
 <p class="markdown-preserve-lines">メモリ割り当ての大部分は「メモリコンテキスト」内で行われ、これは通常、src/backend/utils/mmgr/aset.cで実装されているAllocSetsです。過剰なオーバーヘッドなしにメモリ管理を成功させるための鍵は、適切な生存期間を持つ有用なコンテキストの集合を定義することです。</p>
@@ -92,88 +92,28 @@ pfree(void *pointer)
 }</p>
 <p class="markdown-preserve-lines">現在のすべてのメモリコンテキストは、memutils_memorychunk.hで定義されているMemoryChunkヘッダタイプを利用しています。これはuint64ヘッダの残りの60ビットを利用して、メモリチャンクのサイズ（aset.cの場合はフリーリストのインデックス）と、チャンクが属するブロックへの参照を取得するためにチャンクから減算しなければならないバイト数を効率的にエンコードするため、既存のすべてのコンテキストタイプによく適合します。これらそれぞれに30ビットが使用されますが、チャンクからブロックへのオフセットの最下位ビットがチャンクサイズの最上位ビットと同じビットであるため、合計では59ビットのみが使用されます。ブロックとチャンク間の相対オフセットはMAXALIGNされた値であることが期待され、最下位ビットが常に0であることが保証されるため、この重複が可能です。これらの各フィールドに30ビットを超えるビットが必要な場合は、メモリコンテキストが自身でそれを管理する必要があります。これは、指定されたチャンクに対してMemoryChunkSetHdrMaskExternal()関数を呼び出すことで実行できます。チャンクが外部チャンクであるかどうかは、64ビットのMemoryChunkの残り1ビットによって判定できます。</p>
 <p class="markdown-preserve-lines">現在、各メモリコンテキストタイプは大きな割り当てを専用ブロック（常に単一のチャンクのみを含みます）に格納します。これらについては、チャンクが特定のブロックの先頭になければならないことがわかっているため、ブロックの検索は単純であり、ブロックは常にチャンクに対して固定のオフセットにあります。これらについては、ブロックが常にendptrを格納しており、それを使用してチャンクのサイズを計算できるため、チャンクのサイズを見つけることも単純です。</p>
-<h2>More Control Over aset.c Behavior</h2></section><section class="document-translation-chunk pending" data-chunk-order="2"><h2>Chunk 3: translation pending</h2><p>This chunk has not been translated yet. Original text:</p><pre class="document-translation-text">By default aset.c always allocates an 8K block upon the first
-allocation in a context, and doubles that size for each successive
-block request.  That&#x27;s good behavior for a context that might hold
-*lots* of data.  But if there are dozens if not hundreds of smaller
-contexts in the system, we need to be able to fine-tune things a
-little better.
-
-The creator of a context is able to specify an initial block size and
-a maximum block size.  Selecting smaller values can prevent wastage of
-space in contexts that aren&#x27;t expected to hold very much (an example
-is the relcache&#x27;s per-relation contexts).
-
-Also, it is possible to specify a minimum context size, in case for some
-reason that should be different from the initial size for additional
-blocks.  An aset.c context will always contain at least one block,
-of size minContextSize if that is specified, otherwise initBlockSize.
-
-We expect that per-tuple contexts will be reset frequently and typically
-will not allocate very much space per tuple cycle.  To make this usage
-pattern cheap, the first block allocated in a context is not given
-back to malloc() during reset, but just cleared.  This avoids malloc
-thrashing.
-
-
-Alternative Memory Context Implementations
-------------------------------------------
-
-aset.c (AllocSetContext) is our default general-purpose allocator.  Three other
-allocator types also exist which are special-purpose:
-
-* slab.c (SlabContext) is designed for allocations of fixed-sized
-  chunks.  The fixed chunk size must be specified when creating the context.
-  New chunks are allocated to the fullest block, keeping used chunks densely
-  packed together to avoid memory fragmentation.  This also increases the
-  chances that pfree&#x27;ing a chunk will result in a block becoming empty of all
-  chunks and allow it to be free&#x27;d back to the operating system.
-
-* generation.c (GenerationContext) is best suited for cases when chunks are
-  allocated in groups with similar lifespan (generations), or roughly in FIFO
-  order.  No attempt is made to reuse space left by pfree&#x27;d chunks.  Blocks
-  are returned to the operating system when all chunks on them have been
-  pfree&#x27;d.
-
-* bump.c (BumpContext) is best suited for use cases that require densely
-  allocated chunks of memory that never need to be individually pfree&#x27;d or
-  repalloc&#x27;d.  These operations are unsupported due to BumpContext chunks
-  having no chunk header.  No chunk header means more densely packed chunks,
-  which is especially useful for workloads that perform lots of small
-  allocations.  Blocks are only free&#x27;d back to the operating system when the
-  context is reset or deleted.
-
-For further details, please read the header comment in the corresponding .c
-file.
-
-Memory Accounting
------------------
-
-One of the basic memory context operations is determining the amount of
-memory used in the context (and its children). We have multiple places
-that implement their own ad hoc memory accounting, and this is meant to
-provide a unified approach. Ad hoc accounting solutions work for places
-with tight control over the allocations or when it&#x27;s easy to determine
-sizes of allocated chunks (e.g. places that only work with tuples).
-
-The accounting built into the memory contexts is transparent and works
-transparently for all allocations as long as they end up in the right
-memory context subtree.
-
-Consider for example aggregate functions - the aggregate state is often
-represented by an arbitrary structure, allocated from the transition
-function, so the ad hoc accounting is unlikely to work. The built-in
-accounting will however handle such cases just fine.
-
-To minimize overhead, the accounting is done at the block level, not for
-individual allocation chunks.
-
-The accounting is lazy - after a block is allocated (or freed), only the
-context owning that block is updated. This means that when inquiring
-about the memory usage in a given context, we have to walk all children
-contexts recursively. This means the memory accounting is not intended
-for cases with too many memory contexts (in the relevant subtree).
-</pre></section></div><script>
+<h2>More Control Over aset.c Behavior</h2></section><section class="document-translation-chunk translated" data-chunk-order="2"><p class="markdown-preserve-lines">デフォルトでは、aset.cはコンテキスト内の最初のエロケーション（割り当て）時に常に8Kのブロックを割り当て、後続のブロック要求ごとにそのサイズを倍増させます。これは、*大量*のデータを保持する可能性のあるコンテキストにとっては優れた動作です。しかし、システム内に数十、いや数百の小さなコンテキストが存在する場合は、もう少し細かく調整できるようにする必要があります。</p>
+<p class="markdown-preserve-lines">コンテキストの作成者は、初期ブロックサイズと最大ブロックサイズを指定できます。小さな値を選択することで、それほど多くのデータを保持しないことが予想されるコンテキストでの無駄なスペースの消費を防ぐことができます（例としては、relcacheのリレーションごとのコンテキストがあります）。</p>
+<p class="markdown-preserve-lines">また、何らかの理由で追加ブロックの初期サイズとは異なる必要がある場合に備えて、最小コンテキストサイズを指定することも可能です。aset.cのコンテキストには、指定されている場合はminContextSize、そうでない場合はinitBlockSizeのサイズのブロックが常に少なくとも1つ含まれます。</p>
+<p class="markdown-preserve-lines">タプルごとのコンテキストは頻繁にリセットされ、通常はタプルサイクルごとにそれほど多くのスペースを割り当てないと予想されます。この使用パターンを低コストにするため、コンテキスト内で最初に割り当てられたブロックは、リセット時にもmalloc()に返されず、クリアされるだけです。これにより、mallocのスラッシングが回避されます。</p>
+<h2>代替メモリコンテキストの実装</h2>
+<p class="markdown-preserve-lines">aset.c (AllocSetContext)は、デフォルトの汎用アロケータです。その他に、特殊用途向けの3つのアロケータタイプも存在します。</p>
+<ul>
+<li>slab.c (SlabContext)は、固定サイズのチャンクの割り当て用に設計されています。固定のチャンクサイズは、コンテキストの作成時に指定する必要があります。新しいチャンクは最も容量のあるブロックに割り当てられ、使用中のチャンクが密に詰め込まれた状態を維持することでメモリ断片化を防ぎます。これにより、チャンクのpfreeによってブロック内のすべてのチャンクが空になり、オペレーティングシステムに解放できる可能性も高まります。</li>
+</ul>
+<ul>
+<li>generation.c (GenerationContext)は、類似した寿命（世代）を持つグループ単位で、またはおおむねFIFO順でチャンクが割り当てられる場合に最適です。pfreeされたチャンクによって残されたスペースを再利用する試みは行われません。ブロック上のすべてのチャンクがpfreeされると、ブロックはオペレーティングシステムに返されます。</li>
+</ul>
+<ul>
+<li>bump.c (BumpContext)は、個別のpfreeやrepallocを一切必要としない、高密度に割り当てられたメモリチャンクを必要とするユースケースに最適です。これらの操作は、BumpContextのチャンクにチャンクヘッダーが存在しないためサポートされていません。チャンクヘッダーがないということは、チャンクがより高密度に詰め込まれることを意味し、これは特に大量の小さな割り当てを実行するワークロードに役立ちます。ブロックは、コンテキストがリセットまたは削除された場合にのみ、オペレーティングシステムに解放されます。</li>
+</ul>
+<p class="markdown-preserve-lines">詳細については、対応する.cファイルのヘッダーコメントをお読みください。</p>
+<h2>メモリのアカウンティング</h2>
+<p class="markdown-preserve-lines">基本的なメモリコンテキスト操作の1つは、コンテキスト（およびその子コンテキスト）で使用されているメモリ量を決定することです。独自の場当たり的なメモリカウンティングを実装している場所が複数ありますが、これは統一されたアプローチを提供するためのものです。場当たり的なアカウンティングソリューションは、割り当てを厳格に制御している場所や、割り当てられたチャンクのサイズを簡単に決定できる場所（タプルのみを扱う場所など）で機能します。</p>
+<p class="markdown-preserve-lines">メモリコンテキストに組み込まれたアカウンティングは透過的であり、適切なメモリコンテキストサブツリーに割り当てが行き着く限り、すべての割り当てに対して透過的に機能します。</p>
+<p class="markdown-preserve-lines">例えば集約関数を考えてみましょう。集約状態は多くの場合、遷移関数から割り当てられた任意の構造体によって表現されるため、場当たり的なアカウンティングは機能しそうにありません。しかし、組み込みのアカウンティングであれば、このようなケースもうまく処理できます。</p>
+<p class="markdown-preserve-lines">オーバーヘッドを最小限に抑えるため、アカウンティングは個々の割り当てチャンク単位ではなく、ブロック単位で行われます。</p>
+<p class="markdown-preserve-lines">アカウンティングは遅延評価されます。ブロックが割り当てられた（または解放された）後、そのブロックを所有するコンテキストのみが更新されます。つまり、特定のコンテキストにおけるメモリ使用量について問い合わせる際には、すべての子コンテキストを再帰的に走査する必要があるということです。これは、メモリのアカウンティングが、（該当するサブツリー内に）多すぎるメモリコンテキストが存在するケースを想定していないことを意味します。</p></section></div><script>
 (function() {
   function notifyParent() {
     if (parent === window) return;

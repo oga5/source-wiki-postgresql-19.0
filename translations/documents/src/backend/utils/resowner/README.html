@@ -1,0 +1,83 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/backend/utils/resowner/README</title><script src="../../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/backend/utils/resowner/README</code></p><p><a href="../../../../../../source/src/backend/utils/resowner/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-complete">Translation complete.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><p class="markdown-preserve-lines">src/backend/utils/resowner/README</p>
+<h1>リソース所有者に関するメモ</h1>
+<p class="markdown-preserve-lines">ResourceOwner オブジェクトは、バッファピンやテーブルロックなどのクエリ関連のリソースの管理を簡素化するために考案された概念です。これらのリソースは、エラーによりクエリが失敗した場合でも、クエリ終了時に確実に解放されるように信頼性の高い方法で追跡される必要があります。エグゼキュータ全体に完璧なデータ構造を持たせるのではなく、このようなリソースの追跡を単一のモジュールに局所化しています。</p>
+<p class="markdown-preserve-lines">ResourceOwner API の設計は MemoryContext API をモデルにしており、MemoryContext API はメモリリークの防止において非常に柔軟で成功を収めていることが証明されています。特に、ResourceOwner が子 ResourceOwner オブジェクトを持つことを許可しているため、ツリー状の構造（フォレスト）を構築できます。親 ResourceOwner を解放すると、その直接および間接的な子オブジェクトすべてに対しても操作が波及します。</p>
+<p class="markdown-preserve-lines">（ResourceOwner と MemoryContext を単一のオブジェクトタイプに統合することも考えられますが、使用パターンの違いが大きいため、おそらく実際にはあまり有益ではないでしょう。）</p>
+<p class="markdown-preserve-lines">トランザクションまたはサブトランザクションごとに 1 つずつ、またポータル（Portal）ごとに 1 つの ResourceOwner を作成します。ポータルの実行中、グローバル変数 CurrentResourceOwner はそのポータルの ResourceOwner を指します。これにより、ReadBuffer や LockAcquire などの操作は、取得したリソースの所有権をその ResourceOwner オブジェクトに記録します。</p>
+<p class="markdown-preserve-lines">ポータルが閉じられたとき、残存するリソース（通常はロックのみ）は現在のトランザクションの責任になります。これは、ポータルの ResourceOwner を現在のトランザクションの ResourceOwner の子にすることで表現されます。resowner.c は、子を解放する際、リソースを親オブジェクトに自動的に転送します。同様に、サブトランザクションの ResourceOwner は、その直上の親の子となります。</p>
+<p class="markdown-preserve-lines">関連するポータルがまだ存在しない時点でトランザクションがリソースを必要とする操作（クエリのパースなど）を開始する場合があるため、ポータル関連のものだけでなく、トランザクション関連の ResourceOwner も必要となります。</p>
+<h2>使用法</h2>
+<p class="markdown-preserve-lines">ResourceOwner に対する基本的な操作は以下の通りです。</p>
+<ul>
+<li>ResourceOwner の作成</li>
+</ul>
+<ul>
+<li>ResourceOwner に対するリソースの関連付けまたは関連付けの解除</li>
+</ul>
+<ul>
+<li>ResourceOwner の資産の解放（所有しているすべてのリソースを解放するが、オーナーオブジェクト自体は解放しない）</li>
+</ul>
+<ul>
+<li>ResourceOwner の削除（子オーナーオブジェクトを含む）。すべてのリソースは事前に解放されていなければならない</li>
+</ul>
+<p class="markdown-preserve-lines">ロックは特殊な方法で処理されます。エラーが発生しない状況では、サブトランザクションやポータルによって最初に取得されたものであっても、ロックはトランザクション終了まで保持されなければならないためです。したがって、isCommit が true の場合、子 ResourceOwner に対する「解放（release）」操作は、実際にロックを解放するのではなく、ロックの所有権を親に転送します。</p>
+<p class="markdown-preserve-lines">トランザクションの内部にいるときは常に、グローバル変数 CurrentResourceOwner は、取得したリソースの所有権をどのリソース所有者に割り当てるべきかを示します。ただし、トランザクションの内部にいない場合（または失敗したトランザクションの内部にいる場合）、CurrentResourceOwner は NULL になることに注意してください。この場合、クエリ生存期間のリソースを取得することは有効ではありません。</p>
+<p class="markdown-preserve-lines">バッファのピン留め解除、ロックの解放、またはキャッシュ参照の解放を行う際、CurrentResourceOwner は、そのバッファ、ロック、またはキャッシュ参照が取得された時点でカレントであったリソース所有者を指していなければなりません。追加のブックキーピング（帳簿付け）の労力をかければこの制限を緩和することは可能ですが、現時点ではその必要性はないようです。</p>
+<h2>新しいリソースタイプの追加</h2>
+<p class="markdown-preserve-lines">ResourceOwner は、多種多様なリソースの所有権を追跡できます。コア PostgreSQL では、バッファピン、lmgr ロック、カタログキャッシュ参照などに使用されています（これらは一例にすぎません）。</p>
+<p class="markdown-preserve-lines">新しい種類のリソースを追加するには、それを記述するための ResourceOwnerDesc を定義します。例：</p>
+<p class="markdown-preserve-lines">static const ResourceOwnerDesc myresource_desc = {
+	.name = &quot;My fancy resource&quot;,
+	.release_phase = RESOURCE_RELEASE_AFTER_LOCKS,
+	.release_priority = RELEASE_PRIO_FIRST,
+	.ReleaseResource = ReleaseMyResource,
+	.DebugPrint = PrintMyResource
+};</p>
+<p class="markdown-preserve-lines">ResourceOwnerRemember() および ResourceOwnerForget() 関数は、その構造体へのポインタと、リソースを表す Datum を引数に取ります。Datum の意味はリソースタイプによって異なります。ほとんどのリソースタイプでは何らかの構造体へのポインタを格納するために使用しますが、ファイル記述子やライブラリハンドルなどであっても構いません。</p>
+<p class="markdown-preserve-lines">ReleaseResource コールバックは、リソース所有者が解放または削除されるときに呼び出されます。このコールバックは、そのリソースに関連するすべてのリソース（例：ファイルのクローズ、メモリの解放）を解放する必要があります。コールバックはトランザクションのアボート中にも呼び出されるため、ユーザーに目に見える影響を与えない低レベルのクリーンアップのみを実行しなければなりません。コールバックは、メモリの割り当てなど、失敗する可能性のある操作を実行してはなりません。</p>
+<p class="markdown-preserve-lines">オプションの DebugPrint コールバックは、トランザクションコミット時にリソースがリークしている場合の警告（WARNING）で使用されます。指定されない場合は、リソース名とリソースをポインタとして出力する汎用的な実装が使用されます。</p>
+<p class="markdown-preserve-lines">他のモジュールが ResourceOwner の解放時に制御を取得し、削除が必要なオブジェクトを見つけるために独自のデータ構造をスキャンできるようにするための別な API も存在します。RegisterResourceReleaseCallback 関数を参照してください。以前は、拡張機能が新しい種類のオブジェクトでリソース所有者メカニズムを使用するための唯一の方法はこれでしたが、現在ではカスタムの ResourceOwnerDesc 構造体を定義する方が簡単です。</p>
+<h2>解放処理</h2>
+<p class="markdown-preserve-lines">ResourceOwner のリソースの解放は、3 つのフェーズで行われます。</p>
+<p class="markdown-preserve-lines">1. 「ロック前（Before-locks）」リソース</p>
+<p class="markdown-preserve-lines">2. ロック</p>
+<p class="markdown-preserve-lines">3. 「ロック後（After-locks）」リソース</p>
+<p class="markdown-preserve-lines">各リソースタイプは、ロックの前後に解放される必要があるかどうかを指定します。また、各リソースタイプには優先度（priority）があり、これによりリソースが解放される順序が決定されます。フェーズは、次のフェーズに進む前に、リソース所有者のツリー全体に対して完全に実行されることに注意してください。ただし、各フェーズ内の優先度は、その ResourceOwner 内での順序を決定するだけです。各フェーズにおいて、子リソース所有者は常に親よりも先に処理されます。</p>
+<p class="markdown-preserve-lines">たとえば、次のように parent と child という 2 つの ResourceOwner があると想像してください。</p>
+<p class="markdown-preserve-lines">Parent
+  parent resource BEFORE_LOCKS priority 1
+  parent resource BEFORE_LOCKS priority 2
+  parent resource AFTER_LOCKS priority 10001
+  parent resource AFTER_LOCKS priority 10002
+  Child
+    child resource BEFORE_LOCKS priority 1
+    child resource BEFORE_LOCKS priority 2
+    child resource AFTER_LOCKS priority 10001
+    child resource AFTER_LOCKS priority 10002</p>
+<p class="markdown-preserve-lines">これらのリソースは次の順序で解放されます。</p>
+<p class="markdown-preserve-lines">child resource BEFORE_LOCKS priority 1
+child resource BEFORE_LOCKS priority 2
+parent resource BEFORE_LOCKS priority 1
+parent resource BEFORE_LOCKS priority 2
+(locks)
+child resource AFTER_LOCKS priority 10001
+child resource AFTER_LOCKS priority 10002
+parent resource AFTER_LOCKS priority 10001
+parent resource AFTER_LOCKS priority 10002</p>
+<p class="markdown-preserve-lines">すべてのリソースを解放するには、フェーズごとに 1 回ずつ、合計 3 回 ResourceOwnerRelease() を呼び出す必要があります。フェーズの間に追加のタスクを実行することは可能ですが、ResourceOwnerRelease() を最初に呼び出した後は、ResourceOwner を使用してこれ以上リソースを記憶させることはできません。また、解放プロセスを開始した後に、以前に記憶させたリソースを「個別（in retail）」に解放するために ResourceOwnerForget を呼び出すこともできません。</p>
+<p class="markdown-preserve-lines">通常、コミット時に ResourceOwner が空になるように（ロックは例外です）、すべてのリソースに対して ResourceOwnerForget を呼び出すことが期待されています。コミット時にまだ保持されているリソースがある場合、ResourceOwnerRelease はそのようなリソースごとに WARNING を出力します。ただし、アボート時には、私たちは真に ResourceOwner メカニズムに依存しており、解放すべきリソースが存在することは正常な動作です。</p></section></div><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>
