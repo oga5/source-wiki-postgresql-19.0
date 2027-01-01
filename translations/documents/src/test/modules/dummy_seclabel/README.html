@@ -1,0 +1,32 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/test/modules/dummy_seclabel/README</title><script src="../../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/test/modules/dummy_seclabel/README</code></p><p><a href="../../../../../../source/src/test/modules/dummy_seclabel/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-complete">Translation complete.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><p class="markdown-preserve-lines">dummy_seclabel モジュールは、SECURITY LABEL ステートメントの回帰テストをサポートするためだけに存在します。本番環境で使用することを意図したものではありません。</p>
+<h1>Rationale</h1>
+<p class="markdown-preserve-lines">SECURITY LABEL ステートメントを使用すると、ユーザーはデータベースオブジェクトにセキュリティラベルを割り当てることができます。ただし、セキュリティラベルはロード可能なモジュールによって明示的に許可されている場合にのみ割り当てることができるため、このモジュールは適切な回帰テストを可能にするために提供されています。</p>
+<p class="markdown-preserve-lines">本番環境で使用することを意図したセキュリティラベルプロバイダーは、通常、SELinux などのプラットフォーム固有の機能に依存します。このモジュールはプラットフォームに依存しないため、回帰テストに適しています。</p>
+<h1>Usage</h1>
+<p class="markdown-preserve-lines">使用方法の簡単な例を以下に示します:</p>
+<h1>postgresql.conf</h1>
+<p class="markdown-preserve-lines">shared_preload_libraries = &#x27;dummy_seclabel&#x27;</p>
+<p class="markdown-preserve-lines">postgres=# CREATE TABLE t (a int, b text);
+CREATE TABLE
+postgres=# SECURITY LABEL ON TABLE t IS &#x27;classified&#x27;;
+SECURITY LABEL</p>
+<p class="markdown-preserve-lines">dummy_seclabel モジュールは、unclassified、classified、secret、top secret の 4 つのハードコードされたラベルのみを提供します。
+これら以外の文字列をセキュリティラベルとして許可しません。</p>
+<p class="markdown-preserve-lines">これらのラベルはアクセス制御の強制には使用されません。これらは、SECURITY LABEL ステートメントが期待どおりに機能するかどうかを確認するためにのみ使用されます。</p>
+<h1>Author</h1>
+<p class="markdown-preserve-lines">KaiGai Kohei &lt;kaigai@ak.jp.nec.com&gt;</p></section></div><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

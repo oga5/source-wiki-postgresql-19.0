@@ -1,0 +1,28 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/test/modules/libpq_pipeline/README</title><script src="../../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/test/modules/libpq_pipeline/README</code></p><p><a href="../../../../../../source/src/test/modules/libpq_pipeline/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-complete">Translation complete.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><p class="markdown-preserve-lines">libpq用のテストプログラムとライブラリ</p>
+<p class="markdown-preserve-lines">Test::Differencesがインストールされている場合、トレースファイルの差分は</p>
+<h1>標準の形式よりも読みやすい形式で表示されます。</h1>
+<p class="markdown-preserve-lines">このモジュールはlibpqの「パイプライン」モードをテストするために開発されましたが、専用のCコードを必要とするlibpqの任意のテストに使用できます。</p>
+<p class="markdown-preserve-lines">&quot;make check&quot;は、一時的なサーバーインストールに対してモジュール内のすべてのテストを実行します。</p>
+<p class="markdown-preserve-lines">以下を実行することで、特定のテストを手動で実行できます:</p>
+<p class="markdown-preserve-lines">    ./libpq_pipeline &lt;name of test&gt; [ &lt;connection string&gt; ]</p>
+<p class="markdown-preserve-lines">これにより新しいサーバーが起動されることはなく、接続文字列で指定されたサーバー、またはそれを省略した場合はデフォルトのサーバーに接続されます。利用可能なテスト名を確認するには、以下を実行します:</p>
+<p class="markdown-preserve-lines">    ./libpq_pipeline tests</p>
+<p class="markdown-preserve-lines">このモジュールに新しいテストを追加するには、libpq_pipeline.cを編集する必要があります。テストを実行する関数を追加し、新しいテストの名前がプログラムに渡されたときにmain()がそれを呼び出すように調整します。print_test_list()関数にテストの名前を追加することを忘れないでください。そうしないと、TAPテストで実行されません。</p>
+<p class="markdown-preserve-lines">テストにおいてPostgresプロトコルメッセージが送信される順序が決定的である場合は、そのメッセージシーケンスがTAPテストで検証されるように準備する必要があります。まず、次のようなコマンドを使用して参照用トレースファイルを生成します:</p>
+<p class="markdown-preserve-lines">   ./libpq_pipeline -t traces/mynewtest.trace mynewtest</p>
+<p class="markdown-preserve-lines">その後、t/001_libpq_pipeline.plファイル内の$cmptrace定義のリストにテストの名前を追加します。&quot;make check&quot;を何回か実行して、トレース出力が実際に安定していることを確認してください。</p></section></div><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>

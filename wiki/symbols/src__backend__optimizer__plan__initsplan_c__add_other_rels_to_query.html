@@ -1,39 +1,18 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>symbols/src__backend__optimizer__plan__initsplan_c__add_other_rels_to_query.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/initsplan.c.html#L213" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__initsplan_c__add_other_rels_to_query.html&quot;}, '*');">add_other_rels_to_query</a></h1>
-<h2>定義</h2>
+<h2>ソースコード情報</h2>
 <ul>
 <li>種別: <code>function</code></li>
 <li>定義箇所: <code>src/backend/optimizer/plan/initsplan.c:213</code></li>
-<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__optimizer__plan.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__optimizer__plan.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/plan/analyzejoins.c.html&quot;}, '*');"><code>module:src/backend/optimizer/plan</code></a></li>
-</ul>
-<h2>目的</h2>
-<p>静的シンボル索引から生成された初期シンボルページです。</p>
-<h2>シグネチャまたは形状</h2>
-<ul>
 <li>シグネチャ: <code>void add_other_rels_to_query(PlannerInfo *root)</code></li>
-</ul>
-<h2>入力と出力</h2>
-<ul>
-<li>引数: <code>PlannerInfo *root</code></li>
-<li>戻り値: <code>void</code></li>
-</ul>
-<h2>前提条件と不変条件</h2>
-<p>まだ解析していません。</p>
-<h2>アルゴリズムまたは振る舞い</h2>
-<ul>
-<li>複雑度: <code>medium</code> (score 10)</li>
-</ul>
-<p>まだ解析していません。</p>
-<h2>呼び出し元と呼び出し先</h2>
-<ul>
 <li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/planmain.c.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planmain_c__query_planner.html&quot;}, '*');"><code>query_planner</code></a></li>
 <li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/optimizer/util/inherit.c.html#L87" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__inherit_c__expand_inherited_rtentry.html&quot;}, '*');"><code>expand_inherited_rtentry</code></a></li>
 <li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/planmain.c.html#L53" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planmain_c__query_planner.html&quot;}, '*');"><code>query_planner</code></a> at <code>src/backend/optimizer/plan/planmain.c:365:2</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__plan__initsplan_c__add_other_rels_to_query.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__initsplan_c__add_other_rels_to_query.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/plan/initsplan.c.html#L213&quot;}, '*');"><code>symbol:src/backend/optimizer/plan/initsplan.c#add_other_rels_to_query</code></a>)</li>
 <li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/backend/optimizer/util/inherit.c.html#L87" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__inherit_c__expand_inherited_rtentry.html&quot;}, '*');"><code>expand_inherited_rtentry</code></a> at <code>src/backend/optimizer/plan/initsplan.c:233:4</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__util__inherit_c__expand_inherited_rtentry.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__inherit_c__expand_inherited_rtentry.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/util/inherit.c.html#L87&quot;}, '*');"><code>symbol:src/backend/optimizer/util/inherit.c#expand_inherited_rtentry</code></a>)</li>
+<li>関連型: <code>PlannerInfo</code>, <code>RangeTblEntry</code>, <code>RelOptInfo</code></li>
+<li>複雑度: <code>medium</code> (score 10)</li>
 </ul>
-<h2>関連データ構造</h2>
-<p><code>PlannerInfo</code>, <code>RangeTblEntry</code>, <code>RelOptInfo</code></p>
-<h2>ソース抜粋</h2>
+<h3>ソース抜粋</h3>
 <pre><code>void
 add_other_rels_to_query(PlannerInfo *root)
 {
@@ -57,11 +36,22 @@ add_other_rels_to_query(PlannerInfo *root)
 			expand_inherited_rtentry(root, rel, rte, rti);
 	}
 }</code></pre>
-<h2>失敗モードと境界条件</h2>
-<p>まだ解析していません。</p>
-<h2>保守担当者向けメモ</h2>
+<h2>目的</h2>
+<p><code>root-&gt;simple_rel_array</code> 内の各エントリを走査し、ベースリレーション（<code>RELOPT_BASEREL</code>）のうち継承関係（inheritance）が有効なものに対して子リレーション（otherrel）を展開する。</p>
+<h2>入力と出力</h2>
 <ul>
-<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+<li>引数: <code>PlannerInfo *root</code>（オプティマイザのプラン情報、<code>simple_rel_array</code> や <code>simple_rte_array</code> を保持する）</li>
+<li>戻り値: なし（<code>void</code>）</li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<ul>
+<li><code>root-&gt;simple_rel_array</code> と <code>root-&gt;simple_rte_array</code> のインデックスは同期しており、同じレンジテーブルインデックス（<code>rti</code>）に対応するリレーションとレンジテーブルエントリ（RTE）を指している。</li>
+</ul>
+<h2>アルゴリズムまたは振る舞い</h2>
+<p>1. レンジテーブルインデックス <code>rti</code> を <code>1</code> から <code>root-&gt;simple_rel_array_size - 1</code> までインクリメントしながら走査する。 2. 各 <code>rti</code> について <code>root-&gt;simple_rel_array[rti]</code> から <code>RelOptInfo *rel</code> を取得し、<code>root-&gt;simple_rte_array[rti]</code> から <code>RangeTblEntry *rte</code> を取得する。 3. <code>rel</code> が <code>NULL</code> である場合、またはリレーション種別 (<code>reloptkind</code>) が <code>RELOPT_BASEREL</code> 以外である場合は何もせずスキップする。 4. <code>rte-&gt;inh</code> が真（継承可能）である場合、<code>expand_inherited_rtentry(root, rel, rte, rti)</code> を呼び出して子リレーションを展開する。</p>
+<h2>失敗モードと境界条件</h2>
+<ul>
+<li>非ベースリレーションに対応するスロットや既に処理済みの otherrel（<code>RELOPT_BASEREL</code> 以外）は、早期に <code>continue</code> によってスキップされる。</li>
 </ul><script>
 (function() {
   function notifyParent() {
