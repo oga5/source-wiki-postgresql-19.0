@@ -1,39 +1,18 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>symbols/src__backend__optimizer__util__pathnode_c__create_unique_path.md</title><script src="../../theme.js"></script><link rel="stylesheet" href="../../styles.css"></head><body><h1><a class="wiki-source-link" href="../../source/src/backend/optimizer/util/pathnode.c.html#L3007" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__pathnode_c__create_unique_path.html&quot;}, '*');">create_unique_path</a></h1>
-<h2>定義</h2>
+<h2>ソースコード情報</h2>
 <ul>
 <li>種別: <code>function</code></li>
 <li>定義箇所: <code>src/backend/optimizer/util/pathnode.c:3007</code></li>
-<li>所属モジュール: <a class="wiki-entity-link" href="../modules/src__backend__optimizer__util.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/modules/src__backend__optimizer__util.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/util/appendinfo.c.html&quot;}, '*');"><code>module:src/backend/optimizer/util</code></a></li>
-</ul>
-<h2>目的</h2>
-<p>静的シンボル索引から生成された初期シンボルページです。</p>
-<h2>シグネチャまたは形状</h2>
-<ul>
 <li>シグネチャ: <code>UniquePath * create_unique_path(PlannerInfo *root, RelOptInfo *rel, Path *subpath, int numCols, double numGroups)</code></li>
-</ul>
-<h2>入力と出力</h2>
-<ul>
-<li>引数: <code>PlannerInfo *root</code>, <code>RelOptInfo *rel</code>, <code>Path *subpath</code>, <code>int numCols</code>, <code>double numGroups</code></li>
-<li>戻り値: <code>UniquePath *</code></li>
-</ul>
-<h2>前提条件と不変条件</h2>
-<p>まだ解析していません。</p>
-<h2>アルゴリズムまたは振る舞い</h2>
-<ul>
-<li>複雑度: <code>medium</code> (score 9)</li>
-</ul>
-<p>まだ解析していません。</p>
-<h2>呼び出し元と呼び出し先</h2>
-<ul>
 <li>呼び出し元: <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/planner.c.html#L5343" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planner_c__create_final_distinct_paths.html&quot;}, '*');"><code>create_final_distinct_paths</code></a>, <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/planner.c.html#L8969" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planner_c__create_final_unique_paths.html&quot;}, '*');"><code>create_final_unique_paths</code></a>, <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/planner.c.html#L5160" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planner_c__create_partial_distinct_paths.html&quot;}, '*');"><code>create_partial_distinct_paths</code></a>, <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/planner.c.html#L9094" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planner_c__create_partial_unique_paths.html&quot;}, '*');"><code>create_partial_unique_paths</code></a>, <a class="wiki-source-link" href="../../source/src/backend/optimizer/prep/prepunion.c.html#L690" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepunion_c__generate_union_paths.html&quot;}, '*');"><code>generate_union_paths</code></a></li>
 <li>呼び出し先: <a class="wiki-source-link" href="../../source/src/backend/optimizer/util/relnode.c.html#L2107" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__relnode_c__get_wrapper_parampathinfo.html&quot;}, '*');"><code>get_wrapper_parampathinfo</code></a></li>
 <li>呼び出し元サイト: <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/planner.c.html#L5160" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planner_c__create_partial_distinct_paths.html&quot;}, '*');"><code>create_partial_distinct_paths</code></a> at <code>src/backend/optimizer/plan/planner.c:5274:11</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__util__pathnode_c__create_unique_path.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__pathnode_c__create_unique_path.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/util/pathnode.c.html#L3007&quot;}, '*');"><code>symbol:src/backend/optimizer/util/pathnode.c#create_unique_path</code></a>), <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/planner.c.html#L5343" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planner_c__create_final_distinct_paths.html&quot;}, '*');"><code>create_final_distinct_paths</code></a> at <code>src/backend/optimizer/plan/planner.c:5468:9</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__util__pathnode_c__create_unique_path.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__pathnode_c__create_unique_path.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/util/pathnode.c.html#L3007&quot;}, '*');"><code>symbol:src/backend/optimizer/util/pathnode.c#create_unique_path</code></a>), <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/planner.c.html#L8969" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planner_c__create_final_unique_paths.html&quot;}, '*');"><code>create_final_unique_paths</code></a> at <code>src/backend/optimizer/plan/planner.c:9054:20</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__util__pathnode_c__create_unique_path.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__pathnode_c__create_unique_path.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/util/pathnode.c.html#L3007&quot;}, '*');"><code>symbol:src/backend/optimizer/util/pathnode.c#create_unique_path</code></a>), <a class="wiki-source-link" href="../../source/src/backend/optimizer/plan/planner.c.html#L9094" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__plan__planner_c__create_partial_unique_paths.html&quot;}, '*');"><code>create_partial_unique_paths</code></a> at <code>src/backend/optimizer/plan/planner.c:9196:20</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__util__pathnode_c__create_unique_path.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__pathnode_c__create_unique_path.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/util/pathnode.c.html#L3007&quot;}, '*');"><code>symbol:src/backend/optimizer/util/pathnode.c#create_unique_path</code></a>), <a class="wiki-source-link" href="../../source/src/backend/optimizer/prep/prepunion.c.html#L690" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepunion_c__generate_union_paths.html&quot;}, '*');"><code>generate_union_paths</code></a> at <code>src/backend/optimizer/prep/prepunion.c:999:20</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__util__pathnode_c__create_unique_path.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__pathnode_c__create_unique_path.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/util/pathnode.c.html#L3007&quot;}, '*');"><code>symbol:src/backend/optimizer/util/pathnode.c#create_unique_path</code></a>), <a class="wiki-source-link" href="../../source/src/backend/optimizer/prep/prepunion.c.html#L690" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepunion_c__generate_union_paths.html&quot;}, '*');"><code>generate_union_paths</code></a> at <code>src/backend/optimizer/prep/prepunion.c:1016:21</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__util__pathnode_c__create_unique_path.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__pathnode_c__create_unique_path.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/util/pathnode.c.html#L3007&quot;}, '*');"><code>symbol:src/backend/optimizer/util/pathnode.c#create_unique_path</code></a>), <a class="wiki-source-link" href="../../source/src/backend/optimizer/prep/prepunion.c.html#L690" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__prep__prepunion_c__generate_union_paths.html&quot;}, '*');"><code>generate_union_paths</code></a> at <code>src/backend/optimizer/prep/prepunion.c:1041:20</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__util__pathnode_c__create_unique_path.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__pathnode_c__create_unique_path.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/util/pathnode.c.html#L3007&quot;}, '*');"><code>symbol:src/backend/optimizer/util/pathnode.c#create_unique_path</code></a>)</li>
 <li>呼び出しサイト: <a class="wiki-source-link" href="../../source/src/include/nodes/nodes.h.html#L159" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/src/include/nodes/nodes.h.html&quot;}, '*');"><code>makeNode</code></a> at <code>src/backend/optimizer/util/pathnode.c:3014:25</code> (unresolved), <a class="wiki-source-link" href="../../source/src/backend/optimizer/util/relnode.c.html#L2107" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__relnode_c__get_wrapper_parampathinfo.html&quot;}, '*');"><code>get_wrapper_parampathinfo</code></a> at <code>src/backend/optimizer/util/pathnode.c:3020:30</code> (direct, confidence=high, resolved=<a class="wiki-entity-link" href="src__backend__optimizer__util__relnode_c__get_wrapper_parampathinfo.html" target="wiki-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__backend__optimizer__util__relnode_c__get_wrapper_parampathinfo.html&quot;, &quot;source&quot;: &quot;source/src/backend/optimizer/util/relnode.c.html#L2107&quot;}, '*');"><code>symbol:src/backend/optimizer/util/relnode.c#get_wrapper_parampathinfo</code></a>)</li>
+<li>関連型: <code>Path</code>, <code>PlannerInfo</code>, <code>RelOptInfo</code>, <a class="wiki-source-link" href="../../source/src/include/nodes/plannodes.h.html#L1326" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__Unique.html&quot;}, '*');"><code>Unique</code></a>, <a class="wiki-source-link" href="../../source/src/include/nodes/pathnodes.h.html#L2597" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__UniquePath.html&quot;}, '*');"><code>UniquePath</code></a></li>
+<li>複雑度: <code>medium</code> (score 9)</li>
 </ul>
-<h2>関連データ構造</h2>
-<p><code>Path</code>, <code>PlannerInfo</code>, <code>RelOptInfo</code>, <a class="wiki-source-link" href="../../source/src/include/nodes/plannodes.h.html#L1326" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__Unique.html&quot;}, '*');"><code>Unique</code></a>, <a class="wiki-source-link" href="../../source/src/include/nodes/pathnodes.h.html#L2597" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__UniquePath.html&quot;}, '*');"><code>UniquePath</code></a></p>
-<h2>ソース抜粋</h2>
+<h3>ソース抜粋</h3>
 <pre><code>UniquePath *
 create_unique_path(PlannerInfo *root,
 				   RelOptInfo *rel,
@@ -71,11 +50,37 @@ create_unique_path(PlannerInfo *root,
 
 	return pathnode;
 }</code></pre>
-<h2>失敗モードと境界条件</h2>
-<p>まだ解析していません。</p>
-<h2>保守担当者向けメモ</h2>
+<h2>目的</h2>
+<p><a class="wiki-source-link" href="../../source/src/include/nodes/pathnodes.h.html#L2597" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__UniquePath.html&quot;}, '*');"><code>UniquePath</code></a> ノードを新しく割り当てて初期化し、重複排除処理（<code>T_Unique</code>）を表すパス構造体を構築する。</p>
+<h2>入力と出力</h2>
 <ul>
-<li>後続フェーズで、ソース本文の文脈と caller/callee 情報を使ってこのページを強化する。</li>
+<li>引数:</li>
+<li><code>PlannerInfo *root</code>: プランナのグローバル情報</li>
+<li><code>RelOptInfo *rel</code>: このパスの親となるリレーション情報</li>
+<li><code>Path *subpath</code>: 入力元となる下位のパス</li>
+<li><code>int numCols</code>: 比較する列の数</li>
+<li><code>double numGroups</code>: 推定されるグループ数（出力行数）</li>
+<li>戻り値:</li>
+<li><code>UniquePath *</code>: 初期化された <a class="wiki-source-link" href="../../source/src/include/nodes/pathnodes.h.html#L2597" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__pathnodes_h__UniquePath.html&quot;}, '*');"><code>UniquePath</code></a> ノードへのポインタ</li>
+</ul>
+<h2>前提条件と不変条件</h2>
+<ul>
+<li><a class="wiki-source-link" href="../../source/src/include/nodes/plannodes.h.html#L1326" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/src__include__nodes__plannodes_h__Unique.html&quot;}, '*');"><code>Unique</code></a> はプロジェクションを行わないため、ソースパスの <code>pathtarget</code> がそのまま継承される。</li>
+<li>入力順序は変更されないため、ソースパスの <code>pathkeys</code> がそのまま維持される。</li>
+</ul>
+<h2>アルゴリズムまたは振る舞い</h2>
+<ul>
+<li><code>makeNode(UniquePath)</code> を使用してメモリ領域を確保する。</li>
+<li>パスの種別（<code>pathtype</code>）に <code>T_Unique</code> を設定し、親リレーションやターゲット、パラメータ情報を紐付ける。</li>
+<li>並列実行に関する属性として、<code>parallel_aware</code> に <a class="wiki-source-link" href="../../source/src/tools/pg_bsd_indent/indent_globs.h.html#L43" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;panels/src/tools/pg_bsd_indent/indent_globs.h.html&quot;}, '*');"><code>false</code></a> を設定し、<code>parallel_safe</code> は親リレーションの考慮フラグとサブパスの安全性を論理積して決定する。ワーカー数はサブパスのものを引き継ぐ。</li>
+<li><a class="wiki-source-link" href="../../source/contrib/ltree/ltree_op.c.html#L347" target="source-view" onclick="parent.postMessage({&quot;type&quot;: &quot;source-link&quot;, &quot;panel&quot;: &quot;wiki/symbols/contrib__ltree__ltree_op_c__subpath.html&quot;}, '*');"><code>subpath</code></a> と <code>numkeys</code>（<code>numCols</code>）をフィールドに格納する。</li>
+<li>コスト計算において、スタートアップコストはサブパスのものをそのまま引き継ぐ。</li>
+<li>トータルコストには、サブパスのトータルコストに加えて、入力タプル数とカラム数に応じた比較コスト（<code>cpu_operator_cost * subpath-&gt;rows * numCols</code>）を加算する。</li>
+<li>出力行数（<code>rows</code>）には <code>numGroups</code> を設定する。</li>
+</ul>
+<h2>失敗モードと境界条件</h2>
+<ul>
+<li>特殊なエラーパスや分岐は持たない。</li>
 </ul><script>
 (function() {
   function notifyParent() {

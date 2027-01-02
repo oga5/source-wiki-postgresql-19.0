@@ -1,0 +1,41 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="source-wiki-viewer-version" content="13"><title>src/test/modules/test_bloomfilter/README</title><script src="../../../../../../theme.js"></script><link rel="stylesheet" href="../../../../../../styles.css"></head><body><h1>Japanese translation</h1><p><code>src/test/modules/test_bloomfilter/README</code></p><p><a href="../../../../../../source/src/test/modules/test_bloomfilter/README.html" target="source-view">View original document</a></p><p class="document-translation-progress document-translation-complete">Translation complete.</p><div class="document-translation-body"><section class="document-translation-chunk translated" data-chunk-order="0"><h1>test_bloomfilter 概要</h1>
+<p class="markdown-preserve-lines">test_bloomfilter は、Bloom フィルタ ライブラリの集合所属確認操作をテストするためのテストハーネスモジュールです。これは、単一の SQL 呼び出し可能関数である test_bloomfilter() と、test_bloomfilter() を呼び出すリグレッションテストで構成されています。所属確認テストは、テストハーネスモジュールが生成するデータセットに対して実行されます。</p>
+<p class="markdown-preserve-lines">test_bloomfilter() 関数は、DEBUG1 の elog レベル（偽陽性率が 1% の閾値を超える場合は WARNING）で計測情報を表示します。これを使用して、さまざまな条件下での Postgres の Bloom フィルタ実装のパフォーマンス特性を把握することができます。</p>
+<h2>ビットセットサイズ</h2>
+<p class="markdown-preserve-lines">ビットセットのサイズを決定するための bloomfilter.c の主な基準は、十分な bloom_work_mem が利用可能であり（かつ呼び出し元が提供した要素数の見積もりが正確であった場合）、偽陽性率が 2% を超えないようにすることです。現在、1% ～ 2% のレートがすべての Bloom フィルタの呼び出し元に適していると想定されています。</p>
+<p class="markdown-preserve-lines">最適な K（ハッシュ関数の数）を使用した場合、Bloom フィルタの偽陽性率は、要素あたりわずか 9.6 ビットのメモリで 1% になります。Postgres 実装の 2% のワーストケース保証が存在するのは、ビットセットサイズの実装上の融通の利かなさに起因する多少の余裕（スロップ）を持たせる必要があるためです。ビットセットサイズは常に実際には 2 のべき乗のビット数に保たれるため、呼び出し元の bloom_work_mem 引数は半分近くまで切り捨てられる可能性があります。
+実際には、（test_bloomfilter.c のように）ビットセットサイズが正確な 2 のべき乗になるような bloom_work_mem を明示的に渡す呼び出し元は、実際に「要素あたり 9.6 ビット」の 1% の偽陽性率を得ることができます。</p>
+<h2>テスト戦略</h2>
+<p class="markdown-preserve-lines">リグレッションテストに対するアプローチは、単一のビットセットサイズ（2 ^ 23、つまり 1MB）に対して Bloom フィルタの偽陽性率が確実に 1% になることをテストすることです。838,861 個の要素を持つデータセットをテストします。これは要素あたり 10 ビットのメモリに相当します。リグレッションテストで確実に 1% 未満になるように、9.6 ビットから 10 ビットに切り上げています。正確な偽陽性率はプラットフォーム間で一貫性がないため、リグレッションテストではランダムシードが使用されることに注意してください。ハッシュ関数の動作の不一致は、リグレッションテストにおいていずれにせよ許容されなければならないものです。</p>
+<h1>test_bloomfilter() SQL 呼び出し可能関数</h1>
+<p class="markdown-preserve-lines">SQL 呼び出し可能関数 test_bloomfilter() は、以下の引数を受け取ります。</p>
+<ul>
+<li>&quot;power&quot; は、Bloom フィルタのビットセットのサイズを決定するために使用される 2 のべき乗です。</li>
+</ul>
+<p class="markdown-preserve-lines">有効な引数の最小値は 23（2^23 ビット）、つまり 1MB のメモリです。有効な引数の最大値は 32、つまり 512MB のメモリです。</p>
+<ul>
+<li>&quot;nelements&quot; は、テスト目的で生成する要素の数です。</li>
+</ul>
+<ul>
+<li>&quot;seed&quot; は、ハッシュ化のためのシード値です。</li>
+</ul>
+<p class="markdown-preserve-lines">0 未満の値は「ランダムシードを使用する」と解釈されます。シード値を変更する（または -1 を指定する）と、偽陽性の総数にわずかな変動が生じるはずです。</p>
+<ul>
+<li>&quot;tests&quot; は、実行するテストの数です。</li>
+</ul>
+<p class="markdown-preserve-lines">対話型セッションで多数のテストを実行することが有用な場合に、これを増やすことができます。複数のテストを実行することが意味を持つのは、ランダムシードが使用される場合のみです。</p></section></div><script>
+(function() {
+  function notifyParent() {
+    if (parent === window) return;
+    parent.postMessage({type: "frame-location", frame: window.name || "", href: window.location.href}, "*");
+  }
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[data-panel]");
+    if (!link || parent === window) return;
+    parent.postMessage({type: "source-link", panel: link.dataset.panel}, "*");
+  });
+  window.addEventListener("load", notifyParent);
+  window.addEventListener("hashchange", notifyParent);
+})();
+</script></body></html>
